@@ -1,0 +1,50 @@
+# Dependencies and generated output
+node_modules/
+dist/
+release/
+.packaging/
+coverage/
+.pnpm-store/
+*.tsbuildinfo
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.p8
+
+# Editor, OS, logs and temporary files
+.DS_Store
+.AppleDouble
+._*
+.idea/
+.vscode/
+*.log
+*.tmp
+*.swp
+*~
+*.original.md
+
+# Generated visual/test evidence stays local
+.playwright-mcp/
+playwright-report/
+test-results/
+artifacts/
+docs/**/evidence/
+docs/screenshots/
+docs/visual-audit/*.png
+docs/**/*.png
+docs/**/*.jpg
+docs/**/*.webp
+# Generated layout audit reports
+/docs/design-system/hierarchy/browser-checks.json
+/docs/design-system/visibility/matrix/
+/docs/design-system/visibility/native.json
+/docs/visual-audit/remediation/exterior-metrics.json
