@@ -1,0 +1,18 @@
+{
+  "name": "@house/properties-panel",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "@house/editor-state": "workspace:*",
+    "@house/editor-react": "workspace:*",
+    "@house/ui": "workspace:*",
+    "@house/project-model": "workspace:*",
+    "@house/building-controls": "workspace:*"
+  }
+}

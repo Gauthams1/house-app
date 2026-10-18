@@ -1,0 +1,44 @@
+@import './overlays/dialogs.css';
+@import './tokens/theme.css';
+@import './controls/controls.css';
+.house-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  background-color: currentColor;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+.house-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.house-choice-group button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.house-empty-state {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.house-disclosure-trigger {
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  gap: 8px;
+  white-space: normal;
+  text-align: left;
+}
+.house-disclosure-chevron {
+  display: inline-block;
+  transition: transform 120ms;
+}
+.house-disclosure-trigger[data-panel-open] .house-disclosure-chevron {
+  transform: rotate(90deg);
+}

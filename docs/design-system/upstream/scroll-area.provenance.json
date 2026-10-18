@@ -1,0 +1,7 @@
+{
+  "name": "scroll-area",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/scroll-area.json",
+  "sha256": "be6cdcfbf02a2fa091ec92cb2bc34e35b8a4e4b3a2d041973cfcd68396e6da1d",
+  "dependencies": ["cn"],
+  "files": 1
+}

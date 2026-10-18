@@ -1,0 +1,7 @@
+{
+  "name": "tabs",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/tabs.json",
+  "sha256": "b4552a0329dd9a6e2bfaf03405c133874df5a4930c7bb3dd84c9ab5c45b89402",
+  "dependencies": ["cn"],
+  "files": 1
+}

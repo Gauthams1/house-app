@@ -1,0 +1,7 @@
+{
+  "name": "badge",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/badge.json",
+  "sha256": "ccc20021cdcbf0fb23c0d4d28f1da4adde8e51ba59f4b11dd2722ed97a5ee3a4",
+  "dependencies": ["cn"],
+  "files": 1
+}

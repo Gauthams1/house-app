@@ -1,0 +1,76 @@
+.project-files-trigger,
+.native-file-buttons button,
+.project-save-controls > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.project-files-menu {
+  max-width: min(380px, calc(100vw - 24px));
+}
+.project-files-menu p {
+  padding: 6px 10px;
+  margin: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.project-files-menu [role='menuitem'] {
+  min-height: 36px;
+  gap: 10px;
+}
+.project-files-menu [role='menuitem'] > span:not(.house-icon) {
+  flex: 1;
+}
+.project-files-menu kbd {
+  margin-left: auto;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.project-save-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.project-save-status {
+  display: grid;
+  gap: 3px;
+  max-width: 260px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.project-save-status small {
+  font-size: 11px;
+}
+.native-file-actions {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.native-file-buttons,
+.project-file-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.project-file-prompt-actions button {
+  min-height: 40px;
+  white-space: normal;
+}
+@media (max-width: 1100px) {
+  .project-save-status {
+    max-width: 190px;
+  }
+  .app-navigation {
+    gap: 12px;
+    padding-inline: 14px;
+  }
+  .office-name {
+    max-width: 160px;
+    overflow-wrap: anywhere;
+  }
+  .project-toolbar {
+    flex-wrap: wrap;
+  }
+}

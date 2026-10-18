@@ -1,0 +1,7 @@
+{
+  "name": "popover",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/popover.json",
+  "sha256": "ba5fe84f353f6c0fd2133a2ab893f5e8861fc60dc4dea548a7ec875acaa37b2c",
+  "dependencies": ["cn"],
+  "files": 1
+}

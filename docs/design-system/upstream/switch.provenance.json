@@ -1,0 +1,7 @@
+{
+  "name": "switch",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/switch.json",
+  "sha256": "1f22350ccbf358a3aa198305c41d91e146abc0a7d5b18a9a23488b8d6b264ab4",
+  "dependencies": ["cn"],
+  "files": 1
+}

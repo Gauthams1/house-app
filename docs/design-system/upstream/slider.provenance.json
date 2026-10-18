@@ -1,0 +1,7 @@
+{
+  "name": "slider",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/slider.json",
+  "sha256": "646bcd7913417b786bbf7578484f851bf89c81a62f70ef9c4f3522e2af80a951",
+  "dependencies": ["cn"],
+  "files": 1
+}

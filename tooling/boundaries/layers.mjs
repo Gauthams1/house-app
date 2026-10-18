@@ -1,0 +1,35 @@
+export const rendererPackages = [
+  'ui',
+  'panel-system',
+  'editor-react',
+  'project-browser',
+  'building-controls',
+  'properties-panel',
+  'asset-library',
+  'settings',
+  'workspace-shell',
+  'editor-ui',
+];
+const foundations = ['project-model', 'editor-state', 'editor-react', 'ui'];
+const allowed = {
+  ui: [],
+  'panel-system': ['ui'],
+  'editor-react': ['editor-state', 'project-model'],
+  'project-browser': foundations,
+  'building-controls': foundations,
+  'properties-panel': [...foundations, 'building-controls'],
+  'asset-library': foundations,
+  settings: foundations,
+  'workspace-shell': ['ui', 'panel-system'],
+};
+export function assertDependency(source, target) {
+  if (source === 'editor-ui') return;
+  if (source in allowed && !allowed[source].includes(target)) {
+    throw new Error(`${source} cannot depend on ${target}`);
+  }
+}
+export function assertAcyclic(graph, name, stack = []) {
+  if (stack.includes(name))
+    throw new Error(`Package cycle: ${[...stack, name].join(' -> ')}`);
+  for (const next of graph[name] ?? []) assertAcyclic(graph, next, [...stack, name]);
+}

@@ -1,0 +1,42 @@
+import { validTopology } from './topology/validation';
+import { buildingSchema } from './building-schema';
+import { validBuilding } from './building-validation';
+import { elementSchema } from './element-schema';
+import { validRelations } from './spatial-validation';
+export { elementSchema } from './element-schema';
+import { validAttachments } from './relationships/evaluate';
+import { z } from 'zod';
+export const projectFileSchema = z
+  .object({
+    version: z.literal(1),
+    name: z.string().trim().min(1).max(80),
+    elements: z.array(elementSchema).max(10000),
+    building: buildingSchema.optional(),
+  })
+  .strict()
+  .refine(
+    (file): boolean =>
+      new Set(file.elements.map((item): string => item.id)).size === file.elements.length,
+    'Duplicate element IDs',
+  )
+  .refine(
+    (file): boolean => validAttachments(file.elements),
+    'Invalid attachment relationship or cached placement',
+  )
+  .refine(
+    (file): boolean => validTopology(file.elements),
+    'Invalid wall topology, opening or space boundary. Resolve partial/ambiguous walls before migration.',
+  )
+  .refine(
+    (file): boolean => validRelations(file.elements),
+    'Invalid room or doorway relationship',
+  )
+  .refine(
+    (file): boolean => validBuilding(file.building, file.elements),
+    'Invalid building or floor relationship',
+  );
+export type ProjectFile = z.infer<typeof projectFileSchema>;
+export function parseProject(text: string): ProjectFile {
+  if (text.length > 10_000_000) throw new Error('Project exceeds 10 MB limit');
+  return projectFileSchema.parse(JSON.parse(text));
+}

@@ -1,0 +1,86 @@
+.view-mode {
+  display: flex;
+  gap: 4px;
+}
+.plan-element {
+  touch-action: none;
+}
+.canvas .room > rect {
+  stroke: none;
+}
+.room-wall {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3px;
+}
+.selected .room-wall {
+  stroke: var(--accent);
+  stroke-width: 5px;
+}
+.drag-status {
+  position: absolute;
+  bottom: 4px;
+  left: 14px;
+  font-size: 10px;
+  max-width: 70%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.three-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--canvas);
+}
+.three-view canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  touch-action: none;
+}
+.three-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--surface);
+}
+.three-toolbar button {
+  font-size: 12px;
+}
+.three-status {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 8px 14px;
+  margin: 0;
+  background: var(--surface);
+}
+.three-view > small {
+  font-size: 10px;
+  padding: 4px 14px;
+  background: var(--surface);
+}
+.spatial-warnings {
+  font-size: 11px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--warn);
+  max-height: 120px;
+  overflow: auto;
+}
+.spatial-warnings [data-slot='collapsible-trigger'] {
+  padding: 2px 0;
+}
+@media (max-width: 1100px) {
+  .viewbar {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .view-mode button {
+    padding: 5px 8px;
+  }
+}

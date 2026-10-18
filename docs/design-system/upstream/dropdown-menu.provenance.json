@@ -1,0 +1,7 @@
+{
+  "name": "dropdown-menu",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/dropdown-menu.json",
+  "sha256": "335c59dba30145f434a9cc9ccb0438a3c5e2afe857fc11b029de1ecb415224d7",
+  "dependencies": ["cn"],
+  "files": 1
+}

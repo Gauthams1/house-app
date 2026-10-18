@@ -48,3 +48,4 @@ docs/**/*.webp
 /docs/design-system/visibility/matrix/
 /docs/design-system/visibility/native.json
 /docs/visual-audit/remediation/exterior-metrics.json
+/docs/design-system/visibility/check.txt

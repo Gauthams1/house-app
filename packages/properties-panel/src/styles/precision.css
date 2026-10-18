@@ -1,0 +1,29 @@
+.inspector {
+  flex-basis: 264px;
+  padding: 20px 16px;
+  overflow: auto;
+}
+.inspector h2 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+.inspector h3 {
+  font-size: 14px;
+}
+.inspector .scope button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.inspector .scope button[aria-pressed='true'] {
+  border-bottom: 2px solid var(--accent);
+}
+.inspector .area {
+  font-family: var(--mono);
+  font-size: 22px;
+}
+
+.scope,
+.numeric-fields {
+  gap: 10px;
+}

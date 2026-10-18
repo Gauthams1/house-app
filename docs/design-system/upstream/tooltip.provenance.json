@@ -1,0 +1,7 @@
+{
+  "name": "tooltip",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/tooltip.json",
+  "sha256": "2f55867faecee2d3616cfd8c6a80b538909a21e62fdfa2788b1ead56093e5395",
+  "dependencies": ["cn"],
+  "files": 1
+}

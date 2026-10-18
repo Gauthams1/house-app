@@ -1,0 +1,7 @@
+{
+  "name": "toggle-group",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/toggle-group.json",
+  "sha256": "9f103af4a048ec392cb09b886985ec733a360a0033cc7138349f1775851a89d4",
+  "dependencies": ["cn"],
+  "files": 1
+}

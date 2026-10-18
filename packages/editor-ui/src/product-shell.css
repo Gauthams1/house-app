@@ -1,0 +1,154 @@
+.app-navigation {
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 0 22px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.app-navigation .brand {
+  font: 600 18px var(--display);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.brand .house-icon {
+  width: 24px;
+  height: 24px;
+}
+.app-navigation nav {
+  display: flex;
+  height: 100%;
+  gap: 4px;
+}
+.app-navigation nav button {
+  padding: 0 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+}
+.app-navigation nav button[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.office-name {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.author-avatar {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font: 12px var(--mono);
+}
+.project-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  min-height: 52px;
+}
+.toolbar-spacer {
+  flex: 1;
+}
+.theme-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.theme-control small {
+  flex-basis: 100%;
+  margin-top: 8px;
+}
+.theme-control button[aria-pressed='true'] {
+  border: 2px solid var(--accent);
+}
+.plan-preview {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 18px;
+  margin: 18px 0 8px;
+}
+.plan-preview svg {
+  width: 100%;
+  height: 200px;
+}
+.drawing-preview {
+  background: white;
+  color: #292f2b;
+  border: 1px solid var(--line);
+  padding: 18px;
+  margin: 18px 0;
+}
+.drawing-preview img {
+  display: block;
+  width: 100%;
+  max-height: 310px;
+  object-fit: contain;
+}
+.drawing-preview small {
+  color: #626962;
+}
+.dimension-preview {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  margin: 18px 0;
+  font-family: var(--mono);
+}
+.native-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.native-file-actions p {
+  width: 100%;
+}
+@media (max-width: 1100px) {
+  .app-navigation {
+    padding: 0 12px;
+    gap: 18px;
+  }
+  .project-toolbar {
+    gap: 5px;
+  }
+  .project-toolbar button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+
+.exchange-preview {
+  margin-top: 18px;
+}
+.exchange-preview pre {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  max-height: 300px;
+  overflow: auto;
+  font: 12px var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.assistant {
+  display: block;
+  flex-shrink: 0;
+  max-height: 310px;
+  overflow: auto;
+}
+.assistant button {
+  margin: 8px 8px 0 0;
+}

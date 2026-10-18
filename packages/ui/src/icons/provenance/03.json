@@ -1,0 +1,156 @@
+[
+  {
+    "role": "plan",
+    "symbol": "grid_view",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/grid_view/default/24px.svg",
+    "sourceSHA256": "02d4f1f7e42701446cb3ae3778ad7a0e14d105c45f0b11dc0a6a30ed6ead8c93",
+    "pngSHA256": "bba04c6dec99850bb91efa19e8585a5a5176f798f873749d045b1513a18fb42c",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "three",
+    "symbol": "view_in_ar",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/view_in_ar/default/24px.svg",
+    "sourceSHA256": "1f94ce2c725f7f5256d4ca1bb1ccf6c0d032a92b1310c4a3d79f9a982962d731",
+    "pngSHA256": "e20cc6785abd097d214b17ed1943e0d721adb270b02369bb7fb10cee4beba7ba",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "focus",
+    "symbol": "fullscreen",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/fullscreen/default/24px.svg",
+    "sourceSHA256": "f969697b7cfd535c71099fdb4e2b30b85fce365ed24b5d2e967466f86e19101a",
+    "pngSHA256": "34fc5b445a6eebb06e82070a464ee8ed61b18c5ad5e6a4d78dc05dec4d6bf3ba",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "help",
+    "symbol": "help_outline",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/help_outline/default/24px.svg",
+    "sourceSHA256": "bad6ba4cb57dcf37758c8bf3abc6eb860a0a6a01be3ffb0f63133f9df7e26fb3",
+    "pngSHA256": "2ee80dfd25259e7b504d7accdae26db091387b895c5a84dea450d1338bb726c4",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "search",
+    "symbol": "search",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/search/default/24px.svg",
+    "sourceSHA256": "46d4ab85eba6eb4fe7c9a9a4c4db2fdf8fa9cc74c1f398ac72e7d872d490dd4c",
+    "pngSHA256": "6337d89fd8b86ac820c6d68e0e1948674a3860e3274593f01b82cf0d0eabf02a",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "inspect",
+    "symbol": "tune",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/tune/default/24px.svg",
+    "sourceSHA256": "b1a4320c966b3f7c421bf3dad47cabdb1ac8a18c1dfff1d8a51236beb2aa697e",
+    "pngSHA256": "4fd1a52d5e6a0107d6302d4544d87755f11e4f281eb78255f4008ec690fccc0a",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "hierarchy",
+    "symbol": "account_tree",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/account_tree/default/24px.svg",
+    "sourceSHA256": "08bfde0d8c318a7ffb30daebae1aa90466506427ed33e53928537fc7534b1579",
+    "pngSHA256": "ca576c7927d311a95732f8e4589ceff16874c789831ea9dc61e0e78aad9a63bb",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "reset",
+    "symbol": "restart_alt",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/restart_alt/default/24px.svg",
+    "sourceSHA256": "3a6c6c3ebcfe7f5c4bdf85d3c67f50c557d69b49c409ed001177d818a396c18d",
+    "pngSHA256": "2d79e96f497f53f878d5780c6dbffe577622b1cc5b76f9771c88495bed7f7ac7",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "close",
+    "symbol": "close",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/close/default/24px.svg",
+    "sourceSHA256": "a82592b0faa0b104a4d4b0530bb05c6a4bfed5728f5aad03ae8e7a19f32b5511",
+    "pngSHA256": "c88857d8dccefbd7d37ac528b950fad64ebc48d0b510ca3a22e4550e2f9919d3",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "collapse",
+    "symbol": "chevron_left",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/chevron_left/default/24px.svg",
+    "sourceSHA256": "b1df6b8d30d0320c97db2368f7e41123e1a7817932aa01cd865013ed6f7c7048",
+    "pngSHA256": "50b4278bfa182e2890226da5849ea90a180f2a8655be6048c360bf1ddfc07b1d",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "frame",
+    "symbol": "filter_center_focus",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/filter_center_focus/default/24px.svg",
+    "sourceSHA256": "a4c06c8ce36e784c6eb060006133a6f72f4fd435f6a0f5d64f0062eb3444e819",
+    "pngSHA256": "3abf4787e31e40c34383893cb542e5f6585a59a5bb6d00f86cd1b44b96d63ea1",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "rename",
+    "symbol": "drive_file_rename_outline",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/drive_file_rename_outline/default/24px.svg",
+    "sourceSHA256": "b7bfbbfcb1f6a50f5faf11bac21608fbf0985b72432e39f8d88406ee3a25da29",
+    "pngSHA256": "92b0218eb2c76def53af77c65521f8662ec6d78089ee1fefa983b8393f481cf9",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "isolate",
+    "symbol": "filter_alt",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/filter_alt/default/24px.svg",
+    "sourceSHA256": "414ab76d866ab388dcd4c986d8e1e4e71b89037320e3fc5019d19d98becbf6f7",
+    "pngSHA256": "0ee23f58245a17f25b6db1e702e65000c53be2204f45484d7581afd3d949f52a",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "warning",
+    "symbol": "warning_amber",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/warning_amber/default/24px.svg",
+    "sourceSHA256": "14226a65cabcd67404e24053aa0ef2c3d9f6a86a6b4d559fbbe73c387dabd25f",
+    "pngSHA256": "735142a641e03e81c95d46d2b2f5a063d4b3aa4fe336e692b3ebd0601ad21f1a",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "name": "context-menu",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/context-menu.json",
+  "sha256": "57bfdd236a7f4cb83625edf4c33265ce009738947666d00311034a88f6868756",
+  "dependencies": ["cn"],
+  "files": 1
+}

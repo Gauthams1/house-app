@@ -1,0 +1,7 @@
+{
+  "name": "label",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/label.json",
+  "sha256": "89b01e14fd39dceece9fa421e71e78ea83286bd43a2ca1c2f55d2e8d3958fff2",
+  "dependencies": ["cn"],
+  "files": 1
+}

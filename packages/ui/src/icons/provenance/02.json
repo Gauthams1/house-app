@@ -1,0 +1,156 @@
+[
+  {
+    "role": "slab",
+    "symbol": "horizontal_split",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/horizontal_split/default/24px.svg",
+    "sourceSHA256": "d9102977314e27455d321b68b35bc530de2daaa99198306fcc58665449303307",
+    "pngSHA256": "ae999a60e0c01fac4946be0263012c4aae4bf709d5ca43e20121d0af0aa74e2a",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "car",
+    "symbol": "directions_car",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/directions_car/default/24px.svg",
+    "sourceSHA256": "8f0a18a0a7a8ad65529fef7917a4aa7fdd4e9a7de784578c744e26cb6f3be2f1",
+    "pngSHA256": "8646c30db0e79311644e1a433f21bf0f9ab6ef2de76463391d2091c8328eb4df",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "gate",
+    "symbol": "fence",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/fence/default/24px.svg",
+    "sourceSHA256": "1a06fb1be36ade8b85325144d6aaa16ed45f0804b11fbba7a364c757115cf40e",
+    "pngSHA256": "998ffae46cf8e5eddf1b6477a266dcd2018c41a366d7890c6585dce3f8cace4e",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "path",
+    "symbol": "route",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/route/default/24px.svg",
+    "sourceSHA256": "f18e13d3715bfbaf8b8d57d650c8e7bc1e91e6f32f95451f48e3b61f8b561ad1",
+    "pngSHA256": "979746cfc4d640a7f9b82f3fc0753299c64b931aff2c51d4cfb3d12ef934ad0c",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "landscape",
+    "symbol": "park",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/park/default/24px.svg",
+    "sourceSHA256": "d7b87fe65024676ee121f5efecd9970a6eea8567a07d4bb61f5d5a9dc32e26a2",
+    "pngSHA256": "31fc9ac0f150d5038626e880f753bc65d3f405a0ded62d5ae824b14579e16cd6",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "group",
+    "symbol": "folder",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/folder/default/24px.svg",
+    "sourceSHA256": "79fb2fcbc1c00108eefe7f9fcff7537ea9fe812bc00e1c8cba6050cf69f3e087",
+    "pngSHA256": "9f99a38a674000a10be4d4bce32461406251f688b43cda6a594df133314ae768",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "unassigned",
+    "symbol": "folder_off",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/folder_off/default/24px.svg",
+    "sourceSHA256": "8d8b2b5f03ab1b5149249bbe215e5919bc70407d3374e09640e44727f907d7b5",
+    "pngSHA256": "85a42fa20f9ff8adf037df00e3c48ab7edc864f8f4d23f5ff6e71eb73b7cfd93",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "open",
+    "symbol": "folder_open",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/folder_open/default/24px.svg",
+    "sourceSHA256": "0bc856c7bb7bbd1b86b42b6a0c5d242d6759086c910f52e4a549139fb25d4f14",
+    "pngSHA256": "d6d90d013995f3db112191663c7121a681b1824c932dbebd619a3aad489f9242",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "save",
+    "symbol": "save",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/save/default/24px.svg",
+    "sourceSHA256": "53be9da3c3610fca86125fdb489fdc2fe222205f6d76097002439a1a9b914075",
+    "pngSHA256": "5efe5cc0b4f12dda7c21ce3eb1030581d4f866cf7170e7d4b875b6259e976a83",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "save-as",
+    "symbol": "save_as",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/save_as/default/24px.svg",
+    "sourceSHA256": "09738c926deeff97b5b10418b540e3865f8599995b7ada1bceb90c25596f6ed0",
+    "pngSHA256": "4d7d130d1a6c28adbdd78bad41eb2421448da355add2e13fac0017aec402e817",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "import",
+    "symbol": "file_open",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/file_open/default/24px.svg",
+    "sourceSHA256": "2a5f57873c1d75a7d3e5530900c0d8945bfb7add35cfcfc844b371a4efe8f578",
+    "pngSHA256": "a7249a25b49a4256c6ceca81be6035cc26a3444ed7c7e06bbbd0152045b931aa",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "export",
+    "symbol": "ios_share",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/ios_share/default/24px.svg",
+    "sourceSHA256": "476e91f9af924a307cd0ba1e9c5bdadf8308f1f0706ac07d3b98ecbb3992ac95",
+    "pngSHA256": "43957582299ba9c9cf43f3742ebd9b67b4c7b2c8a5ce2b370f6c933c7bdc4b95",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "files",
+    "symbol": "snippet_folder",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/snippet_folder/default/24px.svg",
+    "sourceSHA256": "d06fa2f4e6188c30f00cf2eb2d4cb61518db14fcc74202ab3efa717f3229a6ff",
+    "pngSHA256": "6c02efd9afae947a1f1f7ad19f9ec151cce5f57485dfecf168d9343dddfacce5",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "add",
+    "symbol": "add",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/add/default/24px.svg",
+    "sourceSHA256": "e9532de2b9be01ce951e899e98ee673bb97acd574f0db118feb72fe074a1c376",
+    "pngSHA256": "c6b798b52887306ac05621efd6afa839fa574fa7d0ba022ce336f4ed9604cf9f",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  }
+]

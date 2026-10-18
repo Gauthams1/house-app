@@ -1,0 +1,43 @@
+# MCP implementation status
+
+Updated 15 October 2026. OpenDesign handoff run:
+`961be5a5-229b-4c9f-800a-1cdd51b903ab` (`mcp-workspace/index.html`).
+
+## Delivered in code
+
+- Authenticated loopback HTTP MCP, project reads, 18 scoped read tools, 18 named
+  building write tools, four legacy names and three proposal tools.
+- Writes use the Redux command channel, revision checks, opt-in active-project write
+  access, one pending delivery and one history entry for atomic batches.
+- Proposals validate before mutation, expire after ten minutes and use in-memory
+  idempotency records. They do not survive an app restart.
+- The ordinary Projects library includes `test mcp`. New project offers a
+  two-floor starter, basement connections and a glass pavilion as starting models. `test mcp` models a 25-cent plot, 10-cent footprint,
+  basement plus three floors, three cars, stairs between levels, a basement ramp,
+  and a glazed top floor. Geometry is schematic, not code or engineering approval.
+- Regression coverage for floor-level door destinations, glass and car rendering.
+
+## Still open
+
+- Per-client identities, scopes and independently revocable credentials. Current
+  transport uses one bearer token; the active-project edit grant is revoked on a
+  project switch.
+- Durable operation receipts/idempotency across restart, formal SDK transport,
+  client-specific audit history and richer cancellation/status lookup.
+- Real Claude, OpenAI and OpenCode command sessions, credential storage, provider
+  tabs and live-client acceptance. No provider key is stored in this app.
+- Tools requiring unimplemented geometry, project lifecycle or file export. The
+  proposed catalog lists 69 core and 15 later tools; it does not mean all 84 have
+  handlers. The app currently lists 43 names including legacy tools.
+- Live native provider/MCP acceptance. Native project creation, canvas selection,
+  room edit/save and switching received manual coverage; see
+  `../project-library-verification.md` for the exact boundary.
+
+## Verification
+
+`pnpm check` passed formatting, strict lint, typecheck, 177 tests in 45 files and
+all workspace builds. The two loopback HTTP integration tests needed execution
+outside the sandbox because it blocks binding to `127.0.0.1`. The editor build
+reports its existing large-chunk advisory; it does not fail the build.
+
+No source asset files were added or removed. `../assets` contains 491 files.

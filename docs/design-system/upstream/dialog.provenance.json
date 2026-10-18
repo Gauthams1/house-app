@@ -1,0 +1,7 @@
+{
+  "name": "dialog",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/dialog.json",
+  "sha256": "40fc321d25eb9590d07db54b00d9bc1a74274a549aa06d5915a34ba302ed8b94",
+  "dependencies": ["cn"],
+  "files": 1
+}

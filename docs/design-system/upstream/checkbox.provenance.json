@@ -1,0 +1,7 @@
+{
+  "name": "checkbox",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/checkbox.json",
+  "sha256": "e6df7b595f25a7ee97c3fb94e0ddc35998f74c98b990d3030e485905ec677178",
+  "dependencies": ["cn"],
+  "files": 1
+}

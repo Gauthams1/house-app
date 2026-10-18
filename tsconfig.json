@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@house/project-model": ["./packages/project-model/src/index.ts"],
+      "@house/editor-state": ["./packages/editor-state/src/index.ts"],
+      "@house/desktop-bridge": ["./packages/desktop-bridge/src/index.ts"],
+      "@house/ui": ["./packages/ui/src/index.ts"],
+      "@house/editor-react": ["./packages/editor-react/src/index.ts"],
+      "@house/project-browser": ["./packages/project-browser/src/index.ts"],
+      "@house/building-controls": ["./packages/building-controls/src/index.ts"],
+      "@house/properties-panel": ["./packages/properties-panel/src/index.ts"],
+      "@house/asset-library": ["./packages/asset-library/src/index.ts"],
+      "@house/settings": ["./packages/settings/src/index.ts"],
+      "@house/panel-system": ["./packages/panel-system/src/index.ts"],
+      "@house/workspace-shell": ["./packages/workspace-shell/src/index.ts"]
+    }
+  },
+  "include": [
+    "apps/**/*.ts",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "tooling/**/*.ts",
+    "*.ts"
+  ]
+}

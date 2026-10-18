@@ -1,0 +1,7 @@
+{
+  "name": "table",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/table.json",
+  "sha256": "054c89df40058a96723c9ed8cde6308e738f3a303fd19301ce94ade032306b60",
+  "dependencies": ["cn"],
+  "files": 1
+}

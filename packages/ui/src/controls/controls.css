@@ -1,0 +1,30 @@
+button:not([data-slot]),
+input:not([data-slot]),
+select:not([data-slot]),
+textarea:not([data-slot]) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 7px 12px;
+  min-height: 34px;
+}
+button:not([data-slot]) {
+  cursor: pointer;
+}
+button:not([data-slot]):hover {
+  background: var(--selected);
+}
+button:not([data-slot]):disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:not([data-slot])[aria-pressed='true'] {
+  background: var(--selected);
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

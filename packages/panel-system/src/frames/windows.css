@@ -1,0 +1,134 @@
+.house-tool-window {
+  width: var(--panel-width);
+  flex: 0 0 var(--panel-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  position: relative;
+  z-index: 5;
+  order: 1;
+}
+.house-tool-window.right {
+  order: 3;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+.house-tool-window.overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 8;
+  width: min(var(--panel-width), calc(100% - 128px));
+  box-shadow: 0 8px 24px #0003;
+}
+.house-tool-window.overlay.left {
+  left: 64px;
+}
+.house-tool-window.overlay.right {
+  right: 64px;
+}
+.house-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.house-panel-header strong {
+  margin-right: auto;
+  font-size: 13px;
+}
+.house-panel-header small {
+  font-size: 10px;
+}
+.house-panel-header button {
+  padding: 4px;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.house-panel-header .house-icon {
+  width: 16px;
+  height: 16px;
+}
+.house-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  font-size: 12px;
+}
+.house-panel-body :is(input, select) {
+  max-width: 100%;
+  min-width: 0;
+}
+.house-panel-body :is(label, .house-view-panel) {
+  display: grid;
+  gap: 8px;
+}
+.house-panel-body :is(.tree, .inspector, .asset-library) {
+  padding: 0;
+  border: 0;
+  width: 100%;
+}
+.house-panel-body .inspector h2 {
+  display: none;
+}
+.house-panel-body .inspector-heading {
+  margin-top: 0;
+}
+.house-panel-body .inspector h3 {
+  font-size: 18px;
+}
+.house-panel-body fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.house-panel-body .library-heading {
+  display: grid;
+}
+.house-panel-body .library-heading input[type='search'] {
+  width: 100%;
+}
+.house-panel-body .library-heading h2 {
+  font-size: 16px;
+}
+.house-panel-body .asset-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-height: none;
+  overflow: visible;
+}
+.house-panel-body :is(.assistant, .spatial-warnings) {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-height: none;
+}
+.house-panel-body .assistant h2 {
+  font-size: 16px;
+}
+.house-panel-body .house-build-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.house-build-tools button,
+.house-view-panel button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.house-panel-body dl {
+  grid-template-columns: auto minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}

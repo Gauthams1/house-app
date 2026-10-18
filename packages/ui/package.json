@@ -1,0 +1,19 @@
+{
+  "name": "@house/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./primitives": "./src/primitives/index.ts",
+    "./lib/cn": "./src/lib/cn.ts"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "react": "^19.0.0",
+    "tailwind-merge": "3.7.0"
+  }
+}

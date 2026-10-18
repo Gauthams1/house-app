@@ -1,0 +1,38 @@
+{
+  "name": "@house/editor-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/App.tsx"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@house/asset-library": "workspace:*",
+    "@house/building-controls": "workspace:*",
+    "@house/desktop-bridge": "workspace:*",
+    "@house/editor-react": "workspace:*",
+    "@house/editor-state": "workspace:*",
+    "@house/panel-system": "workspace:*",
+    "@house/project-browser": "workspace:*",
+    "@house/project-model": "workspace:*",
+    "@house/properties-panel": "workspace:*",
+    "@house/settings": "workspace:*",
+    "@house/ui": "workspace:*",
+    "@house/workspace-shell": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-redux": "^9.0.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@vitejs/plugin-react": "^6.1.2",
+    "tailwindcss": "4.3.3",
+    "vite": "^8.3.4",
+    "vitest": "*"
+  }
+}

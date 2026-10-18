@@ -1,0 +1,45 @@
+import type { ModelElement } from '../element-schema';
+type RoomRow = [string, string, string, number, number, number, number];
+const rows: RoomRow[] = [
+  ['BG', 'Three-car garage', 'B1', 3, 8, 10.6, 15.5],
+  ['BE', 'Electrical / inverter / pump', 'B1', 13.6, 8, 5.4, 4.5],
+  ['BS', 'Basement store', 'B1', 13.6, 12.5, 5.4, 5],
+  ['BC', 'Basement stair lobby', 'B1', 13.6, 17.5, 5.4, 6],
+  ['G2', 'Bedroom 2', 'G', 3, 11, 4.4, 4.8],
+  ['GB', 'Bath 2', 'G', 3, 15.8, 2.2, 2.7],
+  ['GP', 'West passage', 'G', 5.2, 15.8, 2.2, 2.7],
+  ['GK', 'Show kitchen', 'G', 3, 18.5, 4.4, 5],
+  ['GL', 'Double-height family living', 'G', 7.4, 11, 6.2, 5.5],
+  ['GD', 'Dining', 'G', 7.4, 16.5, 6.2, 3],
+  ['GW', 'Work kitchen', 'G', 7.4, 19.5, 3, 4],
+  ['GS', 'Service passage', 'G', 10.4, 19.5, 3.2, 4],
+  ['G1', 'Parents bedroom', 'G', 13.6, 11, 5.4, 4.5],
+  ['GE', 'Parents bath', 'G', 13.6, 15.5, 2.4, 2],
+  ['GU', 'Utility / laundry', 'G', 16, 15.5, 3, 2],
+  ['GC', 'Ground stair hall', 'G', 13.6, 17.5, 5.4, 6],
+  ['F4', 'Bedroom 4', 'L1', 3, 8, 4.4, 5.8],
+  ['FB', 'Bath 4', 'L1', 3, 13.8, 2.2, 4.7],
+  ['FP', 'West gallery', 'L1', 5.2, 13.8, 2.2, 4.7],
+  ['FM', 'Master bedroom', 'L1', 3, 18.5, 4.4, 5],
+  ['FL', 'Family lounge', 'L1', 7.4, 8, 11.6, 3],
+  ['FG', 'Gallery / open to below', 'L1', 7.4, 11, 6.2, 7.5],
+  ['FE', 'Master bath', 'L1', 7.4, 18.5, 3.1, 5],
+  ['FW', 'Walk-in wardrobe', 'L1', 10.5, 18.5, 3.1, 5],
+  ['FC', 'First stair hall', 'L1', 13.6, 11, 5.4, 12.5],
+];
+export function villaRooms(): ModelElement[] {
+  return rows.map(([id, name, levelId, x, y, width, depth]): ModelElement => ({
+    id,
+    name,
+    levelId,
+    x,
+    y,
+    width,
+    depth,
+    kind: 'room',
+    rotation: 0,
+    height: levelId === 'G' ? 3.2 : 3.05,
+    material: name.includes('bedroom') ? 'MAT-005' : 'MAT-004',
+    finishes: { interior: 'MAT-002', exterior: 'MAT-001', thickness: 0.16 },
+  }));
+}

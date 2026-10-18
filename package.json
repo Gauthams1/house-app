@@ -1,0 +1,51 @@
+{
+  "name": "house-app",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "node tooling/check-lines.mjs && node tooling/boundaries/check.mjs && eslint . --max-warnings 0 --no-inline-config",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "pnpm -r build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "dev": "pnpm build && electron apps/desktop/dist/main.js",
+    "dev:web": "pnpm --filter @house/editor-ui dev",
+    "dev:acceptance": "pnpm build && electron --remote-debugging-address=127.0.0.1 --remote-debugging-port=9335 tooling/acceptance/native-launch.mjs",
+    "package:mac": "pnpm build && node tooling/distribution/package-mac.mjs",
+    "package:mac:dir": "pnpm build && node tooling/distribution/package-mac.mjs dir",
+    "release:mac": "pnpm check && node tooling/distribution/package-mac.mjs release"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^44.7.0",
+    "electron-builder": "26.15.3",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import-x": "^4.17.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.9.10",
+    "tslib": "2.8.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.71.1",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  },
+  "version": "0.1.0",
+  "description": "Residential architecture and building design workspace",
+  "author": "House",
+  "license": "UNLICENSED"
+}

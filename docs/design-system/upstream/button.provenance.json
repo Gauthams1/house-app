@@ -1,0 +1,7 @@
+{
+  "name": "button",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/button.json",
+  "sha256": "9ba7e870178813f0552b818a913a2792fb500c779e36395740b4973e3025d427",
+  "dependencies": ["cn"],
+  "files": 1
+}

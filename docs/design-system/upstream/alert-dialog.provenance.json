@@ -1,0 +1,7 @@
+{
+  "name": "alert-dialog",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/alert-dialog.json",
+  "sha256": "974543244faee02eb4ea40264b7e0bbda2b01c3f2c369de965d2ac771c57a8af",
+  "dependencies": ["cn"],
+  "files": 1
+}

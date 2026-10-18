@@ -1,0 +1,42 @@
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import type { EnhancedStore } from '@reduxjs/toolkit';
+import { projectReducer } from './project-slice';
+import { workspaceReducer } from './workspace-slice';
+import { preferencesReducer } from './preferences-slice';
+import { uiReducer } from './ui-slice';
+
+const reducer = combineReducers({
+  project: projectReducer,
+  ui: uiReducer,
+  preferences: preferencesReducer,
+  workspace: workspaceReducer,
+});
+export type RootState = ReturnType<typeof reducer>;
+export function createEditorStore(): EnhancedStore<RootState> {
+  return configureStore({ reducer });
+}
+export type EditorStore = ReturnType<typeof createEditorStore>;
+export type AppDispatch = EditorStore['dispatch'];
+export { themeChanged, gridChanged } from './ui-slice';
+export { roomsAdapter } from './project-slice';
+
+export * from './workspace-slice';
+export { typeNames } from './workspace-data';
+export type { Element } from './workspace-data';
+
+export { assetCatalog } from '@house/project-model';
+export type { AssetRecord } from '@house/project-model';
+
+export { preferencesChanged } from './preferences-slice';
+export {
+  preferencesSchema,
+  defaultPreferences,
+  resetWorkspacePreferences,
+  parseProject,
+  projectFileSchema,
+} from '@house/project-model';
+export type { Preferences, ProjectFile } from '@house/project-model';
+
+export { newProject } from '@house/project-model';
+
+export { projectFileOpened } from './project-actions';

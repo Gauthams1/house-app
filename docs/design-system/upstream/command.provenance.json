@@ -1,0 +1,7 @@
+{
+  "name": "command",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/command.json",
+  "sha256": "626b25da7b65ae2e800e5c7bc516f2223c2a144fb745ddaf0dcbf746d879f3d1",
+  "dependencies": ["cn", "cmdk"],
+  "files": 1
+}

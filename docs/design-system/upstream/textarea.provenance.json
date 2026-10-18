@@ -1,0 +1,7 @@
+{
+  "name": "textarea",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/textarea.json",
+  "sha256": "8f01f6bc4ee556263bae7644e8b527022fa77ff203f33a258bb47142ef7d9c81",
+  "dependencies": ["cn"],
+  "files": 1
+}

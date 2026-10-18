@@ -1,0 +1,403 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="2250" viewBox="0 0 2500 2250" role="img" aria-labelledby="title desc"><title id="title">House visibility repairs — proposed layout composition</title><desc id="desc">1440 and 900 CSS pixel architecture workbenches, compact last-active panel behavior, and matching light and dark Settings forms. Design drawing, not an implemented application.</desc><g font-family="Avenir Next, Segoe UI, sans-serif">
+<rect x="0" y="0" width="2500" height="2250" rx="0" fill="#e4e7e2"/>
+<text x="40" y="55" fill="#292f2b" font-size="30" font-weight="600">HOUSE / VISIBILITY REPAIRS</text>
+<text x="40" y="88" fill="#292f2b" font-size="16" font-weight="400">Existing-flow repair · Adaptive Canvas + Precision BIM · proposed geometry, not a runtime screenshot</text>
+<text x="40" y="130" fill="#292f2b" font-size="16" font-weight="600">A / WIDE · 1440 × 900 CSS px · Light</text>
+<g transform="translate(40 150)">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f0f1ee" stroke="#ccd1ca"/>
+<rect x="0" y="0" width="1440" height="56" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="22" y="34" fill="#292f2b" font-size="17" font-weight="600">HOUSE</text>
+<text x="130" y="34" fill="#292f2b" font-size="13" font-weight="400">Home    Design    Settings</text>
+<text x="1235" y="34" fill="#626962" font-size="12" font-weight="400">North Garden Villa · Saved</text>
+<rect x="0" y="56" width="1440" height="56" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="16" y="64" width="96" height="44" rx="5" fill="#dbe4d9" stroke="#7b837b"/>
+<text x="26" y="91" fill="#292f2b" font-size="13" font-weight="550">2D Plan</text>
+<rect x="120" y="64" width="142" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="130" y="91" fill="#292f2b" font-size="13" font-weight="550">Whole house 3D</text>
+<rect x="278" y="64" width="126" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="288" y="91" fill="#292f2b" font-size="13" font-weight="550">Ground floor</text>
+<rect x="416" y="64" width="112" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="426" y="91" fill="#292f2b" font-size="13" font-weight="550">Add assets</text>
+<rect x="1296" y="64" width="128" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="1306" y="91" fill="#292f2b" font-size="13" font-weight="550">Focus drawing</text>
+<rect x="0" y="112" width="64" height="720" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="4" y="120" width="56" height="52" rx="4" fill="#dbe4d9"/>
+<text x="7" y="151" fill="#292f2b" font-size="10" font-weight="550">Model</text>
+<text x="7" y="211" fill="#292f2b" font-size="10" font-weight="550">Build</text>
+<text x="7" y="271" fill="#292f2b" font-size="10" font-weight="550">Assets</text>
+<text x="7" y="331" fill="#292f2b" font-size="10" font-weight="550">Views</text>
+<rect x="1376" y="112" width="64" height="720" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="1380" y="120" width="56" height="52" rx="4" fill="#dbe4d9"/>
+<text x="1383" y="151" fill="#292f2b" font-size="10" font-weight="550">Props</text>
+<text x="1383" y="211" fill="#292f2b" font-size="10" font-weight="550">Render</text>
+<text x="1383" y="271" fill="#292f2b" font-size="10" font-weight="550">Issues</text>
+<rect x="64" y="112" width="240" height="720" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="78" y="141" fill="#292f2b" font-size="14" font-weight="600">Model</text>
+<text x="78" y="171" fill="#292f2b" font-size="12" font-weight="400">Pin</text>
+<text x="134" y="171" fill="#292f2b" font-size="12" font-weight="400">Collapse</text>
+<text x="256" y="171" fill="#292f2b" font-size="12" font-weight="400">Close</text>
+<path d="M64 188L304 188" fill="none" stroke="#ccd1ca" stroke-width="1"/>
+<text x="78" y="216" fill="#626962" font-size="11" font-weight="400">SITE-01</text>
+<text x="140" y="216" fill="#292f2b" font-size="12" font-weight="400">North Garden site</text>
+<text x="78" y="260" fill="#626962" font-size="11" font-weight="400">BLD-01</text>
+<text x="140" y="260" fill="#292f2b" font-size="12" font-weight="400">North Garden Villa</text>
+<text x="78" y="304" fill="#626962" font-size="11" font-weight="400">L-01</text>
+<text x="140" y="304" fill="#292f2b" font-size="12" font-weight="400">Basement</text>
+<text x="78" y="348" fill="#626962" font-size="11" font-weight="400">L-02</text>
+<text x="140" y="348" fill="#292f2b" font-size="12" font-weight="400">Ground floor</text>
+<rect x="72" y="370" width="224" height="78" rx="4" fill="#dbe4d9"/>
+<text x="78" y="392" fill="#292f2b" font-size="11" font-weight="400">RM-014</text>
+<text x="140" y="392" fill="#292f2b" font-size="12" font-weight="400">Living / dining with north</text>
+<text x="78" y="414" fill="#626962" font-size="11" font-weight="400"></text>
+<text x="140" y="414" fill="#292f2b" font-size="12" font-weight="400">garden connection and</text>
+<text x="78" y="436" fill="#626962" font-size="11" font-weight="400"></text>
+<text x="140" y="436" fill="#292f2b" font-size="12" font-weight="400">covered courtyard threshold</text>
+<text x="78" y="458" fill="#626962" font-size="11" font-weight="400">W-007</text>
+<text x="140" y="458" fill="#292f2b" font-size="12" font-weight="400">Shared wall</text>
+<text x="78" y="502" fill="#626962" font-size="11" font-weight="400">D-003</text>
+<text x="140" y="502" fill="#292f2b" font-size="12" font-weight="400">Hosted door</text>
+<text x="78" y="812" fill="#626962" font-size="11" font-weight="400">IDs stay visible · names wrap</text>
+<rect x="299" y="198" width="3" height="216.0" rx="1" fill="#ccd1ca"/>
+<rect x="1104" y="112" width="272" height="720" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="1118" y="141" fill="#292f2b" font-size="14" font-weight="600">Properties</text>
+<text x="1118" y="171" fill="#292f2b" font-size="12" font-weight="400">Pin</text>
+<text x="1174" y="171" fill="#292f2b" font-size="12" font-weight="400">Collapse</text>
+<text x="1328" y="171" fill="#292f2b" font-size="12" font-weight="400">Close</text>
+<path d="M1104 188L1376 188" fill="none" stroke="#ccd1ca" stroke-width="1"/>
+<text x="1118" y="217" fill="#292f2b" font-size="14" font-weight="550">W-007 · Shared wall</text>
+<rect x="1116" y="234" width="92" height="44" rx="5" fill="#dbe4d9" stroke="#7b837b"/>
+<text x="1126" y="261" fill="#292f2b" font-size="13" font-weight="550">Properties</text>
+<rect x="1214" y="234" width="150" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="1224" y="261" fill="#292f2b" font-size="13" font-weight="550">Relations</text>
+<text x="1118" y="304" fill="#626962" font-size="12" font-weight="400">Height</text>
+<rect x="1118" y="316" width="244" height="44" rx="4" fill="#f0f1ee" stroke="#7b837b"/>
+<text x="1130" y="341" fill="#292f2b" font-size="14" font-weight="400">3.00 m</text>
+<text x="1118" y="388" fill="#626962" font-size="12" font-weight="400">Thickness</text>
+<rect x="1118" y="400" width="244" height="44" rx="4" fill="#f0f1ee" stroke="#7b837b"/>
+<text x="1130" y="425" fill="#292f2b" font-size="14" font-weight="400">0.20 m</text>
+<text x="1118" y="472" fill="#626962" font-size="12" font-weight="400">Baseline X</text>
+<rect x="1118" y="484" width="244" height="44" rx="4" fill="#f0f1ee" stroke="#7b837b"/>
+<text x="1130" y="509" fill="#292f2b" font-size="14" font-weight="400">4.20 m</text>
+<text x="1118" y="568" fill="#292f2b" font-size="12" font-weight="400">Hosted: D-003, WN-002</text>
+<rect x="1104" y="776" width="272" height="56" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="1116" y="784" width="248" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="1126" y="811" fill="#292f2b" font-size="13" font-weight="550">Review impact</text>
+<rect x="1371" y="198" width="3" height="216.0" rx="1" fill="#ccd1ca"/>
+<rect x="304" y="112" width="800" height="720" rx="0" fill="#f7f5ee"/>
+<text x="324" y="140" fill="#626962" font-size="11" font-weight="550">PLAN · GROUND FLOOR</text>
+<rect x="408.0" y="270.4" width="592.0" height="374.40000000000003" rx="0" fill="#f0f1ee" stroke="#292f2b"/>
+<path d="M721.76 270.4L721.76 644.8" fill="none" stroke="#45624a" stroke-width="5"/>
+<path d="M408.0 487.552L721.76 487.552" fill="none" stroke="#292f2b" stroke-width="3"/>
+<text x="426.0" y="320.4" fill="#292f2b" font-size="14" font-weight="400">Living / dining</text>
+<text x="426.0" y="344.4" fill="#626962" font-size="12" font-weight="400">Schematic geometry</text>
+<text x="745.44" y="320.4" fill="#292f2b" font-size="14" font-weight="400">Bedroom</text>
+<text x="426.0" y="569.9200000000001" fill="#292f2b" font-size="13" font-weight="400">Kitchen</text>
+<text x="733.76" y="476.32000000000005" fill="#45624a" font-size="12" font-weight="600">W-007</text>
+<path d="M721.76 495.03999999999996L756.76 495.03999999999996" fill="none" stroke="#292f2b" stroke-width="2"/>
+<text x="324" y="810" fill="#626962" font-size="11" font-weight="400">Drawing only · existing Three.js is preserved</text>
+<rect x="920" y="776" width="44" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="930" y="803" fill="#292f2b" font-size="13" font-weight="550">−</text>
+<rect x="972" y="776" width="70" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="982" y="803" fill="#292f2b" font-size="13" font-weight="550">100%</text>
+<rect x="1050" y="776" width="44" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="1060" y="803" fill="#292f2b" font-size="13" font-weight="550">+</text>
+<rect x="0" y="832" width="1440" height="44" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="20" y="861" fill="#292f2b" font-size="12" font-weight="400">Selection: W-007     Select    Move    Measure</text>
+<text x="1175" y="861" fill="#292f2b" font-size="12" font-weight="400">Quantities    Drawings    Issues</text>
+<rect x="0" y="876" width="1440" height="24" rx="0" fill="#f0f1ee"/>
+<text x="16" y="893" fill="#626962" font-size="11" font-weight="400">Usable drawing width 800px · local panel scrolling · no window over toolbar</text>
+</g>
+<text x="1520" y="130" fill="#292f2b" font-size="16" font-weight="600">B / COMPACT · 900 × 650 CSS px · Dark</text>
+<g transform="translate(1520 150)">
+<rect x="0" y="0" width="900" height="650" rx="0" fill="#101114" stroke="#45494f"/>
+<rect x="0" y="0" width="900" height="56" rx="0" fill="#191b1f" stroke="#45494f"/>
+<text x="22" y="34" fill="#ececee" font-size="17" font-weight="600">HOUSE</text>
+<text x="130" y="34" fill="#ececee" font-size="13" font-weight="400">Home    Design    Settings</text>
+<text x="695" y="34" fill="#adb1b8" font-size="12" font-weight="400">North Garden Villa · Saved</text>
+<rect x="0" y="56" width="900" height="56" rx="0" fill="#191b1f" stroke="#45494f"/>
+<rect x="16" y="64" width="96" height="44" rx="5" fill="#3b4540" stroke="#858c95"/>
+<text x="26" y="91" fill="#ececee" font-size="13" font-weight="550">2D Plan</text>
+<rect x="120" y="64" width="142" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="130" y="91" fill="#ececee" font-size="13" font-weight="550">Whole house 3D</text>
+<rect x="278" y="64" width="126" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="288" y="91" fill="#ececee" font-size="13" font-weight="550">Ground floor</text>
+<rect x="416" y="64" width="112" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="426" y="91" fill="#ececee" font-size="13" font-weight="550">Add assets</text>
+<rect x="756" y="64" width="128" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="766" y="91" fill="#ececee" font-size="13" font-weight="550">Focus drawing</text>
+<rect x="0" y="112" width="64" height="470" rx="0" fill="#191b1f" stroke="#45494f"/>
+<rect x="4" y="120" width="56" height="52" rx="4" fill="#3b4540"/>
+<text x="7" y="151" fill="#ececee" font-size="10" font-weight="550">Model</text>
+<text x="7" y="211" fill="#ececee" font-size="10" font-weight="550">Build</text>
+<text x="7" y="271" fill="#ececee" font-size="10" font-weight="550">Assets</text>
+<text x="7" y="331" fill="#ececee" font-size="10" font-weight="550">Views</text>
+<rect x="836" y="112" width="64" height="470" rx="0" fill="#191b1f" stroke="#45494f"/>
+<text x="843" y="151" fill="#ececee" font-size="10" font-weight="550">Props</text>
+<text x="843" y="211" fill="#ececee" font-size="10" font-weight="550">Render</text>
+<text x="843" y="271" fill="#ececee" font-size="10" font-weight="550">Issues</text>
+<rect x="64" y="112" width="240" height="470" rx="0" fill="#191b1f" stroke="#45494f"/>
+<text x="78" y="141" fill="#ececee" font-size="14" font-weight="600">Model</text>
+<text x="78" y="171" fill="#ececee" font-size="12" font-weight="400">Pin</text>
+<text x="134" y="171" fill="#ececee" font-size="12" font-weight="400">Collapse</text>
+<text x="256" y="171" fill="#ececee" font-size="12" font-weight="400">Close</text>
+<path d="M64 188L304 188" fill="none" stroke="#45494f" stroke-width="1"/>
+<text x="78" y="216" fill="#adb1b8" font-size="11" font-weight="400">SITE-01</text>
+<text x="140" y="216" fill="#ececee" font-size="12" font-weight="400">North Garden site</text>
+<text x="78" y="260" fill="#adb1b8" font-size="11" font-weight="400">BLD-01</text>
+<text x="140" y="260" fill="#ececee" font-size="12" font-weight="400">North Garden Villa</text>
+<text x="78" y="304" fill="#adb1b8" font-size="11" font-weight="400">L-01</text>
+<text x="140" y="304" fill="#ececee" font-size="12" font-weight="400">Basement</text>
+<text x="78" y="348" fill="#adb1b8" font-size="11" font-weight="400">L-02</text>
+<text x="140" y="348" fill="#ececee" font-size="12" font-weight="400">Ground floor</text>
+<rect x="72" y="370" width="224" height="78" rx="4" fill="#3b4540"/>
+<text x="78" y="392" fill="#ececee" font-size="11" font-weight="400">RM-014</text>
+<text x="140" y="392" fill="#ececee" font-size="12" font-weight="400">Living / dining with north</text>
+<text x="78" y="414" fill="#adb1b8" font-size="11" font-weight="400"></text>
+<text x="140" y="414" fill="#ececee" font-size="12" font-weight="400">garden connection and</text>
+<text x="78" y="436" fill="#adb1b8" font-size="11" font-weight="400"></text>
+<text x="140" y="436" fill="#ececee" font-size="12" font-weight="400">covered courtyard threshold</text>
+<text x="78" y="458" fill="#adb1b8" font-size="11" font-weight="400">W-007</text>
+<text x="140" y="458" fill="#ececee" font-size="12" font-weight="400">Shared wall</text>
+<text x="78" y="502" fill="#adb1b8" font-size="11" font-weight="400">D-003</text>
+<text x="140" y="502" fill="#ececee" font-size="12" font-weight="400">Hosted door</text>
+<text x="78" y="562" fill="#adb1b8" font-size="11" font-weight="400">IDs stay visible · names wrap</text>
+<rect x="299" y="198" width="3" height="141.0" rx="1" fill="#45494f"/>
+<rect x="304" y="112" width="532" height="470" rx="0" fill="#15171a"/>
+<text x="324" y="140" fill="#adb1b8" font-size="11" font-weight="550">PLAN · GROUND FLOOR</text>
+<rect x="373.15999999999997" y="215.4" width="393.68" height="244.4" rx="0" fill="#101114" stroke="#ececee"/>
+<path d="M581.8104 215.4L581.8104 459.8" fill="none" stroke="#a1b89f" stroke-width="5"/>
+<path d="M373.15999999999997 357.152L581.8104 357.152" fill="none" stroke="#ececee" stroke-width="3"/>
+<text x="391.15999999999997" y="265.4" fill="#ececee" font-size="14" font-weight="400">Living / dining</text>
+<text x="391.15999999999997" y="289.4" fill="#adb1b8" font-size="12" font-weight="400">Schematic geometry</text>
+<text x="597.5576" y="265.4" fill="#ececee" font-size="14" font-weight="400">Bedroom</text>
+<text x="391.15999999999997" y="410.92" fill="#ececee" font-size="13" font-weight="400">Kitchen</text>
+<text x="593.8104" y="349.82000000000005" fill="#a1b89f" font-size="12" font-weight="600">W-007</text>
+<path d="M581.8104 362.03999999999996L616.8104 362.03999999999996" fill="none" stroke="#ececee" stroke-width="2"/>
+<text x="324" y="560" fill="#adb1b8" font-size="11" font-weight="400">Drawing only · existing Three.js is preserved</text>
+<rect x="652" y="526" width="44" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="662" y="553" fill="#ececee" font-size="13" font-weight="550">−</text>
+<rect x="704" y="526" width="70" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="714" y="553" fill="#ececee" font-size="13" font-weight="550">100%</text>
+<rect x="782" y="526" width="44" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="792" y="553" fill="#ececee" font-size="13" font-weight="550">+</text>
+<rect x="0" y="582" width="900" height="44" rx="0" fill="#191b1f" stroke="#45494f"/>
+<text x="20" y="611" fill="#ececee" font-size="12" font-weight="400">Selection: W-007     Select    Move    Measure</text>
+<text x="635" y="611" fill="#ececee" font-size="12" font-weight="400">Quantities    Drawings    Issues</text>
+<rect x="0" y="626" width="900" height="24" rx="0" fill="#101114"/>
+<text x="16" y="643" fill="#adb1b8" font-size="11" font-weight="400">Usable drawing width 532px · local panel scrolling · no window over toolbar</text>
+</g>
+<text x="1520" y="845" fill="#292f2b" font-size="22" font-weight="600">One effective window: Model by default</text>
+<text x="1520" y="883" fill="#292f2b" font-size="16" font-weight="400">View / floor / Add assets stay above all side windows.</text>
+<text x="1520" y="913" fill="#292f2b" font-size="16" font-weight="400">64px raster-icon rails retain their labels and hit areas.</text>
+<text x="1520" y="943" fill="#292f2b" font-size="16" font-weight="400">900 − 128 rails − 240 Model = 532px drawing width.</text>
+<text x="1520" y="973" fill="#292f2b" font-size="16" font-weight="400">Properties replaces Model when explicitly activated.</text>
+<text x="1520" y="1003" fill="#292f2b" font-size="16" font-weight="400">Configured left/right states return on a wide layout.</text>
+<text x="40" y="1110" fill="#292f2b" font-size="16" font-weight="600">C / 900 × 750 · Light · Properties last active</text>
+<g transform="translate(40 1130) scale(.85)">
+<rect x="0" y="0" width="900" height="750" rx="0" fill="#f0f1ee" stroke="#ccd1ca"/>
+<rect x="0" y="0" width="900" height="56" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="22" y="34" fill="#292f2b" font-size="17" font-weight="600">HOUSE</text>
+<text x="130" y="34" fill="#292f2b" font-size="13" font-weight="400">Home    Design    Settings</text>
+<text x="695" y="34" fill="#626962" font-size="12" font-weight="400">North Garden Villa · Saved</text>
+<rect x="0" y="56" width="900" height="56" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="16" y="64" width="96" height="44" rx="5" fill="#dbe4d9" stroke="#7b837b"/>
+<text x="26" y="91" fill="#292f2b" font-size="13" font-weight="550">2D Plan</text>
+<rect x="120" y="64" width="142" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="130" y="91" fill="#292f2b" font-size="13" font-weight="550">Whole house 3D</text>
+<rect x="278" y="64" width="126" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="288" y="91" fill="#292f2b" font-size="13" font-weight="550">Ground floor</text>
+<rect x="416" y="64" width="112" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="426" y="91" fill="#292f2b" font-size="13" font-weight="550">Add assets</text>
+<rect x="756" y="64" width="128" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="766" y="91" fill="#292f2b" font-size="13" font-weight="550">Focus drawing</text>
+<rect x="0" y="112" width="64" height="570" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="7" y="151" fill="#292f2b" font-size="10" font-weight="550">Model</text>
+<text x="7" y="211" fill="#292f2b" font-size="10" font-weight="550">Build</text>
+<text x="7" y="271" fill="#292f2b" font-size="10" font-weight="550">Assets</text>
+<text x="7" y="331" fill="#292f2b" font-size="10" font-weight="550">Views</text>
+<rect x="836" y="112" width="64" height="570" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="840" y="120" width="56" height="52" rx="4" fill="#dbe4d9"/>
+<text x="843" y="151" fill="#292f2b" font-size="10" font-weight="550">Props</text>
+<text x="843" y="211" fill="#292f2b" font-size="10" font-weight="550">Render</text>
+<text x="843" y="271" fill="#292f2b" font-size="10" font-weight="550">Issues</text>
+<rect x="564" y="112" width="272" height="570" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="578" y="141" fill="#292f2b" font-size="14" font-weight="600">Properties</text>
+<text x="578" y="171" fill="#292f2b" font-size="12" font-weight="400">Pin</text>
+<text x="634" y="171" fill="#292f2b" font-size="12" font-weight="400">Collapse</text>
+<text x="788" y="171" fill="#292f2b" font-size="12" font-weight="400">Close</text>
+<path d="M564 188L836 188" fill="none" stroke="#ccd1ca" stroke-width="1"/>
+<text x="578" y="217" fill="#292f2b" font-size="14" font-weight="550">W-007 · Shared wall</text>
+<rect x="576" y="234" width="92" height="44" rx="5" fill="#dbe4d9" stroke="#7b837b"/>
+<text x="586" y="261" fill="#292f2b" font-size="13" font-weight="550">Properties</text>
+<rect x="674" y="234" width="150" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="684" y="261" fill="#292f2b" font-size="13" font-weight="550">Relations</text>
+<text x="578" y="304" fill="#626962" font-size="12" font-weight="400">Height</text>
+<rect x="578" y="316" width="244" height="44" rx="4" fill="#f0f1ee" stroke="#7b837b"/>
+<text x="590" y="341" fill="#292f2b" font-size="14" font-weight="400">3.00 m</text>
+<text x="578" y="388" fill="#626962" font-size="12" font-weight="400">Thickness</text>
+<rect x="578" y="400" width="244" height="44" rx="4" fill="#f0f1ee" stroke="#7b837b"/>
+<text x="590" y="425" fill="#292f2b" font-size="14" font-weight="400">0.20 m</text>
+<text x="578" y="472" fill="#626962" font-size="12" font-weight="400">Baseline X</text>
+<rect x="578" y="484" width="244" height="44" rx="4" fill="#f0f1ee" stroke="#7b837b"/>
+<text x="590" y="509" fill="#292f2b" font-size="14" font-weight="400">4.20 m</text>
+<text x="578" y="568" fill="#292f2b" font-size="12" font-weight="400">Hosted: D-003, WN-002</text>
+<rect x="564" y="626" width="272" height="56" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="576" y="634" width="248" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="586" y="661" fill="#292f2b" font-size="13" font-weight="550">Review impact</text>
+<rect x="831" y="198" width="3" height="171.0" rx="1" fill="#ccd1ca"/>
+<rect x="64" y="112" width="500" height="570" rx="0" fill="#f7f5ee"/>
+<text x="84" y="140" fill="#626962" font-size="11" font-weight="550">PLAN · GROUND FLOOR</text>
+<rect x="129.0" y="237.4" width="370.0" height="296.40000000000003" rx="0" fill="#f0f1ee" stroke="#292f2b"/>
+<path d="M325.1 237.4L325.1 533.8000000000001" fill="none" stroke="#45624a" stroke-width="5"/>
+<path d="M129.0 409.312L325.1 409.312" fill="none" stroke="#292f2b" stroke-width="3"/>
+<text x="147.0" y="287.4" fill="#292f2b" font-size="14" font-weight="400">Living / dining</text>
+<text x="147.0" y="311.4" fill="#626962" font-size="12" font-weight="400">Schematic geometry</text>
+<text x="339.9" y="287.4" fill="#292f2b" font-size="14" font-weight="400">Bedroom</text>
+<text x="147.0" y="474.52000000000004" fill="#292f2b" font-size="13" font-weight="400">Kitchen</text>
+<text x="337.1" y="400.4200000000001" fill="#45624a" font-size="12" font-weight="600">W-007</text>
+<path d="M325.1 415.24L360.1 415.24" fill="none" stroke="#292f2b" stroke-width="2"/>
+<text x="84" y="660" fill="#626962" font-size="11" font-weight="400">Drawing only · existing Three.js is preserved</text>
+<rect x="380" y="626" width="44" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="390" y="653" fill="#292f2b" font-size="13" font-weight="550">−</text>
+<rect x="432" y="626" width="70" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="442" y="653" fill="#292f2b" font-size="13" font-weight="550">100%</text>
+<rect x="510" y="626" width="44" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="520" y="653" fill="#292f2b" font-size="13" font-weight="550">+</text>
+<rect x="0" y="682" width="900" height="44" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="20" y="711" fill="#292f2b" font-size="12" font-weight="400">Selection: W-007     Select    Move    Measure</text>
+<text x="635" y="711" fill="#292f2b" font-size="12" font-weight="400">Quantities    Drawings    Issues</text>
+<rect x="0" y="726" width="900" height="24" rx="0" fill="#f0f1ee"/>
+<text x="16" y="743" fill="#626962" font-size="11" font-weight="400">Usable drawing width 500px · local panel scrolling · no window over toolbar</text>
+</g>
+<text x="865" y="1110" fill="#292f2b" font-size="16" font-weight="600">D / SETTINGS · 900 × 750 · Light</text>
+<g transform="translate(865 1130) scale(.85)">
+<rect x="0" y="0" width="900" height="750" rx="0" fill="#f0f1ee" stroke="#ccd1ca"/>
+<rect x="0" y="0" width="900" height="56" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="20" y="34" fill="#292f2b" font-size="16" font-weight="600">HOUSE / Settings</text>
+<text x="660" y="34" fill="#292f2b" font-size="13" font-weight="400">Home    Design    Settings</text>
+<rect x="0" y="56" width="208" height="694" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="20" y="95" fill="#292f2b" font-size="13" font-weight="400">General</text>
+<text x="20" y="139" fill="#292f2b" font-size="13" font-weight="400">Appearance</text>
+<text x="20" y="183" fill="#292f2b" font-size="13" font-weight="400">Assets</text>
+<text x="20" y="227" fill="#292f2b" font-size="13" font-weight="400">Connections</text>
+<text x="20" y="271" fill="#292f2b" font-size="13" font-weight="400">Units</text>
+<text x="20" y="315" fill="#292f2b" font-size="13" font-weight="400">Defaults</text>
+<text x="20" y="359" fill="#292f2b" font-size="13" font-weight="400">Drawings</text>
+<text x="20" y="403" fill="#292f2b" font-size="13" font-weight="400">Files</text>
+<text x="20" y="447" fill="#292f2b" font-size="13" font-weight="400">Keyboard</text>
+<rect x="8" y="464" width="192" height="44" rx="4" fill="#dbe4d9"/>
+<text x="20" y="491" fill="#292f2b" font-size="13" font-weight="550">Canvas</text>
+<text x="20" y="535" fill="#292f2b" font-size="13" font-weight="400">Collaboration</text>
+<text x="20" y="579" fill="#292f2b" font-size="13" font-weight="400">Exchange</text>
+<text x="20" y="623" fill="#292f2b" font-size="13" font-weight="400">Privacy</text>
+<text x="20" y="667" fill="#292f2b" font-size="13" font-weight="400">Performance</text>
+<text x="20" y="711" fill="#292f2b" font-size="13" font-weight="400">About</text>
+<text x="240" y="102" fill="#292f2b" font-size="28" font-weight="600">Canvas</text>
+<text x="240" y="133" fill="#626962" font-size="14" font-weight="400">Drawing preferences for this device.</text>
+<text x="240" y="181" fill="#292f2b" font-size="17" font-weight="550">Navigation</text>
+<rect x="240" y="204" width="620" height="60" rx="5" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="256" y="222" width="20" height="20" rx="3" fill="#dbe4d9" stroke="#45624a"/>
+<text x="260" y="237" fill="#292f2b" font-size="14" font-weight="400">✓</text>
+<text x="288" y="229" fill="#292f2b" font-size="14" font-weight="550">Show drawing grid</text>
+<text x="288" y="251" fill="#626962" font-size="12" font-weight="400">Use the grid when placing and aligning elements.</text>
+<rect x="240" y="276" width="620" height="60" rx="5" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="256" y="294" width="20" height="20" rx="3" fill="#dbe4d9" stroke="#45624a"/>
+<text x="260" y="309" fill="#292f2b" font-size="14" font-weight="400">✓</text>
+<text x="288" y="301" fill="#292f2b" font-size="14" font-weight="550">Snap to geometry</text>
+<text x="288" y="323" fill="#626962" font-size="12" font-weight="400">Keep placement aligned to existing drawing geometry.</text>
+<rect x="240" y="348" width="620" height="60" rx="5" fill="#fcfcfa" stroke="#ccd1ca"/>
+<rect x="256" y="366" width="20" height="20" rx="3" fill="#dbe4d9" stroke="#45624a"/>
+<text x="260" y="381" fill="#292f2b" font-size="14" font-weight="400">✓</text>
+<text x="288" y="373" fill="#292f2b" font-size="14" font-weight="550">Show dimensions on selection</text>
+<text x="288" y="395" fill="#626962" font-size="12" font-weight="400">Display local dimensions for the selected element.</text>
+<rect x="236" y="344" width="628" height="68" rx="7" fill="none" stroke="#155fab" stroke-width="2"/>
+<text x="240" y="451" fill="#292f2b" font-size="14" font-weight="400">Grid spacing</text>
+<rect x="500" y="425" width="360" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="516" y="453" fill="#292f2b" font-size="14" font-weight="400">0.25 m</text>
+<text x="240" y="515" fill="#292f2b" font-size="14" font-weight="400">Selection line weight</text>
+<rect x="500" y="489" width="360" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="516" y="517" fill="#292f2b" font-size="14" font-weight="400">Standard</text>
+<text x="240" y="579" fill="#292f2b" font-size="14" font-weight="400">Motion</text>
+<rect x="500" y="553" width="360" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="516" y="581" fill="#292f2b" font-size="13" font-weight="400">Follow reduced motion preference</text>
+<text x="240" y="630" fill="#626962" font-size="12" font-weight="400">Long content scrolls here; navigation scrolls separately.</text>
+<rect x="208" y="678" width="692" height="72" rx="0" fill="#fcfcfa" stroke="#ccd1ca"/>
+<text x="240" y="720" fill="#626962" font-size="12" font-weight="400">Preferences · saved on this device</text>
+<rect x="728" y="694" width="132" height="44" rx="5" fill="#fcfcfa" stroke="#7b837b"/>
+<text x="738" y="721" fill="#292f2b" font-size="13" font-weight="550">Save changes</text>
+<rect x="891" y="180" width="4" height="270" rx="2" fill="#ccd1ca"/>
+</g>
+<text x="1690" y="1110" fill="#292f2b" font-size="16" font-weight="600">E / SETTINGS · 900 × 750 · Dark</text>
+<g transform="translate(1690 1130) scale(.85)">
+<rect x="0" y="0" width="900" height="750" rx="0" fill="#101114" stroke="#45494f"/>
+<rect x="0" y="0" width="900" height="56" rx="0" fill="#191b1f" stroke="#45494f"/>
+<text x="20" y="34" fill="#ececee" font-size="16" font-weight="600">HOUSE / Settings</text>
+<text x="660" y="34" fill="#ececee" font-size="13" font-weight="400">Home    Design    Settings</text>
+<rect x="0" y="56" width="208" height="694" rx="0" fill="#191b1f" stroke="#45494f"/>
+<text x="20" y="95" fill="#ececee" font-size="13" font-weight="400">General</text>
+<text x="20" y="139" fill="#ececee" font-size="13" font-weight="400">Appearance</text>
+<text x="20" y="183" fill="#ececee" font-size="13" font-weight="400">Assets</text>
+<text x="20" y="227" fill="#ececee" font-size="13" font-weight="400">Connections</text>
+<text x="20" y="271" fill="#ececee" font-size="13" font-weight="400">Units</text>
+<text x="20" y="315" fill="#ececee" font-size="13" font-weight="400">Defaults</text>
+<text x="20" y="359" fill="#ececee" font-size="13" font-weight="400">Drawings</text>
+<text x="20" y="403" fill="#ececee" font-size="13" font-weight="400">Files</text>
+<text x="20" y="447" fill="#ececee" font-size="13" font-weight="400">Keyboard</text>
+<rect x="8" y="464" width="192" height="44" rx="4" fill="#3b4540"/>
+<text x="20" y="491" fill="#ececee" font-size="13" font-weight="550">Canvas</text>
+<text x="20" y="535" fill="#ececee" font-size="13" font-weight="400">Collaboration</text>
+<text x="20" y="579" fill="#ececee" font-size="13" font-weight="400">Exchange</text>
+<text x="20" y="623" fill="#ececee" font-size="13" font-weight="400">Privacy</text>
+<text x="20" y="667" fill="#ececee" font-size="13" font-weight="400">Performance</text>
+<text x="20" y="711" fill="#ececee" font-size="13" font-weight="400">About</text>
+<text x="240" y="102" fill="#ececee" font-size="28" font-weight="600">Canvas</text>
+<text x="240" y="133" fill="#adb1b8" font-size="14" font-weight="400">Drawing preferences for this device.</text>
+<text x="240" y="181" fill="#ececee" font-size="17" font-weight="550">Navigation</text>
+<rect x="240" y="204" width="620" height="60" rx="5" fill="#191b1f" stroke="#45494f"/>
+<rect x="256" y="222" width="20" height="20" rx="3" fill="#3b4540" stroke="#a1b89f"/>
+<text x="260" y="237" fill="#ececee" font-size="14" font-weight="400">✓</text>
+<text x="288" y="229" fill="#ececee" font-size="14" font-weight="550">Show drawing grid</text>
+<text x="288" y="251" fill="#adb1b8" font-size="12" font-weight="400">Use the grid when placing and aligning elements.</text>
+<rect x="240" y="276" width="620" height="60" rx="5" fill="#191b1f" stroke="#45494f"/>
+<rect x="256" y="294" width="20" height="20" rx="3" fill="#3b4540" stroke="#a1b89f"/>
+<text x="260" y="309" fill="#ececee" font-size="14" font-weight="400">✓</text>
+<text x="288" y="301" fill="#ececee" font-size="14" font-weight="550">Snap to geometry</text>
+<text x="288" y="323" fill="#adb1b8" font-size="12" font-weight="400">Keep placement aligned to existing drawing geometry.</text>
+<rect x="240" y="348" width="620" height="60" rx="5" fill="#191b1f" stroke="#45494f"/>
+<rect x="256" y="366" width="20" height="20" rx="3" fill="#3b4540" stroke="#a1b89f"/>
+<text x="260" y="381" fill="#ececee" font-size="14" font-weight="400">✓</text>
+<text x="288" y="373" fill="#ececee" font-size="14" font-weight="550">Show dimensions on selection</text>
+<text x="288" y="395" fill="#adb1b8" font-size="12" font-weight="400">Display local dimensions for the selected element.</text>
+<rect x="236" y="344" width="628" height="68" rx="7" fill="none" stroke="#8dc5ff" stroke-width="2"/>
+<text x="240" y="451" fill="#ececee" font-size="14" font-weight="400">Grid spacing</text>
+<rect x="500" y="425" width="360" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="516" y="453" fill="#ececee" font-size="14" font-weight="400">0.25 m</text>
+<text x="240" y="515" fill="#ececee" font-size="14" font-weight="400">Selection line weight</text>
+<rect x="500" y="489" width="360" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="516" y="517" fill="#ececee" font-size="14" font-weight="400">Standard</text>
+<text x="240" y="579" fill="#ececee" font-size="14" font-weight="400">Motion</text>
+<rect x="500" y="553" width="360" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="516" y="581" fill="#ececee" font-size="13" font-weight="400">Follow reduced motion preference</text>
+<text x="240" y="630" fill="#adb1b8" font-size="12" font-weight="400">Long content scrolls here; navigation scrolls separately.</text>
+<rect x="208" y="678" width="692" height="72" rx="0" fill="#191b1f" stroke="#45494f"/>
+<text x="240" y="720" fill="#adb1b8" font-size="12" font-weight="400">Preferences · saved on this device</text>
+<rect x="728" y="694" width="132" height="44" rx="5" fill="#191b1f" stroke="#858c95"/>
+<text x="738" y="721" fill="#ececee" font-size="13" font-weight="550">Save changes</text>
+<rect x="891" y="180" width="4" height="270" rx="2" fill="#45494f"/>
+</g>
+<text x="40" y="1830" fill="#292f2b" font-size="24" font-weight="600">LAYOUT CONTRACT</text>
+<text x="40" y="1880" fill="#292f2b" font-size="19" font-weight="600">01 / Reserved bands</text>
+<text x="40" y="1915" fill="#292f2b" font-size="15" font-weight="400">56px app header + 56px drawing toolbar. Tool windows begin below them.</text>
+<text x="40" y="1943" fill="#292f2b" font-size="15" font-weight="400">Selection and zoom have allocated space; no invisible overlay interceptors.</text>
+<text x="865" y="1880" fill="#292f2b" font-size="19" font-weight="600">02 / Local scroll, stable labels</text>
+<text x="865" y="1915" fill="#292f2b" font-size="15" font-weight="400">Model ID column + wrapping name column; row height grows naturally.</text>
+<text x="865" y="1943" fill="#292f2b" font-size="15" font-weight="400">Panel header stays reachable. Footer padding protects the last focused field.</text>
+<text x="1690" y="1880" fill="#292f2b" font-size="19" font-weight="600">03 / Same app, repaired visibility</text>
+<text x="1690" y="1915" fill="#292f2b" font-size="15" font-weight="400">Keep the current Three.js renderer, model, history and saved dock preferences.</text>
+<text x="1690" y="1943" fill="#292f2b" font-size="15" font-weight="400">Change shell geometry and interaction styling; this drawing introduces no solver.</text>
+<path d="M40 1990L2420 1990" fill="none" stroke="#b8c1b7" stroke-width="1"/>
+<text x="40" y="2030" fill="#292f2b" font-size="17" font-weight="550">Control targets: ≥44px   ·   Body text: ≥4.5:1   ·   Focus / meaningful icons: ≥3:1   ·   Reduced motion: no layout animation</text>
+<text x="40" y="2070" fill="#292f2b" font-size="16" font-weight="400">At 1280 × 800: two windows fit only within the canvas budget; clamp widths before allowing either window to reduce drawing width below 480px.</text>
+<text x="40" y="2105" fill="#292f2b" font-size="16" font-weight="400">System uses the same Light/Dark tokens. Theme changes affect surfaces and linework, not material colors or drawing/document data.</text>
+<text x="40" y="2160" fill="#292f2b" font-size="16" font-weight="400">See VISIBILITY_REVIEW.md for priorities, state transitions, keyboard behavior, hit-test gates and the full viewport acceptance matrix.</text>
+</g></svg>

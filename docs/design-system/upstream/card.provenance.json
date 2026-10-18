@@ -1,0 +1,7 @@
+{
+  "name": "card",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/card.json",
+  "sha256": "e73e3fe00ab2e14c4db1dccb1ff5c67041a94c0926ac3216c1dc6dd6dee9d7e0",
+  "dependencies": ["cn"],
+  "files": 1
+}

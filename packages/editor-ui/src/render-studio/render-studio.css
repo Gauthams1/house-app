@@ -1,0 +1,122 @@
+.render-studio {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.render-actions {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.render-actions span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.render-workbench {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.render-viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.render-viewport canvas {
+  display: block;
+}
+.render-panel {
+  width: 290px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  min-height: 0;
+}
+.render-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.render-controls {
+  padding: 0 14px 14px;
+  overflow: auto;
+}
+.render-controls section {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.render-controls h3 {
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+.render-controls small,
+.render-controls p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.render-range {
+  display: block;
+  margin: 12px 0;
+  font-size: 11px;
+}
+.render-range span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.render-range output {
+  font-variant-numeric: tabular-nums;
+}
+.render-range input {
+  width: 100%;
+  min-height: 26px;
+  margin: 2px 0;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.render-quality {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+.render-quality button {
+  flex: 1;
+  font-size: 10px;
+  text-transform: capitalize;
+  padding: 7px 4px;
+}
+.render-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.render-check input {
+  width: auto;
+}
+@media (max-width: 1100px) {
+  .render-workbench {
+    overflow: hidden;
+  }
+  .render-viewport {
+    min-height: 0;
+  }
+  .render-panel {
+    width: 220px;
+  }
+  .render-controls {
+    display: block;
+  }
+}

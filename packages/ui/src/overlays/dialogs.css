@@ -1,0 +1,35 @@
+.project-dialog {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: min(620px, 90vw);
+  max-height: 85vh;
+  background: var(--surface);
+  color: var(--fg);
+}
+.project-dialog header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.project-dialog h2 {
+  margin: 0;
+}
+.dialog-body {
+  padding: 22px;
+}
+.dialog-body .settings-control {
+  padding: 0;
+  border: 0;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 22px;
+}

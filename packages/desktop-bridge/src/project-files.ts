@@ -1,0 +1,55 @@
+export interface ProjectFileInfo {
+  name: string;
+  path: string;
+  digest: string;
+}
+export interface ProjectFileChoice extends ProjectFileInfo {
+  text: string;
+  ticket: string;
+  projectId?: string;
+}
+export interface ProjectFileSave {
+  projectId: string;
+  text: string;
+  mode: 'save' | 'saveAs' | 'export';
+}
+export type ProjectFileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
+export interface ProjectFileBridge {
+  hasPending?: () => Promise<boolean>;
+  cancelPending?: () => Promise<void>;
+  onAction?: (callback: (action: ProjectFileAction) => void) => () => void;
+  choose: () => Promise<ProjectFileChoice | null>;
+  bind: (request: { projectId: string; ticket: string }) => Promise<ProjectFileInfo>;
+  info: (projectId: string) => Promise<ProjectFileInfo | null>;
+  save: (request: ProjectFileSave) => Promise<ProjectFileInfo | null>;
+}
+export function parseProjectFileInfo(value: unknown): ProjectFileInfo {
+  if (!value || typeof value !== 'object') throw new Error('Invalid file information');
+  const v = value as Partial<ProjectFileInfo>;
+  if (
+    typeof v.name !== 'string' ||
+    !v.name ||
+    typeof v.path !== 'string' ||
+    !v.path ||
+    typeof v.digest !== 'string' ||
+    !/^[a-f0-9]{64}$/.test(v.digest)
+  )
+    throw new Error('Invalid file information');
+  return { name: v.name, path: v.path, digest: v.digest };
+}
+export function parseProjectFileChoice(value: unknown): ProjectFileChoice {
+  const info = parseProjectFileInfo(value);
+  const v = value as Partial<ProjectFileChoice>;
+  if (
+    typeof v.text !== 'string' ||
+    v.text.length > 10_000_000 ||
+    typeof v.ticket !== 'string'
+  )
+    throw new Error('Invalid selected project');
+  return {
+    ...info,
+    text: v.text,
+    ticket: v.ticket,
+    ...(typeof v.projectId === 'string' ? { projectId: v.projectId } : {}),
+  };
+}

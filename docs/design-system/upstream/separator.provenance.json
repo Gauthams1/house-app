@@ -1,0 +1,7 @@
+{
+  "name": "separator",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/separator.json",
+  "sha256": "3ad65962485f464592201cb90017b3d52a5c9fe272ce41ee049485b4c42e0d76",
+  "dependencies": ["cn"],
+  "files": 1
+}

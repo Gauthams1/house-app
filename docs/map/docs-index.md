@@ -1,0 +1,37 @@
+# docs/ index
+
+One line per file/dir in docs/. Grep the file for the topic before reading it;
+never read whole docs/ or this index unless the task spans documentation.
+
+## Verification (record evidence here, do not resurrect deleted tickets)
+
+- adaptive-bim-plan/verification — adaptive BIM approach and its proof
+- building-acceptance-matrix — per-feature acceptance checklist
+- building-design-review, building-implementation-verification — design pass + build proof
+- building-integration-notes — integration decisions for the building slice
+- functional-settings-verification — settings flows verified
+- garden-house-verification — Garden House sample verified
+- project-library-verification — project library verified
+- raster-icons-verification — icon pipeline verified
+- design-system/visibility/VERIFICATION.md — page visibility audit, viewport matrix, native/preview parity and limits
+- sidebar-extraction-verification — panel extraction proof
+- spatial-editing-verification — pointer/gesture editing proof
+- opendesign-translation-verification — design→code translation proof
+
+## Contracts and architecture
+
+- building-mcp-contract — tool/read/write shape for external MCP clients
+- sidebar-architecture, sidebar-file-ownership — panel/file ownership rules
+- tooling — lint/type/test stack, line limits, pinned compiler
+- plan.md — current slice plan and order
+
+## Reference material (sample data + research)
+
+- building-research — prior art and decisions on the building model
+- connections/, design-system/, materials/, mcp/, realistic-rendering/,
+  relationships/, render-studio/, site-readability/, visual-audit/
+- reference-villa — North Garden Villa reference data
+- tickets/ — open implementation tickets (small, with entry/exit criteria)
+
+- `desktop/DISTRIBUTION.md` — Apple Silicon DMG/ZIP commands, native project files, signing requirements.
+- `desktop/VERIFICATION.md` — packaged app/files/assets evidence and manual coverage limits.

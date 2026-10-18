@@ -1,0 +1,15 @@
+{
+  "name": "@house/workspace-shell",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "@house/ui": "workspace:*",
+    "@house/panel-system": "workspace:*"
+  }
+}

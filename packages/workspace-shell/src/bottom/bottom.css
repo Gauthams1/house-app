@@ -1,0 +1,42 @@
+.house-bottom-panels {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.house-bottom-panels > nav {
+  display: flex;
+  gap: 5px;
+  padding: 3px 10px;
+}
+.house-bottom-panels > nav button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  min-height: 32px;
+}
+.house-bottom-panels > nav button[aria-expanded='true'] {
+  background: var(--selected);
+}
+.house-bottom-panels .house-icon {
+  width: 16px;
+  height: 16px;
+}
+.house-bottom-content {
+  height: 150px;
+  overflow: auto;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.house-bottom-content :is(p, small) {
+  font-size: 11px;
+}
+.house-bottom-content dl {
+  display: flex;
+  flex-wrap: wrap;
+}
+.house-bottom-content button {
+  font-size: 11px;
+}

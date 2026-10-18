@@ -1,0 +1,15 @@
+{
+  "name": "@house/editor-react",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-redux": "^9.0.0",
+    "@house/editor-state": "workspace:*",
+    "@house/project-model": "workspace:*"
+  }
+}

@@ -1,0 +1,7 @@
+import type { ReactElement } from 'react';
+import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
+
+function Popover({ ...props }: PopoverPrimitive.Root.Props): ReactElement {
+  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
+}
+export { Popover };

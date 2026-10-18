@@ -1,0 +1,46 @@
+import type { EditorStore } from '@house/editor-state';
+import { appPreferencesSchema } from '@house/project-model';
+import type { AppSnapshot } from '@house/project-model';
+import { settingsSections } from '@house/settings';
+import { appSession } from '@house/editor-react';
+import { libraryProjects, activeProjectId } from './project-library';
+let fingerprint = '';
+let revision = 0;
+export function applicationSnapshot(store: EditorStore): AppSnapshot {
+  const state = store.getState();
+  const data = {
+    ...appSession(),
+    settingsTabs: settingsSections.map((s) => s.id),
+    activeProjectId: activeProjectId(),
+    activeLevel: state.workspace.activeLevel,
+    readOnly: state.workspace.readOnly,
+    persistent: state.preferences.localRecovery,
+    projects: libraryProjects().map((p) => ({
+      id: p.id,
+      name: p.file.name,
+      updatedAt: p.updatedAt,
+      ...(p.deletedAt ? { deletedAt: p.deletedAt } : {}),
+      elements: p.file.elements.length,
+      levels: p.file.building?.levels.length ?? 0,
+    })),
+  };
+  const preferences = appPreferencesSchema.parse(
+    Object.fromEntries(
+      Object.keys(appPreferencesSchema.shape).map((key) => [
+        key,
+        state.preferences[key as keyof typeof state.preferences],
+      ]),
+    ),
+  );
+  const display = { preferences, theme: state.ui.theme, grid: state.ui.showGrid };
+  const next = JSON.stringify({
+    ...data,
+    ...display,
+    modelRevision: state.workspace.revision,
+  });
+  if (next !== fingerprint) {
+    revision += 1;
+    fingerprint = next;
+  }
+  return { ...data, ...display, revision };
+}

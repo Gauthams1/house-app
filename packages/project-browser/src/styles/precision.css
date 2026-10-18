@@ -1,0 +1,19 @@
+.tree {
+  flex-basis: 194px;
+  padding: 16px 12px;
+  overflow: auto;
+}
+.tree h2 {
+  font-size: 14px;
+  margin-bottom: 14px;
+  letter-spacing: 0;
+}
+.tree-list button {
+  font-size: 12px;
+}
+.tree-list button small {
+  display: none;
+}
+.tree-list button[aria-pressed='true'] {
+  background: var(--selected);
+}

@@ -1,0 +1,44 @@
+import { useState } from 'react';
+import type { ReactElement } from 'react';
+import { ConfirmationDialog, Button } from '@house/ui';
+import { NewProject } from './NewProject';
+import { ProjectFiles } from './ProjectFiles';
+export function HomeActions({ openProject }: { openProject: () => void }): ReactElement {
+  const [dialog, setDialog] = useState<'open' | 'new' | null>(null);
+  return (
+    <div className="home-actions">
+      <Button
+        type="button"
+        onClick={(): void => {
+          setDialog('open');
+        }}
+      >
+        Open project
+      </Button>
+      <Button
+        type="button"
+        variant="default"
+        className="primary"
+        onClick={(): void => {
+          setDialog('new');
+        }}
+      >
+        New project
+      </Button>
+      {dialog && (
+        <ConfirmationDialog
+          title={dialog === 'new' ? 'New project' : 'Open project'}
+          close={(): void => {
+            setDialog(null);
+          }}
+        >
+          {dialog === 'new' ? (
+            <NewProject onCreated={openProject} />
+          ) : (
+            <ProjectFiles onOpened={openProject} />
+          )}
+        </ConfirmationDialog>
+      )}
+    </div>
+  );
+}

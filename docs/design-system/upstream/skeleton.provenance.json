@@ -1,0 +1,7 @@
+{
+  "name": "skeleton",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/skeleton.json",
+  "sha256": "85692a09912f518ffd64c540dfcf098fe748a807baf288c107cf8126496cf886",
+  "dependencies": ["cn"],
+  "files": 1
+}

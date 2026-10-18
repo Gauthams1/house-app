@@ -1,0 +1,7 @@
+{
+  "name": "input",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/input.json",
+  "sha256": "bbad1bba130ac9750a61844eeb8f043e8a710846e07689fa85398b80a46c2741",
+  "dependencies": ["cn"],
+  "files": 1
+}

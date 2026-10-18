@@ -1,0 +1,157 @@
+[
+  {
+    "role": "project",
+    "symbol": "folder_special",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/folder_special/default/24px.svg",
+    "sourceSHA256": "0c5ac8d0215b04e797abe16477ab044ef7bb6a091e34eebbd2b2439aae7debe3",
+    "pngSHA256": "7d905343fe8b0564459ad1c4ca85a95047e7de5c4106d3031491dcd60c264cc3",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "plot",
+    "symbol": "map",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/map/default/24px.svg",
+    "sourceSHA256": "a49ef8ee004dc4832a4bbe64fce0a054c0b90cb4246422c09cc234278788049b",
+    "pngSHA256": "27841d04038f85f1dee8ec78f39bdbe3f3b6d5102e88b4f9e906c0833c3a4d79",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "building",
+    "symbol": "apartment",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/apartment/default/24px.svg",
+    "sourceSHA256": "b13f84bafce194ad836ba6e3f5cc62723d35c6f07db597ff37a1368feeedb2d4",
+    "pngSHA256": "b04dc7e437f7c415e70954666bce6b7a75c1f98337532a6e383cba2140f752f1",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "floor",
+    "symbol": "layers",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/layers/default/24px.svg",
+    "sourceSHA256": "8f4b5f4b1dd6b1bacb0f335342dabf1387fb6db0da155eb2b0aa2ee124c845a2",
+    "pngSHA256": "85273e3693b737eb7192a237750689ca090ac2cb1f6fdcb2dcff219ffa7f6b4f",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "basement",
+    "symbol": "foundation",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/foundation/default/24px.svg",
+    "sourceSHA256": "3716ab8ec128a21bbc0bdb792700906e50754d78021e8a7af563e95b1f1e070d",
+    "pngSHA256": "30f5847c5f1d05c4be24f37e6576642f9d8fc8c3a51948a430c09541e7470b17",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "room",
+    "symbol": "space_dashboard",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/space_dashboard/default/24px.svg",
+    "sourceSHA256": "ae6ee7729569fc9fefaf41aedaf6a28564805a1ab2be8c399cb7387ef876f699",
+    "pngSHA256": "4c0e8a79981adc494d7f0cddcf422b85865cc641e394d61dad933772789fe12e",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "wall",
+    "symbol": "brick-wall",
+    "source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/brick-wall.svg",
+    "sourceSHA256": "819daf0e7b1aec7a40d725c1400e698b6f94015f2fc5db8f33bde133be8e55af",
+    "pngSHA256": "933a5d2b3346e3034709aea61dc8c62a9bfaeeb6180561a033b326fc661d375f",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "ISC",
+    "modification": "currentColor resolved to black for alpha-mask rasterization; original 24px geometry, inherited styles and 2px stroke retained."
+  },
+  {
+    "role": "door",
+    "symbol": "door_front",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/door_front/default/24px.svg",
+    "sourceSHA256": "1da8c230a7b9c9353376d9602e95715b7f2a2f110b20180f4041843b4195d19c",
+    "pngSHA256": "5f7c7f8042e9f864fcb4a4971c589ed947166b65fdc3a8a6775024537554c977",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "window",
+    "symbol": "window",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/window/default/24px.svg",
+    "sourceSHA256": "0d191e53674eb31a7e1192a104db99a3ef280cfcba443db97c364382cc5216f1",
+    "pngSHA256": "d995a6ff85677097849e5caae07d5529d0d39af6aef3e2509d657a37840062a0",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "stair",
+    "symbol": "stairs",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/stairs/default/24px.svg",
+    "sourceSHA256": "5c198e1591ae234b9706c9b08ee6199bb80a8a2ad17828c259ebd6e1dae67948",
+    "pngSHA256": "09a0fadc386b0786e57125eb1f205db7fd2ad90725d5fbe37f52639c6d5708a0",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "ramp",
+    "symbol": "ramp_right",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/ramp_right/default/24px.svg",
+    "sourceSHA256": "cad6c2eba05a1d6720ab227613b6206c257172a38981a8837241903b9becb8d1",
+    "pngSHA256": "1ab04cdd970e9636503a062912969f06881961fc9220c9030acf3ebfcac15d2a",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "furniture",
+    "symbol": "weekend",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/weekend/default/24px.svg",
+    "sourceSHA256": "b5ed3916af4580e71e68a512a67d45d2f0df1f98571a89ae3ab3488878acb928",
+    "pngSHA256": "1c337c979a49b3429d03232ecd365fcb0543860c22371b39ca9928a1cc01314d",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "light",
+    "symbol": "light",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/light/default/24px.svg",
+    "sourceSHA256": "897416c705d0e9190547533733d2d40cbe9ae9ab1658d15c7adcfe90c17b55b0",
+    "pngSHA256": "64ae21cd8f48bd193b307918205ffa1ba94c79781800af49e70961f70ff2ad7d",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  },
+  {
+    "role": "finish",
+    "symbol": "texture",
+    "source": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/texture/default/24px.svg",
+    "sourceSHA256": "a9fb9231a1badee322b91cffa614db6b8aaa7445852966ce4562712b85193379",
+    "pngSHA256": "91826178bbb385ffa7615f6895031889be58b493e4f32ac5fc68456111634544",
+    "sourceViewport": "24x24",
+    "rasterPixels": "48x48",
+    "renderSizeCSS": "18x18",
+    "license": "Apache-2.0"
+  }
+]

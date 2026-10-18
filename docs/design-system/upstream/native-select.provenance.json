@@ -1,0 +1,7 @@
+{
+  "name": "native-select",
+  "url": "https://ui.shadcn.com/r/styles/base-nova/native-select.json",
+  "sha256": "743d128b09f67c1921e3c302e778834639e5be92c454205cabfb61eed34b4ff1",
+  "dependencies": ["cn"],
+  "files": 1
+}
