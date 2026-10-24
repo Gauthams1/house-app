@@ -1,0 +1,29 @@
+{
+  "directoryLimit": 60,
+  "fragmentation": { "minFiles": 40, "minAverageLines": 40 },
+  "packageReview": { "minFiles": 80, "minLines": 2000 },
+  "directories": {
+    "packages/editor-ui/src": {
+      "maxFiles": 86,
+      "reason": "Measured existing root concentration; B13.2 moves cohesive application subdomains and removes this exception. Growth is forbidden."
+    },
+    "packages/project-model/src": {
+      "maxFiles": 61,
+      "reason": "Measured existing root concentration; B13.2 groups the building domain without rewriting data shards. Growth is forbidden."
+    }
+  },
+  "packages": {
+    "packages/editor-ui": {
+      "maxFiles": 132,
+      "reason": "Reviewed application composition, session and persistence ownership; directory concentration is addressed by B13.2. A new package needs a clean dependency edge."
+    },
+    "packages/project-model": {
+      "maxFiles": 81,
+      "reason": "Reviewed canonical model with shared validation, topology and generated catalog shards. Keep one model owner; organize building modules inside the package."
+    },
+    "packages/ui": {
+      "maxFiles": 140,
+      "reason": "Reviewed shared primitives and compound component parts with one public API. This is a package count baseline, never a directory or fragmentation exemption."
+    }
+  }
+}

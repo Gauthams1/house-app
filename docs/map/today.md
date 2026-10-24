@@ -1,5 +1,16 @@
 # Today — delivery planning and commits
 
+## 2026-10-24 — B13 monorepo enforcement (in progress)
+
+- B13.1: recursive package/app measurements, bounded legacy directory caps and
+  reviewed package baselines; one 40-line fragmentation rule, no blanket UI/scene skip.
+- B13.2: move only measured cohesive root subdomains; preserve public package APIs.
+- B13.3: desktop-bridge/settings contract tests and actual native plan/3D/settings
+  review. Commit each work item after full checks; retain exact acceptance limits.
+- Initial roots: editor-ui 86 direct source files; project-model 61. Package source
+  counts: editor-ui 132, project-model 81, ui 140; counts exclude .test.ts/.test.tsx.
+- Evidence: docs/monorepo/B13.md. Preserve assets and current source; no new UI flow.
+
 ## 2026-10-24 — Delivery plan and commit checkpoints (completed)
 
 - User requests grouped remaining tickets and a commit after each verified slice.

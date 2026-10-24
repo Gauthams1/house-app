@@ -4,7 +4,7 @@
   "title": "Monorepo enforcement",
   "order": 1,
   "phase": "foundation",
-  "state": "planned",
+  "state": "in-progress",
   "ticketIds": ["SPLIT01"],
   "dependsOn": [],
   "entryCriteria": [
@@ -19,7 +19,8 @@
       "verify": [
         "Deep-directory and baseline-growth negative fixtures",
         "Current line/import/complexity checks remain green"
-      ]
+      ],
+      "state": "completed"
     },
     {
       "id": "B13.2",
@@ -45,6 +46,6 @@
   "exitCriteria": [
     "Gate catches deep growth and baseline growth; measured moves and contract/native checks have evidence."
   ],
-  "evidence": [],
+  "evidence": ["docs/monorepo/B13.md"],
   "commits": []
 }

@@ -1,0 +1,74 @@
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, URL } from 'node:url';
+import { join } from 'node:path';
+import { afterEach, expect, it } from 'vitest';
+import { measureWorkspace } from './measure.mjs';
+const roots = [];
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), 'house-budget-'));
+  roots.push(root);
+  return root;
+}
+function write(root, path, text = 'export const value = 1;\n') {
+  const pieces = path.split('/');
+  mkdirSync(join(root, ...pieces.slice(0, -1)), { recursive: true });
+  writeFileSync(join(root, path), text);
+}
+afterEach(() => {
+  for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
+});
+it('measures arbitrary depth in renderer packages and desktop apps without an allowlist', () => {
+  const root = fixture();
+  write(root, 'packages/ui/src/a/b/c/view.tsx');
+  write(root, 'packages/scene/src/a/b/model.ts');
+  write(root, 'apps/desktop/src/a/b/native.ts');
+  const result = measureWorkspace(root);
+  expect(result.units.map((p) => p.files)).toEqual([1, 1, 1]);
+  expect(result.directories.find((d) => d.path === 'packages/ui/src/a/b/c')?.files).toBe(
+    1,
+  );
+});
+it('counts physical source lines consistently and excludes test/build/dependency output', () => {
+  const root = fixture();
+  write(root, 'packages/example/src/view.ts', 'a\nb\n');
+  write(root, 'packages/example/src/view.test.ts', 'ignored');
+  write(root, 'packages/example/src/view.test.tsx', 'ignored');
+  write(root, 'packages/example/src/dist/generated.ts', 'ignored');
+  write(root, 'packages/example/src/node_modules/dependency.ts', 'ignored');
+  expect(measureWorkspace(root).units[0]).toEqual({
+    path: 'packages/example',
+    files: 1,
+    lines: 2,
+  });
+});
+
+function workspace(path, count) {
+  const root = fixture();
+  for (const unit of ['ui', 'project-model', 'editor-ui'])
+    write(root, `packages/${unit}/src/base.ts`);
+  for (let i = 1; i < count; i += 1)
+    write(root, `${path}/source-${i}.ts`, '// measured line\n'.repeat(40));
+  write(root, `${path}/base.ts`, '// measured line\n'.repeat(40));
+  return root;
+}
+function run(root) {
+  return spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL('../check-budget.mjs', import.meta.url))],
+    { cwd: root, encoding: 'utf8' },
+  );
+}
+it('fails the actual lint gate for deeply nested UI growth', () => {
+  const result = run(workspace('packages/ui/src/a/b', 61));
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain(
+    'packages/ui/src/a/b: 61 direct source files exceeds 60',
+  );
+});
+it('fails the actual lint gate for grandfathered root growth', () => {
+  const result = run(workspace('packages/editor-ui/src', 87));
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain('87 direct source files exceeds 86');
+});

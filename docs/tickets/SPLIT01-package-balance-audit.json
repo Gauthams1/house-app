@@ -9,19 +9,19 @@
   "acceptanceCriteria": [
     {
       "id": "SPLIT01-AC01",
-      "description": "Threshold table enforced by tooling; over-budget dirs fail pnpm lint."
+      "description": "Recursive package/app directory budgets, bounded legacy/package caps and one 40-line fragmentation policy are enforced with negative regression fixtures."
     },
     {
       "id": "SPLIT01-AC02",
-      "description": "editor-ui minus scene/settings shows measured file/LOC reduction in a follow-up"
+      "description": "Measured editor-ui/project-model root concentration is resolved through cohesive subdomain moves while public package APIs remain compatible."
     },
     {
       "id": "SPLIT01-AC03",
-      "description": "pnpm check green after each slice; test counts recorded; legacy projects"
+      "description": "Each work item passes pnpm check; desktop-bridge/settings contracts and actual native plan/3D/settings plus legacy project opening have recorded results."
     },
     {
       "id": "SPLIT01-AC04",
-      "description": "Known limits recorded here honestly per slice, including any not-yet-run sweep."
+      "description": "Current exceptions, supported boundaries and exact remaining verification limits are documented; preserved historical source text is not rewritten."
     }
   ],
   "audit": {
