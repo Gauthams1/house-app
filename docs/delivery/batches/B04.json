@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "B04",
+  "title": "Explicit walls and topology editing",
+  "order": 7,
+  "phase": "building-model",
+  "state": "planned",
+  "ticketIds": ["REL02a", "REL02b", "REL02c", "HB14"],
+  "dependsOn": ["B01"],
+  "entryCriteria": [
+    "Retain the existing rectangular foundation. REL02 is a parent, not a duplicate implementation."
+  ],
+  "workItems": [
+    {
+      "id": "B04.1",
+      "title": "Audited migration copies",
+      "scope": "Add stable junction records, version/provenance/checksum and a preserved source copy to opt-in topology migration.",
+      "commit": "feat(topology): preserve audited migration copies",
+      "verify": [
+        "Exact rectangular migration; unsupported ambiguity rejects",
+        "Source remains unchanged; migrated IDs/provenance survive reopen"
+      ]
+    },
+    {
+      "id": "B04.2",
+      "title": "Shared-wall edits",
+      "scope": "Move junction-backed partitions and opening transforms through the same atomic evaluator for UI/MCP; keep opposite faces/quantities correct.",
+      "commit": "feat(topology): edit shared wall junctions",
+      "verify": [
+        "Collapse, stranded openings, dependencies, stale/reviewer and batch rollback",
+        "Stable IDs; one undo; correct adjacent spaces and hosted anchors"
+      ]
+    },
+    {
+      "id": "B04.3",
+      "title": "Staged wall editor",
+      "scope": "Provide persistent drafts, impact/ghost preview and dependency-safe resolution while keeping legacy rendering compatible.",
+      "commit": "feat(topology): add staged wall editing",
+      "verify": [
+        "Preview does not mutate; Cancel safe; Apply atomic",
+        "Plan/3D/opening cuts/quantities agree; no duplicate legacy edges"
+      ]
+    },
+    {
+      "id": "B04.4",
+      "title": "Topology acceptance",
+      "scope": "Compare original and migrated appearance/quantities, native pointer edits and saved-file identity.",
+      "commit": "test(topology): verify native wall editing",
+      "verify": [
+        "Both themes; UI/MCP synchronization; native save/reopen",
+        "Measure migration/resource cost; document unsupported geometry"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "REL02a–c deltas and HB14 orthogonal ownership checks pass without claiming arbitrary polygon support."
+  ],
+  "evidence": [],
+  "commits": []
+}

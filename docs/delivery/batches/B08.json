@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "B08",
+  "title": "Drawings, schedules and issued snapshots",
+  "order": 11,
+  "phase": "documentation",
+  "state": "planned",
+  "ticketIds": ["08", "HB27"],
+  "dependsOn": ["B04", "B05"],
+  "entryCriteria": [
+    "Existing schematic SVG/CSV is not treated as the completed requested drawing package."
+  ],
+  "workItems": [
+    {
+      "id": "B08.1",
+      "title": "Faithful floor/elevation outputs",
+      "scope": "Generate labelled floor-specific plans and level elevations from the authoritative model.",
+      "commit": "feat(drawings): export labelled model views",
+      "verify": [
+        "Floor names/IDs, openings, units and current/all scope explicit",
+        "SVG/preview agree with inspectors and level elevations"
+      ]
+    },
+    {
+      "id": "B08.2",
+      "title": "Complete schedules",
+      "scope": "Export hosted IDs and door/window/circulation relationships plus shared-wall quantities without double counting.",
+      "commit": "feat(schedules): export hosted building records",
+      "verify": [
+        "Reconcile four-level fixture rows/areas/links",
+        "CSV escaping and invalid/missing references handled"
+      ]
+    },
+    {
+      "id": "B08.3",
+      "title": "Draft and issue lifecycle",
+      "scope": "Invalidate affected drafts on model changes and preserve immutable issued snapshots with exact source revision.",
+      "commit": "feat(drawings): preserve issued snapshots",
+      "verify": [
+        "Unrelated edits do not invalidate unrelated drafts",
+        "Issued outputs remain unchanged after model edits/restart"
+      ]
+    },
+    {
+      "id": "B08.4",
+      "title": "Native artifact acceptance",
+      "scope": "Export through the actual native path and reopen/inspect output content, labels and revisions.",
+      "commit": "test(drawings): verify native issued artifacts",
+      "verify": [
+        "Real picker coverage separate from mocked service tests",
+        "Exact saved snapshot and schedule reconciliation"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "08/HB27 artifact and lifecycle exits pass; native export evidence is attached."
+  ],
+  "evidence": [],
+  "commits": []
+}

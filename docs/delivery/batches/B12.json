@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B12",
+  "title": "Installed-client MCP interoperability",
+  "order": 13,
+  "phase": "acceptance",
+  "state": "planned",
+  "ticketIds": ["APP-MCP", "MCP02", "MCP09", "MCP-CONNECTIONS", "MCP-EXPOSURE", "HB28"],
+  "dependsOn": ["B09"],
+  "entryCriteria": [
+    "Installed Claude Code/Codex/OpenCode clients and required local credentials are available; use disposable native projects."
+  ],
+  "workItems": [
+    {
+      "id": "B12.1",
+      "title": "Read and exposure matrix",
+      "scope": "Exercise installed clients with scoped reads/catalog paging, cached denied tools and project/floor changes.",
+      "commit": "test(mcp): verify installed client read scopes",
+      "verify": [
+        "Real initialize/read is separate from self-check",
+        "No generic/alias/batch bypass of denied scopes"
+      ]
+    },
+    {
+      "id": "B12.2",
+      "title": "Preview/apply and recovery",
+      "scope": "Run real client preview/apply/re-read, durable retry, revoke, Undo and native save/reopen on test projects.",
+      "commit": "test(mcp): verify guarded client roundtrips",
+      "verify": [
+        "Stale/context-switched/reviewer mutations rejected",
+        "Actual transport/preload/store path; independent project backup"
+      ]
+    },
+    {
+      "id": "B12.3",
+      "title": "Application tools and setup UX",
+      "scope": "Verify navigation/library/preference tools, grant lifecycle, copied config and failure guidance in native Settings.",
+      "commit": "test(mcp): verify native app tool workflows",
+      "verify": [
+        "External client results named by client/version",
+        "Unavailable account/client prerequisites remain blocked"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "All owned tools/setup/client scenarios have real evidence; embedded chat sessions are not implied."
+  ],
+  "evidence": [],
+  "commits": []
+}

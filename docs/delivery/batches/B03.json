@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B03",
+  "title": "Site placement and whole-house gestures",
+  "order": 3,
+  "phase": "authoring",
+  "state": "planned",
+  "ticketIds": ["HB06", "HB07", "HB05"],
+  "dependsOn": ["B01"],
+  "entryCriteria": [
+    "B01 rejection UX is usable; retain the existing numeric move/90° commands."
+  ],
+  "workItems": [
+    {
+      "id": "B03.1",
+      "title": "Footprint pointer placement",
+      "scope": "Connect footprint hit target and local drag preview to one validated building transform; keep site north fixed.",
+      "commit": "feat(site): add footprint drag placement",
+      "verify": [
+        "Pointer/model transform and setback-boundary feedback",
+        "Escape, invalid/stale/reviewer release leave no history"
+      ]
+    },
+    {
+      "id": "B03.2",
+      "title": "Whole-house rotation gesture",
+      "scope": "Add bounded rotation preview/commit for the whole house including all levels, hosts and circulation.",
+      "commit": "feat(site): add atomic house rotation gestures",
+      "verify": [
+        "Children move once; hosted openings remain attached",
+        "One undo; cancel and roundtrip preserve original IDs"
+      ]
+    },
+    {
+      "id": "B03.3",
+      "title": "Measured site acceptance",
+      "scope": "Run the 24×30 plot, 3 m setbacks and 25° north fixture through native plan/3D/save/reopen.",
+      "commit": "test(site): verify measured placement scenarios",
+      "verify": [
+        "North is independent from house rotation",
+        "Exact field/boundary labels and native gesture evidence"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Pointer placement/rotation and HB05 exact fixture pass, including cancel/undo and reopen."
+  ],
+  "evidence": [],
+  "commits": []
+}

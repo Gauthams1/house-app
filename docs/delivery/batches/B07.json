@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "B07",
+  "title": "Layered finishes and installation constraints",
+  "order": 10,
+  "phase": "building-model",
+  "state": "planned",
+  "ticketIds": ["REL05", "HB13"],
+  "dependsOn": ["B04", "B05", "B06"],
+  "entryCriteria": [
+    "Stable topology/surfaces and completed B04–06 exits are available. This is an advanced capability, not a cosmetic finish refresh."
+  ],
+  "workItems": [
+    {
+      "id": "B07.1",
+      "title": "Layered assemblies",
+      "scope": "Model face-owned assembly layers and exact quantities with independent interior/exterior finish assignment.",
+      "commit": "feat(finishes): model face-owned assemblies",
+      "verify": [
+        "Opposite shared-wall finishes remain independent",
+        "Replace assembly; undo/MCP/reopen preserve IDs and units"
+      ]
+    },
+    {
+      "id": "B07.2",
+      "title": "Installation/service relationships",
+      "scope": "Add cabinet/appliance openings and fixture service ports with explicit disconnect/host replacement conflicts.",
+      "commit": "feat(services): model installation connections",
+      "verify": [
+        "Host deletion/disconnection has actionable impact",
+        "Copy and persistence never retain invalid cross-host references"
+      ]
+    },
+    {
+      "id": "B07.3",
+      "title": "Optional constraints",
+      "scope": "Introduce bounded alignment/clearance constraints and reject contradictory hard constraints without partial mutations.",
+      "commit": "feat(constraints): validate installation rules",
+      "verify": [
+        "Cycle/conflict and failure rollback cases",
+        "Optional checks distinguished from regulatory certification"
+      ]
+    },
+    {
+      "id": "B07.4",
+      "title": "Finish acceptance",
+      "scope": "Exercise native face assignment, missing textures, quantities and complete-document roundtrip.",
+      "commit": "test(finishes): verify assembly workflows",
+      "verify": [
+        "Actual correct interior/exterior faces in both themes",
+        "All REL05 exits and HB13 scenarios evidenced"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Layered assemblies, service ports and constraint behavior are delivered and verified, without a general structural solver claim."
+  ],
+  "evidence": [],
+  "commits": []
+}

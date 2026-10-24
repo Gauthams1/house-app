@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B14",
+  "title": "Signed release and update acceptance",
+  "order": 14,
+  "phase": "release",
+  "state": "planned",
+  "ticketIds": ["10"],
+  "dependsOn": ["B10", "B11", "B12", "B13"],
+  "entryCriteria": [
+    "Signing identity, notarization access and publisher update source are available. Choose a release scope explicitly; advanced batches do not silently become required."
+  ],
+  "workItems": [
+    {
+      "id": "B14.1",
+      "title": "Release scope and artifact checks",
+      "scope": "Freeze the included scope, build arm64 artifacts, verify offline assets, file format and measured workload requirements.",
+      "commit": "test(release): verify scoped release artifacts",
+      "verify": [
+        "Exact app/archive versions and checksums",
+        "Unshipped advanced capabilities are clearly excluded from scope"
+      ]
+    },
+    {
+      "id": "B14.2",
+      "title": "Signed installation",
+      "scope": "Use the owner-provided Developer ID/notarization credentials and verify a freshly downloaded install.",
+      "commit": "build(release): verify signed macOS installation",
+      "verify": [
+        "Signature, notarization and Gatekeeper results",
+        "No private credentials included in repository/artifact evidence"
+      ]
+    },
+    {
+      "id": "B14.3",
+      "title": "Update and recovery acceptance",
+      "scope": "Verify publisher manifest/update behavior, project preservation and documented recovery/failure paths on the installed build.",
+      "commit": "test(release): verify update preservation",
+      "verify": [
+        "Actual supported update path; no hosted feed assumed",
+        "Reopen unchanged projects after install/update"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Fresh signed install/update and workload acceptance are proven; unavailable external credentials keep release open."
+  ],
+  "evidence": [],
+  "commits": []
+}

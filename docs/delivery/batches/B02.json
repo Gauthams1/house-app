@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B02",
+  "title": "Measured new-house setup",
+  "order": 4,
+  "phase": "authoring",
+  "state": "planned",
+  "ticketIds": ["HB25"],
+  "dependsOn": ["B01"],
+  "entryCriteria": [
+    "B01 field feedback is available; use the existing project-library creation path."
+  ],
+  "workItems": [
+    {
+      "id": "B02.1",
+      "title": "Measured site setup",
+      "scope": "Collect name, measured parcel, setbacks/north and footprint using current validated model/fields.",
+      "commit": "feat(setup): collect measured site dimensions",
+      "verify": [
+        "Invalid envelope gives field reasons",
+        "Cancel preserves the prior project/file"
+      ]
+    },
+    {
+      "id": "B02.2",
+      "title": "Levels and first room",
+      "scope": "Complete explicit basement/upper elevations and first room, then create an independent coherent project atomically.",
+      "commit": "feat(setup): finish measured house creation",
+      "verify": [
+        "No inferred elevations or overlapping ownership",
+        "Create/undo/save/reopen preserves plot, levels and room"
+      ]
+    },
+    {
+      "id": "B02.3",
+      "title": "Setup acceptance",
+      "scope": "Exercise the complete setup and error flow with keyboard, themes and native restart comparison.",
+      "commit": "test(setup): verify measured house workflow",
+      "verify": [
+        "Prior project is intact after cancellation and commit",
+        "Persisted document matches entered SI dimensions"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "The fixed illustrative-site dialog no longer stands in for the requested measured wizard."
+  ],
+  "evidence": [],
+  "commits": []
+}

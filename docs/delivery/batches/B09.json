@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B09",
+  "title": "MCP durable operations and client security",
+  "order": 5,
+  "phase": "hardening",
+  "state": "planned",
+  "ticketIds": ["MCP03", "MCP04", "MCP-H01"],
+  "dependsOn": [],
+  "entryCriteria": [
+    "Existing authenticated transport/proposals/batches are retained; use isolated native test projects."
+  ],
+  "workItems": [
+    {
+      "id": "B09.1",
+      "title": "Durable operation receipts",
+      "scope": "Persist bounded revision/project-bound operation identity and committed outcomes with atomic storage and deterministic retry handling.",
+      "commit": "feat(mcp): persist operation receipts",
+      "verify": [
+        "Retry after crash/commit does not apply twice",
+        "Same key/different payload, corruption and interrupted writes reject safely"
+      ]
+    },
+    {
+      "id": "B09.2",
+      "title": "Per-client grants and credentials",
+      "scope": "Introduce human-granted client identities/scopes and native credential storage; preserve global policy as an upper bound.",
+      "commit": "feat(mcp): scope access per client",
+      "verify": [
+        "Two clients cannot borrow grants; no secrets in renderer/logs",
+        "Keychain failure and restart do not broaden access"
+      ]
+    },
+    {
+      "id": "B09.3",
+      "title": "Revocation at commit time",
+      "scope": "Carry access epoch/client grant through candidate evaluation and renderer commit, settling revoked calls and rejecting late receipts.",
+      "commit": "fix(mcp): enforce commit-time grant revocation",
+      "verify": [
+        "Atomic batch rollback and one undo",
+        "Actual native revoke-before-commit race, not only delivery mocks"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Restart-safe retries, per-client isolation and native commit-time revocation are proven."
+  ],
+  "evidence": [],
+  "commits": []
+}

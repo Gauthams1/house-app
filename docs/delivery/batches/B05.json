@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "B05",
+  "title": "Slab penetrations and linked circulation",
+  "order": 8,
+  "phase": "building-model",
+  "state": "planned",
+  "ticketIds": ["HB18", "REL03", "HB19", "HB20", "HB21", "HB22", "HB23"],
+  "dependsOn": ["B04"],
+  "entryCriteria": [
+    "B04 stable references are verified; existing schematic geometry/calculations are reused."
+  ],
+  "workItems": [
+    {
+      "id": "B05.1",
+      "title": "Independent slab hosts",
+      "scope": "Implement slab/penetration identities, source/target ownership, conflicts and safe delete/copy/undo/persistence.",
+      "commit": "feat(slabs): model hosted penetrations",
+      "verify": [
+        "Real matching cuts; invalid/out-of-bounds hole rejected",
+        "Host removal and level-copy remapping leave no dangling IDs"
+      ]
+    },
+    {
+      "id": "B05.2",
+      "title": "Stair assemblies",
+      "scope": "Add coherent flight/landing/guard relationships and datum edits with calculated risers and schematic clearance reports.",
+      "commit": "feat(stairs): link circulation assemblies",
+      "verify": [
+        "Basement/ground/upper links; rise changes; supported landings",
+        "Headroom warning and source/target floor selection agree"
+      ]
+    },
+    {
+      "id": "B05.3",
+      "title": "Ramp assemblies",
+      "scope": "Complete signed slope/endpoints/landing ownership and collision feedback using the slab hosts.",
+      "commit": "feat(ramps): link ramp and landing ownership",
+      "verify": [
+        "Descending connection and 0.6/7.2 slope fixture",
+        "Move/rotate/cancel/undo preserve cuts and links"
+      ]
+    },
+    {
+      "id": "B05.4",
+      "title": "Circulation acceptance",
+      "scope": "Run native placement, arrival-floor editing and elevation changes for stairs/ramps, then reopen the full model.",
+      "commit": "test(circulation): verify linked floor journeys",
+      "verify": [
+        "Plan/3D endpoints, cuts and warnings agree",
+        "No structural, egress or accessibility approval claim"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Independent slab/penetration and circulation exits pass; all named native scenarios have results."
+  ],
+  "evidence": [],
+  "commits": []
+}

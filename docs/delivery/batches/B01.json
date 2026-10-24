@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B01",
+  "title": "Authoring feedback and project view memory",
+  "order": 2,
+  "phase": "authoring",
+  "state": "planned",
+  "ticketIds": ["UX02", "HB04"],
+  "dependsOn": [],
+  "entryCriteria": [
+    "Use existing commands and the saved four-level fixture; labels already improved."
+  ],
+  "workItems": [
+    {
+      "id": "B01.1",
+      "title": "Rejected field edits",
+      "scope": "Add accessible field-specific reasons and restore committed values for invalid, empty, stale and outside-footprint edits.",
+      "commit": "fix(editor): explain and recover rejected edits",
+      "verify": [
+        "No rejected/no-op edit consumes history",
+        "Plot and object fields agree with committed SI values"
+      ]
+    },
+    {
+      "id": "B01.2",
+      "title": "Project view memory",
+      "scope": "Persist active floor and supported viewing mode by stable project ID with legacy/corrupt-state fallback.",
+      "commit": "feat(editor): remember each project view",
+      "verify": [
+        "Switch/restart two projects without floor/view leakage",
+        "Deleted floor falls back safely; model document unchanged"
+      ]
+    },
+    {
+      "id": "B01.3",
+      "title": "Native authoring acceptance",
+      "scope": "Verify modifier drag, Escape/undo, plot errors, focus and VoiceOver on the saved house.",
+      "commit": "test(editor): record native authoring acceptance",
+      "verify": [
+        "Room/furniture gesture and atomic undo in plan/3D",
+        "Actual native keyboard/VoiceOver results, not browser inference"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "All remaining UX02/HB04 criteria have actual results; unavailable native/VoiceOver checks keep them open."
+  ],
+  "evidence": [],
+  "commits": []
+}

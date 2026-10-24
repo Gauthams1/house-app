@@ -4,6 +4,9 @@ Canonical tickets are JSON. Open Settings → General → Developer mode, then T
 to browse scope and record local manual acceptance results. Developer mode defaults
 off. See [verification and limits](../developer/VERIFICATION.md).
 
+Use [the delivery plan](../plan.md) to take related tickets together. Batch JSON
+records define dependencies, verification and one commit per completed work item.
+
 One file per ticket; keep IDs and criterion IDs stable. Change source metadata in the
 repository, then let normal development hot reload/build update the catalog. Do not
 recreate tickets removed as completed. Retired audit records are historical and are

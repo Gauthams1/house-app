@@ -1,4 +1,22 @@
-# Today — Home project library design
+# Today — delivery planning and commits
+
+## 2026-10-24 — Delivery plan and commit checkpoints (completed)
+
+- User requests grouped remaining tickets and a commit after each verified slice.
+- Plan: 14 JSON batches, 57 active tickets with unique ownership, 47 scoped commit
+  checkpoints; prerequisites, entry/exit checks and deferred provider lane explicit.
+- Commit current work as package ownership, canvas controls, JSON developer tools,
+  Home design, then the delivery schedule. Preserve all staged/unstaged source.
+- Verify each staged implementation tree in a separate checkout; final pnpm check,
+  plan coverage/cycle/completion tests and clean Git status. No remote push.
+- Map: docs/plan.md, docs/delivery/, tooling/delivery and AGENTS.md commit policy.
+- Committed implementation checkpoints: 8203c8a (ownership), 953d3b5 (canvas),
+  8999c62 (developer/JSON), 8b827d3 (Home); each staged tree independently passed
+  pnpm check. The delivery plan adds six governance regression tests.
+- Dependencies satisfied for B13/B01/B09/B10; actual entry checks still required.
+  Default next: B13. Detailed commit evidence: docs/delivery/COMMITS.md.
+- Final pnpm check passed: 104 test files / 381 tests, format/lint/types/builds;
+  pnpm plan:check passed. Remaining implementation has not been marked completed.
 
 ## 2026-10-24 — Home project library design (completed)
 

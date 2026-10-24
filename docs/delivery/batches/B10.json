@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "B10",
+  "title": "Measured rendering and native presentation",
+  "order": 6,
+  "phase": "hardening",
+  "state": "planned",
+  "ticketIds": ["VIS02", "HB29", "VIS01", "VIS03", "VIS04"],
+  "dependsOn": [],
+  "entryCriteria": [
+    "Baseline can start now. Re-baseline after later geometry/asset batches change the workload."
+  ],
+  "workItems": [
+    {
+      "id": "B10.1",
+      "title": "Native baseline",
+      "scope": "Record hardware/backend/resolution/model, p95 interaction/frame pacing and complete process memory for villa and heavy fixture.",
+      "commit": "test(perf): record native rendering baseline",
+      "verify": [
+        "Distinguish CPU render time, frame pacing, GPU counts/bytes",
+        "Repeat view/floor/project cycles; retain raw measurements"
+      ]
+    },
+    {
+      "id": "B10.2",
+      "title": "Measured scene optimization",
+      "scope": "Choose the demonstrated bottleneck; batch detailed geometry or repeated assets while retaining picking, finishes, floor visibility and disposal.",
+      "commit": "perf(scene): reduce measured render overhead",
+      "verify": [
+        "Same-device before/after; no image/picking regression",
+        "Cancel/stale loads and ten cycles have bounded resources"
+      ]
+    },
+    {
+      "id": "B10.3",
+      "title": "Idle/upload policy",
+      "scope": "Evaluate demand rendering, texture compression or LOD only where baseline supports it, with correct invalidation/loading fallback.",
+      "commit": "perf(scene): bound idle and asset work",
+      "verify": [
+        "Orbit, drag, HDR arrival, resize and capture stay responsive",
+        "No optimization claim from a small proxy-only fixture"
+      ]
+    },
+    {
+      "id": "B10.4",
+      "title": "Native presentation acceptance",
+      "scope": "Verify material/glass/HDR, render controls, PNG output, settings persistence and cleanup in the actual native renderer.",
+      "commit": "test(render): verify native presentation controls",
+      "verify": [
+        "Light/dark; clipped views; resize; capture pixel dimensions",
+        "Named asset failures and retained-resource checks"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Published measured budgets/improvement and native VIS01/03/04/HB29 evidence; no universal FPS promise."
+  ],
+  "evidence": [],
+  "commits": []
+}

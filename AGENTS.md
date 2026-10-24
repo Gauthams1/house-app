@@ -56,3 +56,15 @@ legacy files, floor isolation, cross-level links. Real pointer actions; inspect
 2D/3D both themes. Honest native/browser coverage. Ticket keeps entry/exit
 criteria + evidence. Untested native flow ≠ complete. Completed tickets stay
 deleted; evidence in docs, never resurrect backlog.
+
+## Delivery and commits
+
+Use docs/plan.md and docs/delivery/plan.json to select coherent ticket batches.
+Keep one primary live owner per active ticket and honor batch prerequisites/entry
+criteria. Implement one complete work item, verify it, record evidence, then commit
+immediately; do not accumulate a batch into one final commit. Run pnpm check before
+implementation commits and appropriate validation for documentation-only commits.
+Record commit IDs and evidence per batch. Close tickets only after their actual
+exit criteria pass; missing native/provider/VoiceOver/signing proof stays open.
+Completed/deleted tickets stay deleted; update live ownership instead of restoring
+records to satisfy plan checks. Do not push unless requested.

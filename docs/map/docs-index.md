@@ -28,7 +28,8 @@ never read whole docs/ or this index unless the task spans documentation.
 - building-mcp-contract — tool/read/write shape for external MCP clients
 - sidebar-architecture, sidebar-file-ownership — panel/file ownership rules
 - tooling — lint/type/test stack, line limits, pinned compiler
-- plan.md — current slice plan and order
+- plan.md — grouped remaining-ticket delivery order and per-work-item commit policy
+- delivery/ — JSON batch dependencies/checkpoints, scheduling rules and commit evidence
 
 ## Reference material (sample data + research)
 

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B13",
+  "title": "Monorepo enforcement",
+  "order": 1,
+  "phase": "foundation",
+  "state": "planned",
+  "ticketIds": ["SPLIT01"],
+  "dependsOn": [],
+  "entryCriteria": [
+    "Current tree is green; record the actual directory counts and dependency graph."
+  ],
+  "workItems": [
+    {
+      "id": "B13.1",
+      "title": "Bound recursive budgets",
+      "scope": "Enforce recursive directory budgets and bounded grandfathered baselines; reconcile the 40/60 LOC rules from measurements.",
+      "commit": "fix(tooling): enforce recursive package budgets",
+      "verify": [
+        "Deep-directory and baseline-growth negative fixtures",
+        "Current line/import/complexity checks remain green"
+      ]
+    },
+    {
+      "id": "B13.2",
+      "title": "Resolve measured ownership debt",
+      "scope": "Move only cohesive editor-ui/project-model subdomains justified by the measured import graph; update public APIs and map in the same slice.",
+      "commit": "refactor: resolve measured package ownership debt",
+      "verify": [
+        "No cycles/private imports; compare source counts before/after",
+        "Legacy project opens and current public APIs still work"
+      ]
+    },
+    {
+      "id": "B13.3",
+      "title": "Verify extracted boundaries",
+      "scope": "Cover desktop-bridge/settings public contracts and inspect native 3D/settings after the existing moves.",
+      "commit": "test: verify extracted package boundaries",
+      "verify": [
+        "Native plan/3D and settings in both themes",
+        "Record exact exemptions and remaining limits"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Gate catches deep growth and baseline growth; measured moves and contract/native checks have evidence."
+  ],
+  "evidence": [],
+  "commits": []
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B06",
+  "title": "Roof, terrain and reference-site finish",
+  "order": 9,
+  "phase": "building-model",
+  "state": "planned",
+  "ticketIds": ["REL04", "VIS06", "VIS05"],
+  "dependsOn": ["B04", "B05"],
+  "entryCriteria": [
+    "Reproduce VIS06 gaps in the current renderer before changing them. Preserve flat-site compatibility and original assets."
+  ],
+  "workItems": [
+    {
+      "id": "B06.1",
+      "title": "Roof and surface anchors",
+      "scope": "Add roof planes/slopes/edges and face-normal attachments with validated replacement/datum behavior.",
+      "commit": "feat(roof): model sloped surface anchors",
+      "verify": [
+        "Solar follows face edits; invalid replacement reports conflict",
+        "Undo/MCP/save retain source references"
+      ]
+    },
+    {
+      "id": "B06.2",
+      "title": "Terrain and ramp transitions",
+      "scope": "Add coherent terrain sampling, retaining/ramp intersections and landscape attachment; resolve the reported grade gap geometrically.",
+      "commit": "feat(site): connect terrain and ramp geometry",
+      "verify": [
+        "Signed ramp endpoints and excavation transition",
+        "No buried-slab ghosts or cosmetic concealment of conflicts"
+      ]
+    },
+    {
+      "id": "B06.3",
+      "title": "Landscape and native site review",
+      "scope": "Recheck the current reported visual gaps, then use correctly sized/provenanced planting and verify ground/gates/site modes natively.",
+      "commit": "fix(site): finish verified landscape gaps",
+      "verify": [
+        "Native exterior/site/basement/cutaway in both themes",
+        "LOD/loading fallback and repeated resource cycles"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Roof/site relationship exits and native VIS05/VIS06 checks have actual evidence and explicit conceptual limits."
+  ],
+  "evidence": [],
+  "commits": []
+}

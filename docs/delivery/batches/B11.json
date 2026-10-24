@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "B11",
+  "title": "Core building and workspace acceptance",
+  "order": 12,
+  "phase": "acceptance",
+  "state": "planned",
+  "ticketIds": [
+    "HB01",
+    "HB02",
+    "HB03",
+    "HB08",
+    "HB09",
+    "HB10",
+    "HB11",
+    "HB12",
+    "HB15",
+    "HB16",
+    "HB17",
+    "HB24",
+    "HB26",
+    "HB30",
+    "HB31",
+    "SHELL01-26",
+    "REF01-04"
+  ],
+  "dependsOn": ["B01", "B02", "B03", "B10"],
+  "entryCriteria": [
+    "Use the current verified build and independent legacy/four-level/villa projects. Prior packaged save/restart evidence counts only for its exact scenario."
+  ],
+  "workItems": [
+    {
+      "id": "B11.1",
+      "title": "Document and levels journey",
+      "scope": "Verify legacy import, populated-floor copy/delete/reassign/cancel, bounded whole-document undo and exact native save/restart.",
+      "commit": "test(building): verify native document journeys",
+      "verify": [
+        "Invalid/corrupt/oversized/interrupted files preserve model",
+        "Actual OS picker interaction recorded separately"
+      ]
+    },
+    {
+      "id": "B11.2",
+      "title": "Hosted geometry and navigation",
+      "scope": "Verify room/furniture/window gestures, floor isolation, opening cuts/feedback and select-to-fix issues.",
+      "commit": "test(editor): verify hosted editing journeys",
+      "verify": [
+        "Mid-drag floor switch, Escape and stale/reviewer actions",
+        "Hidden floors cannot intercept picks; exact reopen identity"
+      ]
+    },
+    {
+      "id": "B11.3",
+      "title": "Workspace and reference walkthrough",
+      "scope": "Complete shell/settings/theme/keyboard/screen-reader matrix and villa floor/site/roof/section pointer walkthrough.",
+      "commit": "test(workspace): record native acceptance matrix",
+      "verify": [
+        "Both themes at 1280/1024; focus and layout persistence",
+        "Native 3D/context-loss paths; no browser evidence substitution"
+      ]
+    }
+  ],
+  "exitCriteria": [
+    "Each owned scenario is passed or explicitly left open/blocked; no blanket closure from a smoke test."
+  ],
+  "evidence": [],
+  "commits": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-24",
+  "defaultNextBatch": "B13",
+  "batchOrder": [
+    "B13",
+    "B01",
+    "B03",
+    "B02",
+    "B09",
+    "B10",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B11",
+    "B12",
+    "B14"
+  ],
+  "optionalTicketIds": ["MCP05", "MCP06", "MCP07"],
+  "rules": [
+    "Select one ready batch at a time; no parallel agents unless the user asks.",
+    "An implementation commit is one complete vertical slice: model/commands/UI/persistence where applicable, tests and evidence.",
+    "Commit immediately after each verified work item; do not accumulate a whole batch in one final commit.",
+    "Run focused meaningful checks during a slice and pnpm check before each implementation commit.",
+    "Acceptance commits contain reproducible scenario/evidence updates; absent native/provider/signing proof keeps the owning ticket open.",
+    "Mark a batch completed only after every owned ticket exit is evidenced; record commit SHAs and evidence paths.",
+    "Completed/deleted tickets stay deleted. Update the plan when the backlog changes rather than restoring tickets to satisfy checks.",
+    "Later model/asset changes trigger affected acceptance/performance reruns; prior results are not universal certification."
+  ],
+  "followUps": [
+    "Turborepo adoption should be its own measured orchestration slice after B13; preserve Vite HMR, desktop restarts, shared-source/asset cache invalidation and existing strict checks.",
+    "Scenarios, Diagnostics and Architecture developer tabs remain proposed follow-ups, not hidden completed features."
+  ]
+}
