@@ -157,3 +157,7 @@
 B13.2: cohesive projects/drawings/building moves; roots 55/51; temporary directory
 exceptions removed. Full check: 390 tests pass. Fresh Electron legacy project
 opens in plan. Evidence: docs/monorepo/B13.md. B13.3 contracts/native views next.
+
+B13.3: public bridge/settings contracts add 36 cases. Full check passes 109 files /
+426 tests. Native legacy plan/3D/settings inspected in both themes; dark contrast
+issues retained for UI/native acceptance. Evidence: docs/monorepo/B13.md.

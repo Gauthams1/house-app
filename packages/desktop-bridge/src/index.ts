@@ -60,19 +60,23 @@ export function parseConnectionStatus(value: unknown): ConnectionStatus {
   if (
     typeof v.running !== 'boolean' ||
     typeof v.endpoint !== 'string' ||
-    typeof v.token !== 'string' ||
-    typeof v.requests !== 'number'
+    typeof v.token !== 'string'
   )
     throw new Error('Invalid connection status');
   return {
     running: v.running,
     endpoint: v.endpoint,
     token: v.token,
-    requests: v.requests,
+    requests: parseRequestCount(v.requests),
     grantScope: v.grantScope === 'session' ? 'session' : 'project',
     writeEnabled: parseWriteGrant(v.writeEnabled),
     clients: parseObservedClients(v.clients),
   };
+}
+function parseRequestCount(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0)
+    throw new Error('Invalid connection status');
+  return value;
 }
 function parseWriteGrant(value: unknown): boolean {
   if (value === undefined) return false;

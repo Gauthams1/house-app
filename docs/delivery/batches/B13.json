@@ -41,12 +41,13 @@
       "verify": [
         "Native plan/3D and settings in both themes",
         "Record exact exemptions and remaining limits"
-      ]
+      ],
+      "state": "completed"
     }
   ],
   "exitCriteria": [
     "Gate catches deep growth and baseline growth; measured moves and contract/native checks have evidence."
   ],
   "evidence": ["docs/monorepo/B13.md"],
-  "commits": ["d274794"]
+  "commits": ["d274794", "eaa999f"]
 }
