@@ -1,4 +1,4 @@
-import { Button } from '@house/ui';
+import { Button, Icon } from '@house/ui';
 import type { ReactElement } from 'react';
 import { ProjectGrid } from './ProjectGrid';
 import { HomeActions } from './HomeActions';
@@ -12,14 +12,15 @@ export function HomePage({ openProject, openSettings }: Props): ReactElement {
       <div className="home-heading">
         <div className="home-intro">
           <small className="eyebrow">Your practice</small>
-          <h1>Your houses, in one place.</h1>
-          <p>Resume a drawing or start a new project.</p>
+          <h1>Your projects</h1>
+          <p>Pick up where you left off, or start a new house.</p>
         </div>
         <HomeActions openProject={openProject} />
       </div>
       <ProjectGrid onOpened={openProject} />
       <div className="home-links">
         <Button type="button" onClick={openSettings}>
+          <Icon name="settings" />
           Project defaults & settings
         </Button>
         <small>

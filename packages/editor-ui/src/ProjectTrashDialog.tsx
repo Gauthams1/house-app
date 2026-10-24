@@ -1,6 +1,7 @@
+import { ProjectTrashActions } from './home/ProjectTrashActions';
 import { useRef } from 'react';
 import type { ReactElement } from 'react';
-import { ConfirmationDialog, Button } from '@house/ui';
+import { ConfirmationDialog } from '@house/ui';
 import { activeProjectId } from './project-library';
 import { useProjectTrash } from './useProjectTrash';
 import type { SavedProject } from './project-library-storage';
@@ -37,12 +38,12 @@ export function ProjectTrashDialog({
           automatically.
         </p>
       )}
-      <Button type="button" ref={cancel} onClick={close}>
-        Cancel
-      </Button>
-      <Button type="button" onClick={confirm}>
-        {restore ? 'Restore project' : 'Move to Trash'}
-      </Button>
+      <ProjectTrashActions
+        restore={restore}
+        cancel={cancel}
+        close={close}
+        confirm={confirm}
+      />
       <p role="alert">{message}</p>
     </ConfirmationDialog>
   );

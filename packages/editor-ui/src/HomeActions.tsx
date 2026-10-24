@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { ConfirmationDialog, Button } from '@house/ui';
+import { ConfirmationDialog, Button, Icon } from '@house/ui';
 import { NewProject } from './NewProject';
 import { ProjectFiles } from './ProjectFiles';
 export function HomeActions({ openProject }: { openProject: () => void }): ReactElement {
@@ -13,6 +13,7 @@ export function HomeActions({ openProject }: { openProject: () => void }): React
           setDialog('open');
         }}
       >
+        <Icon name="open" />
         Open project
       </Button>
       <Button
@@ -23,6 +24,7 @@ export function HomeActions({ openProject }: { openProject: () => void }): React
           setDialog('new');
         }}
       >
+        <Icon name="add" />
         New project
       </Button>
       {dialog && (

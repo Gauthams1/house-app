@@ -58,7 +58,8 @@ exports and isolated local state. MCP tab visibility uses the same registry gate
 
 Screen composition: App, AppNavigation, Canvas, CanvasFrame/Overlay, views
 (DesignWorkspace, DesignViewBar, ArrivalDrawing…). Imports nearly everything;
-treat as composition-only — no domain logic belongs here.
+treat as composition-only — no domain logic belongs here. Home presentation lives
+in src/home (project preview, metadata, search, empty state and action components).
 
 ## desktop-bridge + apps/desktop (`packages/desktop-bridge`, `apps/desktop/src`)
 

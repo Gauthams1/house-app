@@ -1,0 +1,74 @@
+.project-preview {
+  position: relative;
+  height: 230px;
+  padding: 42px 26px 14px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--line) 22%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--line) 22%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
+.project-preview-heading {
+  position: absolute;
+  inset: 14px 18px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.project-preview-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.project-preview-heading .house-icon {
+  width: 14px;
+  height: 14px;
+}
+.project-preview-heading .project-current {
+  color: var(--accent);
+  background: var(--surface);
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.project-current::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.project-preview > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.project-preview svg text {
+  display: none;
+}
+.project-preview-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.project-preview-empty .house-icon {
+  width: 32px;
+  height: 32px;
+  opacity: 0.5;
+}

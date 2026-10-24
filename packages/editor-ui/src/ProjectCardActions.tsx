@@ -1,4 +1,5 @@
-import { Button } from '@house/ui';
+import { Button, Icon } from '@house/ui';
+import { ProjectMenu } from './home/ProjectMenu';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import type { SavedProject } from './project-library-storage';
@@ -15,25 +16,24 @@ export function ProjectCardActions({
 }: Props): ReactElement {
   const [deleting, setDeleting] = useState(false);
   return (
-    <>
-      <Button
-        type="button"
-        aria-label={'Delete project ' + project.file.name}
-        onClick={(): void => {
+    <div className="project-card-actions">
+      <ProjectMenu
+        name={project.file.name}
+        remove={(): void => {
           setDeleting(true);
         }}
-      >
-        Delete project
-      </Button>
+      />
       <Button
         type="button"
+        variant={active ? 'default' : 'outline'}
         className={active ? 'primary' : ''}
-        aria-label={'Open ' + project.file.name}
+        aria-label={`Open ${project.file.name}`}
         onClick={(): void => {
           openProject(project.id);
         }}
       >
-        Open
+        {active ? 'Continue' : 'Open project'}
+        <Icon name="open" />
       </Button>
       {deleting && (
         <ProjectTrashDialog
@@ -43,6 +43,6 @@ export function ProjectCardActions({
           }}
         />
       )}
-    </>
+    </div>
   );
 }

@@ -5,6 +5,8 @@ never read whole docs/ or this index unless the task spans documentation.
 
 ## Verification (record evidence here, do not resurrect deleted tickets)
 
+- `home/VERIFICATION.md` — Home card/search/actions design and browser/native evidence
+
 - `developer/VERIFICATION.md` — Developer mode, JSON migration, component catalog and browser/native evidence
 
 - `ticket-audit-2026-10-24.md` — all 107 tickets reconciled with source/tests, remaining scope and retirement recommendations

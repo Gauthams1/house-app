@@ -1,112 +1,157 @@
-.project-filter {
+.project-library-heading {
   display: flex;
-  align-items: end;
-  gap: 20px;
-  margin-bottom: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
-.project-filter label {
-  display: grid;
-  gap: 8px;
-  max-width: 360px;
-  width: 100%;
+.project-library-heading h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
 }
-.project-filter small {
-  padding-bottom: 12px;
+.project-library-heading p {
   color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+.project-search {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: min(300px, 45%);
+}
+.project-search > .house-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+  width: 16px;
+  height: 16px;
+}
+.project-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding-left: 36px;
+  border-color: var(--line);
+  background: var(--surface);
+  font-size: 12px;
 }
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+.projects-grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 550px);
 }
 .projects-grid .project-card {
+  padding: 0;
+  gap: 0;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 3%);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
-.projects-grid .project-preview {
-  padding: 18px;
-  border-right: 0;
-  border-bottom: 1px solid var(--line);
+.projects-grid .project-card:hover {
+  border-color: var(--control-border);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 7%);
 }
-.projects-grid .project-preview svg {
-  height: 180px;
-}
-.projects-grid .project-card-content {
-  padding: 20px;
+.project-card-content {
+  display: flex;
+  flex-direction: column;
   flex: 1;
+  padding: 22px 24px 18px;
 }
-.projects-grid .project-card-content h2 {
+.project-card-content > .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.project-card-content h3 {
   font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
+  margin: 7px 0 15px;
 }
-.project-levels {
-  min-height: 36px;
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: var(--muted);
   font-size: 12px;
 }
+.project-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.project-stats .house-icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.8;
+}
+.project-levels {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 12px 0 20px;
+}
 .project-card-footer {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 .project-card-footer time {
-  font-size: 11px;
   color: var(--muted);
+  font-size: 10px;
 }
-.new-project-form {
-  display: grid;
-  gap: 20px;
-}
-.new-project-form label {
-  display: grid;
-  gap: 8px;
-}
-.new-project-form small {
-  color: var(--muted);
-}
-.new-project-form button {
-  justify-self: end;
-}
-@media (max-width: 1050px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 650px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-  .project-filter {
-    align-items: start;
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-
-.project-trash {
-  margin-top: 24px;
-  border-top: 1px solid var(--border);
-  padding: 16px 0;
-}
-.project-trash article {
+.project-card-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
+  gap: 6px;
 }
-.project-card-footer {
-  flex-wrap: wrap;
+.project-card-actions button {
+  min-height: 38px;
+  font-size: 12px;
   gap: 8px;
 }
-
-.project-backup-link {
-  display: inline-block;
-  padding: 9px 12px;
-  color: var(--fg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  text-decoration: none;
+.project-card-actions button:first-child {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+}
+.project-card-actions .house-icon {
+  width: 16px;
+  height: 16px;
+}
+.project-library-message:empty {
+  display: none;
+}
+@media (max-width: 600px) {
+  .project-library-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .project-search {
+    width: 100%;
+  }
+  .project-card-content {
+    padding: 20px;
+  }
 }

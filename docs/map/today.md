@@ -1,4 +1,21 @@
-# Today — developer workspace and JSON tickets
+# Today — Home project library design
+
+## 2026-10-24 — Home project library design (completed)
+
+- Goal: improve Home heading/actions, project search, previews, card hierarchy,
+  metadata, secondary actions and empty states using the current shared UI.
+- OpenDesign remains waived by the user's current direction. Existing Home read
+  and visually reviewed in the actual browser before changes.
+- Nodes: editor-ui HomePage/HomeActions/ProjectGrid/ProjectCard/ProjectCardActions,
+  home presentation components/styles and compact PlanSnapshot presentation.
+- Verify: browser and actual Electron light/dark + narrow/wide, search/empty,
+  open/create, deletion cancel/Trash/restore, keyboard menus; pnpm check.
+- Preserve project data, source assets and all existing user edits.
+- Delivered: responsive project cards, quieter real previews/current badge, compact
+  metadata/date, search/empty state, project actions menu, clear primary actions.
+- Evidence: pnpm check passed (103 files / 375 tests), browser light/dark/CSS900,
+  create/open/search/cancel/Trash/restore and keyboard focus, actual Electron Home
+  menu/cancel smoke. See docs/home/VERIFICATION.md for exact limits.
 
 ## 2026-10-24 — Developer settings (completed)
 

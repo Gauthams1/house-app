@@ -1,4 +1,3 @@
-import { Input } from '@house/ui';
 import { useState, useSyncExternalStore } from 'react';
 import type { ReactElement } from 'react';
 import { activeProjectId, libraryProjects, subscribeProjects } from './project-library';
@@ -6,33 +5,21 @@ import { useProjectOpening } from './useProjectOpening';
 import { ProjectCard } from './ProjectCard';
 import { ProjectTrash } from './ProjectTrash';
 import { storageError } from './recovery-storage';
+import { ProjectSearch } from './home/ProjectSearch';
+import { ProjectEmpty } from './home/ProjectEmpty';
 export function ProjectGrid({ onOpened }: { onOpened: () => void }): ReactElement {
   const projects = useSyncExternalStore(subscribeProjects, libraryProjects);
   const [query, setQuery] = useState('');
   const { open, message } = useProjectOpening(onOpened);
-  const filtered = projects.filter(
-    (p): boolean =>
-      !p.deletedAt && p.file.name.toLowerCase().includes(query.toLowerCase()),
-  );
+  const saved = projects.filter((p) => !p.deletedAt);
+  const filtered = saved
+    .filter((p) => p.file.name.toLowerCase().includes(query.trim().toLowerCase()))
+    .sort((a, b) => b.updatedAt - a.updatedAt);
   return (
-    <section aria-label="Projects">
-      <div className="project-filter">
-        <label>
-          Search projects
-          <Input
-            type="search"
-            value={query}
-            onChange={(e): void => {
-              setQuery(e.target.value);
-            }}
-          />
-        </label>
-        <small>
-          {projects.filter((p): boolean => !p.deletedAt).length} saved projects
-        </small>
-      </div>
+    <section className="project-library" aria-label="Projects">
+      <ProjectSearch query={query} count={saved.length} change={setQuery} />
       <div className="projects-grid">
-        {filtered.map((project): ReactElement => (
+        {filtered.map((project) => (
           <ProjectCard
             key={project.id}
             project={project}
@@ -42,10 +29,15 @@ export function ProjectGrid({ onOpened }: { onOpened: () => void }): ReactElemen
         ))}
       </div>
       {filtered.length === 0 && (
-        <p>No projects here. Create a new project above or restore one from Trash.</p>
+        <ProjectEmpty
+          query={query}
+          clear={(): void => {
+            setQuery('');
+          }}
+        />
       )}
-      <ProjectTrash projects={projects.filter((p): boolean => !!p.deletedAt)} />
-      <output>{message || storageError()}</output>
+      <ProjectTrash projects={projects.filter((p) => !!p.deletedAt)} />
+      <output className="project-library-message">{message || storageError()}</output>
     </section>
   );
 }

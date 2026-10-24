@@ -7,6 +7,8 @@
 @import '@house/asset-library/styles.css';
 @import '@house/ui/styles.css';
 @import './project-library.css';
+@import './home/project-preview.css';
+@import './home/project-support.css';
 @import './building.css';
 
 @import './home.css';
