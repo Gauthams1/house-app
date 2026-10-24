@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { editUndone, editRedone } from '@house/editor-state';
-import { useEditorDispatch } from '../store/useWorkspace';
+import { editUndone, editRedone, activeLevelChanged } from '@house/editor-state';
+import { useEditorDispatch, useWorkspace } from '../store/useWorkspace';
 import { usePreferences } from '../preferences/usePreferences';
 export function useEditorShortcuts(hidden: boolean, toggleAssets: () => void): void {
   const p = usePreferences();
+  const workspace = useWorkspace();
   const dispatch = useEditorDispatch();
   useEffect((): (() => void) => {
     function keydown(event: KeyboardEvent): void {
@@ -16,6 +17,14 @@ export function useEditorShortcuts(hidden: boolean, toggleAssets: () => void): v
           ))
       )
         return;
+      const moveLevel = (step: number): void => {
+        const levels = workspace.building?.levels;
+        const next =
+          levels?.[
+            levels.findIndex((l): boolean => l.id === workspace.activeLevel) + step
+          ];
+        if (next) dispatch(activeLevelChanged(next.id));
+      };
       const actions: Record<string, () => void> = {
         [p.undoKey]: (): void => {
           dispatch(editUndone());
@@ -24,6 +33,12 @@ export function useEditorShortcuts(hidden: boolean, toggleAssets: () => void): v
           dispatch(editRedone());
         },
         [p.assetKey]: toggleAssets,
+        '[': (): void => {
+          moveLevel(-1);
+        },
+        ']': (): void => {
+          moveLevel(1);
+        },
       };
       const action = actions[event.key.toLowerCase()];
       if (action) {
@@ -35,5 +50,5 @@ export function useEditorShortcuts(hidden: boolean, toggleAssets: () => void): v
     return (): void => {
       window.removeEventListener('keydown', keydown);
     };
-  }, [hidden, p.undoKey, p.redoKey, p.assetKey, toggleAssets, dispatch]);
+  }, [hidden, p.undoKey, p.redoKey, p.assetKey, workspace, toggleAssets, dispatch]);
 }

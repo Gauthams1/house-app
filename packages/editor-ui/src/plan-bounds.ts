@@ -6,6 +6,10 @@ export interface PlanBounds {
   width: number;
   depth: number;
 }
+export interface Pan {
+  x: number;
+  y: number;
+}
 export function planBounds(elements: Element[]): PlanBounds {
   const rooms = elements.filter((item): boolean => item.kind === 'room');
   if (!rooms.length) return { minX: 0, minY: 0, width: 1, depth: 1 };
@@ -16,7 +20,11 @@ export function planBounds(elements: Element[]): PlanBounds {
   const depth = Math.max(...corners.map((b): number => b.bottom)) - minY;
   return { minX, minY, width, depth };
 }
-export function planTransform(bounds: PlanBounds, zoom: number): string {
+export function planTransform(
+  bounds: PlanBounds,
+  zoom: number,
+  pan: Pan = { x: 0, y: 0 },
+): string {
   const scale = zoom * Math.min(1, 12 / bounds.width, 8 / bounds.depth);
-  return `translate(${String(400 - (bounds.minX + bounds.width / 2) * 50 * scale)} ${String(290 - (bounds.minY + bounds.depth / 2) * 50 * scale)}) scale(${String(scale)})`;
+  return `translate(${String(400 - (bounds.minX + bounds.width / 2) * 50 * scale + pan.x)} ${String(290 - (bounds.minY + bounds.depth / 2) * 50 * scale + pan.y)}) scale(${String(scale)})`;
 }

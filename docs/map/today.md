@@ -17,3 +17,9 @@
   then commit clean baseline. No user source reset or deleted-ticket restoration.
 - Audit: no credential-signature matches; required runtime assets remain versioned.
   Generated audit JSON/images excluded alongside builds and dependency caches.
+
+## Canvas controls
+
+- Command/Ctrl gates object movement; plain drag navigates, wheel zooms, F fits.
+- Floor shortcuts and pan state remain outside the document/history.
+- Staged-tree pnpm check passed (99 files / 363 tests); broad native gesture acceptance remains open.

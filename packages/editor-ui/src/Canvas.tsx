@@ -6,7 +6,8 @@ import { CanvasOverlay } from './CanvasOverlay';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@house/editor-state';
 import { useCanvasZoom } from './useCanvasZoom';
-import { useState } from 'react';
+import { usePlanPanWheel } from './usePlanPanWheel';
+import { useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useVisibleWorkspace } from '@house/editor-react';
 import { PlanDrawing } from './PlanDrawing';
@@ -22,6 +23,8 @@ export function Canvas({ selected, select }: Props): ReactElement {
   const [menu, setMenu] = useState(false);
   const [zoom, setZoom] = useCanvasZoom();
   const camera = usePlanFrame(state);
+  const surface = useRef<HTMLDivElement>(null);
+  const panWheel = usePlanPanWheel(surface, zoom, setZoom, camera.panBy);
   function openMenu(id: string): void {
     select(id);
     setMenu(true);
@@ -33,13 +36,21 @@ export function Canvas({ selected, select }: Props): ReactElement {
       open={menu}
       change={setMenu}
     >
-      <div className="plan-surface">
+      <div
+        className="plan-surface"
+        ref={surface}
+        onPointerDown={panWheel.down}
+        onPointerMove={panWheel.move}
+        onPointerUp={panWheel.up}
+        onPointerCancel={panWheel.up}
+      >
         <PlanDrawing
           elements={drag.preview ?? state.elements}
           selected={selected}
           select={select}
           menu={openMenu}
           zoom={zoom}
+          pan={camera.pan}
           drag={drag}
           frame={camera.frame}
         />

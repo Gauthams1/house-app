@@ -98,7 +98,7 @@ export const settingsGroups: Record<string, SettingsGroup[]> = {
   keyboard: [
     {
       title: 'Canvas shortcuts',
-      hint: 'Command on macOS; Control on other platforms. Shortcuts stay inactive while typing.',
+      hint: 'Command on macOS; Control on other platforms. Shortcuts stay inactive while typing. ⌘Drag moves elements; plain drag navigates camera. ⌘[/⌘] change floor.',
       keys: ['undoKey', 'redoKey', 'assetKey'],
     },
   ],

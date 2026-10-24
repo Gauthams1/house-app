@@ -38,21 +38,29 @@ function startDrag(
   };
   session.actions.select(element.id);
 }
-export function pointerDown(session: DragSession, event: PointerEvent): void {
-  if (event.button !== 0 || session.state().mode === 'orbit') return;
+function elementAndSnapshot(
+  session: DragSession,
+  event: PointerEvent,
+): { element: Element; snapshot: SpatialViewState } | undefined {
   const snapshot = session.state();
   const id = pickedId(session.ctx, event);
   const element = snapshot.elements.find((e): boolean => e.id === id);
-  const origin = groundPoint(
-    session.ctx,
-    event,
-    element ? levelElevation(element, snapshot) : 0,
-  );
-  if (!element || !origin) return;
-  if (inactiveFloor(element, snapshot) || snapshot.readOnly) {
-    session.actions.select(element.id);
-    return;
-  }
+  return element ? { element, snapshot } : undefined;
+}
+export function pointerDown(session: DragSession, event: PointerEvent): void {
+  if (event.button !== 0 || session.state().mode === 'orbit') return;
+  const picked = elementAndSnapshot(session, event);
+  if (!picked) return;
+  const { element, snapshot } = picked;
+  session.actions.select(element.id);
+  const dragAllowed =
+    !snapshot.readOnly &&
+    !inactiveFloor(element, snapshot) &&
+    (event.metaKey || event.ctrlKey);
+  const origin = dragAllowed
+    ? groundPoint(session.ctx, event, levelElevation(element, snapshot))
+    : undefined;
+  if (!origin) return;
   startDrag(session, event, element, origin);
 }
 export function pointerMove(session: DragSession, event: PointerEvent): void {

@@ -34,7 +34,7 @@ export function startPlan(
 ): void {
   if (event.button !== 0) return;
   ctx.select(element.id);
-  if (ctx.state.readOnly) return;
+  if (ctx.state.readOnly || !(event.metaKey || event.ctrlKey)) return;
   const origin = screenPoint(event);
   if (!origin) return;
   event.preventDefault();

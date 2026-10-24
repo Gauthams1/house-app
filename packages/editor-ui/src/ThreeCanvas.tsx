@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useThreeState, useSceneActions } from './useThreeState';
 import { useThreeScene } from './useThreeScene';
+import { useViewKey } from './useViewKey';
 export function ThreeCanvas({
   selected,
   select,
@@ -17,11 +18,12 @@ export function ThreeCanvas({
   const [buildingView, setBuildingView] = useState<BuildingView>('stacked');
   const [mode, setMode] = useState<'move' | 'orbit'>('move');
   const [message, setMessage] = useState(
-    'Drag an object to move · drag empty space to orbit · wheel to zoom',
+    'Drag empty space to orbit · right-drag to pan · wheel to zoom · F fits view · ⌘Drag an object to move',
   );
   const state = useThreeState(selected, mode, buildingView);
   const actions = useSceneActions(select, setMessage);
   const runtime = useThreeScene(canvas, state, actions);
+  useViewKey('f', runtime.fit);
   return (
     <section className="three-view" aria-label="3D design view">
       <ThreeToolbar mode={mode} setMode={setMode} fit={runtime.fit} />
@@ -32,7 +34,7 @@ export function ThreeCanvas({
         ) : (
           <canvas
             ref={canvas}
-            aria-label="Interactive 3D model. Drag an object to move; use Orbit camera to rotate the view."
+            aria-label="Interactive 3D model. Drag empty space to orbit; F to fit the view; Command-drag an object to move."
           />
         )}
       </RenderStudio>

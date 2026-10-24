@@ -18,7 +18,7 @@ export function usePlanDrag(select: (id: string) => void): PlanDrag {
   const gesture = useRef<DragGesture | undefined>(undefined);
   const [preview, setPreview] = useState<Element[] | undefined>();
   const [message, setMessage] = useState(
-    'Drag an element · 100 mm snap · Alt for free movement',
+    'Plain drag pans · wheel zooms · F fits · ⌘Drag an element to move · 100 mm snap · ⌘Alt free movement',
   );
   const ctx = {
     state,

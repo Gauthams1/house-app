@@ -4,7 +4,7 @@ import { ArrivalDrawing } from './ArrivalDrawing';
 import { NorthArrow } from './NorthArrow';
 import { useLevelName } from '@house/editor-react';
 import { PlotDrawing } from './PlotDrawing';
-import type { PlanBounds } from './plan-bounds';
+import type { Pan, PlanBounds } from './plan-bounds';
 import type { usePlanDrag } from './usePlanDrag';
 import { PlanDimensions } from './PlanDimensions';
 import { planBounds, planTransform } from './plan-bounds';
@@ -18,6 +18,7 @@ interface Props {
   select: (id: string) => void;
   menu: (id: string) => void;
   zoom: number;
+  pan?: Pan;
   frame?: PlanBounds;
   drag?: ReturnType<typeof usePlanDrag>;
 }
@@ -27,6 +28,7 @@ export function PlanDrawing({
   select,
   menu,
   zoom,
+  pan,
   drag,
   frame,
 }: Props): ReactElement {
@@ -34,7 +36,7 @@ export function PlanDrawing({
   return (
     <svg className="plan" viewBox="0 0 800 580" aria-label={`${useLevelName()} plan`}>
       <MaterialPatterns />
-      <g data-model-space transform={planTransform(frame ?? bounds, zoom)}>
+      <g data-model-space transform={planTransform(frame ?? bounds, zoom, pan)}>
         <PlotDrawing />
         <ArrivalDrawing />
         {planOrder(elements).map((item): ReactElement => (
