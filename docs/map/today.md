@@ -1,6 +1,6 @@
 # Today — delivery planning and commits
 
-## 2026-10-24 — B13 monorepo enforcement (in progress)
+## 2026-10-25 — B13 monorepo enforcement (completed)
 
 - B13.1: recursive package/app measurements, bounded legacy directory caps and
   reviewed package baselines; one 40-line fragmentation rule, no blanket UI/scene skip.
@@ -161,3 +161,6 @@ opens in plan. Evidence: docs/monorepo/B13.md. B13.3 contracts/native views next
 B13.3: public bridge/settings contracts add 36 cases. Full check passes 109 files /
 426 tests. Native legacy plan/3D/settings inspected in both themes; dark contrast
 issues retained for UI/native acceptance. Evidence: docs/monorepo/B13.md.
+
+B13 complete: d274794 (budgets), eaa999f (ownership), 10fe094 (contracts).
+SPLIT01 completed; 56 active tickets remain. Default next batch: B01.

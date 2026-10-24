@@ -4,7 +4,7 @@
   "title": "Monorepo enforcement",
   "order": 1,
   "phase": "foundation",
-  "state": "in-progress",
+  "state": "completed",
   "ticketIds": ["SPLIT01"],
   "dependsOn": [],
   "entryCriteria": [
@@ -49,5 +49,5 @@
     "Gate catches deep growth and baseline growth; measured moves and contract/native checks have evidence."
   ],
   "evidence": ["docs/monorepo/B13.md"],
-  "commits": ["d274794", "eaa999f"]
+  "commits": ["d274794", "eaa999f", "10fe094"]
 }

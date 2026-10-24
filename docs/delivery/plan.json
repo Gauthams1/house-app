@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-24",
-  "defaultNextBatch": "B13",
+  "updatedAt": "2026-10-25",
+  "defaultNextBatch": "B01",
   "batchOrder": [
     "B13",
     "B01",

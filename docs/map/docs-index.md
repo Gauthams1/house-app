@@ -41,3 +41,5 @@ never read whole docs/ or this index unless the task spans documentation.
 
 - `desktop/DISTRIBUTION.md` — Apple Silicon DMG/ZIP commands, native project files, signing requirements.
 - `desktop/VERIFICATION.md` — packaged app/files/assets evidence and manual coverage limits.
+
+- monorepo/B13.md — recursive budgets, measured ownership moves, contract/native proof and limits

@@ -35,3 +35,15 @@ Implementation snapshot logs are local/transient:
 Final `pnpm check` passed: 104 files / 381 tests, format, lint, types and builds.
 `pnpm plan:check` passed. Log: /tmp/house-delivery-final-check.log.
 No remote push or new release was performed.
+
+## B13 — completed 25 October 2026
+
+| Commit  | Scope                                                         | Validation                                                             |
+| ------- | ------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| d274794 | Recursive bounded directory/package budgets                   | Full check: 106 files / 390 tests                                      |
+| eaa999f | Cohesive projects/drawings/building ownership                 | Full check: 106 files / 390 tests; native legacy opening               |
+| 10fe094 | Public bridge/settings contracts and request count validation | Full check: 109 files / 426 tests; native plan/3D/settings both themes |
+
+Evidence and precise limits: docs/monorepo/B13.md. SPLIT01 completed; 56 active
+records remain (19 implementation/mixed, 37 acceptance). B01 is next. Native smoke
+found contrast issues retained for UI/native acceptance; no release or push.

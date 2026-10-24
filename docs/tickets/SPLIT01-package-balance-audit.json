@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "SPLIT01",
   "title": "SPLIT01 — Package balance audit and split strategy",
-  "status": "partial",
+  "status": "completed",
   "priority": "untriaged",
   "area": "product",
   "dependencies": [],
@@ -25,10 +25,10 @@
     }
   ],
   "audit": {
-    "date": "2026-10-24",
+    "date": "2026-10-25",
     "disposition": "keep",
-    "reason": "Extraction delivered, but gate claims are overstated: grandfathered growth and deep directories pass; native sweep and measured directory debts remain.",
-    "evidence": ["E16"]
+    "reason": "Completed in B13: recursive bounded gates, cohesive root moves, public contract tests and native plan/3D/settings smoke in both themes. Exact remaining visual/native limits are retained in the evidence.",
+    "evidence": ["E16", "docs/monorepo/B13.md"]
   },
   "source": {
     "previousPath": "docs/tickets/SPLIT01-package-balance-audit.md",

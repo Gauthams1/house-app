@@ -1,6 +1,6 @@
 # Delivery plan
 
-The current backlog has 57 active tickets: 20 implementation/mixed tickets and 37
+The current backlog has 56 active tickets: 19 implementation/mixed tickets and 37
 acceptance tickets. Three embedded-provider tickets remain optional. The 43 retired
 records and four parent indexes are not scheduled as duplicate implementation.
 Developer Settings and the Home redesign are already delivered, not future scope.
@@ -14,7 +14,7 @@ checks plan integrity. No ticket is marked done merely because it appears in a b
 
 | Order | Batch                                                              | Primary tickets                                                      | Depends on  |
 | ----- | ------------------------------------------------------------------ | -------------------------------------------------------------------- | ----------- |
-| 1     | [B13 Monorepo enforcement](delivery/batches/B13.json)              | SPLIT01                                                              | —           |
+| 1     | [B13 Monorepo enforcement — completed](delivery/batches/B13.json)  | SPLIT01                                                              | —           |
 | 2     | [B01 Authoring feedback / view memory](delivery/batches/B01.json)  | UX02, HB04                                                           | —           |
 | 3     | [B03 Whole-house placement](delivery/batches/B03.json)             | HB06, HB07, HB05                                                     | B01         |
 | 4     | [B02 Measured setup](delivery/batches/B02.json)                    | HB25                                                                 | B01         |
@@ -29,7 +29,8 @@ checks plan integrity. No ticket is marked done merely because it appears in a b
 | 13    | [B12 Installed-client interoperability](delivery/batches/B12.json) | APP-MCP, MCP02, MCP09, MCP-CONNECTIONS, MCP-EXPOSURE, HB28           | B09         |
 | 14    | [B14 Signed release / update](delivery/batches/B14.json)           | 10                                                                   | B10–13      |
 
-The default next batch is **B13**. B01, B09 and B10 also have no batch prerequisite;
+B13 is completed with evidence in [monorepo/B13.md](monorepo/B13.md).
+The default next batch is **B01**. B09 and B10 also have no batch prerequisite;
 their environment/entry criteria still apply. Ordering is a delivery preference,
 not an artificial dependency between independent capabilities. Work remains
 sequential unless the user explicitly asks for parallel work.
