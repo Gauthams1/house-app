@@ -28,6 +28,12 @@ State ↔ React binding. app-session, store, commands, levels, selection,
 preferences. Gotcha: prefer selectors for visible elements; don't subscribe
 top-of-tree in hot components.
 
+## scene (`packages/scene`)
+
+Public 2D/3D runtime contracts, gesture model, picking, model loading, render settings
+and capture. meshes/ owns geometric objects; surfaces/ owns material/texture state.
+Imports editor-state/project-model only. Dispose owned resources; retain shared maps.
+
 ## panel-system, workspace-shell (`packages/panel-system`, `packages/workspace-shell`)
 
 Panel contracts/frames/layout/state/accessibility above ui; below it the shell

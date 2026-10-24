@@ -20,6 +20,7 @@
     "@house/project-browser": "workspace:*",
     "@house/project-model": "workspace:*",
     "@house/properties-panel": "workspace:*",
+    "@house/scene": "workspace:*",
     "@house/settings": "workspace:*",
     "@house/ui": "workspace:*",
     "@house/workspace-shell": "workspace:*",

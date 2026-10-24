@@ -1,0 +1,17 @@
+{
+  "name": "@house/scene",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "three": "^0.186.1",
+    "@house/editor-state": "workspace:*",
+    "@house/project-model": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "*"
+  }
+}

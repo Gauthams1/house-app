@@ -9,8 +9,14 @@
   },
   "dependencies": {
     "react": "^19.0.0",
+    "react-redux": "^9.0.0",
+    "@house/asset-library": "workspace:*",
+    "@house/desktop-bridge": "workspace:*",
     "@house/editor-state": "workspace:*",
     "@house/editor-react": "workspace:*",
     "@house/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "*"
   }
 }

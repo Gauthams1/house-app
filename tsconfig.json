@@ -30,6 +30,7 @@
       "@house/asset-library": ["./packages/asset-library/src/index.ts"],
       "@house/settings": ["./packages/settings/src/index.ts"],
       "@house/panel-system": ["./packages/panel-system/src/index.ts"],
+      "@house/scene": ["./packages/scene/src/index.ts"],
       "@house/workspace-shell": ["./packages/workspace-shell/src/index.ts"]
     }
   },

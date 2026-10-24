@@ -1,7 +1,7 @@
 import { Button } from '@house/ui';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { useConnection } from '../../settings/connections/useConnection';
+import { useConnection } from '@house/settings';
 export function CommandsPanel({
   openSettings,
 }: {

@@ -1,3 +1,10 @@
+# Today — package ownership
+
+- Extracted scene runtime and consolidated settings UI/registry under capability owners.
+- Public exports, declared dependencies and import boundaries updated together.
+- Existing user work preserved; later canvas/developer/Home slices remain separate.
+- Staged-tree pnpm check passed: 99 files / 363 tests, lint, types and builds.
+
 # Today — clean Git baseline
 
 - Goal: first source commit in existing house-app Git repository; no remote push.

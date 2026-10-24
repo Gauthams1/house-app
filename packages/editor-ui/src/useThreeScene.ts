@@ -1,11 +1,11 @@
 import { usePreferences } from '@house/editor-react';
-import { applyRenderSettings } from './three/render-settings';
-import { captureRender } from './three/render-capture';
+import { applyRenderSettings } from '@house/scene';
+import { captureRender } from '@house/scene';
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
-import type { SpatialViewState, SceneActions } from './three/scene-types';
-import { updateScene } from './three/update-scene';
-import { fitScene } from './three/fit-scene';
+import type { SpatialViewState, SceneActions } from '@house/scene';
+import { updateScene } from '@house/scene';
+import { fitScene } from '@house/scene';
 import { useSceneMount } from './useSceneMount';
 export function useThreeScene(
   canvas: RefObject<HTMLCanvasElement | null>,

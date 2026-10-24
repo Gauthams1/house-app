@@ -2,8 +2,6 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import '../../ui/src/tokens/shadcn.css';
 @source '../../';
-@import './settings/connections/permissions/permissions.css';
-@import './settings/connections/connections.css';
 @import '@house/building-controls/styles.css';
 @import '@house/settings/styles.css';
 @import '@house/asset-library/styles.css';

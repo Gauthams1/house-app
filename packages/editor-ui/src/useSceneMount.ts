@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { RenderSettings } from '@house/project-model';
-import type { SpatialViewState, SceneActions } from './three/scene-types';
-import { mountScene } from './three/mounted-scene';
-import type { MountedScene } from './three/mounted-scene';
-import { applyRenderSettings } from './three/render-settings';
+import type { SpatialViewState, SceneActions } from '@house/scene';
+import { mountScene } from '@house/scene';
+import type { MountedScene } from '@house/scene';
+import { applyRenderSettings } from '@house/scene';
 export function useSceneMount(
   canvas: RefObject<HTMLCanvasElement | null>,
   latest: RefObject<SpatialViewState>,

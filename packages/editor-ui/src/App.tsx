@@ -7,7 +7,7 @@ import type { ReactElement } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@house/editor-state';
 import { SettingsPage } from '@house/settings';
-import { settingsServices } from './settings/adapters/SettingsAdapters';
+import { settingsServices } from './settings-adapters/SettingsAdapters';
 import { HomePage } from './HomePage';
 import { WorkspaceRoute } from './WorkspaceRoute';
 import { activeProjectId, subscribeProjects } from './project-library';

@@ -2,8 +2,8 @@ import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
 import type { Element, AppDispatch, RootState } from '@house/editor-state';
 import { spatialGestureCommitted } from '@house/editor-state';
 import { changedElements } from '@house/project-model';
-import { moveGesture, validGesture } from './gesture-model';
-import type { DragGesture, Point } from './gesture-model';
+import { moveGesture, validGesture } from '@house/scene';
+import type { DragGesture, Point } from '@house/scene';
 export interface PlanDragContext {
   state: RootState['workspace'];
   gesture: RefObject<DragGesture | undefined>;

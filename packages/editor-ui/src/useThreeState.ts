@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useWorkspace, useEditorDispatch } from '@house/editor-react';
 import { spatialGestureCommitted } from '@house/editor-state';
 import { useIsDark } from '@house/editor-react';
-import type { SceneActions, SpatialViewState } from './three/scene-types';
+import type { SceneActions, SpatialViewState } from '@house/scene';
 export function useThreeState(
   selected: string,
   mode: SpatialViewState['mode'],

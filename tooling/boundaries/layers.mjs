@@ -2,6 +2,7 @@ export const rendererPackages = [
   'ui',
   'panel-system',
   'editor-react',
+  'scene',
   'project-browser',
   'building-controls',
   'properties-panel',
@@ -15,11 +16,12 @@ const allowed = {
   ui: [],
   'panel-system': ['ui'],
   'editor-react': ['editor-state', 'project-model'],
+  scene: ['editor-state', 'project-model'],
   'project-browser': foundations,
   'building-controls': foundations,
   'properties-panel': [...foundations, 'building-controls'],
   'asset-library': foundations,
-  settings: foundations,
+  settings: [...foundations, 'desktop-bridge', 'asset-library'],
   'workspace-shell': ['ui', 'panel-system'],
 };
 export function assertDependency(source, target) {

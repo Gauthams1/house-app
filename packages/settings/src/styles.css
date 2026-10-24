@@ -1,1 +1,3 @@
 @import './styles/settings.css';
+@import './ui/connections/connections.css';
+@import './ui/connections/permissions/permissions.css';

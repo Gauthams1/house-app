@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Element } from '@house/editor-state';
 import { useVisibleWorkspace, useEditorDispatch } from '@house/editor-react';
-import type { DragGesture } from './gesture-model';
+import type { DragGesture } from '@house/scene';
 import { cancelPlan, startPlan, movePlan, endPlan } from './plan-drag-handlers';
 export interface PlanDrag {
   preview: Element[] | undefined;

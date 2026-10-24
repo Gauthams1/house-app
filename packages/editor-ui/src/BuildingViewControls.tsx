@@ -1,14 +1,17 @@
 import { NativeSelect } from '@house/ui';
 import type { ReactElement } from 'react';
-export type BuildingView =
-  | 'active'
-  | 'stacked'
-  | 'interior'
-  | 'exterior'
-  | 'cutaway'
-  | 'roof'
-  | 'site'
-  | 'section';
+import type { BuildingView } from '@house/scene';
+export type { BuildingView } from '@house/scene';
+export const buildingViews: BuildingView[] = [
+  'active',
+  'stacked',
+  'interior',
+  'exterior',
+  'cutaway',
+  'roof',
+  'site',
+  'section',
+];
 export function BuildingViewControls({
   value,
   change,
@@ -22,11 +25,11 @@ export function BuildingViewControls({
       <NativeSelect
         value={value}
         onChange={(e): void => {
-          const mode = views.find((v): boolean => v === e.target.value);
+          const mode = buildingViews.find((v): boolean => v === e.target.value);
           if (mode) change(mode);
         }}
       >
-        {views.map((mode): ReactElement => (
+        {buildingViews.map((mode): ReactElement => (
           <option key={mode} value={mode}>
             {viewLabels[mode]}
           </option>
@@ -35,16 +38,6 @@ export function BuildingViewControls({
     </label>
   );
 }
-const views: BuildingView[] = [
-  'active',
-  'stacked',
-  'interior',
-  'exterior',
-  'cutaway',
-  'roof',
-  'site',
-  'section',
-];
 
 const viewLabels: Record<BuildingView, string> = {
   roof: 'Roof and solar',
