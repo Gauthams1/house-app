@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { useStore } from 'react-redux';
 import type { RootState } from '@house/editor-state';
 import { wallQuantities } from '@house/project-model';
-import { currentProject, downloadFile } from './project-transfer';
+import { currentProject, downloadFile } from '../projects/project-transfer';
 export function WallQuantitiesPanel(): ReactElement {
   const store = useStore<RootState>();
   function exportWalls(): void {

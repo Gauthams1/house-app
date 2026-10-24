@@ -1,4 +1,4 @@
-import type { Building } from './building-schema';
+import type { Building } from './building/building-schema';
 import type { ModelElement } from './element-schema';
 interface Point {
   x: number;

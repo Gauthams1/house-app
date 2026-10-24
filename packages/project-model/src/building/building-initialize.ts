@@ -1,6 +1,6 @@
 import { defaultBuilding } from './building-schema';
-import type { ProjectFile } from './project-file';
-import type { ModelElement } from './element-schema';
+import type { ProjectFile } from '../project-file';
+import type { ModelElement } from '../element-schema';
 export function initializeBuilding(file: ProjectFile): ProjectFile {
   if (file.building) return file;
   return {

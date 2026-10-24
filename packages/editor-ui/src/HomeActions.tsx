@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { ConfirmationDialog, Button, Icon } from '@house/ui';
-import { NewProject } from './NewProject';
-import { ProjectFiles } from './ProjectFiles';
+import { NewProject } from './projects/NewProject';
+import { ProjectFiles } from './projects/ProjectFiles';
 export function HomeActions({ openProject }: { openProject: () => void }): ReactElement {
   const [dialog, setDialog] = useState<'open' | 'new' | null>(null);
   return (

@@ -1,4 +1,4 @@
-import { ProjectTrashActions } from './home/ProjectTrashActions';
+import { ProjectTrashActions } from '../home/ProjectTrashActions';
 import { useRef } from 'react';
 import type { ReactElement } from 'react';
 import { ConfirmationDialog } from '@house/ui';

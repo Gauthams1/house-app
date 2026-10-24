@@ -6,8 +6,8 @@ import {
   circulationMetrics,
   hasOutsideRoute,
   wallQuantities,
-} from './index';
-import type { ProjectFile, ModelElement } from './index';
+} from '..';
+import type { ProjectFile, ModelElement } from '..';
 const room: ModelElement = {
   id: 'R1',
   name: 'Room',

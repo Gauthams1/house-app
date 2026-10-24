@@ -1,7 +1,7 @@
 import type { Building } from './building-schema';
-import type { ModelElement } from './element-schema';
+import type { ModelElement } from '../element-schema';
 import { nextElementId } from './building-initialize';
-import { roomPlacementPoints } from './room-placement-points';
+import { roomPlacementPoints } from '../room-placement-points';
 export function newBuildingRoom(
   building: Building,
   elements: ModelElement[],

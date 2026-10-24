@@ -10,7 +10,7 @@ import { SettingsPage } from '@house/settings';
 import { settingsServices } from './settings-adapters/SettingsAdapters';
 import { HomePage } from './HomePage';
 import { WorkspaceRoute } from './WorkspaceRoute';
-import { activeProjectId, subscribeProjects } from './project-library';
+import { activeProjectId, subscribeProjects } from './projects/project-library';
 export function App(): ReactElement {
   const projectId = useSyncExternalStore(subscribeProjects, activeProjectId);
   const theme = useSelector(

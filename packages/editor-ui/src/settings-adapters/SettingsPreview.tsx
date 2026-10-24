@@ -1,8 +1,8 @@
-import { ExchangePreview } from '../ExchangePreview';
+import { ExchangePreview } from '../drawings/ExchangePreview';
 import type { ReactElement } from 'react';
 import { ThemeControl } from '../ThemeControl';
 import { PlanSnapshot } from '../PlanSnapshot';
-import { DrawingPreview } from '../DrawingPreview';
+import { DrawingPreview } from '../drawings/DrawingPreview';
 import { SettingsAssets } from '@house/asset-library';
 import { CanvasPreferences } from '../CanvasPreferences';
 import { usePreferences } from '@house/editor-react';

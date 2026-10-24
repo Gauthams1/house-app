@@ -2,8 +2,8 @@ import { Card } from '@house/ui';
 import type { ReactElement } from 'react';
 import { ProjectCardActions } from './ProjectCardActions';
 import type { SavedProject } from './project-library-storage';
-import { ProjectPreview } from './home/ProjectPreview';
-import { ProjectCardMeta, ProjectEdited } from './home/ProjectCardMeta';
+import { ProjectPreview } from '../home/ProjectPreview';
+import { ProjectCardMeta, ProjectEdited } from '../home/ProjectCardMeta';
 interface Props {
   project: SavedProject;
   active: boolean;

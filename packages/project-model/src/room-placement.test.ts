@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { defaultBuilding } from './building-schema';
-import { newBuildingRoom } from './building-room';
+import { defaultBuilding } from './building/building-schema';
+import { newBuildingRoom } from './building/building-room';
 import type { ModelElement } from './element-schema';
 function room(width: number): ModelElement {
   return {

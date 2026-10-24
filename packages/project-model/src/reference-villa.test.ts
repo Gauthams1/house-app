@@ -1,9 +1,9 @@
 import { it, expect } from 'vitest';
 import { referenceVilla } from './reference-villa';
 import { projectFileSchema } from './project-file';
-import { roomCollisions } from './building-spaces';
+import { roomCollisions } from './building/building-spaces';
 import { landingSupported } from './circulation-clearance';
-import { applyBuildingCommand } from './building-commands';
+import { applyBuildingCommand } from './building/building-commands';
 import { hasOutsideRoute } from './access-graph';
 import { validRelations } from './spatial-validation';
 it('validates the adapted programme and roundtrips every component', () => {

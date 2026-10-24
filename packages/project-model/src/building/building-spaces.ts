@@ -1,6 +1,6 @@
 import type { Building } from './building-schema';
-import type { ModelElement } from './element-schema';
-import { worldPoint } from './spatial-geometry';
+import type { ModelElement } from '../element-schema';
+import { worldPoint } from '../spatial-geometry';
 export function roomBounds(e: ModelElement): {
   x: number;
   y: number;

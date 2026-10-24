@@ -1,5 +1,5 @@
 import type { ModelElement } from './element-schema';
-import type { Building } from './building-schema';
+import type { Building } from './building/building-schema';
 import { localPoint, worldPoint } from './spatial-geometry';
 export function validArchitecture(
   e: ModelElement,

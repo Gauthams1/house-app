@@ -1,9 +1,13 @@
 import type { SettingsServices } from '@house/settings';
 import { SettingsActions } from './SettingsActions';
 import { SettingsPreview } from './SettingsPreview';
-import { clearRecovery, storageError, checkpoints } from '../recovery-storage';
-import { downloadFile } from '../project-transfer';
-import { activeProjectId, libraryProjects, subscribeProjects } from '../project-library';
+import { clearRecovery, storageError, checkpoints } from '../projects/recovery-storage';
+import { downloadFile } from '../projects/project-transfer';
+import {
+  activeProjectId,
+  libraryProjects,
+  subscribeProjects,
+} from '../projects/project-library';
 export const settingsServices: SettingsServices = {
   action: (section) => <SettingsActions section={section} />,
   preview: (kind) => <SettingsPreview kind={kind} />,

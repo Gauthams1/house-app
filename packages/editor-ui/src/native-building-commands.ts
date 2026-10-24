@@ -1,7 +1,7 @@
 import type { EditorStore } from '@house/editor-state';
 import { buildingCommandIssued } from '@house/editor-state';
 import { commandDeliverySchema } from '@house/project-model';
-import { activeProjectId } from './project-library';
+import { activeProjectId } from './projects/project-library';
 type Delivery = ReturnType<typeof commandDeliverySchema.parse>;
 export function installBuildingCommands(store: EditorStore): void {
   window.houseDesktop?.onBuildingCommand((text): void => {

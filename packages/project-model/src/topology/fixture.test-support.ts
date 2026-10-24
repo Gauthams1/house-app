@@ -1,4 +1,4 @@
-import { defaultBuilding } from '../building-schema';
+import { defaultBuilding } from '../building/building-schema';
 import { resolveOpening } from '../spatial-geometry';
 import type { ModelElement } from '../element-schema';
 import type { ProjectFile } from '../project-file';

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { applyBuildingCommand as apply } from '../building-commands';
+import { applyBuildingCommand as apply } from '../building/building-commands';
 import { fixture, component } from './fixtures.test-support';
 import { parseProject } from '../project-file';
 import { resolveAttachments } from './evaluate';

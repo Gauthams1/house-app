@@ -11,10 +11,10 @@ Gotcha: it imports nothing in-repo; add shared primitives here, not per-feature.
 
 ## project-model (`packages/project-model`)
 
-Document truth. Schema and validation for plot/building/level/space, hosted
-openings, circulation and access graph; asset catalog + generated asset data
-chunks; relationships and app command schema. Gotcha: metres, explicit
-elevations, basements negative; validate at every mutation and file boundary.
+Document truth. building/ owns building/level schema, commands, placement and
+validation. topology/ and relationships/ retain their stable subdomains; generated
+asset shards stay untouched. Public index preserves imports. Metres, explicit
+elevations and negative basements; validate at mutation and file boundaries.
 
 ## editor-state (`packages/editor-state`)
 
@@ -56,10 +56,10 @@ exports and isolated local state. MCP tab visibility uses the same registry gate
 
 ## editor-ui (`packages/editor-ui`)
 
-Screen composition: App, AppNavigation, Canvas, CanvasFrame/Overlay, views
-(DesignWorkspace, DesignViewBar, ArrivalDrawing…). Imports nearly everything;
-treat as composition-only — no domain logic belongs here. Home presentation lives
-in src/home (project preview, metadata, search, empty state and action components).
+Root composes screens/canvases. projects/ owns project library, recovery, portable
+file services/UI; drawings/ owns model-derived export/preview adapters; home/ owns
+presentation. Native file coordination stays in files/. Public capability packages
+stay independent; BIM mutations use commands and no renderer filesystem APIs.
 
 ## desktop-bridge + apps/desktop (`packages/desktop-bridge`, `apps/desktop/src`)
 

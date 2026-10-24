@@ -1,4 +1,4 @@
-import type { BuildingCommand } from '../building-commands';
+import type { BuildingCommand } from '../building/building-commands';
 import type { ProjectFile } from '../project-file';
 import type { AttachmentCommand } from './schema';
 import { localPlacement } from './geometry';

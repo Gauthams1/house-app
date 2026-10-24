@@ -1,16 +1,16 @@
-import { migrateTopology } from './topology/migrate';
-import { relationshipCommand } from './relationships/commands';
-import type { AttachmentCommand } from './relationships/schema';
+import { migrateTopology } from '../topology/migrate';
+import { relationshipCommand } from '../relationships/commands';
+import type { AttachmentCommand } from '../relationships/schema';
 import { footprintFits } from './building-validation';
 import { roomsFit } from './building-spaces';
-import { changedElements } from './spatial-edits';
+import { changedElements } from '../spatial-edits';
 import type { Building, BuildingLevel } from './building-schema';
-import type { ModelElement, Wall } from './element-schema';
-import type { ProjectFile } from './project-file';
-import { projectFileSchema } from './project-file';
+import type { ModelElement, Wall } from '../element-schema';
+import type { ProjectFile } from '../project-file';
+import { projectFileSchema } from '../project-file';
 import { initializeBuilding, newBuilding } from './building-initialize';
-import { levelCommand } from './level-commands';
-import { transformHouse } from './house-transform';
+import { levelCommand } from '../level-commands';
+import { transformHouse } from '../house-transform';
 import { objectCommand } from './building-object-commands';
 export type SingleBuildingCommand =
   | { type: 'topology-migrate' }

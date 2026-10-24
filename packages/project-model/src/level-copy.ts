@@ -2,7 +2,7 @@ import { resolveAttachments } from './relationships/evaluate';
 import type { ProjectFile } from './project-file';
 import type { ModelElement } from './element-schema';
 import { uniqueLevelId } from './level-commands';
-import { nextElementId } from './building-initialize';
+import { nextElementId } from './building/building-initialize';
 export function copyLevel(file: ProjectFile, id: string): void {
   const building = file.building;
   const source = building?.levels.find((l): boolean => l.id === id);

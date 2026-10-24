@@ -1,12 +1,12 @@
-import { bindRoom } from './topology/migrate';
-import type { ProjectFile } from './project-file';
+import { bindRoom } from '../topology/migrate';
+import type { ProjectFile } from '../project-file';
 import type { BuildingCommand } from './building-commands';
 import { addWindow, addCirculation } from './building-placement';
 import { newBuildingRoom } from './building-room';
-import { deletedElements } from './spatial-edits';
-import { newDoor } from './door-placement';
+import { deletedElements } from '../spatial-edits';
+import { newDoor } from '../door-placement';
 import { nextElementId } from './building-initialize';
-import { assetCatalog } from './asset-catalog';
+import { assetCatalog } from '../asset-catalog';
 export function objectCommand(file: ProjectFile, command: BuildingCommand): boolean {
   switch (command.type) {
     case 'insert':
@@ -68,7 +68,7 @@ function placeAsset(
 
 function insertArchitecture(
   file: ProjectFile,
-  e: import('./element-schema').ModelElement,
+  e: import('../element-schema').ModelElement,
 ): void {
   if (!['component', 'void'].includes(e.kind))
     throw new Error('Choose an architectural element.');

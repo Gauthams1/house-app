@@ -1,4 +1,4 @@
-import { roomCollisions } from '../building-spaces';
+import { roomCollisions } from '../building/building-spaces';
 import type { ModelElement } from '../element-schema';
 import { matchesEdge, isExplicitWall, wallEnds, near, hostOpening } from './geometry';
 import { walls } from '../spatial-coordinates';

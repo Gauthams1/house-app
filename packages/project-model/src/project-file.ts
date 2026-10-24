@@ -1,6 +1,6 @@
 import { validTopology } from './topology/validation';
-import { buildingSchema } from './building-schema';
-import { validBuilding } from './building-validation';
+import { buildingSchema } from './building/building-schema';
+import { validBuilding } from './building/building-validation';
 import { elementSchema } from './element-schema';
 import { validRelations } from './spatial-validation';
 export { elementSchema } from './element-schema';

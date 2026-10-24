@@ -1,5 +1,5 @@
 import { Button, Icon } from '@house/ui';
-import { ProjectMenu } from './home/ProjectMenu';
+import { ProjectMenu } from '../home/ProjectMenu';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import type { SavedProject } from './project-library-storage';

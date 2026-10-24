@@ -1,8 +1,8 @@
-import { circulationClearance, landingSupported } from './circulation-clearance';
+import { circulationClearance, landingSupported } from '../circulation-clearance';
 import { roomCollisions } from './building-spaces';
-import type { ProjectFile } from './project-file';
-import type { ModelElement } from './element-schema';
-import { accessWarnings } from './opening-intervals';
+import type { ProjectFile } from '../project-file';
+import type { ModelElement } from '../element-schema';
+import { accessWarnings } from '../opening-intervals';
 import { circulationMetrics } from './building-placement';
 export interface BuildingIssue {
   id: string;

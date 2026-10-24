@@ -6,8 +6,8 @@ import { visibleSettingsSections, visibleSettingsTab } from '@house/settings';
 import { createRendererStore } from './rendererStore';
 import { applicationSnapshot } from './application-snapshot';
 import { applyApplicationCommand } from './application-actions';
-import { currentProject } from './project-transfer';
-import { MemoryStorage } from './storage-fixture';
+import { currentProject } from './projects/project-transfer';
+import { MemoryStorage } from './projects/storage-fixture';
 beforeEach(() => {
   vi.stubGlobal('localStorage', new MemoryStorage());
   vi.stubGlobal('window', {});

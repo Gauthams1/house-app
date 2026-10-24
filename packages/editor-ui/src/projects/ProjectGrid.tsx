@@ -5,8 +5,8 @@ import { useProjectOpening } from './useProjectOpening';
 import { ProjectCard } from './ProjectCard';
 import { ProjectTrash } from './ProjectTrash';
 import { storageError } from './recovery-storage';
-import { ProjectSearch } from './home/ProjectSearch';
-import { ProjectEmpty } from './home/ProjectEmpty';
+import { ProjectSearch } from '../home/ProjectSearch';
+import { ProjectEmpty } from '../home/ProjectEmpty';
 export function ProjectGrid({ onOpened }: { onOpened: () => void }): ReactElement {
   const projects = useSyncExternalStore(subscribeProjects, libraryProjects);
   const [query, setQuery] = useState('');

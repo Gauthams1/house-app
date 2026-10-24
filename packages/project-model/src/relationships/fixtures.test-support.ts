@@ -1,6 +1,6 @@
 import type { ModelElement } from '../element-schema';
 import type { ProjectFile } from '../project-file';
-import { defaultBuilding } from '../building-schema';
+import { defaultBuilding } from '../building/building-schema';
 export function component(
   id: string,
   type:

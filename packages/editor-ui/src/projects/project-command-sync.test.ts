@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createRendererStore } from './rendererStore';
+import { createRendererStore } from '../rendererStore';
 import { currentProject, loadProject } from './project-transfer';
 import { startingProject } from './starting-project';
 import { activeProjectId } from './project-library';

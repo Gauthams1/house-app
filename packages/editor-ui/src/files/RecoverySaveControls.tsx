@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Button } from '@house/ui';
 import { usePreferences } from '@house/editor-react';
-import { useProjectFiles } from '../useProjectFiles';
+import { useProjectFiles } from '../projects/useProjectFiles';
 export function RecoverySaveControls(): ReactElement {
   const preferences = usePreferences(),
     files = useProjectFiles();

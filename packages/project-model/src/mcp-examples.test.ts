@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { parseProject } from './project-file';
-import { circulationMetrics } from './building-placement';
+import { circulationMetrics } from './building/building-placement';
 import { hasOutsideRoute } from './access-graph';
 const fixture = new URL('./examples/test-mcp.house.json', import.meta.url);
 it('preserves exact cent areas and explicit basement/three-floor ownership', (): void => {

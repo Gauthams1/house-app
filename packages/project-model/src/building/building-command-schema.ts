@@ -1,9 +1,9 @@
-import { topologyCommandSchema } from './topology/schema';
-import { attachCommandSchema, detachCommandSchema } from './relationships/schema';
-import { projectFileSchema } from './project-file';
+import { topologyCommandSchema } from '../topology/schema';
+import { attachCommandSchema, detachCommandSchema } from '../relationships/schema';
+import { projectFileSchema } from '../project-file';
 import { z } from 'zod';
 import { buildingSchema, levelSchema } from './building-schema';
-import { elementSchema } from './element-schema';
+import { elementSchema } from '../element-schema';
 export const singleBuildingCommandSchema = z.discriminatedUnion('type', [
   topologyCommandSchema,
   attachCommandSchema,

@@ -1,7 +1,7 @@
-import { validArchitecture } from './architecture-validation';
+import { validArchitecture } from '../architecture-validation';
 import { roomsFit } from './building-spaces';
 import type { Building } from './building-schema';
-import type { ModelElement } from './element-schema';
+import type { ModelElement } from '../element-schema';
 export function footprintFits(building: Building): boolean {
   const { plot: p, footprint: f } = building;
   return (

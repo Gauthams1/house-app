@@ -1,8 +1,8 @@
-import { roomCollisions } from '../building-spaces';
+import { roomCollisions } from '../building/building-spaces';
 import type { ProjectFile } from '../project-file';
 import type { ModelElement, Wall } from '../element-schema';
 import { walls, wallPoint, wallLength, localPoint } from '../spatial-coordinates';
-import { nextElementId } from '../building-initialize';
+import { nextElementId } from '../building/building-initialize';
 import { isExplicitWall, wallEnds, near } from './geometry';
 export function migrateTopology(file: ProjectFile): void {
   const rooms = file.elements.filter((e) => e.kind === 'room');

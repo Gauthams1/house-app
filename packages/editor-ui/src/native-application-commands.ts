@@ -1,7 +1,7 @@
 import { appDeliverySchema } from '@house/project-model';
 import type { EditorStore } from '@house/editor-state';
 import { subscribeAppSession } from '@house/editor-react';
-import { subscribeProjects } from './project-library';
+import { subscribeProjects } from './projects/project-library';
 import { applicationSnapshot } from './application-snapshot';
 import { applyApplicationCommand } from './application-actions';
 export async function syncApplication(store: EditorStore): Promise<void> {

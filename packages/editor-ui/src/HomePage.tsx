@@ -1,6 +1,6 @@
 import { Button, Icon } from '@house/ui';
 import type { ReactElement } from 'react';
-import { ProjectGrid } from './ProjectGrid';
+import { ProjectGrid } from './projects/ProjectGrid';
 import { HomeActions } from './HomeActions';
 interface Props {
   openSettings: () => void;

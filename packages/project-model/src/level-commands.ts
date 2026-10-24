@@ -1,5 +1,5 @@
 import type { ProjectFile } from './project-file';
-import type { BuildingCommand } from './building-commands';
+import type { BuildingCommand } from './building/building-commands';
 import { copyLevel, removeLevel } from './level-copy';
 export function levelCommand(file: ProjectFile, command: BuildingCommand): void {
   const building = file.building;

@@ -1,6 +1,6 @@
 import type { ModelElement } from './element-schema';
 import { worldPoint } from './spatial-geometry';
-import { nextElementId } from './building-initialize';
+import { nextElementId } from './building/building-initialize';
 export function architecturalDraft(
   all: ModelElement[],
   levelId: string,

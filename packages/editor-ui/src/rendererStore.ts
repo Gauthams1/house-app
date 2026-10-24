@@ -1,11 +1,11 @@
 import { installApplicationCommands } from './native-application-commands';
 import { installBuildingCommands } from './native-building-commands';
-import { currentProject } from './project-transfer';
+import { currentProject } from './projects/project-transfer';
 import {
   activeProjectId,
   initializeProjectLibrary,
   saveActiveProject,
-} from './project-library';
+} from './projects/project-library';
 import {
   createEditorStore,
   themeChanged,
@@ -21,7 +21,7 @@ import {
   clearRecovery,
   reportStorageError,
   clearStorageError,
-} from './recovery-storage';
+} from './projects/recovery-storage';
 function hydrate(store: EditorStore): void {
   try {
     const theme = localStorage.getItem('house-desktop-appearance');

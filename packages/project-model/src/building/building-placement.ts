@@ -1,8 +1,8 @@
-import type { ProjectFile } from './project-file';
-import type { ModelElement, Wall } from './element-schema';
+import type { ProjectFile } from '../project-file';
+import type { ModelElement, Wall } from '../element-schema';
 import { nextElementId } from './building-initialize';
-import { resolveOpening, wallLength } from './spatial-geometry';
-import { wallOpenings } from './opening-intervals';
+import { resolveOpening, wallLength } from '../spatial-geometry';
+import { wallOpenings } from '../opening-intervals';
 export function addWindow(
   file: ProjectFile,
   command: { roomId: string; wall: Wall },

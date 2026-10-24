@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { EditorStore, ProjectFile } from '@house/editor-state';
 import { elementChanged, preferencesChanged } from '@house/editor-state';
-import { createRendererStore } from './rendererStore';
+import { createRendererStore } from '../rendererStore';
 import { currentProject, loadProject, openSavedProject } from './project-transfer';
 import { activeProjectId, libraryProjects } from './project-library';
 import { libraryKey } from './project-library-storage';

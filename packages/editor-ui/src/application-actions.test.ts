@@ -4,10 +4,10 @@ import { changeAppSession, appSession } from '@house/editor-react';
 import { appCommandSchema } from '@house/project-model';
 import { createRendererStore } from './rendererStore';
 import { applyApplicationCommand } from './application-actions';
-import { activeProjectId, libraryProjects } from './project-library';
-import { currentProject } from './project-transfer';
-import { libraryKey } from './project-library-storage';
-import { MemoryStorage } from './storage-fixture';
+import { activeProjectId, libraryProjects } from './projects/project-library';
+import { currentProject } from './projects/project-transfer';
+import { libraryKey } from './projects/project-library-storage';
+import { MemoryStorage } from './projects/storage-fixture';
 beforeEach(() => {
   vi.stubGlobal('localStorage', new MemoryStorage());
   vi.stubGlobal('window', {});

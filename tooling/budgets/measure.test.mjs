@@ -67,8 +67,8 @@ it('fails the actual lint gate for deeply nested UI growth', () => {
     'packages/ui/src/a/b: 61 direct source files exceeds 60',
   );
 });
-it('fails the actual lint gate for grandfathered root growth', () => {
+it('fails the actual lint gate for root growth after debt removal', () => {
   const result = run(workspace('packages/editor-ui/src', 87));
   expect(result.status).toBe(1);
-  expect(result.stderr).toContain('87 direct source files exceeds 86');
+  expect(result.stderr).toContain('87 direct source files exceeds 60');
 });

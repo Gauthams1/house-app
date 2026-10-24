@@ -3,7 +3,7 @@ import { appPreferencesSchema } from '@house/project-model';
 import type { AppSnapshot } from '@house/project-model';
 import { visibleSettingsSections, visibleSettingsTab } from '@house/settings';
 import { appSession } from '@house/editor-react';
-import { libraryProjects, activeProjectId } from './project-library';
+import { libraryProjects, activeProjectId } from './projects/project-library';
 let fingerprint = '';
 let revision = 0;
 export function applicationSnapshot(store: EditorStore): AppSnapshot {

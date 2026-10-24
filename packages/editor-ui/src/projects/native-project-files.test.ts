@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { elementDeleted, preferencesChanged } from '@house/editor-state';
 import { MemoryStorage } from './storage-fixture';
-import { createRendererStore } from './rendererStore';
+import { createRendererStore } from '../rendererStore';
 import { clearStorageError } from './recovery-storage';
 import { currentProject } from './project-transfer';
 import { openNativeProject, saveNativeProject } from './native-project-files';

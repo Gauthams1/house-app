@@ -30,7 +30,8 @@
       "verify": [
         "No cycles/private imports; compare source counts before/after",
         "Legacy project opens and current public APIs still work"
-      ]
+      ],
+      "state": "completed"
     },
     {
       "id": "B13.3",
@@ -47,5 +48,5 @@
     "Gate catches deep growth and baseline growth; measured moves and contract/native checks have evidence."
   ],
   "evidence": ["docs/monorepo/B13.md"],
-  "commits": []
+  "commits": ["d274794"]
 }

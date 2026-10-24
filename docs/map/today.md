@@ -151,3 +151,9 @@
   then commit clean baseline. No user source reset or deleted-ticket restoration.
 - Audit: no credential-signature matches; required runtime assets remain versioned.
   Generated audit JSON/images excluded alongside builds and dependency caches.
+
+### 25 October — B13 continuation
+
+B13.2: cohesive projects/drawings/building moves; roots 55/51; temporary directory
+exceptions removed. Full check: 390 tests pass. Fresh Electron legacy project
+opens in plan. Evidence: docs/monorepo/B13.md. B13.3 contracts/native views next.

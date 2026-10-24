@@ -1,7 +1,7 @@
 import type { ProjectFile } from './project-file';
 import type { ModelElement } from './element-schema';
 import { containsPoint, worldPoint } from './spatial-geometry';
-import { circulationMetrics } from './building-placement';
+import { circulationMetrics } from './building/building-placement';
 import { openingLevel, inCirculationOpening } from './circulation-openings';
 export function circulationClearance(
   e: ModelElement,

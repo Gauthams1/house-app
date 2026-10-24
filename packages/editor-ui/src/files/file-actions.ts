@@ -7,9 +7,13 @@ import type {
   ProjectFileSave,
 } from '@house/desktop-bridge';
 import { changeAppSession } from '@house/editor-react';
-import { loadProject } from '../project-transfer';
-import { activeProjectId, libraryProjects, openLibraryFile } from '../project-library';
-import { currentProject } from '../project-transfer';
+import { loadProject } from '../projects/project-transfer';
+import {
+  activeProjectId,
+  libraryProjects,
+  openLibraryFile,
+} from '../projects/project-library';
+import { currentProject } from '../projects/project-transfer';
 import { fileSnapshot } from './file-snapshot';
 import { changeFileSession, rememberFileInfo } from './file-session';
 import type { FileAction } from './file-session';

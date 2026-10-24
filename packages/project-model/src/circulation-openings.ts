@@ -1,4 +1,4 @@
-import type { Building } from './building-schema';
+import type { Building } from './building/building-schema';
 import type { ModelElement } from './element-schema';
 import { localPoint } from './spatial-geometry';
 export function openingLevel(e: ModelElement, building?: Building): string | undefined {

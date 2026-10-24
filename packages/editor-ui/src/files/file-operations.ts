@@ -1,6 +1,6 @@
 import { baselineDigest } from './file-baselines';
 import type { EditorStore } from '@house/editor-state';
-import { activeProjectId } from '../project-library';
+import { activeProjectId } from '../projects/project-library';
 import { fileSession, changeFileSession } from './file-session';
 import type { FileAction } from './file-session';
 import { performFileAction, writeNativeFile, readNativeFile } from './file-actions';

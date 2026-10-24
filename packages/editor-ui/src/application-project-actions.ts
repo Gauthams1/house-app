@@ -8,9 +8,13 @@ import {
   saveActiveProject,
   setProjectTrashed,
   renameLibraryProject,
-} from './project-library';
-import { currentProject, loadProject, openSavedProject } from './project-transfer';
-import { startingProject } from './starting-project';
+} from './projects/project-library';
+import {
+  currentProject,
+  loadProject,
+  openSavedProject,
+} from './projects/project-transfer';
+import { startingProject } from './projects/starting-project';
 export function applicationProjectAction(
   store: EditorStore,
   command: AppCommand,

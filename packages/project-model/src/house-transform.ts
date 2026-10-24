@@ -2,7 +2,7 @@ import { resolveAttachments } from './relationships/evaluate';
 import { resolveOpening } from './spatial-geometry';
 import type { ProjectFile } from './project-file';
 import type { ModelElement } from './element-schema';
-import type { BuildingCommand } from './building-commands';
+import type { BuildingCommand } from './building/building-commands';
 export function transformHouse(file: ProjectFile, command: BuildingCommand): void {
   const f = file.building?.footprint;
   if (!f) return;

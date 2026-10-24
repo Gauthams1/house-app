@@ -10,7 +10,7 @@ import type { EditorStore } from '@house/editor-state';
 import type { AppCommand } from '@house/project-model';
 import { changeAppSession } from '@house/editor-react';
 import { visibleSettingsSections } from '@house/settings';
-import { activeProjectId } from './project-library';
+import { activeProjectId } from './projects/project-library';
 import { applicationProjectAction } from './application-project-actions';
 export function applyApplicationCommand(store: EditorStore, command: AppCommand): void {
   if (command.type.startsWith('project-') && store.getState().workspace.readOnly)

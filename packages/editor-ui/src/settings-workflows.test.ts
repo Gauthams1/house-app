@@ -1,11 +1,19 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { elementDeleted, preferencesChanged } from '@house/editor-state';
 import { createRendererStore } from './rendererStore';
-import { MemoryStorage } from './storage-fixture';
-import { checkpoints, clearRecovery, recoveredProject } from './recovery-storage';
-import { currentProject, loadProject, openSavedProject } from './project-transfer';
-import { activeProjectId } from './project-library';
-import { drawingSvg, scheduleCsv } from './export-project';
+import { MemoryStorage } from './projects/storage-fixture';
+import {
+  checkpoints,
+  clearRecovery,
+  recoveredProject,
+} from './projects/recovery-storage';
+import {
+  currentProject,
+  loadProject,
+  openSavedProject,
+} from './projects/project-transfer';
+import { activeProjectId } from './projects/project-library';
+import { drawingSvg, scheduleCsv } from './drawings/export-project';
 import { planBounds } from './plan-bounds';
 import { areaLabel, lengthLabel } from '@house/editor-react';
 beforeEach((): void => {

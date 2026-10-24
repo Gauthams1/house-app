@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 import { slabVoidDraft } from './architecture-placement';
-import { defaultBuilding } from './building-schema';
+import { defaultBuilding } from './building/building-schema';
 import { validArchitecture } from './architecture-validation';
 import type { ModelElement } from './element-schema';
 it.each([0, 90, 180, 270])(

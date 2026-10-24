@@ -5,7 +5,7 @@ import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { useStore } from 'react-redux';
 import type { RootState } from '@house/editor-state';
-import { currentProject, downloadFile } from './project-transfer';
+import { currentProject, downloadFile } from '../projects/project-transfer';
 import { drawingSvg, scheduleCsv } from './export-project';
 import { usePreferences } from '@house/editor-react';
 export function ExportPanel({
