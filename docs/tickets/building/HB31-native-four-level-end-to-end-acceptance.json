@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "HB31",
+  "title": "HB31 — Native four-level end-to-end acceptance",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB03, HB09, HB10, HB17, HB21, HB23, HB27, HB28, HB29, HB30."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB31-AC01",
+      "description": "Status: open — native end-to-end acceptance pending.\nPriority: P1. Dependencies: HB03, HB09, HB10, HB17, HB21, HB23, HB27, HB28, HB29, HB30."
+    },
+    {
+      "id": "HB31-AC02",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB31-AC03",
+      "description": "Create plot, basement and two floors; furnish, apply facade, window, stair and ramp; save/restart identical."
+    },
+    {
+      "id": "HB31-AC04",
+      "description": "Run destructive-level cancellation, stale drag, invalid window and recovery cases."
+    },
+    {
+      "id": "HB31-AC05",
+      "description": "Native pointer, GPU and picker evidence recorded separately; all 491 hashes unchanged."
+    },
+    {
+      "id": "HB31-AC06",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB31-AC07",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Keep as canonical native building journey; incorporate later file evidence, retain actual pickers, gestures, failure cases, GPU and exact roundtrip.",
+    "evidence": ["E3", "E7"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB31-native-four-level-end-to-end-acceptance.md",
+    "sha256": "22422b3c54442901e838fec659eaad185b453b9682fa164180edd1ca65ce9e22"
+  },
+  "sections": [
+    {
+      "heading": "# HB31 — Native four-level end-to-end acceptance",
+      "text": "\nStatus: open — native end-to-end acceptance pending.\nPriority: P1. Dependencies: HB03, HB09, HB10, HB17, HB21, HB23, HB27, HB28, HB29, HB30.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nExecute the full create/edit/undo/save/restart journey in Electron and browser; record actual results and preserve original asset baseline.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Create plot, basement and two floors; furnish, apply facade, window, stair and ramp; save/restart identical.\n2. Run destructive-level cancellation, stale drag, invalid window and recovery cases.\n3. Native pointer, GPU and picker evidence recorded separately; all 491 hashes unchanged.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: DOC-01,DOC-03,ASSET-01,VIEW-03. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: building-mcp.integration.test.ts; project-storage.test.ts; browser/native QA.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Release gate remains open: native pointer, GPU, file pickers and identical save/restart need end-to-end evidence.\n"
+    }
+  ]
+}

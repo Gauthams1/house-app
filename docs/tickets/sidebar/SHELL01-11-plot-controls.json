@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "SHELL01-11",
+  "title": "SHELL01-11 — Plot controls",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "sidebar",
+  "dependencies": ["05,08; preserve the existing project/asset baseline."],
+  "acceptanceCriteria": [
+    {
+      "id": "SHELL01-11-AC01",
+      "description": "Valid/invalid edits and save/reopen."
+    },
+    {
+      "id": "SHELL01-11-AC02",
+      "description": "The feature is wired to the existing product through public package APIs."
+    },
+    {
+      "id": "SHELL01-11-AC03",
+      "description": "Record automated, browser and native evidence separately; disclose remaining scope."
+    },
+    {
+      "id": "SHELL01-11-AC04",
+      "description": "Change plot dimensions, reject an invalid footprint, undo and save/reopen. Original project identity and geometry must be retained."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Extraction/design scope delivered; preserve this scenario in SHELL01-26 before archiving. Do not repeat component moves.",
+    "evidence": ["E10"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/sidebar/SHELL01-11-plot-controls.md",
+    "sha256": "0fa285ff1c3f50ee8e3c3e39076541e902d015f4f61d631906bd9f63fa80a6fb"
+  },
+  "sections": [
+    {
+      "heading": "# SHELL01-11 — Plot controls",
+      "text": "\nStatus: Extracted and integrated; verified scope recorded in the evidence report.\nParent: [SHELL01](../SHELL01-modular-tool-window-workspace.md).\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\n- Dependencies: 05,08; preserve the existing project/asset baseline.\n- Follow the reviewed sidebar-workbench design and parent package contracts.\n- Keep each change within the shared strict lint limits.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n- Valid/invalid edits and save/reopen.\n- The feature is wired to the existing product through public package APIs.\n- Record automated, browser and native evidence separately; disclose remaining scope.\n\n"
+    },
+    {
+      "heading": "## Test scenario",
+      "text": "\nChange plot dimensions, reject an invalid footprint, undo and save/reopen. Original project identity and geometry must be retained.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nSee [extraction verification](../../sidebar-extraction-verification.md). Implementation\nand native acceptance are separate; do not infer completion from this ticket's existence.\n"
+    }
+  ]
+}

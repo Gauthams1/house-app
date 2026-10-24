@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "SHELL01-14",
+  "title": "SHELL01-14 — Circulation controls",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "sidebar",
+  "dependencies": ["13; preserve the existing project/asset baseline."],
+  "acceptanceCriteria": [
+    {
+      "id": "SHELL01-14-AC01",
+      "description": "Source/target links and invalid-link rejection."
+    },
+    {
+      "id": "SHELL01-14-AC02",
+      "description": "The feature is wired to the existing product through public package APIs."
+    },
+    {
+      "id": "SHELL01-14-AC03",
+      "description": "Record automated, browser and native evidence separately; disclose remaining scope."
+    },
+    {
+      "id": "SHELL01-14-AC04",
+      "description": "Create stairs or a ramp between distinct floors. Reject invalid connections; navigate the cross-floor arrival link."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Extraction/design scope delivered; preserve this scenario in SHELL01-26 before archiving. Do not repeat component moves.",
+    "evidence": ["E10"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/sidebar/SHELL01-14-circulation-controls.md",
+    "sha256": "c01fd9c19d1e0d32dc40cf6c2bd575092c169e3e37f38aba804a764c25ae6c78"
+  },
+  "sections": [
+    {
+      "heading": "# SHELL01-14 — Circulation controls",
+      "text": "\nStatus: Extracted and integrated; verified scope recorded in the evidence report.\nParent: [SHELL01](../SHELL01-modular-tool-window-workspace.md).\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\n- Dependencies: 13; preserve the existing project/asset baseline.\n- Follow the reviewed sidebar-workbench design and parent package contracts.\n- Keep each change within the shared strict lint limits.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n- Source/target links and invalid-link rejection.\n- The feature is wired to the existing product through public package APIs.\n- Record automated, browser and native evidence separately; disclose remaining scope.\n\n"
+    },
+    {
+      "heading": "## Test scenario",
+      "text": "\nCreate stairs or a ramp between distinct floors. Reject invalid connections; navigate the cross-floor arrival link.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nSee [extraction verification](../../sidebar-extraction-verification.md). Implementation\nand native acceptance are separate; do not infer completion from this ticket's existence.\n"
+    }
+  ]
+}

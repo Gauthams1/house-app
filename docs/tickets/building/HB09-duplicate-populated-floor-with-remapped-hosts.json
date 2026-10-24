@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB09",
+  "title": "HB09 — Duplicate populated floor with remapped hosts",
+  "status": "verification",
+  "priority": "high",
+  "area": "building",
+  "dependencies": ["HB08."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB09-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB09-AC02",
+      "description": "Duplicate furnished floor containing door/window; new objects reference only copied hosts."
+    },
+    {
+      "id": "HB09-AC03",
+      "description": "Original floor edits do not mutate duplicate."
+    },
+    {
+      "id": "HB09-AC04",
+      "description": "Undo copy removes all generated IDs; save/reopen preserves both floors."
+    },
+    {
+      "id": "HB09-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB09-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Fresh-ID copying and host remapping tested; native populated-floor copy/save/reopen remains.",
+    "evidence": ["E1"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB09-duplicate-populated-floor-with-remapped-hosts.md",
+    "sha256": "3ad04cbc66454869cc9253ef46824ac56499bf54c422f68faeab7c146128a87a"
+  },
+  "sections": [
+    {
+      "heading": "# HB09 — Duplicate populated floor with remapped hosts",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P0. Dependencies: HB08.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nCopy selected floor geometry/finishes/furniture and hosted openings using new IDs and valid new-host references; define circulation-copy policy.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Duplicate furnished floor containing door/window; new objects reference only copied hosts.\n2. Original floor edits do not mutate duplicate.\n3. Undo copy removes all generated IDs; save/reopen preserves both floors.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: LEVEL-03,DOC-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: level-copy.ts; LevelActions.tsx.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Native populated-floor duplicate/save/reopen journey remains open.\n"
+    }
+  ]
+}

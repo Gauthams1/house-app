@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "37",
+  "title": "37 — Mouse spatial editing",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [
+    "37–40 share a single SI model and atomic history. 41 verifies the complete slice."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "37-AC01",
+      "description": "Review the scope and exit evidence below; record the expected and observed outcome."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Spatial implementation exists; updated modifier-drag needs UX02/HB31 acceptance, not reimplementation.",
+    "evidence": ["E1", "E2"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/37-mouse-spatial-editing.md",
+    "sha256": "83bdac547691b1f65b27ce509fe51bca8d924035b0e44c2501a1e898e716a291"
+  },
+  "sections": [
+    {
+      "heading": "# 37 — Mouse spatial editing",
+      "text": "\nStatus: in progress.\n\nEntry: approved Adaptive Canvas + Precision BIM foundation; OpenDesign spatial interaction design commissioned (run 63f57cd8-b728-4445-9f4d-48c19c0d827a). Source assets are preserved; strict limits remain mandatory.\n\nScope: 2D plan furniture/room/door movement; 0.1 m snapping (Alt bypass); local drag preview, Escape/pointer-cancel, one atomic Undo per release, stale revision/reviewer protection; selected-object rotate/resize from existing inspector.\n\nExit criteria and test scenarios: Pointer deltas map through actual SVG/model transform; moving rooms carries linked furniture and hosted openings; cancel/no-op creates no history; invalid bounds rejected. Test different zoom/view sizes, pointer capture, drag out of canvas, changed revision, reviewer, undo/redo and recovery.\n\nDependencies: 37–40 share a single SI model and atomic history. 41 verifies the complete slice.\n"
+    }
+  ]
+}

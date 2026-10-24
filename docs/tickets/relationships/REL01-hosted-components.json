@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "REL01",
+  "title": "REL01 — Explicit component attachments through editor and MCP",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": [
+    "canonical model schema, Redux transaction/history, native command IPC,"
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "REL01-AC01",
+      "description": "furniture/components can attach, rehost and detach using stable IDs and local"
+    },
+    {
+      "id": "REL01-AC02",
+      "description": "roof/solar, slab/light, balcony/guard, boundary/gate; keep-world rehost;"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Attachment foundation delivered, including recorded native preview/apply/undo; larger topology/surface work explicitly belongs to REL02–05.",
+    "evidence": ["E12"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/REL01-hosted-components.md",
+    "sha256": "0595ff0ca3df9eb183cd09094b4cc9e2a738fd2994efd4bbe4072c2681fd2690"
+  },
+  "sections": [
+    {
+      "heading": "# REL01 — Explicit component attachments through editor and MCP",
+      "text": "\nStatus: implemented; browser and native attachment/undo acceptance recorded. Design gate: OpenDesign run\n7ac1d9b5-bd7e-4d2c-9ffc-c45ea9ecd453 succeeded with no unfinished work.\nReviewed full linked entry bundle and light/dark impact preview. Evidence:\n../../relationships/evidence/opendesign-light.png and opendesign-dark.png.\n\nEntry: existing room hosting, building anchors, levels, commands and preserved projects\nreviewed. Additive fields must preserve legacy documents. No asset changes.\n\nDependencies: canonical model schema, Redux transaction/history, native command IPC,\nMCP house_command/read tools and existing Properties panel.\n\nExit: furniture/components can attach, rehost and detach using stable IDs and local\nXY/Z/rotation. Host moves/heights propagate through nested chains; direct child edits\nrebase local placement. Cycles/missing hosts/cross-level/anchor conflicts rejected.\nHost deletion blocked until detach/rehost; batch atomic. Floor copies remap IDs.\nRelationships panel previews impact and commits once; reviewer/stale edits rejected.\nRendering uses effective vertical offset; JSON and MCP preserve attachment records.\n\nScenarios: roof/solar, slab/light, balcony/guard, boundary/gate; keep-world rehost;\nlocal offset rotation; nested host motion; top-height changes; invalid host/cycle;\nblocked deletion; detach+delete batch+undo; copy level+reopen; stale/reviewer writes;\nread typed relationships at a revision; real UI preview/apply/undo in both themes.\nRecord browser/native coverage separately and run pnpm check.\n\nScope boundary: explicit origin/top frames, not arbitrary wall-face/terrain fitting.\nExisting room-based openings/circulation remain authoritative. Ghost preview,\nindependent wall topology, sloped roofs, terrain and general constraints are not\ncompleted by this ticket. See REL02–REL05 rather than claiming target scores achieved.\n\nEvidence: [verification](../../relationships/VERIFICATION.md) and\n[MCP contract](../../relationships/MCP.md). Full quality gate and relationship scale\nmeasurement recorded there. Wider native and provider-session limits remain explicit.\n"
+    }
+  ]
+}

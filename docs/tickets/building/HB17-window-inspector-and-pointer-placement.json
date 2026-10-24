@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB17",
+  "title": "HB17 — Window inspector and pointer placement",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB15, HB16."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB17-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB17-AC02",
+      "description": "Add window on selected floor/wall; inspector shows correct offsets."
+    },
+    {
+      "id": "HB17-AC03",
+      "description": "Drag to wall edge clamps/rejects with precise feedback and one Undo."
+    },
+    {
+      "id": "HB17-AC04",
+      "description": "Invalid size leaves model intact; reviewer cannot add or move window."
+    },
+    {
+      "id": "HB17-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB17-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Window inspector and hosted drag path exist; native modifier-drag/Escape/keyboard acceptance remains.",
+    "evidence": ["E2", "E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB17-window-inspector-and-pointer-placement.md",
+    "sha256": "3caa922ce730d3de88b00d7a3e00c9f4494b7d81833d4f2724b3e8b96ce474f5"
+  },
+  "sections": [
+    {
+      "heading": "# HB17 — Window inspector and pointer placement",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB15, HB16.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nDesign-aligned add-window command, host/wall selector, validated dimensions and drag along host wall; keyboard and cancel support.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Add window on selected floor/wall; inspector shows correct offsets.\n2. Drag to wall edge clamps/rejects with precise feedback and one Undo.\n3. Invalid size leaves model intact; reviewer cannot add or move window.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: OPEN-02,CMD-02. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: OpeningFields.tsx; usePlanDrag.ts; spatial-edits.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Native hosted-window dragging/Escape and keyboard placement remain open.\n"
+    }
+  ]
+}

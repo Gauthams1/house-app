@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REL02b",
+  "title": "REL02b — Atomic shared-wall and opening edits",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "REL02b-AC01",
+      "description": "move shared vertical/horizontal partition and preserve stable IDs; update adjacent"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Atomic rectangular partition edits already exist; narrow to missing junction-backed behavior, conflict/staged acceptance and referenced tests. General split/merge belongs to parent scope.",
+    "evidence": ["E12"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/REL02b-shared-wall-commands.md",
+    "sha256": "842571e553bd364be338165dbc9893d75b7b469e00fcb0d29bccc3520e342d32"
+  },
+  "sections": [
+    {
+      "heading": "# REL02b — Atomic shared-wall and opening edits",
+      "text": "\nStatus: rectangular foundation implemented; complete exit criteria remain open. Depends on REL02a and reviewed wall-topology flow.\nEntry: canonical walls/junctions/boundaries and migrated fixture.\nExit: move shared vertical/horizontal partition and preserve stable IDs; update adjacent\njunctions, both rectangular spaces and wall-owned opening transforms atomically.\nReject collapsed spaces, invalid opening bounds/overlaps and stale/reviewer writes.\nBlock deletion while required boundaries/openings reference the wall. UI and MCP\nuse one pure evaluator and one transaction. Retain staged values after preview.\nTests: X=6→7 → changed room widths and both opening world anchors, untouched local\noffsets; height/thickness conflicts; complete undo/redo; failing batch rollback;\nMCP authenticated writes/read impact; document and revision unchanged on failure.\n\n17 October implementation: opt-in exact rectangular migration, stable wall IDs,\nroom boundaries, hosted openings, atomic partition movement, projections, quantities\nand shared command validation are present. Source provenance/versioned copy, explicit\njunction entities, general split/merge and full staged/native acceptance remain open.\nSee docs/relationships/VERIFICATION.md. This ticket is not complete.\n"
+    }
+  ]
+}

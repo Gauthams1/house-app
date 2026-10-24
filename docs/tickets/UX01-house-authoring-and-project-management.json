@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "UX01",
+  "title": "UX01 — Complete an actual four-level house through the interface",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "UX01-AC01",
+      "description": "Implemented and exercised through the actual renderer UI; then imported through\nElectron's native file picker. See docs/garden-house-verification.md for the exact\nhouse inventory, checks, native/browser coverage and remaining usability limitations.\nOpenDesign run 275d41db-4e20-4ee3-a6ec-176783fa53be succeeded. Its complete\nproject-management bundle and SPEC.md were read, and the rendered delete confirmation\nand light/dark Home screens were reviewed before the management changes.\n\nExit: 23 arranged rooms, 20 hosted doors, 12 windows, three stair flights, eight\nfurniture instances; four native floor plans and whole-house WebGL view exercised.\nNative Save project as produced ../Garden House.json matching the UI export exactly.\nDeletion, cancellation, restore and reload passed with a disposable project in the\nbrowser. All 199 tests / 52 files and strict checks/builds passed. No user projects\nwere removed; the disposable test remains recoverably in Trash in the browser."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Garden House and project Trash/restore delivered. Remaining feedback/accessibility is UX02.",
+    "evidence": ["E8"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/UX01-house-authoring-and-project-management.md",
+    "sha256": "c9e3df534a3d39ccbd24ec46e1b588875f64fe1c17d3a447a9a533a274e46dc8"
+  },
+  "sections": [
+    {
+      "heading": "# UX01 — Complete an actual four-level house through the interface",
+      "text": "\nEntry: user reports missing project deletion and difficult house authoring.\nUse the actual UI to create three storeys plus one basement; preserve other projects.\nDesign new management/navigation flows in OpenDesign before implementing them.\n\nObserved blocker: 3 m placement grid rejects a valid 3 m strip at x=15 in a 16 m\nfootprint. Fix placement candidate search; regression test the missed strip and full\nfootprint. Room arrangement must remain free of unintended overlaps.\n\nExit: named saved house with arranged rooms, hosted openings and linked stairs;\ninspect each level and whole-house 3D in the native app. Include saved portable file.\nHome supports reversible project deletion and restoration with explicit names.\nFloor selection and whole-house viewing are visible. Run strict checks and document\nactual UI steps, screenshots, model relationships and remaining limitations.\n\n"
+    },
+    {
+      "heading": "## Implementation and exit evidence — 2026-10-16",
+      "text": "\nImplemented and exercised through the actual renderer UI; then imported through\nElectron's native file picker. See docs/garden-house-verification.md for the exact\nhouse inventory, checks, native/browser coverage and remaining usability limitations.\nOpenDesign run 275d41db-4e20-4ee3-a6ec-176783fa53be succeeded. Its complete\nproject-management bundle and SPEC.md were read, and the rendered delete confirmation\nand light/dark Home screens were reviewed before the management changes.\n\nExit: 23 arranged rooms, 20 hosted doors, 12 windows, three stair flights, eight\nfurniture instances; four native floor plans and whole-house WebGL view exercised.\nNative Save project as produced ../Garden House.json matching the UI export exactly.\nDeletion, cancellation, restore and reload passed with a disposable project in the\nbrowser. All 199 tests / 52 files and strict checks/builds passed. No user projects\nwere removed; the disposable test remains recoverably in Trash in the browser.\n"
+    }
+  ]
+}

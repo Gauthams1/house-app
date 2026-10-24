@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP-EXPOSURE",
+  "title": "MCP exposure controls and usable copying",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": [
+    "shared tool registry, native policy storage/IPC, project edit grant,"
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP-EXPOSURE-AC01",
+      "description": "all tools inspectable before enabling MCP; per-tool exposure plus category read"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Global category/tool policy implemented/tested; native/client proof remains. Per-client policy stays MCP04.",
+    "evidence": ["E6"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/MCP-EXPOSURE-permissions.md",
+    "sha256": "55dd9a392ddde4be2e591061be111b3bfa18a4cbfbf666759655e340f01f8252"
+  },
+  "sections": [
+    {
+      "heading": "# MCP exposure controls and usable copying",
+      "text": "\nStatus: implemented; automated and isolated browser evidence recorded. Live vendor/native-window acceptance remains explicit.\n\nEntry: read existing Connections UI and native MCP handlers. OpenDesign run\nd34660b2-de07-4d1e-9914-5034921fcaba finished; complete linked artifact and spec read.\nLight/dark catalog/search and stopped-copy states reviewed in isolated Chromium.\nNo screen sharing. Preserve existing projects, assets and deleted completed tickets.\n\nDependencies: shared tool registry, native policy storage/IPC, project edit grant,\ncommand evaluator, protocol discovery and proposal lifecycle.\n\nSlices: shared 44-tool metadata and typed policy; persisted native category/tool policy;\nserver discovery/call enforcement; command/batch impact checks; always-available copies;\nvisible searchable catalog and staged policy controls; native/browser acceptance.\n\nExit: all tools inspectable before enabling MCP; per-tool exposure plus category read\nand write controls; level denies survive generic/alias/batch/proposal routes; broad reads\ncannot bypass category denials; persisted policy updates are atomic and revision guarded;\nfailed Apply retains current policy and draft; changed policy revokes project edit grant\nand previews; browser draft is clearly separate from native enforcement. All config\ncopies enabled with explicit stopped placeholders and selectable manual fallback.\n\nTests: catalog parity with runtime schemas, cached excluded tools, deny level reads and\nwrites via every entry point, mixed batch rollback, impacted dependency permissions,\nfinish edits and kind changes, failed/stale storage writes, reload/restart persistence,\nzero exposed tools, readonly project guards, token/template copying, manual fallback,\nsearch/filter without policy mutation, light/dark, narrow layout, pnpm check.\n\nEvidence: docs/relationships/MCP-PERMISSIONS.md and EXPOSURE-VERIFICATION.md.\nTool-name hiding and category denial are separate controls; category policy applies\nacross generic/alias/batch routes. Browser saves are labelled drafts. No screen sharing.\n"
+    }
+  ]
+}

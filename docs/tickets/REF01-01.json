@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "REF01-01",
+  "title": "REF01-01 — Validated architectural elements",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [
+    "none beyond design gate. Preserve original assets and existing projects."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "REF01-01-AC01",
+      "description": "Typed components, offsets, site anchors and room-hosted slab voids; legacy compatible commands and files."
+    },
+    {
+      "id": "REF01-01-AC02",
+      "description": "Invalid host/bounds rejected atomically; delete host cascades void; copy remaps host; undo and file roundtrip."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Typed architecture/void foundation delivered; native walkthrough already owned by REF01-04.",
+    "evidence": ["E9"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/REF01-01.md",
+    "sha256": "5bb73f01a555cbac73fb541d8001197f216fe8497621c61bc5318ce3682e1558"
+  },
+  "sections": [
+    {
+      "heading": "# REF01-01 — Validated architectural elements",
+      "text": "\nStatus: implemented; model/command/browser verification passed. Native file-dialog acceptance remains in REF01-04. Parent: REF01-reference-villa.md.\n\nEntry: OpenDesign run 49f11fc5-48b7-44ce-b6b1-ec2828bad988 succeeded without unfinished work; full artifact bundle read and light/dark rendered review completed. User approved 25-cent site.\n\nDesign: reference-villa/index.html, SPEC.md and REVIEW.md in OpenDesign. Production uses existing Redux commands and project repository.\n\nScope / exit: Typed components, offsets, site anchors and room-hosted slab voids; legacy compatible commands and files.\n\nDependencies: none beyond design gate. Preserve original assets and existing projects.\n\nTest scenarios: Invalid host/bounds rejected atomically; delete host cascades void; copy remaps host; undo and file roundtrip.\n\nEvidence: append actual results and remaining limitations to docs/reference-villa/VERIFICATION.md before completion. No construction approval implied.\n"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB16",
+  "title": "HB16 — Actual window voids, frames and glazing",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB15."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB16-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB16-AC02",
+      "description": "Ray below sill and above head hits wall; ray through clear opening reaches glazing/void."
+    },
+    {
+      "id": "HB16-AC03",
+      "description": "Move/rotate room; window mesh/symbol follows."
+    },
+    {
+      "id": "HB16-AC04",
+      "description": "Change width and verify geometry, plan dimensions and saved properties agree."
+    },
+    {
+      "id": "HB16-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB16-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Actual sill/head opening geometry tested; retain native mesh/symbol/inspector agreement.",
+    "evidence": ["E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB16-actual-window-voids-frames-and-glazing.md",
+    "sha256": "c2ab456fb69cc5091016512e48b433175845cc0bb950c66acb00ff7b4499c356"
+  },
+  "sections": [
+    {
+      "heading": "# HB16 — Actual window voids, frames and glazing",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB15.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nRender matching 2D symbols and 3D openings including sill wall, lintel, frame and glazing; reuse model geometry in drawings.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Ray below sill and above head hits wall; ray through clear opening reaches glazing/void.\n2. Move/rotate room; window mesh/symbol follows.\n3. Change width and verify geometry, plan dimensions and saved properties agree.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: OPEN-01,OPEN-03. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: wall-parts.ts; three/window-mesh.ts; building-geometry.test.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB14",
+  "title": "HB14 — Wall thickness, height and shared ownership",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB12."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB14-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB14-AC02",
+      "description": "Adjacent rooms share one physical boundary in 3D/schedules."
+    },
+    {
+      "id": "HB14-AC03",
+      "description": "Change wall height/thickness; hosted opening fit validates atomically."
+    },
+    {
+      "id": "HB14-AC04",
+      "description": "Room resize that strands a doorway/window rejects or explicitly requests resolution."
+    },
+    {
+      "id": "HB14-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB14-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Orthogonal shared-wall ownership/quantities exist; topology expansion is REL02, not repeat HB14.",
+    "evidence": ["E3", "E12"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB14-wall-thickness-height-and-shared-ownership.md",
+    "sha256": "382e9d44cfad4b4084d01b15d8c03da908fd0939433bb573943f3832bbdeb906"
+  },
+  "sections": [
+    {
+      "heading": "# HB14 — Wall thickness, height and shared ownership",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB12.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nSeparate wall geometry from finishes; define shared-wall ownership so adjoining spaces do not produce duplicate physical walls or quantities.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Adjacent rooms share one physical boundary in 3D/schedules.\n2. Change wall height/thickness; hosted opening fit validates atomically.\n3. Room resize that strands a doorway/window rejects or explicitly requests resolution.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: OPEN-03,ROOM-03. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: physical-walls.ts; wall-quantities.ts; owned-wall-parts.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

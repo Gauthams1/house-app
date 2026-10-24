@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "SHELL01-26",
+  "title": "SHELL01-26 — Integration and native acceptance",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "sidebar",
+  "dependencies": ["25; preserve the existing project/asset baseline."],
+  "acceptanceCriteria": [
+    {
+      "id": "SHELL01-26-AC01",
+      "description": "Status: Automated/browser verification passed; broader native matrix remains pending.\nParent: [SHELL01](../SHELL01-modular-tool-window-workspace.md)."
+    },
+    {
+      "id": "SHELL01-26-AC02",
+      "description": "pnpm check and recorded real UI evidence."
+    },
+    {
+      "id": "SHELL01-26-AC03",
+      "description": "The feature is wired to the existing product through public package APIs."
+    },
+    {
+      "id": "SHELL01-26-AC04",
+      "description": "Record automated, browser and native evidence separately; disclose remaining scope."
+    },
+    {
+      "id": "SHELL01-26-AC05",
+      "description": "Run pnpm check; verify actual browser and Electron separately in both themes, including 2D/3D, project switching and save/reopen. Record untested scope."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Keep one integrated native/keyboard/screen-reader matrix, including post-SPLIT01 3D/settings regressions.",
+    "evidence": ["E10", "E16"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/sidebar/SHELL01-26-integration-and-native-acceptance.md",
+    "sha256": "3bf924b75d6818611aba2b253454d01122b6996ae59379423f503893351826fb"
+  },
+  "sections": [
+    {
+      "heading": "# SHELL01-26 — Integration and native acceptance",
+      "text": "\nStatus: Automated/browser verification passed; broader native matrix remains pending.\nParent: [SHELL01](../SHELL01-modular-tool-window-workspace.md).\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\n- Dependencies: 25; preserve the existing project/asset baseline.\n- Follow the reviewed sidebar-workbench design and parent package contracts.\n- Keep each change within the shared strict lint limits.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n- pnpm check and recorded real UI evidence.\n- The feature is wired to the existing product through public package APIs.\n- Record automated, browser and native evidence separately; disclose remaining scope.\n\n"
+    },
+    {
+      "heading": "## Test scenario",
+      "text": "\nRun pnpm check; verify actual browser and Electron separately in both themes, including 2D/3D, project switching and save/reopen. Record untested scope.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nSee [extraction verification](../../sidebar-extraction-verification.md). Implementation\nand native acceptance are separate; do not infer completion from this ticket's existence.\n"
+    }
+  ]
+}

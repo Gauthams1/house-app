@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "SHELL01-19",
+  "title": "SHELL01-19 — Circulation properties and finishes",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "sidebar",
+  "dependencies": ["14,16; preserve the existing project/asset baseline."],
+  "acceptanceCriteria": [
+    {
+      "id": "SHELL01-19-AC01",
+      "description": "Interior/exterior distinction and persistence."
+    },
+    {
+      "id": "SHELL01-19-AC02",
+      "description": "The feature is wired to the existing product through public package APIs."
+    },
+    {
+      "id": "SHELL01-19-AC03",
+      "description": "Record automated, browser and native evidence separately; disclose remaining scope."
+    },
+    {
+      "id": "SHELL01-19-AC04",
+      "description": "Edit circulation geometry and interior/exterior materials; undo then save/reopen. Cross-floor references must remain coherent."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Extraction/design scope delivered; preserve this scenario in SHELL01-26 before archiving. Do not repeat component moves.",
+    "evidence": ["E10"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/sidebar/SHELL01-19-circulation-properties-and-finishes.md",
+    "sha256": "0eedc3ed121296f7230a702b02650c5a76cbb156cb1d329a57d4df956a9c0318"
+  },
+  "sections": [
+    {
+      "heading": "# SHELL01-19 — Circulation properties and finishes",
+      "text": "\nStatus: Extracted and integrated; verified scope recorded in the evidence report.\nParent: [SHELL01](../SHELL01-modular-tool-window-workspace.md).\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\n- Dependencies: 14,16; preserve the existing project/asset baseline.\n- Follow the reviewed sidebar-workbench design and parent package contracts.\n- Keep each change within the shared strict lint limits.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n- Interior/exterior distinction and persistence.\n- The feature is wired to the existing product through public package APIs.\n- Record automated, browser and native evidence separately; disclose remaining scope.\n\n"
+    },
+    {
+      "heading": "## Test scenario",
+      "text": "\nEdit circulation geometry and interior/exterior materials; undo then save/reopen. Cross-floor references must remain coherent.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nSee [extraction verification](../../sidebar-extraction-verification.md). Implementation\nand native acceptance are separate; do not infer completion from this ticket's existence.\n"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "VIS02",
+  "title": "VIS02 — Native rendering budget and draw-call reduction",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "VIS02-AC01",
+      "description": "native orbit/zoom and furniture drag; cancelled/stale gestures;"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Still necessary: native frame/process-memory baseline, detailed-mesh batching and measured optimization. Proxy instancing/cache already exist; RAF still renders continuously.",
+    "evidence": ["E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/VIS02-native-rendering-budget.md",
+    "sha256": "e1cb3db0b9821fce6d7a32eb0e92bbb385423bb823b9f04790063e2cd1488e64"
+  },
+  "sections": [
+    {
+      "heading": "# VIS02 — Native rendering budget and draw-call reduction",
+      "text": "\nStatus: planned; follows VIS01. Existing OpenDesign views remain the UI source.\n\nProblem: a detailed 175-element villa currently issues 1626 exterior draw calls in\nthe browser. GPU acceleration and a small fixture's frame time do not establish\nnative performance or scalability.\n\nEntry criteria: VIS01 production build and portable material study available;\nrecord native hardware, renderer backend, canvas resolution and active view before\nchanging rendering. Resolve native automation/input access for physical tests.\n\nSmall implementation slices:\n\n1. Capture native CPU/GPU timing, frame pacing and process memory for the villa and\n   existing 1000-element multi-level fixture. Distinguish GPU counts from bytes.\n2. Batch repeated wall faces and timber fins without losing element picking, hosted\n   openings, different interior/exterior finishes or individual selection.\n3. Instance repeated furniture where materials/geometry permit. Preserve one gesture\n   per undo, room relationships, level isolation and per-instance transforms.\n4. Evaluate KTX2/Basis textures and mesh LOD against measured upload/memory bottlenecks;\n   preserve originals, licenses and an explicit loading/error fallback.\n5. Assess render-on-demand for idle views while keeping OrbitControls, asynchronous\n   assets, resize, theme/view changes and drag previews responsive.\n\nExit criteria: published same-device before/after results; lower draw calls on the\nvilla; no regression in native interaction or image quality; bounded resource counts\nacross ten floor/view/project cycles. Agree numeric frame/memory budgets from the\nmeasured target hardware rather than declaring a universal FPS target.\n\nTest scenarios: native orbit/zoom and furniture drag; cancelled/stale gestures;\nundo/redo; cutaway → section → exterior restoration; delayed model completion;\nrepeated floors and project reopen; both themes; no stale shadows or wrong picking;\nGLB failure recovery; no monotonic GPU resource growth; full pnpm check.\n\nKnown prerequisite: native physical interaction verification remains incomplete.\n"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "SHELL01-09",
+  "title": "SHELL01-09 — Shared selection ownership",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "sidebar",
+  "dependencies": ["08; preserve the existing project/asset baseline."],
+  "acceptanceCriteria": [
+    {
+      "id": "SHELL01-09-AC01",
+      "description": "Canvas/tree/inspector selection agrees."
+    },
+    {
+      "id": "SHELL01-09-AC02",
+      "description": "The feature is wired to the existing product through public package APIs."
+    },
+    {
+      "id": "SHELL01-09-AC03",
+      "description": "Record automated, browser and native evidence separately; disclose remaining scope."
+    },
+    {
+      "id": "SHELL01-09-AC04",
+      "description": "Select a room, sofa and door in the canvas/tree. Properties and Inspect must refer to the same element; changing sidebar tabs retains selection."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Extraction/design scope delivered; preserve this scenario in SHELL01-26 before archiving. Do not repeat component moves.",
+    "evidence": ["E10"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/sidebar/SHELL01-09-shared-selection-ownership.md",
+    "sha256": "97156e2bb051843b32b918823219a23deabbb888e14816c6877688149c57da0d"
+  },
+  "sections": [
+    {
+      "heading": "# SHELL01-09 — Shared selection ownership",
+      "text": "\nStatus: Extracted and integrated; verified scope recorded in the evidence report.\nParent: [SHELL01](../SHELL01-modular-tool-window-workspace.md).\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\n- Dependencies: 08; preserve the existing project/asset baseline.\n- Follow the reviewed sidebar-workbench design and parent package contracts.\n- Keep each change within the shared strict lint limits.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n- Canvas/tree/inspector selection agrees.\n- The feature is wired to the existing product through public package APIs.\n- Record automated, browser and native evidence separately; disclose remaining scope.\n\n"
+    },
+    {
+      "heading": "## Test scenario",
+      "text": "\nSelect a room, sofa and door in the canvas/tree. Properties and Inspect must refer to the same element; changing sidebar tabs retains selection.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nSee [extraction verification](../../sidebar-extraction-verification.md). Implementation\nand native acceptance are separate; do not infer completion from this ticket's existence.\n"
+    }
+  ]
+}

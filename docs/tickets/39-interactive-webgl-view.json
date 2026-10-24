@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "39",
+  "title": "39 — Interactive WebGL view",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [
+    "37–40 share a single SI model and atomic history. 41 verifies the complete slice."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "39-AC01",
+      "description": "Review the scope and exit evidence below; record the expected and observed outcome."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Real WebGL, controls, loading and disposal exist; retain native/context-loss checks under HB31/VIS02.",
+    "evidence": ["E3", "E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/39-interactive-webgl-view.md",
+    "sha256": "8e408dbf068587b941607b052f4830789c52671df7bfa6b13a992c3e48a031b0"
+  },
+  "sections": [
+    {
+      "heading": "# 39 — Interactive WebGL view",
+      "text": "\nStatus: in progress.\n\nEntry: approved Adaptive Canvas + Precision BIM foundation; OpenDesign spatial interaction design commissioned (run 63f57cd8-b728-4445-9f4d-48c19c0d827a). Source assets are preserved; strict limits remain mandatory.\n\nScope: True Three.js WebGL cutaway floor/walls, actual door holes, local GLB furniture with visible fallback, orbit/pan/zoom and floor-plane mouse drag of selected objects. Same Redux model and undo history as 2D.\n\nExit criteria and test scenarios: Plan and 3D stay synchronized; move mode separates object drag from orbit; orbit disabled during drag and restored on end/cancel; WebGL/context/asset failures explicit; dispose controls/GPU objects/listeners/animation on unmount. Test native CSP and asset load, room/door/furniture changes, read-only, selection, drag/camera and view switches.\n\nDependencies: 37–40 share a single SI model and atomic history. 41 verifies the complete slice.\n"
+    }
+  ]
+}

@@ -9,6 +9,11 @@ export const settingsNavigation = [
 export const settingsGroups: Record<string, SettingsGroup[]> = {
   general: [
     {
+      title: 'Developer tools',
+      hint: 'Show Tickets and UI Components in Settings. Component examples and manual checks use their own local state.',
+      keys: ['developerMode'],
+    },
+    {
       title: 'Practice identity',
       hint: 'Authorship for drawing title blocks.',
       keys: ['office', 'author'],

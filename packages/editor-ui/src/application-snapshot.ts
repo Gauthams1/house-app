@@ -1,7 +1,7 @@
 import type { EditorStore } from '@house/editor-state';
 import { appPreferencesSchema } from '@house/project-model';
 import type { AppSnapshot } from '@house/project-model';
-import { settingsSections } from '@house/settings';
+import { visibleSettingsSections, visibleSettingsTab } from '@house/settings';
 import { appSession } from '@house/editor-react';
 import { libraryProjects, activeProjectId } from './project-library';
 let fingerprint = '';
@@ -10,7 +10,10 @@ export function applicationSnapshot(store: EditorStore): AppSnapshot {
   const state = store.getState();
   const data = {
     ...appSession(),
-    settingsTabs: settingsSections.map((s) => s.id),
+    tab: visibleSettingsTab(appSession().tab, state.preferences.developerMode),
+    settingsTabs: visibleSettingsSections(state.preferences.developerMode).map(
+      (s) => s.id,
+    ),
     activeProjectId: activeProjectId(),
     activeLevel: state.workspace.activeLevel,
     readOnly: state.workspace.readOnly,

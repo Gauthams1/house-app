@@ -1,0 +1,129 @@
+[
+  {
+    "id": "dialog",
+    "title": "Dialogs",
+    "group": "Overlays",
+    "source": "packages/ui/src/primitives/dialog.ts",
+    "exports": [
+      "Dialog",
+      "DialogClose",
+      "DialogContent",
+      "DialogDescription",
+      "DialogFooter",
+      "DialogHeader",
+      "DialogOverlay",
+      "DialogPortal",
+      "DialogTitle",
+      "DialogTrigger"
+    ],
+    "description": "Modal content, focus management and dismissal."
+  },
+  {
+    "id": "confirmation",
+    "title": "Confirmation dialog",
+    "group": "Overlays",
+    "source": "packages/ui/src/overlays/ConfirmationDialog.tsx",
+    "exports": ["ConfirmationDialog"],
+    "description": "The composed House dialog shell."
+  },
+  {
+    "id": "alert",
+    "title": "Alert dialogs",
+    "group": "Overlays",
+    "source": "packages/ui/src/primitives/alert-dialog.ts",
+    "exports": [
+      "AlertDialog",
+      "AlertDialogAction",
+      "AlertDialogCancel",
+      "AlertDialogContent",
+      "AlertDialogDescription",
+      "AlertDialogFooter",
+      "AlertDialogHeader",
+      "AlertDialogMedia",
+      "AlertDialogOverlay",
+      "AlertDialogPortal",
+      "AlertDialogTitle",
+      "AlertDialogTrigger"
+    ],
+    "description": "Explicit cancel and confirm actions."
+  },
+  {
+    "id": "confirm",
+    "title": "Confirm action",
+    "group": "Overlays",
+    "source": "packages/ui/src/overlays/ConfirmAction.tsx",
+    "exports": ["ConfirmAction"],
+    "description": "Reusable confirmation for a named operation."
+  },
+  {
+    "id": "dropdown",
+    "title": "Dropdown menus",
+    "group": "Overlays",
+    "source": "packages/ui/src/primitives/dropdown-menu.ts",
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuPortal",
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "DropdownMenuGroup",
+      "DropdownMenuLabel",
+      "DropdownMenuItem",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuSub",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuSubContent"
+    ],
+    "description": "Keyboard-accessible contextual actions."
+  },
+  {
+    "id": "context",
+    "title": "Context menus",
+    "group": "Overlays",
+    "source": "packages/ui/src/primitives/context-menu.ts",
+    "exports": [
+      "ContextMenu",
+      "ContextMenuTrigger",
+      "ContextMenuContent",
+      "ContextMenuItem",
+      "ContextMenuCheckboxItem",
+      "ContextMenuRadioItem",
+      "ContextMenuLabel",
+      "ContextMenuSeparator",
+      "ContextMenuShortcut",
+      "ContextMenuGroup",
+      "ContextMenuPortal",
+      "ContextMenuSub",
+      "ContextMenuSubContent",
+      "ContextMenuSubTrigger",
+      "ContextMenuRadioGroup"
+    ],
+    "description": "Pointer and keyboard context actions."
+  },
+  {
+    "id": "popover",
+    "title": "Popovers",
+    "group": "Overlays",
+    "source": "packages/ui/src/primitives/popover.ts",
+    "exports": [
+      "Popover",
+      "PopoverContent",
+      "PopoverDescription",
+      "PopoverHeader",
+      "PopoverTitle",
+      "PopoverTrigger"
+    ],
+    "description": "Anchored contextual information."
+  },
+  {
+    "id": "tooltip",
+    "title": "Tooltips",
+    "group": "Overlays",
+    "source": "packages/ui/src/primitives/tooltip.ts",
+    "exports": ["Tooltip", "TooltipTrigger", "TooltipContent", "TooltipProvider"],
+    "description": "Short help available on hover and focus."
+  }
+]

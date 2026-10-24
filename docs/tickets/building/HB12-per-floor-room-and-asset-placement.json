@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB12",
+  "title": "HB12 — Per-floor room and asset placement",
+  "status": "verification",
+  "priority": "high",
+  "area": "building",
+  "dependencies": ["HB11, HB06."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB12-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB12-AC02",
+      "description": "Place identical XY rooms on separate floors; no same-floor overlap warning."
+    },
+    {
+      "id": "HB12-AC03",
+      "description": "Move room with furniture/window/door and Undo once."
+    },
+    {
+      "id": "HB12-AC04",
+      "description": "Place asset after floor switch; it belongs to current floor and survives reopen."
+    },
+    {
+      "id": "HB12-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB12-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Floor-owned room/asset placement exists; retain room-with-hosts/native moves and reopen.",
+    "evidence": ["E1", "E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB12-per-floor-room-and-asset-placement.md",
+    "sha256": "7dc6489252c1e3a838cecf01268db9459d99fb4245e31abdc37fdb90ea501460"
+  },
+  "sections": [
+    {
+      "heading": "# HB12 — Per-floor room and asset placement",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P0. Dependencies: HB11, HB06.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nAssign room/furniture placement to active building and level; host movement preserves ownership and warnings ignore different-floor overlap.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Place identical XY rooms on separate floors; no same-floor overlap warning.\n2. Move room with furniture/window/door and Undo once.\n3. Place asset after floor switch; it belongs to current floor and survives reopen.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: ROOM-01,ROOM-02,ROOM-03. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: building-room.ts; building-object-commands.ts; spatial-edits.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "VIS04",
+  "title": "VIS04 — Render studio and detailed surfaces",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [
+    "existing PBR textures, environment loader, Three composer, preferences"
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "VIS04-AC01",
+      "description": "Invalid bounds/NaN/unknown values rejected; missing legacy settings get defaults."
+    },
+    {
+      "id": "VIS04-AC02",
+      "description": "Live exposure, environment rotation/strength, sun position, FOV and scale change"
+    },
+    {
+      "id": "VIS04-AC03",
+      "description": "Presentation settings survive reload; reset restores only presentation defaults."
+    },
+    {
+      "id": "VIS04-AC04",
+      "description": "AO toggles and remains ineffective for cutaway/section and Edit quality."
+    },
+    {
+      "id": "VIS04-AC05",
+      "description": "Late HDR completion and view/floor switches retain current light settings."
+    },
+    {
+      "id": "VIS04-AC06",
+      "description": "Texture changes coordinate colour/normal/roughness without replacing geometry."
+    },
+    {
+      "id": "VIS04-AC07",
+      "description": "Export uses postprocessing, handles null blob/context failure, duplicate clicks,"
+    },
+    {
+      "id": "VIS04-AC08",
+      "description": "Full pnpm check; actual pointer/keyboard, both themes, PNG pixel inspection;"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Render panel/preferences/PNG path exists; native control/export acceptance remains.",
+    "evidence": ["E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/VIS04-render-studio.md",
+    "sha256": "470c57c2ef4801bfcf0383a55016ad60af9ef5377abf6ff84265b392ddd0c188"
+  },
+  "sections": [
+    {
+      "heading": "# VIS04 — Render studio and detailed surfaces",
+      "text": "\nStatus: implemented; browser acceptance verified, native controls acceptance pending.\n\nEntry: renderer baseline measured; research recorded in docs/render-studio/RESEARCH.md.\nOpenDesign run c9be4a9a-f4f5-4253-af93-8e0a54335ac3 completed without unfinished work.\nFull runtime bundle and SPEC read; panel/exposure/dark mode visually reviewed. Design\nsource: render-studio/index.html, copied specification in docs/render-studio.\n\nDependencies: existing PBR textures, environment loader, Three composer, preferences\nRedux/storage pipeline and 3D toolbar. Preserve original assets and user model.\n\n"
+    },
+    {
+      "heading": "## Small implementation slices",
+      "text": "\n1. Validated presentation preference schema, legacy defaults and persistence.\n   Exit: bounded finite inputs; reviewer allowed; no model revision/undo changes.\n2. Renderer adapter for lighting, FOV, quality and surface texture transforms.\n   Exit: no mesh rebuild for presentation changes; HDR arrival retains settings;\n   clipped views force AO off; quality target resources are disposed on resize.\n3. Docked Render panel, numeric labels, keyboard close/reset and visible status.\n   Exit: light/dark usable; compact panel scrolls below canvas without covering it.\n4. Current-view PNG capture after composer output; export lock and retry errors.\n   Exit: PNG contains viewport only, exact reported dimensions, single request;\n   capture immediately after rendering, no permanent preserveDrawingBuffer overhead.\n5. Preserved 2K colour maps for detailed finishes; verification and GPU comparison.\n   Exit: source assets unchanged; existing maps retain linear/sRGB semantics.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n- Invalid bounds/NaN/unknown values rejected; missing legacy settings get defaults.\n- Live exposure, environment rotation/strength, sun position, FOV and scale change\n  visual output; geometry identity, model revision, selection and undo stay unchanged.\n- Presentation settings survive reload; reset restores only presentation defaults.\n- AO toggles and remains ineffective for cutaway/section and Edit quality.\n- Late HDR completion and view/floor switches retain current light settings.\n- Texture changes coordinate colour/normal/roughness without replacing geometry.\n- Export uses postprocessing, handles null blob/context failure, duplicate clicks,\n  preserves settings and reports actual dimensions. Native coverage recorded separately.\n- Full pnpm check; actual pointer/keyboard, both themes, PNG pixel inspection;\n  CPU/GPU/resource measurements with viewport/model context and honest limitations.\n\nVerification: [evidence and limitations](../render-studio/VERIFICATION.md).\n"
+    }
+  ]
+}

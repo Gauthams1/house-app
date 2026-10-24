@@ -9,7 +9,7 @@ import {
 import type { EditorStore } from '@house/editor-state';
 import type { AppCommand } from '@house/project-model';
 import { changeAppSession } from '@house/editor-react';
-import { settingsSections } from '@house/settings';
+import { visibleSettingsSections } from '@house/settings';
 import { activeProjectId } from './project-library';
 import { applicationProjectAction } from './application-project-actions';
 export function applyApplicationCommand(store: EditorStore, command: AppCommand): void {
@@ -18,7 +18,7 @@ export function applyApplicationCommand(store: EditorStore, command: AppCommand)
   if (applicationProjectAction(store, command)) return;
   switch (command.type) {
     case 'navigate':
-      navigate(command);
+      navigate(command, store.getState().preferences.developerMode);
       return;
     case 'view':
       setView(store, command);
@@ -36,12 +36,18 @@ export function applyApplicationCommand(store: EditorStore, command: AppCommand)
       throw new Error('Unsupported application command');
   }
 }
-function navigate(command: Extract<AppCommand, { type: 'navigate' }>): void {
+function navigate(
+  command: Extract<AppCommand, { type: 'navigate' }>,
+  developerMode: boolean,
+): void {
   if (command.page === 'design' && !activeProjectId())
     throw new Error('Open a project first.');
   if (command.tab && command.page !== 'settings')
     throw new Error('Settings tab requires the Settings page.');
-  if (command.tab && !settingsSections.some((s) => s.id === command.tab))
+  if (
+    command.tab &&
+    !visibleSettingsSections(developerMode).some((s) => s.id === command.tab)
+  )
     throw new Error('Unknown Settings tab.');
   changeAppSession({ page: command.page, ...(command.tab ? { tab: command.tab } : {}) });
 }

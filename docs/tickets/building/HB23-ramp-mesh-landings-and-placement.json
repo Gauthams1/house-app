@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB23",
+  "title": "HB23 — Ramp mesh, landings and placement",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB22, HB18, HB11."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB23-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB23-AC02",
+      "description": "3D ramp endpoints match source/target elevations and plan run."
+    },
+    {
+      "id": "HB23-AC03",
+      "description": "Short landing or blocked slab remains selectable unresolved warning."
+    },
+    {
+      "id": "HB23-AC04",
+      "description": "Mouse move/rotate is one command; Escape and read-only policies hold."
+    },
+    {
+      "id": "HB23-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB23-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Ramp mesh/endpoints/support exist; native placement/warning review remains; transition work is VIS06/REL04.",
+    "evidence": ["E3", "E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB23-ramp-mesh-landings-and-placement.md",
+    "sha256": "6589496000b8ebaba0a27cf46737a435b34309dd7007f44c63dd5dced226bdbe"
+  },
+  "sections": [
+    {
+      "heading": "# HB23 — Ramp mesh, landings and placement",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB22, HB18, HB11.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nRender and edit sloped ramp surface plus landings; connect to floors/site with actual geometry and collision feedback.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. 3D ramp endpoints match source/target elevations and plan run.\n2. Short landing or blocked slab remains selectable unresolved warning.\n3. Mouse move/rotate is one command; Escape and read-only policies hold.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: RAMP-01,RAMP-02,CMD-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: three/circulation-mesh.ts; CirculationPlacement.tsx; basement-geometry.test.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Native 3D ramp pointer placement remains open.\n"
+    }
+  ]
+}

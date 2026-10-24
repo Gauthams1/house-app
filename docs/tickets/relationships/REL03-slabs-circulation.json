@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REL03",
+  "title": "REL03 — Slab penetrations and circulation assemblies",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "REL03-AC01",
+      "description": "independent slabs and hosted penetrations, flights/landings/guards, coherent"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Room slabs/voids and schematic circulation exist, but general independently hosted slab penetrations and circulation assemblies are not complete.",
+    "evidence": ["E13"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/REL03-slabs-circulation.md",
+    "sha256": "242f7e97ac6b318acd215bd83999eeea7efd96d29985ea9de888196e928899f1"
+  },
+  "sections": [
+    {
+      "heading": "# REL03 — Slab penetrations and circulation assemblies",
+      "text": "\nStatus: planned; not implemented. Depends on REL02 and reviewed OpenDesign workflow.\nEntry: stable surface/edge references and level rules.\nExit: independent slabs and hosted penetrations, flights/landings/guards, coherent\nbase/top datum edits and explicit conflicts. Keep geometric checks separate from\njurisdictional approval.\nTests: basement to ground to upper levels; elevation edits, headroom conflicts,\npenetration host deletion, atomic undo, copying, MCP and persistence.\n"
+    }
+  ]
+}

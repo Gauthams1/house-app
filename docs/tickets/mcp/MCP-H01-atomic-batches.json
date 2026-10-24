@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP-H01",
+  "title": "MCP-H01 — Atomic batches and revocation safety",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP-H01-AC01",
+      "description": "bounded validated batch creates one Redux history snapshot; any invalid member"
+    },
+    {
+      "id": "MCP-H01-AC02",
+      "description": "new house + plot + levels in one batch; mixed valid/invalid batch; Undo/Redo;"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Atomic batch/revocation tests pass; native commit-time revocation race still needs proof.",
+    "evidence": ["E6"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP-H01-atomic-batches.md",
+    "sha256": "f2676c6a5ba55edc891cdeda91f36fad33342f6ac763d966c6b9a123e40aa677"
+  },
+  "sections": [
+    {
+      "heading": "# MCP-H01 — Atomic batches and revocation safety",
+      "text": "\nEntry: reviewed existing House building commands and MCP contract; preserve legacy\nsingle-command clients. Existing document model remains authoritative.\n\nExit: bounded validated batch creates one Redux history snapshot; any invalid member\nleaves model/history unchanged. Reviewer/stale batches rejected. Revocation resolves\npending callers without waiting five seconds; late receipts cannot revive access.\n\nScenarios: new house + plot + levels in one batch; mixed valid/invalid batch; Undo/Redo;\ndisabled writes; revoke in-flight delivery; late receipt; zero/oversized/nested batch.\nNative commit-time revocation proof remains required beyond unit delivery tests.\n\nEvidence: `pnpm check` passed. Batch edits validate sequentially on a candidate\ndocument and commit as one Redux history snapshot; delivery revocation and late\nreceipt cases are covered by automated tests. Native commit-time revocation remains\nopen.\n"
+    }
+  ]
+}

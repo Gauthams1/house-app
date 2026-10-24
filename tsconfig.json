@@ -32,7 +32,8 @@
       "@house/panel-system": ["./packages/panel-system/src/index.ts"],
       "@house/scene": ["./packages/scene/src/index.ts"],
       "@house/workspace-shell": ["./packages/workspace-shell/src/index.ts"]
-    }
+    },
+    "resolveJsonModule": true
   },
   "include": [
     "apps/**/*.ts",

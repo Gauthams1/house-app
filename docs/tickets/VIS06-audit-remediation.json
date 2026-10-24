@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "VIS06",
+  "title": "VIS06 — Visual audit remediation and real landscape assets",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "VIS06-AC01",
+      "description": "no underground slab ghosts through site context; basement/cutaway remain"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Remediation delivered in part; ramp/grade gaps and mature planting need current visual recheck before fixing, plus native landscape acceptance.",
+    "evidence": ["E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/VIS06-audit-remediation.md",
+    "sha256": "8c695f00565e9eeca99627e030931f60e7271d56aff2b38e0783a1aa09a8caa3"
+  },
+  "sections": [
+    {
+      "heading": "# VIS06 — Visual audit remediation and real landscape assets",
+      "text": "\nStatus: implemented and browser-verified; native visual acceptance pending.\n\nEntry: FRONT-ELEVATION audit and existing OpenDesign reference-villa/render-studio\nspecifications reviewed. Existing 3D flow only; no new UI. User authorizes all audit\nremediation and proper assets. Original assets and current projects preserved.\n\nSlices: opaque soil backing beneath the translucent grade (same ramp opening),\nclearer architectural glazing and correct glass guards, softer direct shadows,\nneutral roof response, preserved CC0 textured island-tree integration with bounded\nLOD and catalog/native model access. Keep manual/MCP model data authoritative.\n\nExit: no underground slab ghosts through site context; basement/cutaway remain\nvisible; glass guards are panels, gates remain slats; clearer glazing; real textured\nplanting in current projects and catalog, no source downloads for preserved files.\nLoading/error fallback and stale load disposal retained; scene objects not rebuilt\non camera/quality changes. Record performance, provenance and native limits.\n\nTests: grade occlusion/ramp opening/view isolation; guard/gate distinctions; physical\nglass; approved bundled asset bytes; asset resolution and stale/canceled async loads;\nreal browser output and both views; full pnpm check and source asset baseline.\n\nVerification: `pnpm check` passed: 263 tests / 71 files, lint, typecheck and builds.\nAll 491 preserved source asset hashes match ASSET_BASELINE.json. Catalog copies of\nboth GLBs are byte-identical to their preserved sources. Real browser checks cover\nexterior, cutaway, basement plan/interior, ground plan and light/dark appearances.\nSee [evidence and limitations](../visual-audit/remediation/README.md).\n\nRemaining exit gaps: native Electron visual acceptance of the new landscape assets;\nblack gaps at the ramp/grade transition; mature tropical planting silhouettes.\nContinuous soil backing removes subsurface ghosts, but deliberate lawn boundaries\nremain visible. These gaps prevent claiming full visual completion of the villa.\n"
+    }
+  ]
+}

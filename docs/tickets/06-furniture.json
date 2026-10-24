@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "06",
+  "title": "06-furniture",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "06-AC01",
+      "description": "Placement, rotation, size, cancellation, persistence and undo."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Catalog placement/transform/persistence exists; remaining native interaction belongs to HB31.",
+    "evidence": ["E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/06-furniture.md",
+    "sha256": "a5723dbf4aa43b0421071e5c54bb401c74cf2f8ac26a5bf8af95d1fbaabd51e0"
+  },
+  "sections": [
+    {
+      "heading": "# 06-furniture",
+      "text": "\nStatus: planned.\n\nScope: Load available preserved assets and arrange instances.\n\nAcceptance/verification: Placement, rotation, size, cancellation, persistence and undo.\n\nExclusions: other slices; no unsupported capability claims. All strict checks remain mandatory.\n"
+    }
+  ]
+}

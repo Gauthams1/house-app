@@ -47,6 +47,13 @@ Per-domain editors and panels, all above editor-react. properties-panel also
 imports building-controls. Gotcha: keep domain concepts separate — plot ≠
 building ≠ level ≠ space ≠ opening; interior ≠ exterior finishes.
 
+## Developer tools (`packages/settings/src/developer`)
+
+Settings owns the gated Tickets and UI Components screens; preferencesSchema owns
+the persisted developerMode flag. Tickets load validated docs/tickets/**/*.json
+lazily, with device-local manual checks/export. UI examples use @house/ui public
+exports and isolated local state. MCP tab visibility uses the same registry gate.
+
 ## editor-ui (`packages/editor-ui`)
 
 Screen composition: App, AppNavigation, Canvas, CanvasFrame/Overlay, views

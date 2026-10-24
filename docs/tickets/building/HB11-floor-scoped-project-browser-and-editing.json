@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB11",
+  "title": "HB11 — Floor-scoped project browser and editing",
+  "status": "verification",
+  "priority": "high",
+  "area": "building",
+  "dependencies": ["HB08."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB11-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB11-AC02",
+      "description": "Switch between basement and upper floor; each displays only its own editable objects."
+    },
+    {
+      "id": "HB11-AC03",
+      "description": "Switch mid-drag cancels gesture."
+    },
+    {
+      "id": "HB11-AC04",
+      "description": "Search returns contextual floor labels and reveals selected object on its home floor."
+    },
+    {
+      "id": "HB11-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB11-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Floor-scoped editing/browser exists; retain search/reveal and mid-gesture floor-switch acceptance.",
+    "evidence": ["E2", "E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB11-floor-scoped-project-browser-and-editing.md",
+    "sha256": "0dbb90a45aff19ea6003ef172ee4cc10571a946d58062e7901eec34fa0db3019"
+  },
+  "sections": [
+    {
+      "heading": "# HB11 — Floor-scoped project browser and editing",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P0. Dependencies: HB08.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nReplace hard-coded Ground floor tree with active level selection, explicit hierarchy and active/all-floor view state.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Switch between basement and upper floor; each displays only its own editable objects.\n2. Switch mid-drag cancels gesture.\n3. Search returns contextual floor labels and reveals selected object on its home floor.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: LEVEL-05,VIEW-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: useWorkspace.ts; FloorSelect.tsx; activeLevelChanged reducer.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

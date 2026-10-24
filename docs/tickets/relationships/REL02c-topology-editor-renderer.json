@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REL02c",
+  "title": "REL02c — Explicit wall editor, projections and acceptance",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "REL02c-AC01",
+      "description": "Status: rectangular foundation implemented; complete exit criteria remain open. Depends on REL02a/b and reviewed wall-topology flow.\nEntry: validated migration and edit commands with persistence tests.\nExit: Model selection/Properties wall geometry and relationship panels, staged impact\nand ghost, one atomic Apply, dependency-safe deletion report; 2D/3D and quantities\nconsume the same explicit walls without duplicate legacy edges. Retain nonmigrated\nproject renderer compatibility. No arbitrary polygon or structural solver claim.\nTests: real pointer edit, cancellation, host opening cuts, opposite face finishes,\nview isolation, original vs migrated visual comparison, native save/reopen,\nlight/dark, browser/native MCP synchronization, measured resource/timing budgets.\n\n17 October implementation: opt-in exact rectangular migration, stable wall IDs,\nroom boundaries, hosted openings, atomic partition movement, projections, quantities\nand shared command validation are present. Source provenance/versioned copy, explicit\njunction entities, general split/merge and full staged/native acceptance remain open.\nSee docs/relationships/VERIFICATION.md. This ticket is not complete."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Explicit projections/quantities exist; staged wall ghost/editor, complete dependency UX and native original-versus-migrated acceptance remain.",
+    "evidence": ["E12"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/REL02c-topology-editor-renderer.md",
+    "sha256": "a85b8157fca327c4b45ff490cf0ade197487b1acbf3aed34a6410484e02cfb93"
+  },
+  "sections": [
+    {
+      "heading": "# REL02c — Explicit wall editor, projections and acceptance",
+      "text": "\nStatus: rectangular foundation implemented; complete exit criteria remain open. Depends on REL02a/b and reviewed wall-topology flow.\nEntry: validated migration and edit commands with persistence tests.\nExit: Model selection/Properties wall geometry and relationship panels, staged impact\nand ghost, one atomic Apply, dependency-safe deletion report; 2D/3D and quantities\nconsume the same explicit walls without duplicate legacy edges. Retain nonmigrated\nproject renderer compatibility. No arbitrary polygon or structural solver claim.\nTests: real pointer edit, cancellation, host opening cuts, opposite face finishes,\nview isolation, original vs migrated visual comparison, native save/reopen,\nlight/dark, browser/native MCP synchronization, measured resource/timing budgets.\n\n17 October implementation: opt-in exact rectangular migration, stable wall IDs,\nroom boundaries, hosted openings, atomic partition movement, projections, quantities\nand shared command validation are present. Source provenance/versioned copy, explicit\njunction entities, general split/merge and full staged/native acceptance remain open.\nSee docs/relationships/VERIFICATION.md. This ticket is not complete.\n"
+    }
+  ]
+}

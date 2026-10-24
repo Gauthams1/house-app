@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "SHELL01",
+  "title": "SHELL01 — Modular Adaptive Canvas + Precision BIM workspace",
+  "status": "parent",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "SHELL01-AC01",
+      "description": "Click active rail tab to hide; click another to switch; edges work independently."
+    },
+    {
+      "id": "SHELL01-AC02",
+      "description": "Pinned panels reserve space; temporary overlays dismiss without model changes."
+    },
+    {
+      "id": "SHELL01-AC03",
+      "description": "Resize by pointer and keyboard; enforce bounds and preserve usable canvas width."
+    },
+    {
+      "id": "SHELL01-AC04",
+      "description": "Move a panel to either edge through a header menu; no drag-only requirement."
+    },
+    {
+      "id": "SHELL01-AC05",
+      "description": "Hide/restore, focus canvas, reset layout and reopen retain documented behaviour."
+    },
+    {
+      "id": "SHELL01-AC06",
+      "description": "Corrupt/obsolete layout preferences recover safely without changing project data."
+    },
+    {
+      "id": "SHELL01-AC07",
+      "description": "Switch Model/Build/Assets while a room is selected; Properties keeps selection."
+    },
+    {
+      "id": "SHELL01-AC08",
+      "description": "Select sofa/door/room from canvas/tree; sections update without stale field edits."
+    },
+    {
+      "id": "SHELL01-AC09",
+      "description": "Empty selection, deleted element, reviewer mode and stale mutation are handled."
+    },
+    {
+      "id": "SHELL01-AC10",
+      "description": "Escape closes temporary UI/restores focus and cancels active gestures as specified."
+    },
+    {
+      "id": "SHELL01-AC11",
+      "description": "Narrow 1024px and desktop 1440px layouts preserve accessible controls and canvas."
+    },
+    {
+      "id": "SHELL01-AC12",
+      "description": "Light/dark, keyboard navigation, menus and visible focus are reviewed in rendering."
+    },
+    {
+      "id": "SHELL01-AC13",
+      "description": "Changes stay in their project through switch, save/reopen and undo/redo."
+    },
+    {
+      "id": "SHELL01-AC14",
+      "description": "Unavailable providers/tools display explicit state; no fabricated successful calls."
+    },
+    {
+      "id": "SHELL01-AC15",
+      "description": "All moved features are wired into the existing product; no separate demo route."
+    },
+    {
+      "id": "SHELL01-AC16",
+      "description": "Every handwritten file <=200 lines; function <=50 lines, <=10 statements,"
+    },
+    {
+      "id": "SHELL01-AC17",
+      "description": "pnpm check passes; targeted behavioural tests cover the contracts above."
+    },
+    {
+      "id": "SHELL01-AC18",
+      "description": "Record browser and native Electron checks separately, including limitations."
+    },
+    {
+      "id": "SHELL01-AC19",
+      "description": "Profile a documented model before/after performance-sensitive changes; record"
+    },
+    {
+      "id": "SHELL01-AC20",
+      "description": "Preserve camera, GPU lifecycle, project persistence, command guards and assets."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "parent",
+    "reason": "Extraction is implemented; do not repeat it. Native verification is SHELL01-26; later package debts are SPLIT01.",
+    "evidence": ["E10", "E16"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/SHELL01-modular-tool-window-workspace.md",
+    "sha256": "5f3c9a601aa4de5bb7f97a6df56ce71f0c520cf041b5ed03d1d5f57cd8636d9a"
+  },
+  "sections": [
+    {
+      "heading": "# SHELL01 — Modular Adaptive Canvas + Precision BIM workspace",
+      "text": "\nStatus: component extraction implemented (SHELL01-01–25); SHELL01-26 native\nacceptance remains partially verified. No further component moves identified.\nRequested: 2026-10-15. Preserve existing assets and user changes.\n\n"
+    },
+    {
+      "heading": "## Outcome",
+      "text": "\nExtract sidebar presentation, interaction and editor bindings into independently\nowned monorepo capabilities. Compose an IDE-style architectural workspace with\nleft/right tool-window rails, a protected drawing canvas and supporting bottom\npanels. Deliver connected features in the existing Electron application.\n\n"
+    },
+    {
+      "heading": "## Design entry criteria",
+      "text": "\n- Read root/app AGENTS.md and the current DesignWorkspace implementation.\n- Read the selected OpenDesign explorations/11-adaptive-bim.html reference bundle.\n- Respect the user's selected Adaptive Canvas + Precision BIM direction.\n- Review official VS Code sidebar and IntelliJ tool-window conventions.\n\nOpenDesign project: house-architecture-bim.\nRun: 8ef0e3c1-5ce3-4771-aa0f-d00f7063d858.\nRequested entry: sidebar-workbench/index.html.\nDesign URL: http://127.0.0.1:57175/api/projects/house-architecture-bim/raw/sidebar-workbench/index.html\nRead the complete referenced bundle (not truncated), SIDEBAR_SPEC.md and REVIEW.md.\nRun succeeded; the daemon omitted preview metadata, but the MCP artifact fetch and\nlive rendered browser entry both confirmed the completed files exist.\n\n"
+    },
+    {
+      "heading": "## Proposed panel hierarchy",
+      "text": "\n| Default edge | Panel      | Responsibility                                                   |\n| ------------ | ---------- | ---------------------------------------------------------------- |\n| Left         | Model      | Plot, building, floors, elements, search and linked navigation   |\n| Left         | Build      | Rooms, walls, openings, stairs, ramps and explicit tool modes    |\n| Left         | Assets     | Furniture, materials, search, categories and favourites          |\n| Left         | Views      | Plans, 3D and available sections; unavailable views identified   |\n| Right        | Properties | Selection-specific instance/type fields and validation           |\n| Right        | Inspect    | Relationships and schematic issues, without compliance claims    |\n| Right        | Assistant  | Reviewed proposals; connection setup remains in Settings         |\n| Bottom       | Issues     | Issue list and navigation to affected elements                   |\n| Bottom       | Changes    | Existing command/history information; unsupported scope explicit |\n| Bottom       | Commands   | Provider tabs with truthful connection and capability states     |\n\nModel and Properties initially open. Each edge has one active panel; changing tabs\nreplaces its content. Settings remains a workspace-level destination. Claude,\nOpenAI and OpenCode sessions depend on their existing MCP tickets and must not be\nrepresented as live merely because the Commands panel exists.\n\n"
+    },
+    {
+      "heading": "## Package boundaries",
+      "text": "\n| Package           | Internal modules                                                                         |\n| ----------------- | ---------------------------------------------------------------------------------------- |\n| ui                | tokens, controls, fields, navigation, overlays, feedback                                 |\n| panel-system      | contracts, frames, sections, layout, state, accessibility                                |\n| editor-react      | store, selection, commands, preferences, service interfaces                              |\n| project-browser   | tree, search, selection, linked navigation                                               |\n| building-controls | plot, building, levels, circulation                                                      |\n| properties-panel  | shell, registry, common, rooms, walls, openings, finishes, circulation                   |\n| asset-library     | catalog, search, categories, favourites, cards, inventory, placement, finishes, surfaces |\n| settings          | registry, navigation and existing functional sections                                    |\n| workspace-shell   | composition, header, toolbar, status bar, shortcuts, layout                              |\n\nKeep renderer entry/canvas integration in editor-ui initially. Preserve\nproject-model, editor-state and desktop-bridge. Do not create placeholder packages\nor a generic utils package. Move a helper with its capability owner.\n\n"
+    },
+    {
+      "heading": "## Contracts and invariants",
+      "text": "\n- Shell receives typed panel registrations; it does not import feature packages.\n- Registrations define stable ID, label, icon, default edge and availability.\n- One Redux store owns document commands, validation, revision and undo/redo.\n- Selection has one workspace owner; no duplicate model in individual sidebars.\n- Layout state is versioned and separate from document edits and history.\n- Keep transient UI reset and project isolation when switching stable project IDs.\n- Native operations use injected services; renderer packages cannot import Node,\n  Electron or filesystem APIs. Expand existing import restrictions to new packages.\n- Public exports and declared dependencies only; reject cycles and deep imports.\n- Scope styles and share semantic theme tokens across light/dark appearances.\n- Panel changes must preserve camera and avoid unnecessary scene reconstruction.\n- Assets remain in ../assets; do not copy or redownload the source library.\n\n"
+    },
+    {
+      "heading": "## Work breakdown",
+      "text": "\nCreate small linked implementation tickets only after the design is complete and\nrendered review is recorded. Each child needs entry/exit criteria and test evidence.\n\n| Slice | Work                                                    | Depends on       | Exit evidence                                     |\n| ----- | ------------------------------------------------------- | ---------------- | ------------------------------------------------- |\n| 01    | Design rails, panel hierarchy and interactions          | Reference review | Full bundle, working entry, rendered review       |\n| 02    | Dependency/ownership inventory and boundary enforcement | 01               | Allowed graph; illegal imports/cycles rejected    |\n| 03    | Shared theme tokens                                     | 02               | Both themes visually preserved                    |\n| 04    | Basic controls                                          | 03               | Keyboard and disabled states preserved            |\n| 05    | Fields and validation presentation                      | 04               | Accessible labels/errors; numeric input scenarios |\n| 06    | Tabs, dialogs and feedback                              | 04               | Focus and dismissal scenarios                     |\n| 07    | Panel contracts, frames and sections                    | 06               | Feature-independent public API                    |\n| 08    | Typed hooks, selectors and services                     | 02               | One store; no imports back into editor-ui         |\n| 09    | Shared selection ownership                              | 08               | Canvas/tree/inspector selection agrees            |\n| 10    | Tree rendering and search                               | 07,09            | Filtering, floor scope and reveal work            |\n| 11    | Plot controls                                           | 05,08            | Valid/invalid edits and save/reopen               |\n| 12    | Building setup                                          | 11               | Existing setup retained without data loss         |\n| 13    | Levels and basements                                    | 12               | Elevation/floor isolation and undo                |\n| 14    | Circulation controls                                    | 13               | Source/target links and invalid-link rejection    |\n| 15    | Inspector shell and section registry                    | 07,09            | Correct sections for selection/empty states       |\n| 16    | Common properties                                       | 05,15            | Commit/cancel, validation and undo                |\n| 17    | Rooms and walls                                         | 16               | Geometry/host relationships preserved             |\n| 18    | Doors and windows                                       | 17               | Host, dimensions and invalid opening rejection    |\n| 19    | Circulation properties and finishes                     | 14,16            | Interior/exterior distinction and persistence     |\n| 20    | Catalog browsing and favourites                         | 04,08            | Search/category/availability and favourites       |\n| 21    | Placement and finish bindings                           | 19,20            | Existing commands, undo and persistence           |\n| 22    | Shared drawer/Settings asset surfaces                   | 21               | Both reuse one feature API                        |\n| 23    | Settings navigation and registration                    | 06,08            | Tab selection and focus preserved                 |\n| 24    | Functional settings sections in small groups            | 22,23            | Existing behaviours retained; services injected   |\n| 25    | Rails, panel movement and layout controls               | 07,10,15,22,24   | Actual app integration and layout round-trip      |\n| 26    | Integration and native acceptance                       | 25               | pnpm check and recorded real UI evidence          |\n\n"
+    },
+    {
+      "heading": "## Interaction acceptance scenarios",
+      "text": "\n- Click active rail tab to hide; click another to switch; edges work independently.\n- Pinned panels reserve space; temporary overlays dismiss without model changes.\n- Resize by pointer and keyboard; enforce bounds and preserve usable canvas width.\n- Move a panel to either edge through a header menu; no drag-only requirement.\n- Hide/restore, focus canvas, reset layout and reopen retain documented behaviour.\n- Corrupt/obsolete layout preferences recover safely without changing project data.\n- Switch Model/Build/Assets while a room is selected; Properties keeps selection.\n- Select sofa/door/room from canvas/tree; sections update without stale field edits.\n- Empty selection, deleted element, reviewer mode and stale mutation are handled.\n- Escape closes temporary UI/restores focus and cancels active gestures as specified.\n- Narrow 1024px and desktop 1440px layouts preserve accessible controls and canvas.\n- Light/dark, keyboard navigation, menus and visible focus are reviewed in rendering.\n- Changes stay in their project through switch, save/reopen and undo/redo.\n- Unavailable providers/tools display explicit state; no fabricated successful calls.\n\n"
+    },
+    {
+      "heading": "## Implementation exit criteria",
+      "text": "\n- All moved features are wired into the existing product; no separate demo route.\n- Every handwritten file <=200 lines; function <=50 lines, <=10 statements,\n  complexity <=9; existing nesting/parameter limits and zero-warning lint retained.\n- pnpm check passes; targeted behavioural tests cover the contracts above.\n- Record browser and native Electron checks separately, including limitations.\n- Profile a documented model before/after performance-sensitive changes; record\n  interaction/frame timing and memory rather than claiming unmeasured improvement.\n- Preserve camera, GPU lifecycle, project persistence, command guards and assets.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nSee [implementation verification](../sidebar-extraction-verification.md),\n[research and ownership](../sidebar-architecture.md),\n[file migration map](../sidebar-file-ownership.md), and\n[26 linked micro tickets](sidebar/README.md).\n\nNine capability packages and the real icon-led workspace are integrated. Strict\nchecks and 188 automated tests pass. Actual browser editing, placement, pointer\nmovement, undo, layout persistence, themes, narrow overlays and all Settings tabs\nwere exercised. Native Electron rails, selection, assets and 3D received smoke checks.\nBroader native/screen-reader acceptance remains explicitly recorded as pending.\n\nPreserved all 491 asset hashes. Provider sessions, standalone walls and section\ngeneration remain their existing separate feature scope; no demo model replaces\nproduction commands. Keep future tickets scoped to the remaining verification or\nfeature gaps rather than repeating this extraction.\n"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REL02a",
+  "title": "REL02a — Audited legacy-to-explicit topology migration",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": ["project schema versioning and physicalWalls inference audit."],
+  "acceptanceCriteria": [
+    {
+      "id": "REL02a-AC01",
+      "description": "independent stable wall/junction IDs and room boundary references in a new"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Automatic preserved migration copy, provenance/checksum, version strategy and stable junction records remain absent.",
+    "evidence": ["E12"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/REL02a-explicit-topology-migration.md",
+    "sha256": "01862f177f5a963106c40ed208b05e46f652db14c8a9ddede7fb00f47b684634"
+  },
+  "sections": [
+    {
+      "heading": "# REL02a — Audited legacy-to-explicit topology migration",
+      "text": "\nStatus: rectangular foundation implemented; complete exit criteria remain open. Design: wall-topology/index.html, reviewed light/dark.\nEntry: REL01 stable IDs, commands, JSON integrity; full TOPOLOGY-DESIGN.md read.\nDependencies: project schema versioning and physicalWalls inference audit.\nExit: independent stable wall/junction IDs and room boundary references in a new\nversioned document. Explicit migration preview/copy; original file preserved.\nPersist source checksum/revision, mappings and unresolved ambiguity diagnostics.\nReject unsupported angled/ambiguous geometry rather than silently snapping it.\nTests: coincident two-room edges → seven walls; partial shared edges and non-right\nrotations produce explicit issues; 150 mm discrepancy blocked without resolution;\nopenings retain placement; no source mutation; save/reopen keeps every stable ID.\n\n17 October implementation: opt-in exact rectangular migration, stable wall IDs,\nroom boundaries, hosted openings, atomic partition movement, projections, quantities\nand shared command validation are present. Source provenance/versioned copy, explicit\njunction entities, general split/merge and full staged/native acceptance remain open.\nSee docs/relationships/VERIFICATION.md. This ticket is not complete.\n"
+    }
+  ]
+}

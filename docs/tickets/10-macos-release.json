@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "10",
+  "title": "10-macos-release",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "10-AC01",
+      "description": "Representative workload benchmarks and signed install/update checks."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Packaging exists; signing/notarization, downloaded install/update acceptance and workload budgets remain. Do not rebuild distribution from scratch.",
+    "evidence": ["E7"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/10-macos-release.md",
+    "sha256": "b034d28e75981a0aac08e13fd0b0874522f21014a27c3e0c2dcbbbc5e583e927"
+  },
+  "sections": [
+    {
+      "heading": "# 10-macos-release",
+      "text": "\nStatus: planned.\n\nScope: Performance, distribution, signing, notarization and updates.\n\nAcceptance/verification: Representative workload benchmarks and signed install/update checks.\n\nExclusions: other slices; no unsupported capability claims. All strict checks remain mandatory.\n"
+    }
+  ]
+}

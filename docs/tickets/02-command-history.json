@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "02",
+  "title": "02-command-history",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "02-AC01",
+      "description": "Reject invalid/stale edits; undo/redo restores state without history leakage."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Command/history implementation exists; native checks belong to HB31.",
+    "evidence": ["E1"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/02-command-history.md",
+    "sha256": "6abd85c8e4e4b29f07abda6cbc21d6100cbb8e512f54dfa6a0c9385b511ba160"
+  },
+  "sections": [
+    {
+      "heading": "# 02-command-history",
+      "text": "\nStatus: planned.\n\nScope: Validate a room edit and execute a reversible transaction through one command interface.\n\nAcceptance/verification: Reject invalid/stale edits; undo/redo restores state without history leakage.\n\nExclusions: other slices; no unsupported capability claims. All strict checks remain mandatory.\n"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB01",
+  "title": "HB01 — Canonical building document and legacy migration",
+  "status": "verification",
+  "priority": "high",
+  "area": "building",
+  "dependencies": ["Reviewed OpenDesign building workflow."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB01-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB01-AC02",
+      "description": "Load the existing nine-element version-1 fixture; IDs, materials and SI dimensions remain unchanged."
+    },
+    {
+      "id": "HB01-AC03",
+      "description": "Save a basement and two upper floors; reopen preserves negative elevations and level IDs."
+    },
+    {
+      "id": "HB01-AC04",
+      "description": "Reject duplicate levels, invalid elevation and cross-floor hosted objects without mutating the active project."
+    },
+    {
+      "id": "HB01-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB01-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Canonical/legacy model exists; retain exact invalid-input and native compatibility scenarios.",
+    "evidence": ["E1", "E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB01-canonical-building-document-and-legacy-migration.md",
+    "sha256": "0d4cb784e6fa40512bbe8417719b29344cc26c3543f7cbe3ca2e822b417b48fd"
+  },
+  "sections": [
+    {
+      "heading": "# HB01 — Canonical building document and legacy migration",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P0. Dependencies: Reviewed OpenDesign building workflow.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nPersist plot, building footprint, explicit levels and element ownership in a versioned document; import legacy ground-floor projects deterministically.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Load the existing nine-element version-1 fixture; IDs, materials and SI dimensions remain unchanged.\n2. Save a basement and two upper floors; reopen preserves negative elevations and level IDs.\n3. Reject duplicate levels, invalid elevation and cross-floor hosted objects without mutating the active project.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: DOC-01,DOC-02,LEVEL-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: building-schema.ts; building-validation.ts; building-initialize.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

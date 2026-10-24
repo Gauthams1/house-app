@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "VIS03",
+  "title": "VIS03 — Realistic live rendering",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "VIS03-AC01",
+      "description": "existing house shows finish variation, reflections and grounding in a real"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "HDR/glass/AO live rendering exists; detailed native interactions/GPU evidence remain.",
+    "evidence": ["E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/VIS03-realistic-live-rendering.md",
+    "sha256": "707132dbabed85ef2d64b6bb9209ac165936fa16e23867fa91d9671390a7b9f7"
+  },
+  "sections": [
+    {
+      "heading": "# VIS03 — Realistic live rendering",
+      "text": "\nStatus: live renderer implemented; browser acceptance verified; native whole-house rendering smoke verified; detailed native interaction acceptance pending.\n\nEntry: reviewed current app, reference-villa OpenDesign SPEC and prior material\nverification. Preserve the existing 3D interaction flow and warm residential palette.\nUser feedback: surface maps alone still read as unfinished schematic geometry.\n\nScope: offline preserved HDR illumination/reflections with PMREM; physically\ntransmissive glass; differentiated plaster/stone/marble/oak responses; contact\nocclusion and antialiased output; tighter visible-object camera fit. Existing BIM\ngeometry and commands remain authoritative. No new UI flow is introduced.\n\nExit: existing house shows finish variation, reflections and grounding in a real\napp screenshot; clipping and both themes remain usable; render targets and HDR\nresources dispose on unmount and late loads; strict checks pass. Record GPU cost\nand resource counts separately from claims of photorealism. Preserve source assets.\n\nTests: profiles distinguish polished and rough surfaces; glass transmission and\ninterior/exterior separation; camera fit excludes hidden geometry and site proxies;\nlate HDR completion after cleanup; viewport resize and view transitions; native\nand browser coverage stated explicitly; full pnpm check.\n\nLimits: this slice does not add path tracing, global illumination, construction\ngeometry detail or replace every missing furniture/vegetation asset. Screen-space\nocclusion is disabled for clipped/transparent cutaway modes to avoid false shading.\n\nPrimary references: https://threejs.org/docs/pages/GTAOPass.html ;\nhttps://threejs.org/docs/pages/RoomEnvironment.html ;\nhttps://threejs.org/docs/pages/MeshPhysicalMaterial.html .\n\nVerification: [evidence and limitations](../realistic-rendering/VERIFICATION.md).\nSource assets remain unchanged. This is a live rendering improvement and must not be\nreported as complete photorealistic rendering or native GPU acceptance. Native startup and the existing full villa in 3D were visually verified.\n\nValidation: final pnpm check passed, including 242 tests across 65 files and the native/renderer builds. All 491 original asset hashes match.\n"
+    }
+  ]
+}

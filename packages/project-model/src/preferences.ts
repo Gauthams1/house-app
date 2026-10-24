@@ -3,6 +3,7 @@ import { assetCatalog } from './asset-catalog';
 import { z } from 'zod';
 export const preferencesSchema = z
   .object({
+    developerMode: z.boolean().default(false),
     render: renderSettingsSchema.default(() => renderSettingsSchema.parse({})),
     favorites: z.array(z.string().max(80)).max(110).default([]),
     members: z

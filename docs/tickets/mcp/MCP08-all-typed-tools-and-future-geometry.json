@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP08",
+  "title": "MCP08 — All typed tools and future geometry",
+  "status": "parent",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP08-AC01",
+      "description": "Implement catalog against model; never advertise unsupported handlers. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits."
+    },
+    {
+      "id": "MCP08-AC02",
+      "description": "Each tool positive/negative, Undo, save/reopen; roofs/walls/slabs/terrain/services. Invalid operations leave the document/history unchanged."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "parent",
+    "reason": "Refresh capability gaps against runtime catalog: app lifecycle now exists; future geometry depends on REL02–05. Avoid a second generic implementation backlog.",
+    "evidence": ["E6", "E11"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP08-all-typed-tools-and-future-geometry.md",
+    "sha256": "56fb9ebcd64b44bd8183c71bd079620e354686a8157b75cee47232541d164343"
+  },
+  "sections": [
+    {
+      "heading": "# MCP08 — All typed tools and future geometry",
+      "text": "\nStatus: partial; future geometry and lifecycle tools remain open.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nReviewed OpenDesign mcp-workspace/index.html and HANDOFF.md, run\n961be5a5-229b-4c9f-800a-1cdd51b903ab. Preserve existing edits and source assets.\nShared contracts: ../../../../plans/mcp/PLAN.md and ../../../../plans/mcp/TOOL_CATALOG.md.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nImplement catalog against model; never advertise unsupported handlers. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\nEach tool positive/negative, Undo, save/reopen; roofs/walls/slabs/terrain/services. Invalid operations leave the document/history unchanged.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\n`pnpm check` passed. Eighteen named writes map only to validated commands that the\nmodel already supports. Unsupported geometry is not advertised as an executable\ntool. Remaining capabilities are tracked in `../../../../plans/mcp/TOOL_CATALOG.md`.\n"
+    }
+  ]
+}

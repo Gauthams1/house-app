@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB22",
+  "title": "HB22 — Ramp connection and slope calculations",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB08."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB22-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB22-AC02",
+      "description": "Rise .6/run 7.2 gives 1:12 and 8.333 percent."
+    },
+    {
+      "id": "HB22-AC03",
+      "description": "Zero run and invalid target reject without history."
+    },
+    {
+      "id": "HB22-AC04",
+      "description": "Level elevation change recalculates slope and identifies changed warning."
+    },
+    {
+      "id": "HB22-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB22-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Signed rise/slope computation and 0.6/7.2 fixture exist; native warning/field feedback remains.",
+    "evidence": ["E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB22-ramp-connection-and-slope-calculations.md",
+    "sha256": "3a2ba3880e497854a36fadfbb8be68f527d96b18e05b9cc52f89c2fd1a64926c"
+  },
+  "sections": [
+    {
+      "heading": "# HB22 — Ramp connection and slope calculations",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB08.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nConnect explicit source/target elevations; derive rise/run and percentage slope from metre inputs with valid dimensions and warnings.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Rise .6/run 7.2 gives 1:12 and 8.333 percent.\n2. Zero run and invalid target reject without history.\n3. Level elevation change recalculates slope and identifies changed warning.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: RAMP-01,RAMP-02. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: building-placement.ts; building-boundaries.test.ts; CirculationFields.tsx.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

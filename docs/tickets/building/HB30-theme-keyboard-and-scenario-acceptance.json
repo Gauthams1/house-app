@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "HB30",
+  "title": "HB30 — Theme, keyboard and scenario acceptance",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB25, HB26, HB24."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB30-AC01",
+      "description": "Status: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB25, HB26, HB24."
+    },
+    {
+      "id": "HB30-AC02",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB30-AC03",
+      "description": "Complete setup/level/window/stair/ramp flows with keyboard."
+    },
+    {
+      "id": "HB30-AC04",
+      "description": "Inspector/errors remain readable in both themes and widths."
+    },
+    {
+      "id": "HB30-AC05",
+      "description": "Loading, WebGL fallback, recovery and reviewer states are distinct and actionable."
+    },
+    {
+      "id": "HB30-AC06",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB30-AC07",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Theme/keyboard infrastructure exists; retain full keyboard/VoiceOver/error-state width matrix with UX02/SHELL01-26.",
+    "evidence": ["E2", "E10"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB30-theme-keyboard-and-scenario-acceptance.md",
+    "sha256": "c71b71526c0e36695818b2c83e0d1598113399902b8d3265080db0a2f0c57f4d"
+  },
+  "sections": [
+    {
+      "heading": "# HB30 — Theme, keyboard and scenario acceptance",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB25, HB26, HB24.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nTranslate all reviewed scenario/error/empty/loading states in both themes at 1280/1024; accessible controls and keyboard equivalent actions.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Complete setup/level/window/stair/ramp flows with keyboard.\n2. Inspector/errors remain readable in both themes and widths.\n3. Loading, WebGL fallback, recovery and reviewer states are distinct and actionable.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: UI-01,VIEW-03,CMD-02. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: building.css; ConfirmationDialog.tsx; PlanCanvasControls.tsx.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Full light/dark, keyboard and 1024-width acceptance remains open.\n"
+    }
+  ]
+}

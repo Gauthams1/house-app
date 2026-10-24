@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP05",
+  "title": "MCP05 — Claude command sessions",
+  "status": "deferred",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP05-AC01",
+      "description": "Real streaming session adapter, independent chats and tools. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits."
+    },
+    {
+      "id": "MCP05-AC02",
+      "description": "Authentication; cancellation; stale proposals; provider restart. Invalid operations leave the document/history unchanged."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "defer",
+    "reason": "Claude embedded sessions absent. Needed only if in-app assistant sessions remain product scope; external MCP setup is already separate.",
+    "evidence": ["E11"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP05-claude-command-sessions.md",
+    "sha256": "547a0cf1ecaebdacb99966ee89c7ec5c54a519bcc2b23e9169d3c0c29721f5b6"
+  },
+  "sections": [
+    {
+      "heading": "# MCP05 — Claude command sessions",
+      "text": "\nStatus: open.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nReviewed OpenDesign mcp-workspace/index.html and HANDOFF.md, run\n961be5a5-229b-4c9f-800a-1cdd51b903ab. Preserve existing edits and source assets.\nShared contracts: ../../../../plans/mcp/PLAN.md and ../../../../plans/mcp/TOOL_CATALOG.md.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nReal streaming session adapter, independent chats and tools. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\nAuthentication; cancellation; stale proposals; provider restart. Invalid operations leave the document/history unchanged.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nRecord actual outcomes before closing; the OpenDesign prototype is not app evidence.\n"
+    }
+  ]
+}

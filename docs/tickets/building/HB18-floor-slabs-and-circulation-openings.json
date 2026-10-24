@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB18",
+  "title": "HB18 — Floor slabs and circulation openings",
+  "status": "partial",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB14, HB08."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB18-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB18-AC02",
+      "description": "Stair crossing upper slab produces a real matching opening."
+    },
+    {
+      "id": "HB18-AC03",
+      "description": "Delete circulation; hole ownership resolution is explicit and undoable."
+    },
+    {
+      "id": "HB18-AC04",
+      "description": "Opening outside slab bounds rejects and leaves existing slab intact."
+    },
+    {
+      "id": "HB18-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB18-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "True derived slab holes exist, but explicit general slab/penetration ownership is incomplete. Consolidate missing model work under REL03.",
+    "evidence": ["E3", "E13"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB18-floor-slabs-and-circulation-openings.md",
+    "sha256": "3cdcc75b91134d34f5baaedc39d0ad52e9c4046cfca30f49efeef47af678f97a"
+  },
+  "sections": [
+    {
+      "heading": "# HB18 — Floor slabs and circulation openings",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB14, HB08.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nAdd explicit floor slabs with thickness and hosted stair/ramp holes; expose unresolved conflicts instead of drawing flights through solid slabs.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Stair crossing upper slab produces a real matching opening.\n2. Delete circulation; hole ownership resolution is explicit and undoable.\n3. Opening outside slab bounds rejects and leaves existing slab intact.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: STAIR-04,VIEW-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: polygon-clip.ts; circulation-openings.ts; three/slab-mesh.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

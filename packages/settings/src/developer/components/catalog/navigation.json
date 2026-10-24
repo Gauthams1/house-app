@@ -1,0 +1,42 @@
+[
+  {
+    "id": "choice",
+    "title": "Choice groups",
+    "group": "Navigation",
+    "source": "packages/ui/src/navigation/ChoiceGroup.tsx",
+    "exports": ["ChoiceGroup"],
+    "description": "Exclusive choices with visible selected state."
+  },
+  {
+    "id": "floor",
+    "title": "Floor selector",
+    "group": "Navigation",
+    "source": "packages/ui/src/navigation/FloorSelect.tsx",
+    "exports": ["FloorSelect"],
+    "description": "Named floors with explicit elevations."
+  },
+  {
+    "id": "tabs",
+    "title": "Tabs",
+    "group": "Navigation",
+    "source": "packages/ui/src/primitives/tabs.ts",
+    "exports": ["Tabs", "TabsList", "TabsTrigger", "TabsContent", "tabsListVariants"],
+    "description": "Related views, arrow-key navigation and selected panels."
+  },
+  {
+    "id": "disclosure",
+    "title": "Disclosures",
+    "group": "Navigation",
+    "source": "packages/ui/src/navigation/Disclosure.tsx",
+    "exports": ["Disclosure"],
+    "description": "Progressively reveal supporting content."
+  },
+  {
+    "id": "collapsible",
+    "title": "Collapsible regions",
+    "group": "Navigation",
+    "source": "packages/ui/src/primitives/collapsible.ts",
+    "exports": ["Collapsible", "CollapsibleTrigger", "CollapsibleContent"],
+    "description": "Trigger and content primitives behind disclosures."
+  }
+]

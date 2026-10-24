@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB13",
+  "title": "HB13 — Independent interior and facade finishes",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB12."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB13-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB13-AC02",
+      "description": "Inside plaster/outside stone/floor timber remain independently editable."
+    },
+    {
+      "id": "HB13-AC03",
+      "description": "Changing facade leaves flooring and interior values unchanged."
+    },
+    {
+      "id": "HB13-AC04",
+      "description": "Missing texture has named fallback; native identifiers remain catalog-scoped."
+    },
+    {
+      "id": "HB13-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB13-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Independent interior/exterior finishes exist; consolidate native material checks with VIS01.",
+    "evidence": ["E3", "E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB13-independent-interior-and-facade-finishes.md",
+    "sha256": "d73be487c7b7fa770479b2bc1bd3e1b5f3387cddcbad19e2cd2aa12fbf92d2ea"
+  },
+  "sections": [
+    {
+      "heading": "# HB13 — Independent interior and facade finishes",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB12.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nAdd separate inside wall, outside wall and floor finish assignments using preserved material catalog; apply to correct faces in plan/3D.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Inside plaster/outside stone/floor timber remain independently editable.\n2. Changing facade leaves flooring and interior values unchanged.\n3. Missing texture has named fallback; native identifiers remain catalog-scoped.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: FINISH-01,FINISH-02. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: WallFinishFields.tsx; wall-materials.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

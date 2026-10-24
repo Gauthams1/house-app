@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "SHELL01-03",
+  "title": "SHELL01-03 — Shared theme tokens",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "sidebar",
+  "dependencies": ["02; preserve the existing project/asset baseline."],
+  "acceptanceCriteria": [
+    {
+      "id": "SHELL01-03-AC01",
+      "description": "Both themes visually preserved."
+    },
+    {
+      "id": "SHELL01-03-AC02",
+      "description": "The feature is wired to the existing product through public package APIs."
+    },
+    {
+      "id": "SHELL01-03-AC03",
+      "description": "Record automated, browser and native evidence separately; disclose remaining scope."
+    },
+    {
+      "id": "SHELL01-03-AC04",
+      "description": "Switch light/dark/system in Settings. Home, workspace and Settings must share semantic colours with readable geometry."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Extraction/design scope delivered; preserve this scenario in SHELL01-26 before archiving. Do not repeat component moves.",
+    "evidence": ["E10"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/sidebar/SHELL01-03-shared-theme-tokens.md",
+    "sha256": "dcc16c1d2974da9093b61c3b394a53e5173e9fd259facece1aa66f467f00d962"
+  },
+  "sections": [
+    {
+      "heading": "# SHELL01-03 — Shared theme tokens",
+      "text": "\nStatus: Extracted and integrated; verified scope recorded in the evidence report.\nParent: [SHELL01](../SHELL01-modular-tool-window-workspace.md).\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\n- Dependencies: 02; preserve the existing project/asset baseline.\n- Follow the reviewed sidebar-workbench design and parent package contracts.\n- Keep each change within the shared strict lint limits.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n- Both themes visually preserved.\n- The feature is wired to the existing product through public package APIs.\n- Record automated, browser and native evidence separately; disclose remaining scope.\n\n"
+    },
+    {
+      "heading": "## Test scenario",
+      "text": "\nSwitch light/dark/system in Settings. Home, workspace and Settings must share semantic colours with readable geometry.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nSee [extraction verification](../../sidebar-extraction-verification.md). Implementation\nand native acceptance are separate; do not infer completion from this ticket's existence.\n"
+    }
+  ]
+}

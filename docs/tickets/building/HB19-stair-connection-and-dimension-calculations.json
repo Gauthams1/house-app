@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB19",
+  "title": "HB19 — Stair connection and dimension calculations",
+  "status": "verification",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB08."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB19-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB19-AC02",
+      "description": "Basement -3 to ground 0 derives 3 metre rise."
+    },
+    {
+      "id": "HB19-AC03",
+      "description": "Change target elevation; riser dimensions update without detached IDs."
+    },
+    {
+      "id": "HB19-AC04",
+      "description": "Same-level/reversed/zero-run invalid connection fails with field reason."
+    },
+    {
+      "id": "HB19-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB19-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Linked rise/riser calculations exist; revise blanket reversed-connection rejection because descending circulation is intentionally supported.",
+    "evidence": ["E3", "E13"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB19-stair-connection-and-dimension-calculations.md",
+    "sha256": "52b327888d87561f6a215da9e5e85be33c035095076a3ef2e95930585bba42d2"
+  },
+  "sections": [
+    {
+      "heading": "# HB19 — Stair connection and dimension calculations",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB08.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nConnect explicit lower/upper levels and offsets; derive rise, integer riser count, actual riser and tread dimensions from editable run.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Basement -3 to ground 0 derives 3 metre rise.\n2. Change target elevation; riser dimensions update without detached IDs.\n3. Same-level/reversed/zero-run invalid connection fails with field reason.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: STAIR-01,STAIR-02,STAIR-03. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: building-placement.ts; circulationMetrics; CirculationFields.tsx.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

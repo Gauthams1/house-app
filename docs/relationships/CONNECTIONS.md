@@ -4,7 +4,7 @@ Open Settings → Connections in the rebuilt Electron app. Review Tool permissio
 before enabling access; MCP-PERMISSIONS.md explains category and per-tool controls. The browser version shows
 instructions but cannot run the native listener. No screen sharing is required.
 
-1. Review app/library access; see [app-wide MCP](../connections/APP-MCP.md). Projects can be selected through MCP.
+1. Review app/library access; see [app-wide MCP](../connections/APP-MCP.json). Projects can be selected through MCP.
 2. Start local MCP. Default endpoint: http://127.0.0.1:5890/mcp.
 3. Choose Claude Code, Codex or OpenCode. Stopped copying creates an explicit template. Install/sign in through that client’s
    official guide if needed. Copy its configuration with the active House token.

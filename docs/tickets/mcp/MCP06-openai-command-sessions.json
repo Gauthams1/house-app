@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP06",
+  "title": "MCP06 — OpenAI command sessions",
+  "status": "deferred",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP06-AC01",
+      "description": "Responses adapter with local tool execution. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits."
+    },
+    {
+      "id": "MCP06-AC02",
+      "description": "Approval callback; budget; throttling; continuation and cancelled writes. Invalid operations leave the document/history unchanged."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "defer",
+    "reason": "OpenAI embedded sessions absent. Same product decision as MCP05; existing external client connectivity does not implement this.",
+    "evidence": ["E11"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP06-openai-command-sessions.md",
+    "sha256": "b2ac4282c3840d2660683c8a3d41f23c550ecc14fb3e161c25faf355c4b7509b"
+  },
+  "sections": [
+    {
+      "heading": "# MCP06 — OpenAI command sessions",
+      "text": "\nStatus: open.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nReviewed OpenDesign mcp-workspace/index.html and HANDOFF.md, run\n961be5a5-229b-4c9f-800a-1cdd51b903ab. Preserve existing edits and source assets.\nShared contracts: ../../../../plans/mcp/PLAN.md and ../../../../plans/mcp/TOOL_CATALOG.md.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nResponses adapter with local tool execution. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\nApproval callback; budget; throttling; continuation and cancelled writes. Invalid operations leave the document/history unchanged.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nRecord actual outcomes before closing; the OpenDesign prototype is not app evidence.\n"
+    }
+  ]
+}

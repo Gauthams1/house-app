@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "08",
+  "title": "08-linked-drawings",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "08-AC01",
+      "description": "Model edits invalidate affected drafts, preserving issued snapshots."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Live schematic drafts exist, but no issued-snapshot lifecycle or affected-draft invalidation model was found.",
+    "evidence": ["E5"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/08-linked-drawings.md",
+    "sha256": "5c232a1761651a4d091bc97485d5265cb9e2de850075ab5f1be9b9df0a44aea9"
+  },
+  "sections": [
+    {
+      "heading": "# 08-linked-drawings",
+      "text": "\nStatus: planned.\n\nScope: Model-derived views and draft/issued boundaries.\n\nAcceptance/verification: Model edits invalidate affected drafts, preserving issued snapshots.\n\nExclusions: other slices; no unsupported capability claims. All strict checks remain mandatory.\n"
+    }
+  ]
+}

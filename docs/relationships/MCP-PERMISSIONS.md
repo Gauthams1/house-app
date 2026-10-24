@@ -1,7 +1,7 @@
 # MCP tool exposure and read/write policy
 
 Current app-wide navigation, library permissions and session model grants:
-[App-wide MCP](../connections/APP-MCP.md).
+[App-wide MCP](../connections/APP-MCP.json).
 
 Open Settings → Connections → Tool permissions · 44 tools. The complete registry is
 available before starting MCP. Search/filter only changes the displayed rows.

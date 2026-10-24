@@ -9,7 +9,7 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "node tooling/check-lines.mjs && node tooling/boundaries/check.mjs && eslint . --max-warnings 0 --no-inline-config",
+    "lint": "node tooling/check-lines.mjs && node tooling/check-budget.mjs && node tooling/boundaries/check.mjs && eslint . --max-warnings 0 --no-inline-config",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "pnpm -r build",

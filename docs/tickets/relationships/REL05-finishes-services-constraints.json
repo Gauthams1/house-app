@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REL05",
+  "title": "REL05 — Assemblies, finishes and installation constraints",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "REL05-AC01",
+      "description": "layered assemblies, per-face finishes/quantities, cabinet runs and appliance"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Two finish references exist; layered assemblies, service ports and constraint solver are future work. Keep dependency-gated.",
+    "evidence": ["E13"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/REL05-finishes-services-constraints.md",
+    "sha256": "436e58a4021084278ef1d7aea423391c73c3ca45773d02a628d17770b9c86bce"
+  },
+  "sections": [
+    {
+      "heading": "# REL05 — Assemblies, finishes and installation constraints",
+      "text": "\nStatus: planned; not implemented. Depends on REL02–04 and reviewed editing flow.\nEntry: stable faces, topology and typed model records.\nExit: layered assemblies, per-face finishes/quantities, cabinet runs and appliance\nopenings, fixture service ports and explicit optional alignment/clearance constraints.\nReject contradictory hard constraints with actionable diagnostics. No structural or\nregulatory certification implied.\nTests: shared-wall opposite finishes, assembly replacement, service disconnection,\nconstraint cycles/conflicts, exact quantities, undo/MCP/save and invalid imports.\n"
+    }
+  ]
+}

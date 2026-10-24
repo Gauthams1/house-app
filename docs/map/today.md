@@ -1,11 +1,99 @@
-# Today — package ownership
+# Today — developer workspace and JSON tickets
 
-- Extracted scene runtime and consolidated settings UI/registry under capability owners.
-- Public exports, declared dependencies and import boundaries updated together.
-- Existing user work preserved; later canvas/developer/Home slices remain separate.
-- Staged-tree pnpm check passed: 99 files / 363 tests, lint, types and builds.
+## 2026-10-24 — Developer settings (completed)
 
-# Today — clean Git baseline
+- User explicitly waived OpenDesign for this slice; use current Settings/UI design.
+- Goal: persisted Developer mode, gated Tickets and UI Components tabs, canonical
+  validated JSON tickets and local manual verification/export, actual shared UI demos.
+- Nodes: project-model preferences, settings registry/navigation/developer modules,
+  ui public components, editor-ui application navigation, docs/tickets migration.
+- Verify: migration integrity/catalog validation, gating + MCP route behavior,
+  local verification persistence/errors, real browser interactions in both themes,
+  full pnpm check. No shell/test runner exposed through the renderer.
+- Delivered: 107 losslessly migrated JSON records; 57 active records by default;
+  local acceptance notes/export; 32 shared UI families with real isolated examples.
+- Evidence: pnpm check green (103 files / 375 tests), migration SHA validation,
+  browser all-family renders/persistence/failure recovery, actual Electron renderer
+  gating/notes/reload/component interaction. See docs/developer/VERIFICATION.md.
+- Limits: no VoiceOver, packaged release or native process-restart certification;
+  remaining suggested developer tabs were not added as placeholders.
+
+## 2026-10-24 — Remaining-ticket audit (completed)
+
+- Goal: reconcile every existing ticket with current source, tests and recorded
+  acceptance; distinguish unfinished implementation from duplicate or stale work.
+- Nodes: project-model, editor-state/react, scene, feature packages, editor-ui,
+  desktop-bridge, apps/desktop and tooling; read only ticket-referenced paths.
+- Output: docs/ticket-audit-2026-10-24.md with disposition and evidence per ticket.
+- Verify: current automated quality gates, source-to-exit comparisons and evidence
+  review. Historical native/browser evidence is not a new acceptance run.
+- Preserve all current changes, assets and ticket files; restore no deleted tickets.
+- Result: 107 tickets reconciled: 20 keep/narrow, 37 acceptance, 43 retire from
+  separate scheduling, 4 parent indexes, 3 optional provider-session deferrals.
+- Evidence: pnpm check passed (99 files / 363 tests); 491 asset hashes match.
+  Budget-gate probes reproduced unchecked grandfathered growth/deep directories.
+  Full findings and source references are in docs/ticket-audit-2026-10-24.md.
+- Limits: no fresh native/browser/VoiceOver/vendor-client/GPU acceptance; no ticket
+  deletions or claims that all historical exit scenarios passed.
+
+## Session 4 — SPLIT01 slices 2–6 (completed)
+
+- Slice 2: settings UI (36 files) moved to @house/settings/src/ui; adapters
+  stayed in editor-ui; service contract extended (checkpoints, clearRecovery,
+  download, projects, subscribeProjects, projectId); panels consume
+  useSettingsServices; CSS routed through @house/settings/styles.css; layers
+  extended (desktop-bridge, asset-library) without cycles.
+- Slice 3: 30 micro section-config files merged into two registry modules;
+  settings 78→52 src files, avg 47 LOC/file.
+- Slice 4: scene split meshes/ + surfaces/ + runtime root; 42 files import-
+  rewritten; subdir budget <=60 everywhere.
+- Slice 5: settings registry integrity tests; fixed real drift found
+  (appearance + connections empty fields entries missing).
+- Slice 6: tooling/check-budget.mjs in lint chain (<=60 direct files/dir,
+  over-fragmentation rule); explicit allowlist ui+scene; grandfathered open
+  debts: editor-ui root 86, project-model root 61 direct files.
+- Verify: full pnpm check green; 99 test files / 363 tests pass; builds green.
+- Limits: native + visual sweeps pending after three restructures.
+
+## Session 1 — modifier-gated drag + shortcuts (completed)
+
+- Goal: plain drag navigates; ⌘/Ctrl+drag moves elements, 2D + 3D; floor nav +
+  fit keys; 2D pan/wheel-zoom slice.
+- Landed: ⌘-gated element drag (drag-session, plan-drag-handlers); ⌘[/⌘] floor
+  change (useEditorShortcuts); F fit both views (useViewKey hook); 2D pan state
+  - non-passive wheel zoom (plan-bounds Pan, usePlanFrame, usePlanPanWheel,
+    Canvas/PlanDrawing wiring); hint strings (ThreeCanvas, usePlanDrag, settings
+    keyboard group).
+- Verify: lint, tsc, prettier green; vitest 38 files / 122 tests pass.
+- Limits: full pnpm check (build) not run; native app pointer sweep not run;
+  wheel zooms around view center (cursor-anchored zoom not implemented);
+  space/middle-drag pan not implemented; ⌘-drag edge cases on 3D during
+  in-flight gesture untested in app.
+
+## Session 3 — SPLIT01 slice 1: extract @house/scene (completed)
+
+- `git mv` editor-ui/src/three (99 files) + gesture-model into packages/scene/src;
+  BuildingView type now owned by scene (views.ts), re-exported by
+  BuildingViewControls; scene public index only, no deep imports; boundaries
+  layers + editor-ui deps + tsconfig paths extended.
+- editor-ui: 235→160 src files (9966→7041 LOC); scene: 77 src / 2940 LOC.
+- Verify: lint, tsc, prettier clean; vitest 98 files / 359 tests pass; full
+  pnpm check green including vite build.
+- Limits: visual/native 3D sweep not run; slices 2–6 still open (settings move,
+  boilerplate merge, budget gate).
+
+## Session 2 — package balance audit + SPLIT01 ticket (completed)
+
+- Measured audit recorded in docs/tickets/SPLIT01-package-balance-audit.json:
+  per-file/function gates pass; concentration risk = editor-ui (235 files,
+  9966 LOC, three/ = 99), settings over-fragmented (44 files, 694 LOC).
+- Thresholds defined: dir >60 files split; pkg >2000 LOC + >80 files promote
+  subdomain; <40 avg LOC merge; split requires clean dependency edge.
+- Six slices: scene package extraction first; settings UI move second;
+  budget gate in tooling later; asset-data shards + ui/primitives deferred
+  explicitly.
+
+## Previous — clean Git baseline
 
 - Goal: first source commit in existing house-app Git repository; no remote push.
 - Exclude dependencies, builds/installers, local secrets, logs, editor metadata,
@@ -17,9 +105,3 @@
   then commit clean baseline. No user source reset or deleted-ticket restoration.
 - Audit: no credential-signature matches; required runtime assets remain versioned.
   Generated audit JSON/images excluded alongside builds and dependency caches.
-
-## Canvas controls
-
-- Command/Ctrl gates object movement; plain drag navigates, wheel zooms, F fits.
-- Floor shortcuts and pan state remain outside the document/history.
-- Staged-tree pnpm check passed (99 files / 363 tests); broad native gesture acceptance remains open.

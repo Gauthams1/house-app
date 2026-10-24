@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "UX02",
+  "title": "UX02 — Remaining authoring feedback and native acceptance",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "UX02-AC01",
+      "description": "Reduce plan clutter: room labels have priority; opening IDs/hover names replace"
+    },
+    {
+      "id": "UX02-AC02",
+      "description": "Report rejected numeric edits inline and restore the committed value. Test empty,"
+    },
+    {
+      "id": "UX02-AC03",
+      "description": "Remember floor and viewing mode by stable project ID; test switches/restarts."
+    },
+    {
+      "id": "UX02-AC04",
+      "description": "Verify native pointer room/furniture moves, Escape cancellation, atomic undo and"
+    },
+    {
+      "id": "UX02-AC05",
+      "description": "Exercise VoiceOver and full keyboard traversal, including Trash confirmation and"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Label-priority fix already delivered; inline rejected-value recovery, per-project floor/view restoration, modifier gestures and VoiceOver remain.",
+    "evidence": ["E2", "E8"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/UX02-authoring-feedback-and-native-pointer-acceptance.md",
+    "sha256": "d31032212267cd9658b930f2a304012e72771bd5800bb6d082c6202776551145"
+  },
+  "sections": [
+    {
+      "heading": "# UX02 — Remaining authoring feedback and native acceptance",
+      "text": "\nEntry: UX01 house is saved and opens in Electron. Preserve its 66-element model.\nDesign the visual refinements in OpenDesign before implementing them.\n\n1. Reduce plan clutter: room labels have priority; opening IDs/hover names replace\n   overlapping full door names. Keep all accessible selection names.\n2. Report rejected numeric edits inline and restore the committed value. Test empty,\n   invalid, outside-footprint and stale changes without consuming undo entries.\n3. Remember floor and viewing mode by stable project ID; test switches/restarts.\n4. Verify native pointer room/furniture moves, Escape cancellation, atomic undo and\n   camera orbit against the saved house. Confirm with fresh captures and model checks.\n5. Exercise VoiceOver and full keyboard traversal, including Trash confirmation and\n   focus recovery. Do not infer native acceptance from browser or AX-only checks.\n\nExit: design reviewed, scenario evidence recorded, strict checks pass, source assets\nunchanged. Roof authoring and basement vehicle access need separate building tickets.\n"
+    }
+  ]
+}

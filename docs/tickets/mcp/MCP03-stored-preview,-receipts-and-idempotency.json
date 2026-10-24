@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP03",
+  "title": "MCP03 — Stored preview, receipts and idempotency",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP03-AC01",
+      "description": "Exact change-set validation and atomic guarded commit. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits."
+    },
+    {
+      "id": "MCP03-AC02",
+      "description": "Stale preview; duplicate key; changed payload; timeout after commit; crash recovery. Invalid operations leave the document/history unchanged."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Preview/apply works, but proposal and idempotency ledgers are process-local Maps; restart/crash-safe receipts are absent.",
+    "evidence": ["E6"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP03-stored-preview,-receipts-and-idempotency.md",
+    "sha256": "98c51fb4e2213589260551260af143898b3f81c7efcf07a535a04d83cf9b7eef"
+  },
+  "sections": [
+    {
+      "heading": "# MCP03 — Stored preview, receipts and idempotency",
+      "text": "\nStatus: partial; restart-safe receipts remain open.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nReviewed OpenDesign mcp-workspace/index.html and HANDOFF.md, run\n961be5a5-229b-4c9f-800a-1cdd51b903ab. Preserve existing edits and source assets.\nShared contracts: ../../../../plans/mcp/PLAN.md and ../../../../plans/mcp/TOOL_CATALOG.md.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nExact change-set validation and atomic guarded commit. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\nStale preview; duplicate key; changed payload; timeout after commit; crash recovery. Invalid operations leave the document/history unchanged.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\n`pnpm check` passed for preview, apply, discard, stale revision, disabled-write and\nsame-process idempotency scenarios. Proposal and operation records are in memory;\ncrash/restart recovery is not implemented.\n"
+    }
+  ]
+}

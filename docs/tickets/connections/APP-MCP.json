@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "APP-MCP",
+  "title": "Application-wide local MCP",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "connections",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "APP-MCP-AC01",
+      "description": "Saved policy/per-tool denial rejects cached app calls without delivery."
+    },
+    {
+      "id": "APP-MCP-AC02",
+      "description": "App navigation does not require model-edit grant; history does."
+    },
+    {
+      "id": "APP-MCP-AC03",
+      "description": "Stale app revision rejects; timed-out unknown delivery blocks new mutations."
+    },
+    {
+      "id": "APP-MCP-AC04",
+      "description": "Create and switch preserve prior drawing; rename/save survives library reload."
+    },
+    {
+      "id": "APP-MCP-AC05",
+      "description": "Trash retains complete record, restore retains ID; active Trash closes drawing."
+    },
+    {
+      "id": "APP-MCP-AC06",
+      "description": "Import validates document and creates fresh ID; export requires every model Read."
+    },
+    {
+      "id": "APP-MCP-AC07",
+      "description": "Unknown project/tab/floor/element and corrupt inputs reject without replacing data."
+    },
+    {
+      "id": "APP-MCP-AC08",
+      "description": "Reviewer and storage failure prevent library mutations."
+    },
+    {
+      "id": "APP-MCP-AC09",
+      "description": "Project-scoped grant clears on switch; session grant survives explicit switches."
+    },
+    {
+      "id": "APP-MCP-AC10",
+      "description": "Preferences cannot alter roles, storage policy, credentials or MCP grants."
+    },
+    {
+      "id": "APP-MCP-AC11",
+      "description": "Manual and MCP navigation share state; browser cannot claim native server startup."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "App/library/navigation/history tools implemented; retain real native/provider path acceptance. This supersedes part of MCP08 lifecycle scope.",
+    "evidence": ["E6"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/connections/APP-MCP.md",
+    "sha256": "b28f1fa0edba1008d57e2def897c8c8615531db53c1c298f0e3fa9ee89d4b53e"
+  },
+  "sections": [
+    {
+      "heading": "# Application-wide local MCP",
+      "text": "\nEntry: existing model MCP, permission enforcement and copied client configuration work.\nDesign gate: OpenDesign run 71a894a4-59d9-4fa4-851b-e82fb47200ad succeeded,\nno unfinished work. Full self-contained app-mcp/index.html bundle and SPEC.md read;\nlight session and dark category screens visually reviewed before UI implementation.\nDesign is a browser study, not a native service. Runtime catalog is authoritative:\n44 model tools plus 16 app tools (selection, history and preference reads/writes are\nexplicit individual additions to the design's 12 proposed tools).\n\n"
+    },
+    {
+      "heading": "## Slices and dependencies",
+      "text": "\n1. Shared typed app schemas and saved application/library category migration.\n   Exit: strict boundaries; old policies retain model permissions, new domains denied.\n2. Native authenticated app command channel and tool discovery.\n   Depends on 1. Exit: app revision CAS, pending-outcome lock, acknowledgement,\n   direct cached-call denial, full-export read gate, no credential-returning tools.\n3. Renderer navigation and existing library command integration.\n   Depends on 2. Exit: list/create/open/rename/local-save/Trash/restore/import/export,\n   settings-tab navigation, plan/3D/floor/selection, safe preferences, undo/redo.\n4. Connection status and current-project/local-session model grant controls.\n   Depends on 3 and reviewed design. Exit: Start local MCP wording; no false read-only\n   server mode; scope change revokes grant; Stop/policy Apply revoke both scopes.\n5. Verification and documented limits.\n   Exit: strict pnpm check; authenticated HTTP and renderer integration; isolated\n   browser review without changing user's projects. Native/client acceptance explicit.\n\n"
+    },
+    {
+      "heading": "## Testing scenarios",
+      "text": "\n- Saved policy/per-tool denial rejects cached app calls without delivery.\n- App navigation does not require model-edit grant; history does.\n- Stale app revision rejects; timed-out unknown delivery blocks new mutations.\n- Create and switch preserve prior drawing; rename/save survives library reload.\n- Trash retains complete record, restore retains ID; active Trash closes drawing.\n- Import validates document and creates fresh ID; export requires every model Read.\n- Unknown project/tab/floor/element and corrupt inputs reject without replacing data.\n- Reviewer and storage failure prevent library mutations.\n- Project-scoped grant clears on switch; session grant survives explicit switches.\n- Preferences cannot alter roles, storage policy, credentials or MCP grants.\n- Manual and MCP navigation share state; browser cannot claim native server startup.\n\nCompletion evidence: docs/connections/APP-MCP.md. Do not interpret automated fixtures\nas acceptance in the user's running Electron session or external provider account.\n"
+    }
+  ]
+}

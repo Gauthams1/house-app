@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP07",
+  "title": "MCP07 — OpenCode command sessions",
+  "status": "deferred",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP07-AC01",
+      "description": "Local authenticated server/session adapter. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits."
+    },
+    {
+      "id": "MCP07-AC02",
+      "description": "Permission callback; event stream; abort; reconnect. Invalid operations leave the document/history unchanged."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "defer",
+    "reason": "OpenCode embedded sessions absent. Same product decision as MCP05; do not count provider tabs as an adapter.",
+    "evidence": ["E11"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP07-opencode-command-sessions.md",
+    "sha256": "e328707325ddd6e72260f16b6644739ee73fb9589345db6927b7ce4c2af8db79"
+  },
+  "sections": [
+    {
+      "heading": "# MCP07 — OpenCode command sessions",
+      "text": "\nStatus: open.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nReviewed OpenDesign mcp-workspace/index.html and HANDOFF.md, run\n961be5a5-229b-4c9f-800a-1cdd51b903ab. Preserve existing edits and source assets.\nShared contracts: ../../../../plans/mcp/PLAN.md and ../../../../plans/mcp/TOOL_CATALOG.md.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nLocal authenticated server/session adapter. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\nPermission callback; event stream; abort; reconnect. Invalid operations leave the document/history unchanged.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nRecord actual outcomes before closing; the OpenDesign prototype is not app evidence.\n"
+    }
+  ]
+}

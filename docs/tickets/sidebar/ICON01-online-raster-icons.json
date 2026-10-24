@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "ICON01",
+  "title": "ICON01 — Official raster workbench icons",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "sidebar",
+  "dependencies": ["shared @house/ui Icon API and the OpenDesign sidebar workbench."],
+  "acceptanceCriteria": [
+    {
+      "id": "ICON01-AC01",
+      "description": "OpenDesign rails and app rails/toolbars use PNGs; active, disabled and both"
+    },
+    {
+      "id": "ICON01-AC02",
+      "description": "inspect rail icon rendering in light/dark; switch panels; inspect the"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Licensed bundled PNG icon work delivered; native theme/icon smoke belongs to SHELL01-26.",
+    "evidence": ["E15"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/sidebar/ICON01-online-raster-icons.md",
+    "sha256": "5fc9dcb7a2b2fe41380b647c50e3929f908df34d49ecfb3e6dad6b8f5ce937a5"
+  },
+  "sections": [
+    {
+      "heading": "# ICON01 — Official raster workbench icons",
+      "text": "\nEntry: approved sidebar layout; user requests online icons without SVG.\nDependency: shared @house/ui Icon API and the OpenDesign sidebar workbench.\n\nScope: replace UI icon paths with one licensed outlined PNG family. Keep labels,\nkeyboard controls, canvas geometry and the preserved source asset library intact.\nBundle source revision, checksums and Apache 2.0 license. No runtime download.\n\nExit: OpenDesign rails and app rails/toolbars use PNGs; active, disabled and both\nappearance modes remain readable. Production build includes the raster assets.\n\nScenarios: inspect rail icon rendering in light/dark; switch panels; inspect the\nbuild tool palette; confirm decorative icons preserve accessible button names;\ncheck PNG signatures/dimensions/checksums and the existing asset baseline;\nrun pnpm check. Verification is recorded in docs/raster-icons-verification.md.\n"
+    }
+  ]
+}

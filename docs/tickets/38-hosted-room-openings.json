@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "38",
+  "title": "38 — Hosted room openings",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [
+    "37–40 share a single SI model and atomic history. 41 verifies the complete slice."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "38-AC01",
+      "description": "Review the scope and exit evidence below; record the expected and observed outcome."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Hosted door validation/voids exist; topology expansion belongs to REL02 and native acceptance to HB31.",
+    "evidence": ["E1", "E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/38-hosted-room-openings.md",
+    "sha256": "c0d5eebcaf223f2b8bb592f844a38a4975b9ecbbdb1becb2cea02e8026fcae65"
+  },
+  "sections": [
+    {
+      "heading": "# 38 — Hosted room openings",
+      "text": "\nStatus: in progress.\n\nEntry: approved Adaptive Canvas + Precision BIM foundation; OpenDesign spatial interaction design commissioned (run 63f57cd8-b728-4445-9f4d-48c19c0d827a). Source assets are preserved; strict limits remain mandatory.\n\nScope: Doors reference room wall, offset, width, height, hinge/swing and destination room or Outside. Add room, add doorway, edit/remove and show access/connectivity issues. Cut walls at valid openings in both views.\n\nExit criteria and test scenarios: Reject invalid host/overlapping openings/out-of-wall span; resizing cannot strand hosted openings; deletion/rehosting atomic; old project files remain readable. Warn when destination is no longer adjacent. Do not claim legal egress compliance. Test every wall, shared wall, moves/resizes/deletes, overlapping doors, persistence and Undo.\n\nDependencies: 37–40 share a single SI model and atomic history. 41 verifies the complete slice.\n"
+    }
+  ]
+}

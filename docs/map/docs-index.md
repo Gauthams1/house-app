@@ -5,6 +5,9 @@ never read whole docs/ or this index unless the task spans documentation.
 
 ## Verification (record evidence here, do not resurrect deleted tickets)
 
+- `developer/VERIFICATION.md` — Developer mode, JSON migration, component catalog and browser/native evidence
+
+- `ticket-audit-2026-10-24.md` — all 107 tickets reconciled with source/tests, remaining scope and retirement recommendations
 - adaptive-bim-plan/verification — adaptive BIM approach and its proof
 - building-acceptance-matrix — per-feature acceptance checklist
 - building-design-review, building-implementation-verification — design pass + build proof
@@ -31,7 +34,7 @@ never read whole docs/ or this index unless the task spans documentation.
 - connections/, design-system/, materials/, mcp/, realistic-rendering/,
   relationships/, render-studio/, site-readability/, visual-audit/
 - reference-villa — North Garden Villa reference data
-- tickets/ — open implementation tickets (small, with entry/exit criteria)
+- tickets/ — canonical JSON tickets with acceptance criteria/audit metadata; README documents workflow
 
 - `desktop/DISTRIBUTION.md` — Apple Silicon DMG/ZIP commands, native project files, signing requirements.
 - `desktop/VERIFICATION.md` — packaged app/files/assets evidence and manual coverage limits.

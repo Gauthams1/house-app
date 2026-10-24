@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB07",
+  "title": "HB07 — Move and rotate a whole house",
+  "status": "partial",
+  "priority": "high",
+  "area": "building",
+  "dependencies": ["HB06, HB02."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB07-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB07-AC02",
+      "description": "Move house 2 metres; each level's hosted objects move once."
+    },
+    {
+      "id": "HB07-AC03",
+      "description": "Rotate 90 degrees and verify openings remain on their host walls."
+    },
+    {
+      "id": "HB07-AC04",
+      "description": "Escape and stale release restore the entire building without history changes."
+    },
+    {
+      "id": "HB07-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB07-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Atomic numeric move/90° rotation exists; whole-house pointer gesture/Escape flow is absent, not merely untested.",
+    "evidence": ["E14"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB07-move-and-rotate-a-whole-house.md",
+    "sha256": "c6ef82590640f8b37dee210c58d8ab42a963b97898811b0d75a16bb351c39bb1"
+  },
+  "sections": [
+    {
+      "heading": "# HB07 — Move and rotate a whole house",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P0. Dependencies: HB06, HB02.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nTransform the building with rooms, furniture, hosted openings and circulation as a single atomic gesture; keep plot/north fixed.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Move house 2 metres; each level's hosted objects move once.\n2. Rotate 90 degrees and verify openings remain on their host walls.\n3. Escape and stale release restore the entire building without history changes.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: SITE-04,CMD-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: house-transform.ts; FootprintFields.tsx.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Native pointer/whole-house gesture acceptance remains open.\n"
+    }
+  ]
+}

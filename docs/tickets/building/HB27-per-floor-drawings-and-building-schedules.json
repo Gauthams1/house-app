@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB27",
+  "title": "HB27 — Per-floor drawings and building schedules",
+  "status": "partial",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB24, HB14, HB03."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB27-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB27-AC02",
+      "description": "Export four-level fixture and reconcile counts/units with inspectors."
+    },
+    {
+      "id": "HB27-AC03",
+      "description": "Current floor and whole-building outputs are labelled unambiguously."
+    },
+    {
+      "id": "HB27-AC04",
+      "description": "CSV/JSON preserve hosted IDs and SI values; unsupported formats clearly labelled."
+    },
+    {
+      "id": "HB27-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB27-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Active-floor SVG and generic SI CSV exist; no elevation drawings, complete hosted-ID schedules or unambiguous floor sheet labels. More than picker QA remains.",
+    "evidence": ["E5"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB27-per-floor-drawings-and-building-schedules.md",
+    "sha256": "b208a770596cf65270bd010049c622a294d42f3d4668d83b0f3ce93974ceb2ed"
+  },
+  "sections": [
+    {
+      "heading": "# HB27 — Per-floor drawings and building schedules",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB24, HB14, HB03.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nExport floor-specific plans, level elevations and window/door/circulation schedules from the complete document; count shared walls once.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Export four-level fixture and reconcile counts/units with inspectors.\n2. Current floor and whole-building outputs are labelled unambiguously.\n3. CSV/JSON preserve hosted IDs and SI values; unsupported formats clearly labelled.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: DOC-01,FINISH-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: WallQuantitiesPanel.tsx; wall-quantities.ts; project export helpers.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Native export file-picker acceptance remains open.\n"
+    }
+  ]
+}

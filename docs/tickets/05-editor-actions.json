@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "05",
+  "title": "05-editor-actions",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "05-AC01",
+      "description": "Edit/delete/undo update model and selected state coherently."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Command-driven editing/context actions exist; rejected-field UX belongs to UX02.",
+    "evidence": ["E1", "E2"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/05-editor-actions.md",
+    "sha256": "60b8816d7e3bd23f0c3df4b9f14e8a36165f3b9173e7a9e9da587ef923170f53"
+  },
+  "sections": [
+    {
+      "heading": "# 05-editor-actions",
+      "text": "\nStatus: planned.\n\nScope: Numeric edits and context menu use the command layer.\n\nAcceptance/verification: Edit/delete/undo update model and selected state coherently.\n\nExclusions: other slices; no unsupported capability claims. All strict checks remain mandatory.\n"
+    }
+  ]
+}

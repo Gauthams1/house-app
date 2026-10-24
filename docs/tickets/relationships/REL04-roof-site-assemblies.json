@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "REL04",
+  "title": "REL04 — Roof and site relationships",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "relationships",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "REL04-AC01",
+      "description": "roof planes/slopes/edges, solar face anchors, terrain sampling, ramp/retaining"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Flat site/roof components and origin/top attachments exist; slope/terrain/surface anchors and coherent ramp/retaining intersections remain.",
+    "evidence": ["E13"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/relationships/REL04-roof-site-assemblies.md",
+    "sha256": "78966e08d017d4aa61d99a154789d975604b4dd7d687efd10cd95afe51f7b6cb"
+  },
+  "sections": [
+    {
+      "heading": "# REL04 — Roof and site relationships",
+      "text": "\nStatus: planned; not implemented. Depends on stable surface references and reviewed design.\nEntry: REL01 attachment placement; preserve flat-site compatibility.\nExit: roof planes/slopes/edges, solar face anchors, terrain sampling, ramp/retaining\nintersections, boundary openings and gate swing, landscape surface attachment.\nTests: slope changes, excavation/ramp transition, terrain normals, host replacement,\nclearance reports, deletion conflicts, MCP, undo/reopen and renderer resource budgets.\n"
+    }
+  ]
+}

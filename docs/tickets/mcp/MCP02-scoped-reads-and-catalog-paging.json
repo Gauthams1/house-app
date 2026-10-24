@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP02",
+  "title": "MCP02 — Scoped reads and catalog paging",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP02-AC01",
+      "description": "18 read tools, cursor revision and invalid input tests. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits."
+    },
+    {
+      "id": "MCP02-AC02",
+      "description": "Retry older cursor; absent project; floor isolation; malformed filter. Invalid operations leave the document/history unchanged."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Scoped reads/paging implemented; actual installed-client acceptance belongs in shared MCP09 run.",
+    "evidence": ["E6"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP02-scoped-reads-and-catalog-paging.md",
+    "sha256": "f41421ada0e19e424616e7953bbb58a6c65d8fe012bb8ed5b4f029c3cb92a608"
+  },
+  "sections": [
+    {
+      "heading": "# MCP02 — Scoped reads and catalog paging",
+      "text": "\nStatus: implemented; automated acceptance passed.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nReviewed OpenDesign mcp-workspace/index.html and HANDOFF.md, run\n961be5a5-229b-4c9f-800a-1cdd51b903ab. Preserve existing edits and source assets.\nShared contracts: ../../../../plans/mcp/PLAN.md and ../../../../plans/mcp/TOOL_CATALOG.md.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n18 read tools, cursor revision and invalid input tests. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\nRetry older cursor; absent project; floor isolation; malformed filter. Invalid operations leave the document/history unchanged.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\n`pnpm check` passed. Eighteen schema-validated read tools provide bounded results,\nrevision data and catalog filters. Native client acceptance remains open.\n"
+    }
+  ]
+}

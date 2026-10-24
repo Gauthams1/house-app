@@ -14,7 +14,8 @@
     "@house/desktop-bridge": "workspace:*",
     "@house/editor-state": "workspace:*",
     "@house/editor-react": "workspace:*",
-    "@house/ui": "workspace:*"
+    "@house/ui": "workspace:*",
+    "zod": "^4.0.0"
   },
   "devDependencies": {
     "vitest": "*"

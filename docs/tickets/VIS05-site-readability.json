@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "VIS05",
+  "title": "VIS05 — Site ground, gates and ramp readability",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": ["architectural types, circulation elevation, view visibility, dirty"],
+  "acceptanceCriteria": [
+    {
+      "id": "VIS05-AC01",
+      "description": "subtle translucent plot context, excluded from selection and interior/cutaway"
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Ground/gate/ramp changes exist; native site review remains. Transition design overlaps VIS06/REL04.",
+    "evidence": ["E4"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/VIS05-site-readability.md",
+    "sha256": "ea9f99b2d7255e89e5860b8c2653334767d87a8553550788cfa9e4d815598a55"
+  },
+  "sections": [
+    {
+      "heading": "# VIS05 — Site ground, gates and ramp readability",
+      "text": "\nStatus: implemented; browser verified, native acceptance untested.\n\nEntry: reference-villa OpenDesign specification and current 3D renderer reviewed.\nExisting flow retained, no new UI. User requests differentiated ground opacity and\ncorrection of odd gates, ramps and site objects. Plot has no continuous surface;\ngates render as solid boxes; ramp is untextured with a second slab underneath.\n\nDependencies: architectural types, circulation elevation, view visibility, dirty\nscene updates and PBR materials. Preserve document geometry and original assets.\n\nExit: subtle translucent plot context, excluded from selection and interior/cutaway\nviews; slatted gates within actual bounds; single textured ramp slab with coherent\nsource/target levels and low illustrative kerbs. No duplicate ramp support. Stair\nsupport retained. Repeated view changes reuse geometry; resources dispose on removal.\n\nTests: ascending/descending deck endpoints, thickness/UVs; gate bounds and gaps;\nground opacity/depth-write/picking/view isolation/reuse; browser site/exterior review;\nrecord resources and native limits; full pnpm check. Ramp turning/clearance/drainage\nremain unresolved conceptual design issues, not compliance-verified circulation.\n\nFull pnpm check passed: 254 tests in 69 files and production builds.\nEvidence: [site verification](../site-readability/VERIFICATION.md).\n"
+    }
+  ]
+}

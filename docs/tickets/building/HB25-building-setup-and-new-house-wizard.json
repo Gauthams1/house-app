@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB25",
+  "title": "HB25 — Building setup and new-house wizard",
+  "status": "partial",
+  "priority": "normal",
+  "area": "building",
+  "dependencies": ["HB06, HB08, HB11."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB25-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB25-AC02",
+      "description": "Complete wizard creates coherent plot/building/ground ownership."
+    },
+    {
+      "id": "HB25-AC03",
+      "description": "Cancel any step leaves old project and file untouched."
+    },
+    {
+      "id": "HB25-AC04",
+      "description": "Invalid setbacks/elevations show field reasons; keyboard order and themes work."
+    },
+    {
+      "id": "HB25-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB25-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Current Create house asks floor counts for a fixed 24×20 site; project creation asks name/template. Measured-site/footprint/first-room wizard is incomplete.",
+    "evidence": ["E14"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB25-building-setup-and-new-house-wizard.md",
+    "sha256": "f6bd0086a99e35f6e55ae723b6d85b2c1ac927a45a3fb815ab1cf6802cfd9196"
+  },
+  "sections": [
+    {
+      "heading": "# HB25 — Building setup and new-house wizard",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P1. Dependencies: HB06, HB08, HB11.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nTranslate OpenDesign new-house/site flow into the app: name, measured site, footprint, initial levels and first room; preserve existing project until committed.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Complete wizard creates coherent plot/building/ground ownership.\n2. Cancel any step leaves old project and file untouched.\n3. Invalid setbacks/elevations show field reasons; keyboard order and themes work.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: SITE-01,SITE-03,UI-01. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: NewHouseDialog.tsx; BuildingControls.tsx; building-initialize.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Execute the listed native/UI scenarios and record expected versus observed results before closing.\n"
+    }
+  ]
+}

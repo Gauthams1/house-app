@@ -4,6 +4,7 @@ export type { PreferenceField } from '../contracts/PreferenceField';
 export const preferenceFields: Record<string, PreferenceField[]> = {
   about: [{ key: 'updateFeed', label: 'HTTPS release manifest URL' }],
   general: [
+    { key: 'developerMode', label: 'Developer mode' },
     { key: 'office', label: 'Office name' },
     { key: 'projectName', label: 'Current project name' },
     { key: 'author', label: 'Drawing author' },

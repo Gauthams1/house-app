@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "40",
+  "title": "40 — Spatial persistence and boundaries",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [
+    "37–40 share a single SI model and atomic history. 41 verifies the complete slice."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "40-AC01",
+      "description": "Review the scope and exit evidence below; record the expected and observed outcome."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Validated commands, catalog-only IPC and complete files exist; retain native file acceptance under HB31.",
+    "evidence": ["E1", "E7"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/40-spatial-persistence-and-boundaries.md",
+    "sha256": "81196763743c7d2208c62ec4affd74fdf4e7aee2bfbfc864920619dcf0c8d255"
+  },
+  "sections": [
+    {
+      "heading": "# 40 — Spatial persistence and boundaries",
+      "text": "\nStatus: in progress.\n\nEntry: approved Adaptive Canvas + Precision BIM foundation; OpenDesign spatial interaction design commissioned (run 63f57cd8-b728-4445-9f4d-48c19c0d827a). Source assets are preserved; strict limits remain mandatory.\n\nScope: Validated geometry commands, hosted relationship schema, atomic gesture changes, native bundled GLB loading through narrowly scoped IPC.\n\nExit criteria and test scenarios: Legacy version-1 project imports retain original geometry; optional spatial metadata validates; IDs/hosts/destinations/offsets/heights strictly checked; native GLB loader only catalog IDs and size-limited bundled files. Tests reject malformed payloads and arbitrary paths; save/open preserves relations; assets untouched.\n\nDependencies: 37–40 share a single SI model and atomic history. 41 verifies the complete slice.\n"
+    }
+  ]
+}

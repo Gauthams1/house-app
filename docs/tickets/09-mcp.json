@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "09",
+  "title": "09-mcp",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "09-AC01",
+      "description": "Preview isolation, rejection, authorization and stale-revision behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Read/preview/apply guards exist; use MCP03/MCP04 and MCP09 for actual remaining work.",
+    "evidence": ["E6"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/09-mcp.md",
+    "sha256": "e15aba692b6802966b77e24b7c97f29f00d9f29a7a362483d90d1720dce35a68"
+  },
+  "sections": [
+    {
+      "heading": "# 09-mcp",
+      "text": "\nStatus: planned.\n\nScope: Read/propose/apply commands with scope and revision.\n\nAcceptance/verification: Preview isolation, rejection, authorization and stale-revision behavior.\n\nExclusions: other slices; no unsupported capability claims. All strict checks remain mandatory.\n"
+    }
+  ]
+}

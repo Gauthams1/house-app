@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "MCP09",
+  "title": "MCP09 — Test project gallery and interop acceptance",
+  "status": "verification",
+  "priority": "untriaged",
+  "area": "mcp",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "MCP09-AC01",
+      "description": "Status: partial; native client acceptance remains open."
+    },
+    {
+      "id": "MCP09-AC02",
+      "description": "Real House projects, glass, cars and floor connections. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits."
+    },
+    {
+      "id": "MCP09-AC03",
+      "description": "25/10 cent areas; all stair links; example open preserves backup; native clients. Invalid operations leave the document/history unchanged."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "acceptance",
+    "reason": "Real fixture gallery already exists; retain installed-client read/preview/apply/undo/reopen interoperability matrix.",
+    "evidence": ["E6", "E8"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/mcp/MCP09-test-project-gallery-and-interop-acceptance.md",
+    "sha256": "ee300c471bef2f68defcf671d6a448a9d95ad28f438553870f5253905c50973f"
+  },
+  "sections": [
+    {
+      "heading": "# MCP09 — Test project gallery and interop acceptance",
+      "text": "\nStatus: partial; native client acceptance remains open.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nReviewed OpenDesign mcp-workspace/index.html and HANDOFF.md, run\n961be5a5-229b-4c9f-800a-1cdd51b903ab. Preserve existing edits and source assets.\nShared contracts: ../../../../plans/mcp/PLAN.md and ../../../../plans/mcp/TOOL_CATALOG.md.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nReal House projects, glass, cars and floor connections. Real provider/native evidence separate from simulated design.\nStrict lint, types, applicable tests and build pass. Record remaining limits.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n25/10 cent areas; all stair links; example open preserves backup; native clients. Invalid operations leave the document/history unchanged.\n\n"
+    },
+    {
+      "heading": "## Evidence",
+      "text": "\nThe four bundled fixtures validate by `pnpm check`, including cent-area dimensions,\nfour levels, three cars, stair links, basement ramp and glazed top level. The normal\nProjects library and New project flow create independent projects. Native-client acceptance is open.\n"
+    }
+  ]
+}

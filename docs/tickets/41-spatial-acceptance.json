@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "41",
+  "title": "41 — Spatial interaction acceptance",
+  "status": "retired",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [
+    "37–40 share a single SI model and atomic history. 41 verifies the complete slice."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "41-AC01",
+      "description": "Status: in progress.\n\nEntry: approved Adaptive Canvas + Precision BIM foundation; OpenDesign spatial interaction design commissioned (run 63f57cd8-b728-4445-9f4d-48c19c0d827a). Source assets are preserved; strict limits remain mandatory.\n\nScope: OpenDesign spatial-editing prototype first; implement after reviewing its flows; record 2D/3D native and browser evidence, tickets and known geometry limits.\n\nExit criteria and test scenarios: Strict format/lint/type/tests/build pass. Mouse drag and cancellation verified through real pointer input where available; true WebGL view renders and supports camera/drag. Both themes readable. Original 491 asset hashes unchanged. Record exact automation limits without replacing real 3D with a CSS mock.\n\nDependencies: 37–40 share a single SI model and atomic history. 41 verifies the complete slice."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "retire",
+    "reason": "Duplicate acceptance owner; transfer every spatial scenario to HB31 and UX02 before archiving.",
+    "evidence": ["E2", "E3"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/41-spatial-acceptance.md",
+    "sha256": "f3f3314a208603ac34044707faf1a10f0ee46419ae9d7ddea592f30853518509"
+  },
+  "sections": [
+    {
+      "heading": "# 41 — Spatial interaction acceptance",
+      "text": "\nStatus: in progress.\n\nEntry: approved Adaptive Canvas + Precision BIM foundation; OpenDesign spatial interaction design commissioned (run 63f57cd8-b728-4445-9f4d-48c19c0d827a). Source assets are preserved; strict limits remain mandatory.\n\nScope: OpenDesign spatial-editing prototype first; implement after reviewing its flows; record 2D/3D native and browser evidence, tickets and known geometry limits.\n\nExit criteria and test scenarios: Strict format/lint/type/tests/build pass. Mouse drag and cancellation verified through real pointer input where available; true WebGL view renders and supports camera/drag. Both themes readable. Original 491 asset hashes unchanged. Record exact automation limits without replacing real 3D with a CSS mock.\n\nDependencies: 37–40 share a single SI model and atomic history. 41 verifies the complete slice.\n"
+    }
+  ]
+}

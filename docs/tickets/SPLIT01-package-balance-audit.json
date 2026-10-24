@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "SPLIT01",
+  "title": "SPLIT01 — Package balance audit and split strategy",
+  "status": "partial",
+  "priority": "untriaged",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "SPLIT01-AC01",
+      "description": "Threshold table enforced by tooling; over-budget dirs fail pnpm lint."
+    },
+    {
+      "id": "SPLIT01-AC02",
+      "description": "editor-ui minus scene/settings shows measured file/LOC reduction in a follow-up"
+    },
+    {
+      "id": "SPLIT01-AC03",
+      "description": "pnpm check green after each slice; test counts recorded; legacy projects"
+    },
+    {
+      "id": "SPLIT01-AC04",
+      "description": "Known limits recorded here honestly per slice, including any not-yet-run sweep."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Extraction delivered, but gate claims are overstated: grandfathered growth and deep directories pass; native sweep and measured directory debts remain.",
+    "evidence": ["E16"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/SPLIT01-package-balance-audit.md",
+    "sha256": "5f4d62102107872f97be3dd5b058acb4046858ac1129050eb7a7e1d14aa8133e"
+  },
+  "sections": [
+    {
+      "heading": "# SPLIT01 — Package balance audit and split strategy",
+      "text": "\nStatus: slices 1–6 complete (2026-10-18); open debts recorded; all gates green.\nRequested: 2026-10-18. Preserves assets/ and user changes.\nThis ticket records the measured audit and the split thresholds so the actions\nstay factual rather than speculative.\n\n"
+    },
+    {
+      "heading": "## Slice 1 evidence — @house/scene extraction",
+      "text": "\n- Moved: editor-ui/src/three (99 files) + gesture-model (+ test) → packages/scene/src;\n  new src/views.ts owns the BuildingView type; BuildingViewControls re-exports it.\n- editor-ui after: 160 src files / 7041 LOC (was 235 / 9966). scene: 77 src files\n  / 2940 LOC. 101 files moved by git mv.\n- Public scene surface: views, scene-types, mounted-scene, update-scene,\n  fit-scene, render-settings (apply only), render-capture, gesture model.\n  scene-types keeps SceneActions/SpatialViewState; BuildingView moved into views.ts.\n- Boundaries: scene listed in rendererPackages; allowed deps editor-state +\n  project-model; boundary lint + line/complexity tooling pass.\n- Verify: typecheck clean; vitest 98 files / 359 tests pass (scene 26 test files,\n  editor-ui suite intact); full pnpm check green incl. vite build (pre-existing\n  500 kB chunk advisory unchanged).\n- Limits: no visual/native sweep of 3D after move; deep-import ban for\n  @house/scene enforced via index-only exports; no package README added.\n\n"
+    },
+    {
+      "heading": "## Measured audit (2026-10-18)",
+      "text": "\nPer-file and per-function gates (200 lines/file; 50 lines, 10 statements,\ncomplexity 9 per function) pass repo-wide with focused modules. The risk is\nsubdomain concentration inside packages, not file size.\n\n| Package          | src files | src LOC | tests | observation                        |\n| ---------------- | --------: | ------: | ----: | ---------------------------------- |\n| editor-ui        |       235 |    9966 |    35 | fat root; scene engine + app shell |\n| project-model    |        81 |    5310 |    19 | core model; healthy                |\n| ui               |       140 |    2552 |     0 | shadcn dir-per-primitive; normal   |\n| apps/desktop     |        45 |    2314 |    27 | healthy                            |\n| properties-panel |        32 |    1274 |     0 | no package tests                   |\n| settings         |        44 |     694 |     0 | over-fragmented (~16 LOC/file)     |\n| editor-state     |        11 |     609 |    10 | tight                              |\n| 7 remaining      | <=20 each |   <=850 |   0–3 | tight                              |\n\nConcentrations: editor-ui/three = 99 files, ui/primitives = 124,\neditor-ui/settings = 37, editor-ui/files = 17, project-model keeps 14\nasset-data-N.ts shards (~107 lines each; a 200-line-rule data artifact).\n\n"
+    },
+    {
+      "heading": "## Slice 2 evidence — settings UI consolidation",
+      "text": "\n- Moved: editor-ui/src/settings (36 files: connections incl. permissions,\n  collaboration, privacy, updates) → packages/settings/src/ui, git mv.\n- App-side adapters (3 files) stayed in editor-ui as settings-adapters/: they\n  bridge app-internal modules (ProjectFiles, DrawingExport, ExchangePreview,\n  recovery-storage, project-transfer) into the service contract.\n- SettingsServices contract extended: checkpoints, clearRecovery, download,\n  projects, subscribeProjects, projectId; concrete adapters wire project-library,\n  recovery-storage and project-transfer. Panels consume useSettingsServices()\n  instead of direct app imports (PrivacyPanel, AboutPanel, ConnectionsPanel).\n- Consumers rewired: App.tsx (settings-adapters), CommandsPanel (useConnection).\n- styles: connections/permissions css now imported through\n  @house/settings/styles.css; editor-ui styles.css dropped the moved imports.\n- Manifest: settings gained @house/desktop-bridge + @house/asset-library deps;\n  layers.mjs settings allowed set extended accordingly; cycle check passes.\n- editor-ui after: 126 src files / 5298 LOC (was 160 / 7041). settings: 78 src\n  files / 2462 LOC (was 44 / 694). 140 renames for both sessions.\n- Verify: boundaries + line/complexity gates pass; full pnpm check green incl.\n  vite build (chunk advisory pre-existing).\n- Limits: no native app sweep; slice 3 (boilerplate merge) follows.\n\n"
+    },
+    {
+      "heading": "## Slices 3–6 evidence (2026-10-18)",
+      "text": "\n- Slice 3: 15 fields.ts + 15 groups.ts micro-files merged into\n  registry/settings-groups.ts and registry/preference-fields.ts; sections/ tree\n  removed (30 files). settings now 52 src files / 2376 LOC, average 47 LOC/file\n  (>= 40 threshold).\n- Slice 4: scene/src split into meshes/ (30), surfaces/ (9) and runtime root\n  (38 direct src) using scripted relative-import rewrites; regression test\n  gates have passed since; all subdirectories <= 60 direct files.\n- Slice 5: subdirectories' settings-registry integrity tests added; caught and\n  corrected real drift: appearance + connections preference-fields keys were\n  missing from the merged registry, which apps would have discovered as\n  undefined props in production.\n- Slice 6: tooling/check-budget.mjs wired into pnpm lint before the boundary\n  check. Applies: any directory >60 direct source files fails; >40 direct\n  files with <40 average lines fails as over-fragmented. View + scene are\n  allowlisted with rationale in the script. Grandfathered open SPLIT01 debts\n  (not failures, recorded debt): editor-ui/src root at 86 direct files,\n  project-model/src root at 61 direct files; these fail governance if they\n  grow — their own split ticket follows.\n- Final verify: pnpm check green (format, line and budget gates, boundaries,\n  typecheck, 99 test files / 363 tests, pnpm build).\n- Explicitly open follow-ups (all materially tracked; native Electron and\n  visual sweep of 3D/settings after three different restructures), editor-ui\n  root subdomain split; project-model root repo split; scene allowlist\n  eventual removal; cursor-anchored 2D wheel zoom.\n\n"
+    },
+    {
+      "heading": "## Split thresholds (kept as enforcement rules here)",
+      "text": "\n| Boundary    | Threshold                                    | Rule                                      |\n| ----------- | -------------------------------------------- | ----------------------------------------- |\n| file        | >200 lines; >50/10/9 complexity per function | existing lint; unchanged                  |\n| directory   | >60 src files in one dir                     | split into named subdomain dirs           |\n| package     | >2000 LOC and >80 src files                  | promote cohesive subdomain to own package |\n| over-fragm. | >40 files and <40 avg LOC/file               | merge boilerplate within the package      |\n| data shards | repetitive generated data                    | exempt from churn or move to catalog JSON |\n\nSplit requires an already-clean dependency edge; never split for count alone.\nNo placeholder or generic-utils packages; helpers move with capability owners.\nMaximum depth: 4 directory levels from package root.\n\n"
+    },
+    {
+      "heading": "## Slices",
+      "text": "\n| #   | Work                                                               | Depends | Exit evidence                                                                   |\n| --- | ------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------- |\n| 1   | Extract @house/scene from editor-ui/three (99 files)               | —       | Import graph verified; boundary lint updated; pnpm check green; map regenerated |\n| 2   | Move editor-ui/settings UI surface into @house/settings            | 1       | Single settings home; no duplicate section registry; pnpm check green           |\n| 3   | Consolidate settings package boilerplate (>=60 avg LOC/file)       | 2       | File count reduced, all behaviours and tests preserved                          |\n| 4   | Second-level split of scene dirs if post-extract still >60/dir     | 1       | Subdomain dirs documented in map packages.md slices                             |\n| 5   | Package tests for desktop-bridge and settings before touching them | 2,3     | Focused test suites pass at boundaries                                          |\n| 6   | tooling budget gate: directory/package thresholds script           | 1,4     | Gate wired into pnpm lint; failing over-budget dirs                             |\n\nDeferred, explicit: asset-data-N.ts shards stay until touched by catalog work;\nui/primitives not reorganized; properties-panel helpers only after tests exist.\n\n"
+    },
+    {
+      "heading": "## Invariants",
+      "text": "\n- Vertical slices only; no wholesale rewrites; behavior and persistence unchanged.\n- Camera/view state stays view-level; document mutations only via Redux commands.\n- Renderer packages never import Node/Electron/filesystem APIs; boundaries lint-checked.\n- Map-first: update docs/map/INDEX.md + packages.md slices when code moves.\n- Every moved package keeps public exports and declared deps only; no cycles or\n  deep imports; lint stays zero-warning.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\n- Threshold table enforced by tooling; over-budget dirs fail pnpm lint.\n- editor-ui minus scene/settings shows measured file/LOC reduction in a follow-up\n  audit table appended to this ticket.\n- pnpm check green after each slice; test counts recorded; legacy projects\n  open unchanged; both themes + native smoke verified for touched UI.\n- Known limits recorded here honestly per slice, including any not-yet-run sweep.\n"
+    }
+  ]
+}

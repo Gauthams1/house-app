@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "HB06",
+  "title": "HB06 — House footprint placement within the plot",
+  "status": "partial",
+  "priority": "high",
+  "area": "building",
+  "dependencies": ["HB04, HB05."],
+  "acceptanceCriteria": [
+    {
+      "id": "HB06-AC01",
+      "description": "The feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths."
+    },
+    {
+      "id": "HB06-AC02",
+      "description": "Place a contained footprint; plan and 3D agree."
+    },
+    {
+      "id": "HB06-AC03",
+      "description": "Drag beyond setback and plot; identify each conflict without silently clipping."
+    },
+    {
+      "id": "HB06-AC04",
+      "description": "Undo footprint size/position restores all relevant model data."
+    },
+    {
+      "id": "HB06-AC05",
+      "description": "Save/reopen this ticket's data; assert SI values, identifiers and relationships."
+    },
+    {
+      "id": "HB06-AC06",
+      "description": "Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior."
+    }
+  ],
+  "audit": {
+    "date": "2026-10-24",
+    "disposition": "keep",
+    "reason": "Numeric footprint placement exists; requested footprint drag is not wired: PlotDrawing disables pointer events. Boundary-specific feedback also remains.",
+    "evidence": ["E14"]
+  },
+  "source": {
+    "previousPath": "docs/tickets/building/HB06-house-footprint-placement-within-the-plot.md",
+    "sha256": "a851cd478f31caf2380281e3e805362f939918c89d8f617bfd50f6be1bf6521e"
+  },
+  "sections": [
+    {
+      "heading": "# HB06 — House footprint placement within the plot",
+      "text": "\nStatus: implemented — acceptance remains open.\nPriority: P0. Dependencies: HB04, HB05.\n\n"
+    },
+    {
+      "heading": "## Design reference",
+      "text": "\nOpenDesign house-architecture-bim, building-design/index.html and scenarios.html.\nCompletion run: 839eab04-cdc9-48ca-996b-03ac1c3caaa0. Read HANDOFF.md and the rendered\nworkflow before implementation. Do not restore deleted completed tickets.\n\n"
+    },
+    {
+      "heading": "## Entry criteria",
+      "text": "\nDesign interaction and error state reviewed. Dependency exits verified. Existing\nfile/asset baseline available; current strict check passes. Record any design gap\nbefore coding; do not invent an unsupported geometry or compliance claim.\n\n"
+    },
+    {
+      "heading": "## Scope",
+      "text": "\nPlace and edit a building footprint; identify plot and setback conflicts with dimensions and select-to-fix actions.\n\n"
+    },
+    {
+      "heading": "## Exit criteria",
+      "text": "\nThe feature works through model, validated Redux command, UI and complete-document\npersistence. All scenarios below have actual results and evidence. One mutation\nhas one undo entry; rejected/stale/reviewer mutations create none. Preserve asset\nhashes. Shared lint limits hold: 200 lines/file, 50/function, 10 statements/function,\ncomplexity below 10; no disables or warnings. Run pnpm check. Verify relevant native\nand browser paths separately; leave the ticket open for unverified release paths.\n\n"
+    },
+    {
+      "heading": "## Test scenarios",
+      "text": "\n1. Place a contained footprint; plan and 3D agree.\n2. Drag beyond setback and plot; identify each conflict without silently clipping.\n3. Undo footprint size/position restores all relevant model data.\n4. Save/reopen this ticket's data; assert SI values, identifiers and relationships.\n5. Exercise keyboard/light/dark and invalid input; record actual expected/observed behavior.\n\nAcceptance matrix IDs: SITE-02,SITE-04. See ../../building-acceptance-matrix.md.\n\n"
+    },
+    {
+      "heading": "## Evidence and handoff",
+      "text": "\nImplementation: FootprintFields.tsx; building-spaces.ts; building-validation.ts.\n\nVerification: strict check passes with 137 tests across 36 files. See\n[implementation evidence](../../building-implementation-verification.md) for\ncoverage boundaries and browser/native observations. Automated suites exercise\nmodel validation, whole-document commands, persistence and actual Three geometry.\nThis does not mean every manual scenario above has passed.\n\nRemaining acceptance: Native placement and rejection feedback need manual acceptance.\n"
+    }
+  ]
+}
