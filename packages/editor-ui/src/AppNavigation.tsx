@@ -25,13 +25,12 @@ export function AppNavigation({ page, navigate }: Props): ReactElement {
         }}
       >
         <img
-          className="brand-mark"
-          src="./brand/home-icon.svg"
+          className="brand-logo"
+          src="./brand/home-logo.svg"
           alt=""
-          width="32"
-          height="32"
+          width="138"
+          height="38"
         />
-        <span>Home</span>
       </Button>
       <nav aria-label="Main">
         {(['home', 'design', 'settings'] as const).map((item): ReactElement => (

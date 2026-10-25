@@ -44,4 +44,4 @@ never read whole docs/ or this index unless the task spans documentation.
 
 - monorepo/B13.md — recursive budgets, measured ownership moves, contract/native proof and limits
 
-- branding/Home.md — Home logo sources, rename compatibility and packaged native verification
+- branding/Home.md — Home courtyard identity, website references, rename compatibility and native proof

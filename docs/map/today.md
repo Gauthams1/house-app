@@ -175,3 +175,15 @@ actual native branding in both themes and packaged metadata/icon.
 
 Home identity complete: 110 files / 430 tests; actual packaged Home.app and matching
 ICNS verified; Home/plan/3D inspected both themes. Evidence: docs/branding/Home.md.
+
+## 2026-10-25 — Home identity refinement (completed)
+
+User requested a stronger logo informed by website references. Visually researched
+Norm Architects, The Modern House and Goodside/Follow. Original courtyard/H plan
+mark, outlined Baskerville wordmark, clay/limestone/charcoal palette. Replace logo
+assets consistently in header/favicon/Dock/packaging; preserve rename compatibility.
+Verify vector small sizes, native both themes, full check and packaged icon.
+
+Courtyard refinement verified: 430 tests/full check; fresh packaged app both
+themes, 800px header fit, matching native icon and strict codesign verification.
+Source/reference/evidence details: docs/branding/Home.md.

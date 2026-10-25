@@ -1,21 +1,31 @@
 # Home identity
 
-Original geometric roof/doorway mark created for this product. This mark replaces
+Original courtyard/H floor-plan mark created for this product. This mark replaces
 the former Material Icons home symbol in the app identity; navigation pictograms
 retain their own licenses. Brand artwork is covered by the repository's proprietary
 UNLICENSED terms. No third-party logo or downloaded graphic is used.
 
 - `packages/editor-ui/public/brand/home-mark.svg`: transparent monochrome master.
-- `packages/editor-ui/public/brand/home-icon.svg`: evergreen/ivory tile, header/favicon.
+- `packages/editor-ui/public/brand/home-icon.svg`: clay/limestone tile, header/favicon.
+- `packages/editor-ui/public/brand/home-wordmark.svg`: standalone outlined lettering.
 - `packages/editor-ui/public/brand/home-logo.svg`: outlined wordmark lockup.
 - `build/home-logo.png`: transparent 960px lockup export.
+- `build/home-identity.svg` / `.png`: presentation sheet and small-size study.
 - `packages/editor-ui/public/brand/home-app.png`: runtime Dock icon.
 - `build/icon.svg`: 1024px macOS icon master with transparent outer margins.
 - `build/icon.png` and `build/icon.icns`: generated native distribution assets.
 
-Colours: evergreen #254738, warm ivory #F5F0E6. Keep the open doorway clear and
-preserve the mark's proportions. The wordmark uses the app's Avenir Next display
-family; the standalone SVG lockup outlines these letters for portability. Monochrome master is suitable for one-colour use.
+Colours: clay #AE654A, limestone #FFF5E5, charcoal #292822. Two facing courtyard
+walls and their connecting passage form an H. Keep openings and proportions intact.
+The wordmark uses outlined Baskerville letters with optical spacing; both the
+header and standalone lockup render the same vector artwork. No font is bundled
+or fetched. The monochrome master works without colour.
+
+References informed typographic restraint and material warmth, not logo geometry:
+[Norm Architects](https://normcph.com/),
+[The Modern House](https://themodernhouse.com/), and
+[Goodside / Follow Architecture](https://www.goodside.studio/work/follow).
+No reference artwork is redistributed in the application.
 
 Rebuild PNG with ImageMagick, then ICNS with macOS tools:
 
