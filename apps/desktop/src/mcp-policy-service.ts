@@ -35,12 +35,12 @@ export async function updateMcpPolicy(value: unknown): Promise<McpPolicyState> {
   const update = parseMcpPolicyUpdate(value);
   if (commandPending() || applicationPending())
     throw new Error(
-      'A model command outcome is pending or unknown. Wait for acknowledgement, or restart House if it cannot recover, before changing exposure.',
+      'A model command outcome is pending or unknown. Wait for acknowledgement, or restart Home if it cannot recover, before changing exposure.',
     );
   beginPolicyUpdate(update.revision);
   try {
     if (!path)
-      throw new Error('Native permission storage is not initialized. Restart House.');
+      throw new Error('Native permission storage is not initialized. Restart Home.');
     await saveMcpPolicy(path, update.policy);
     setCommandAccess(false);
     return installMcpPolicy(update.policy);

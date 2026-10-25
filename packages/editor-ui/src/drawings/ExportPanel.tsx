@@ -46,7 +46,7 @@ export function ExportPanel({
       <p role="status">{message}</p>
       <WallQuantitiesPanel />
       <small>
-        SVG exports the active floor. JSON is a round-trip House project. SVG is a scaled
+        SVG exports the active floor. JSON is a round-trip Home project. SVG is a scaled
         schematic sheet; CSV is an SI-units element schedule. IFC/DWG/BCF are not
         supported.
       </small>

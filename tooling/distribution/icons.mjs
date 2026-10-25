@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir, rm } from 'node:fs/promises';
 
-const directory = 'build/House.iconset';
+const directory = 'build/Home.iconset';
 await mkdir(directory, { recursive: true });
 for (const size of [16, 32, 128, 256, 512]) {
   for (const scale of [1, 2]) {

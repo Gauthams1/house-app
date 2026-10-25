@@ -9,7 +9,7 @@ export function observeClient(value: unknown): void {
   const info = (value as { clientInfo?: unknown }).clientInfo;
   if (!info || typeof info !== 'object') return;
   const client = info as { name?: unknown; version?: unknown };
-  if (typeof client.name !== 'string' || client.name === 'House connection check') return;
+  if (typeof client.name !== 'string' || client.name === 'Home connection check') return;
   remember(client.name.slice(0, 80), client.version);
 }
 function remember(name: string, version: unknown): void {

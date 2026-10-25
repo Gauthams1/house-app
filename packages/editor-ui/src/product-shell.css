@@ -9,7 +9,8 @@
   border-bottom: 1px solid var(--line);
 }
 .app-navigation .brand {
-  font: 600 18px var(--display);
+  font: 600 22px var(--display);
+  letter-spacing: -0.8px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -17,9 +18,9 @@
   background: none;
   padding: 0;
 }
-.brand .house-icon {
-  width: 24px;
-  height: 24px;
+.brand .brand-mark {
+  width: 32px;
+  height: 32px;
 }
 .app-navigation nav {
   display: flex;

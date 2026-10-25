@@ -10,7 +10,7 @@ import { readProjectFile, saveProjectFile } from '../project-storage';
 import { boundFile, boundProject, rememberFile } from './file-bindings';
 import { fileInfo, projectIdSchema } from './file-info';
 import { queueFileTask } from './file-queue';
-const filters = [{ name: 'House project', extensions: ['house', 'json'] }];
+const filters = [{ name: 'Home project', extensions: ['house', 'json'] }];
 const tickets = new Map<string, ProjectFileInfo>();
 const saveSchema = z
   .object({
@@ -27,7 +27,7 @@ async function chooseFile(): Promise<ProjectFileChoice | null> {
   const opened = takeOpenedFile();
   if (opened) return selectedFile(opened);
   const result = await dialog.showOpenDialog({
-    title: 'Open House project',
+    title: 'Open Home project',
     filters,
     properties: ['openFile'],
   });
@@ -93,8 +93,8 @@ async function chooseSavePath(
   const name = parseProject(request.text).name.replace(/[^a-zA-Z0-9 _-]/g, '_');
   const result = await dialog.showSaveDialog({
     title:
-      request.mode === 'export' ? 'Export House project copy' : 'Save House project as',
-    filters: [{ name: 'House project', extensions: ['house'] }],
+      request.mode === 'export' ? 'Export Home project copy' : 'Save Home project as',
+    filters: [{ name: 'Home project', extensions: ['house'] }],
     defaultPath:
       boundFile(request.projectId)?.path.replace(/\.(json|house)$/i, '.house') ??
       `${name}.house`,

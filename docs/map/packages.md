@@ -56,7 +56,7 @@ exports and isolated local state. MCP tab visibility uses the same registry gate
 
 ## editor-ui (`packages/editor-ui`)
 
-Root composes screens/canvases. projects/ owns project library, recovery, portable
+Root composes screens/canvases; public/brand owns Home SVG identity/Dock assets. projects/ owns project library, recovery, portable
 file services/UI; drawings/ owns model-derived export/preview adapters; home/ owns
 presentation. Native file coordination stays in files/. Public capability packages
 stay independent; BIM mutations use commands and no renderer filesystem APIs.

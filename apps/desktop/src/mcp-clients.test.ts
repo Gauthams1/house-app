@@ -16,7 +16,7 @@ it('negotiates supported clients and records external initialize separately from
     undefined,
   );
   expect(result).toHaveProperty('result.protocolVersion', '2025-03-26');
-  observeClient({ clientInfo: { name: 'House connection check', version: '1' } });
+  observeClient({ clientInfo: { name: 'Home connection check', version: '1' } });
   expect(observedClients()).toHaveLength(1);
   expect(observedClients()[0]).toMatchObject({ name: 'fixture-codex', version: '1' });
   expect(

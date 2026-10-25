@@ -1,4 +1,8 @@
-# House desktop
+# Home
+
+Residential architecture, thoughtfully at home.
+
+[Logo and identity](docs/branding/Home.md) · [SVG logo](packages/editor-ui/public/brand/home-logo.svg)
 
 Electron + React + Redux Toolkit with the Adaptive Canvas + Precision BIM workspace.
 

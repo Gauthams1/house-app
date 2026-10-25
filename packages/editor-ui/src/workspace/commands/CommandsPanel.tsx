@@ -28,8 +28,8 @@ export function CommandsPanel({
       <p>{provider} command sessions are not connected in this build.</p>
       <p>
         {status.running
-          ? 'House MCP service running at ' + status.endpoint
-          : 'House MCP service is not running.'}
+          ? 'Home MCP service running at ' + status.endpoint
+          : 'Home MCP service is not running.'}
       </p>
       <Button
         type="button"
@@ -38,7 +38,7 @@ export function CommandsPanel({
           void refresh();
         }}
       >
-        Refresh House MCP status
+        Refresh Home MCP status
       </Button>
       <p role="status">{message}</p>
       <Button type="button" onClick={openSettings}>

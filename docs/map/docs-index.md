@@ -43,3 +43,5 @@ never read whole docs/ or this index unless the task spans documentation.
 - `desktop/VERIFICATION.md` — packaged app/files/assets evidence and manual coverage limits.
 
 - monorepo/B13.md — recursive budgets, measured ownership moves, contract/native proof and limits
+
+- branding/Home.md — Home logo sources, rename compatibility and packaged native verification

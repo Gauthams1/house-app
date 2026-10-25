@@ -3,15 +3,15 @@ import { resolve } from 'node:path';
 export function macConfig(release) {
   return {
     appId: 'com.house.architecture',
-    productName: 'House',
+    productName: 'Home',
     directories: { app: '.packaging/app', output: 'release' },
     files: ['package.json', 'apps/desktop/dist/**', 'packages/editor-ui/dist/**'],
     asar: true,
     forceCodeSigning: release,
     npmRebuild: false,
     electronDist: resolve('node_modules/electron/dist'),
-    artifactName: 'House-${version}-${arch}.${ext}',
-    fileAssociations: [{ ext: 'house', name: 'House Project', role: 'Editor' }],
+    artifactName: 'Home-${version}-${arch}.${ext}',
+    fileAssociations: [{ ext: 'house', name: 'Home Project', role: 'Editor' }],
     mac: {
       category: 'public.app-category.graphics-design',
       icon: resolve('build/icon.icns'),
@@ -26,7 +26,7 @@ export function macConfig(release) {
       notarize: release,
     },
     dmg: {
-      title: 'House ${version}',
+      title: 'Home ${version}',
       backgroundColor: '#f0f1ee',
       window: { width: 600, height: 380 },
       contents: [

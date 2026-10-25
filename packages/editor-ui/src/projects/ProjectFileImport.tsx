@@ -6,7 +6,7 @@ export function ProjectFileImport({
 }): ReactElement {
   return (
     <label>
-      Import House project (.house / JSON)
+      Import Home project (.house / JSON)
       <input
         type="file"
         accept=".house,.json,application/json"

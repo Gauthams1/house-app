@@ -84,7 +84,7 @@ function editableWorkspace(): SyncedWorkspace {
   if (!snapshot || !send) throw new Error('Open a project first.');
   if (commandPending() || applicationPending())
     throw new Error(
-      'A model command outcome is pending or unknown. Wait for its acknowledgement or restart House before retrying.',
+      'A model command outcome is pending or unknown. Wait for its acknowledgement or restart Home before retrying.',
     );
   return snapshot;
 }

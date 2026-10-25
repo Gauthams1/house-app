@@ -11,7 +11,7 @@ export function AboutPanel(): ReactElement {
   const [message, setMessage] = useState('');
   return (
     <div className="settings-control">
-      <p>House · 0.0.0 development build</p>
+      <p>Home · 0.0.0 development build</p>
       <p>Icons: Google Material Icons Outlined · Apache License 2.0</p>
       <Button
         type="button"

@@ -45,7 +45,7 @@ export function ProjectFileMenu(): ReactElement {
           </DropdownMenuItem>
         ))}
         {readOnly && <p>Read-only project: Save as and Export copy remain available.</p>}
-        <p>House projects: .house or JSON. Save as chooses a folder.</p>
+        <p>Home projects: .house or JSON. Save as chooses a folder.</p>
       </DropdownMenuContent>
     </DropdownMenu>
   );

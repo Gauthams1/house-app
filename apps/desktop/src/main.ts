@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 function createWindow(): void {
   const window = new BrowserWindow({
+    title: 'Home',
     width: 1280,
     height: 850,
     minWidth: 800,
@@ -68,6 +69,11 @@ void app
     );
     installConnectionIpc();
     installMenu();
+    app.dock?.setIcon(
+      fileURLToPath(
+        new URL('../../../packages/editor-ui/dist/brand/home-app.png', import.meta.url),
+      ),
+    );
     createWindow();
   })
   .catch(console.error);

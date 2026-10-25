@@ -39,7 +39,7 @@ export function ConnectionDiagnostics({
       </Button>
       <p role="status">
         {result
-          ? `Server check passed · MCP ${result.protocolVersion} · ${String(result.tools.length)} tools. This is House’s own check, not an external client connection.`
+          ? `Server check passed · MCP ${result.protocolVersion} · ${String(result.tools.length)} tools. This is Home’s own check, not an external client connection.`
           : 'Server not checked.'}
       </p>
       {error && <p role="alert">{error}</p>}

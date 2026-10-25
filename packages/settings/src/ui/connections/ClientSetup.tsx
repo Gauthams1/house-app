@@ -75,10 +75,10 @@ function CredentialNote({ running }: { running: boolean }): ReactElement {
   return (
     <small>
       {running
-        ? 'Copy includes your private House token.'
+        ? 'Copy includes your private Home token.'
         : 'This is a setup template. Replace REPLACE_WITH_HOUSE_TOKEN with the native token after enabling MCP.'}{' '}
       Keep it out of shared logs; it can remain in clipboard, config files or shell
-      history. No provider API key is needed by House.
+      history. No provider API key is needed by Home.
     </small>
   );
 }
@@ -118,7 +118,7 @@ function VerifyInstructions({ client }: { client: McpClient }): ReactElement {
     <>
       <CopyBlock label="Verify in your local client" text={clientVerification(client)} />
       <p>
-        After configuration, ask the client to list House tools and call{' '}
+        After configuration, ask the client to list Home tools and call{' '}
         <code>house_get_project</code>. Confirm the project and revision returned. A saved
         config alone does not prove that calls work.
       </p>

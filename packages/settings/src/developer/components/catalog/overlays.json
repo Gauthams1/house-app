@@ -24,7 +24,7 @@
     "group": "Overlays",
     "source": "packages/ui/src/overlays/ConfirmationDialog.tsx",
     "exports": ["ConfirmationDialog"],
-    "description": "The composed House dialog shell."
+    "description": "The composed Home dialog shell."
   },
   {
     "id": "alert",

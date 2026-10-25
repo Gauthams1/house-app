@@ -14,7 +14,7 @@ export function ProjectEmpty({
       <p>
         {query
           ? `No project names match “${query}”. Try another name.`
-          : 'Create a new project above, open a House file, or restore a project from Trash.'}
+          : 'Create a new project above, open a Home file, or restore a project from Trash.'}
       </p>
       {query && (
         <Button type="button" onClick={clear}>

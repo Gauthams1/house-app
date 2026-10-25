@@ -31,5 +31,5 @@ export function clientVerification(client: McpClient): string {
   if (client === 'Claude Code')
     return 'claude mcp list\nclaude mcp get house\n# Inside a local Claude Code session: /mcp';
   if (client === 'Codex') return 'codex mcp list\n# Inside a local Codex session: /mcp';
-  return 'opencode mcp list\n# Ask your local OpenCode session to list House tools.';
+  return 'opencode mcp list\n# Ask your local OpenCode session to list Home tools.';
 }

@@ -52,7 +52,7 @@ function rpcResult(rpc: RpcRequest, file: ProjectFile | undefined): object {
     observeClient(rpc.params);
     return {
       protocolVersion: negotiateMcpVersion(rpc.params?.protocolVersion),
-      serverInfo: { name: 'House', version: '0.0.0' },
+      serverInfo: { name: 'Home', version: '0.0.0' },
       capabilities: { tools: {} },
       instructions:
         'Use house_get_app_state and house_list_projects to navigate the app and select projects. App commands use the app revision; model commands use the document revision. Saved category permissions apply to every call. Model edits additionally require a project or local-session grant and use Undo.',
@@ -91,7 +91,7 @@ function toolResult(name: string | undefined, file: ProjectFile | undefined): ob
   if (name === 'house_project' && !file)
     return {
       isError: true,
-      content: [{ type: 'text', text: 'Open a project in House first' }],
+      content: [{ type: 'text', text: 'Open a project in Home first' }],
     };
   const data =
     name === 'house_project'

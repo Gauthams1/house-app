@@ -164,3 +164,14 @@ issues retained for UI/native acceptance. Evidence: docs/monorepo/B13.md.
 
 B13 complete: d274794 (budgets), eaa999f (ownership), 10fe094 (contracts).
 SPLIT01 completed; 56 active tickets remain. Default next batch: B01.
+
+## 2026-10-25 — Home brand (completed)
+
+User-directed identity slice: original architectural roof/doorway vector logo,
+Home display name in app/native dialogs/MCP copy/distribution; header/favicon and
+macOS icon. Keep package/tool/IPC IDs and .house files compatible, preserve the
+installed profile. No OpenDesign (user waiver), no agents. Verify full pnpm check,
+actual native branding in both themes and packaged metadata/icon.
+
+Home identity complete: 110 files / 430 tests; actual packaged Home.app and matching
+ICNS verified; Home/plan/3D inspected both themes. Evidence: docs/branding/Home.md.

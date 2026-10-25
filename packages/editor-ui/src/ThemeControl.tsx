@@ -23,7 +23,7 @@ export function ThemeControl(): ReactElement {
         </Button>
       ))}
       <small>
-        System follows your Mac appearance, including changes while House is open.
+        System follows your Mac appearance, including changes while Home is open.
       </small>
     </div>
   );

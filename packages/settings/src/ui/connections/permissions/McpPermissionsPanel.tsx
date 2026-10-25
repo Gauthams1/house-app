@@ -32,7 +32,7 @@ export function McpPermissionsPanel({
       {!window.houseDesktop && (
         <p className="connection-notice">
           Browser draft only. You can review, edit and save this browser’s draft here.
-          Native MCP exposure is configured and enforced in House for macOS; this draft
+          Native MCP exposure is configured and enforced in Home for macOS; this draft
           does not change it.
         </p>
       )}

@@ -5,13 +5,13 @@ export const developerSections: SettingsSection[] = [
     id: 'developer-tickets',
     title: 'Tickets',
     description:
-      'The House backlog, acceptance scenarios and your local verification notes.',
+      'The Home backlog, acceptance scenarios and your local verification notes.',
   },
   {
     id: 'developer-components',
     title: 'UI Components',
     description:
-      'Explore the shared building blocks used by House. Try each example in isolation.',
+      'Explore the shared building blocks used by Home. Try each example in isolation.',
   },
 ];
 export function visibleSettingsSections(developerMode: boolean): SettingsSection[] {

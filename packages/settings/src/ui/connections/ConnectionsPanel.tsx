@@ -16,13 +16,13 @@ export function ConnectionsPanel(): ReactElement {
   return (
     <div className="settings-control connection-setup">
       <p>
-        Control House through one local MCP server: navigate pages, manage projects and
+        Control Home through one local MCP server: navigate pages, manage projects and
         read or edit models using saved permissions. Model editing has a separate grant.
       </p>
       {!window.houseDesktop && (
         <p className="connection-notice">
-          Native app required. Open House for macOS to run the MCP server. This browser
-          can show setup instructions, but cannot start the service.
+          Native app required. Open Home for macOS to run the MCP server. This browser can
+          show setup instructions, but cannot start the service.
         </p>
       )}
       <ConnectionViews refresh={connection.refresh}>

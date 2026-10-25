@@ -8,11 +8,11 @@ export function ClientInstructions({ client }: { client: McpClient }): ReactElem
         <p>
           Install and sign in to{' '}
           <DocumentationLink id="claude-install">Claude Code</DocumentationLink>, then run
-          this command in your Mac’s terminal. User scope makes House available across
-          your local projects.
+          this command in your Mac’s terminal. User scope makes Home available across your
+          local projects.
         </p>
         <p>
-          If House is already configured, first run{' '}
+          If Home is already configured, first run{' '}
           <code>claude mcp remove house --scope user</code>, then add it again below.
         </p>
       </>
@@ -33,7 +33,7 @@ export function ClientInstructions({ client }: { client: McpClient }): ReactElem
       <DocumentationLink id="opencode-install">OpenCode</DocumentationLink>. Merge{' '}
       <code>mcp.house</code> into your project’s <code>opencode.json</code> or user config{' '}
       <code>~/.config/opencode/opencode.json</code>. Keep other settings. Restart the
-      local session. OAuth is disabled for House’s bearer token.
+      local session. OAuth is disabled for Home’s bearer token.
     </p>
   );
 }

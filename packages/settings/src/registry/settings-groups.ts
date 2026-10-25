@@ -91,7 +91,7 @@ export const settingsGroups: Record<string, SettingsGroup[]> = {
   files: [
     {
       title: 'Working file',
-      hint: 'Open a validated House project or save a portable file.',
+      hint: 'Open a validated Home project or save a portable file.',
       action: 'files',
     },
     {
@@ -126,7 +126,7 @@ export const settingsGroups: Record<string, SettingsGroup[]> = {
   exchange: [
     {
       title: 'Export format',
-      hint: 'House JSON, scaled SVG, or an SI element schedule.',
+      hint: 'Home JSON, scaled SVG, or an SI element schedule.',
       keys: ['exportFormat'],
       preview: 'exchange',
     },
@@ -157,7 +157,7 @@ export const settingsGroups: Record<string, SettingsGroup[]> = {
   ],
   about: [
     {
-      title: 'House',
+      title: 'Home',
       hint: 'Version, redacted diagnostics and optional publisher updates.',
       action: 'about',
     },

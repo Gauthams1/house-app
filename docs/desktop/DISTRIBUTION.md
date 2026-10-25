@@ -1,4 +1,4 @@
-# House for Apple Silicon Macs
+# Home for Apple Silicon Macs
 
 Run commands from house-app with the pinned pnpm version. Recipient needs an Apple
 Silicon Mac, macOS 13 or newer. No developer checkout, Node, pnpm or local web server.
@@ -9,10 +9,10 @@ Silicon Mac, macOS 13 or newer. No developer checkout, Node, pnpm or local web s
 - `pnpm package:mac:dir`: production build and executable application bundle only.
 - `pnpm release:mac`: all checks, Developer ID signing and Apple notarization.
 
-Outputs: `release/House-0.1.0-arm64.dmg`, `release/House-0.1.0-arm64.zip` and
-`release/mac-arm64/House.app`. Version comes from root package.json. DMG opens with
-House and an Applications link: drag House into Applications, then launch it there.
-ZIP contains the complete House.app; share that ZIP rather than the inner Mach-O
+Outputs: `release/Home-0.1.0-arm64.dmg`, `release/Home-0.1.0-arm64.zip` and
+`release/mac-arm64/Home.app`. Version comes from root package.json. DMG opens with
+Home and an Applications link: drag Home into Applications, then launch it there.
+ZIP contains the complete Home.app; share that ZIP rather than the inner Mach-O
 executable, which cannot run independently of its frameworks and resources.
 
 ## Signed friend release
@@ -82,6 +82,9 @@ Closing the app does not add a new native unsaved-close prompt; use Save before
 closing, especially with local recovery disabled.
 
 Packaging uses electron-builder 26.15.3 and bundled Electron. Root tslib pins a
-missing runtime helper in the builder's dependency tree under strict pnpm. All icon
-runtime assets are PNG/ICNS, with sources and licenses retained in packages/ui and
-build/ICON-LICENSE.md. Sources: electron.build/mac and electron.build/dmg.
+missing runtime helper in the builder's dependency tree under strict pnpm. Native icons use PNG/ICNS; the header and favicon use the original Home SVG tile.
+Sources and identity notes live in build/ICON-LICENSE.md. Sources: electron.build/mac and electron.build/dmg.
+
+Home retains the installed House profile directory and com.house.architecture app
+ID. Existing .house files, @house package names, house_* MCP tools and client
+configuration IDs remain compatible. The display name, menu and new bundles are Home.

@@ -15,8 +15,8 @@ export async function stageApp() {
 }
 function metadata(source) {
   return {
-    name: 'house',
-    productName: 'House',
+    name: 'home',
+    productName: 'Home',
     version: source.version,
     description: source.description,
     author: source.author,

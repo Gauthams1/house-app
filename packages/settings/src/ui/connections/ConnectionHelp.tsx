@@ -12,7 +12,7 @@ export function ConnectionHelp(): ReactElement {
         </li>
         <li>
           <strong>405 in a browser:</strong> Expected for GET on this POST-only endpoint.
-          Verify with your MCP client or House’s server check.
+          Verify with your MCP client or Home’s server check.
         </li>
         <li>
           <strong>Port in use:</strong> Stop MCP, choose an available port, enable again
@@ -32,7 +32,7 @@ export function ConnectionHelp(): ReactElement {
         </li>
         <li>
           <strong>Token rotation:</strong> Stop revokes the token and write access. Enable
-          again for a fresh token, then update every client. Keep House open while using
+          again for a fresh token, then update every client. Keep Home open while using
           MCP.
         </li>
       </ul>

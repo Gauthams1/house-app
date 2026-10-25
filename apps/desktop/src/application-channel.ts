@@ -22,7 +22,7 @@ export function syncApplication(text: unknown, send: (text: string) => void): vo
   deliver = send;
 }
 export function applicationState(): AppSnapshot {
-  if (!snapshot) throw new Error('Application has not synchronized. Restart House.');
+  if (!snapshot) throw new Error('Application has not synchronized. Restart Home.');
   return structuredClone(snapshot);
 }
 export async function executeApplicationRequest(value: unknown): Promise<object> {

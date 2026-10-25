@@ -3,10 +3,10 @@ import { dialog } from 'electron';
 import { basename } from 'node:path';
 import { parseProject } from '@house/project-model';
 import { readProjectFile, saveProjectFile } from './project-storage';
-const filters = [{ name: 'House project', extensions: ['house', 'json'] }];
+const filters = [{ name: 'Home project', extensions: ['house', 'json'] }];
 export async function openProjectDialog(): Promise<string | null> {
   const result = await dialog.showOpenDialog({
-    title: 'Open House project',
+    title: 'Open Home project',
     filters,
     properties: ['openFile'],
   });
@@ -17,8 +17,8 @@ export async function saveProjectDialog(value: unknown): Promise<string | null> 
   if (typeof value !== 'string') throw new Error('Invalid project content');
   const project = parseProject(value);
   const result = await dialog.showSaveDialog({
-    title: 'Save House project',
-    filters: [{ name: 'House project', extensions: ['house'] }],
+    title: 'Save Home project',
+    filters: [{ name: 'Home project', extensions: ['house'] }],
     defaultPath: `${project.name.replace(/[^a-zA-Z0-9 _-]/g, '_')}.house`,
     properties: ['createDirectory', 'showOverwriteConfirmation'],
   });

@@ -24,7 +24,7 @@ export async function loadPolicy(set: SetPolicyData): Promise<void> {
       busy: false,
       loaded: false,
       message:
-        'Could not load native permissions. Restart House after updating, then Reload saved policy.',
+        'Could not load native permissions. Restart Home after updating, then Reload saved policy.',
     }));
   }
 }

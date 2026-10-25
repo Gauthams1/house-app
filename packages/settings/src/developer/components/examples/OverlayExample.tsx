@@ -60,11 +60,11 @@ function HouseDialogExample({ disabled }: { disabled: boolean }): ReactElement {
           setOpen(true);
         }}
       >
-        Open House dialog
+        Open Home dialog
       </Button>
       {open && (
         <ConfirmationDialog
-          title="Example House dialog"
+          title="Example Home dialog"
           close={(): void => {
             setOpen(false);
           }}

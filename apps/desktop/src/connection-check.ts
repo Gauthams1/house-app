@@ -31,7 +31,7 @@ async function call(
             params: {
               protocolVersion: '2025-11-25',
               capabilities: {},
-              clientInfo: { name: 'House connection check', version: '1' },
+              clientInfo: { name: 'Home connection check', version: '1' },
             },
           }
         : {}),

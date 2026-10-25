@@ -1,6 +1,6 @@
 import { ProjectFileMenu } from './files/ProjectFileMenu';
 import type { ReactElement } from 'react';
-import { Icon, Button } from '@house/ui';
+import { Button } from '@house/ui';
 import { usePreferences } from '@house/editor-react';
 export type AppPage = 'home' | 'design' | 'settings';
 interface Props {
@@ -19,12 +19,19 @@ export function AppNavigation({ page, navigate }: Props): ReactElement {
       <Button
         type="button"
         className="brand"
+        aria-label="Home · project library"
         onClick={(): void => {
           navigate('home');
         }}
       >
-        <Icon name="home" />
-        House
+        <img
+          className="brand-mark"
+          src="./brand/home-icon.svg"
+          alt=""
+          width="32"
+          height="32"
+        />
+        <span>Home</span>
       </Button>
       <nav aria-label="Main">
         {(['home', 'design', 'settings'] as const).map((item): ReactElement => (

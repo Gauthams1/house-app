@@ -28,7 +28,7 @@ it('serves authenticated MCP requests over HTTP and rejects hostile origins', as
   try {
     const init = await post(url, 'initialize');
     expect(init.status).toBe(200);
-    expect(await init.json()).toHaveProperty('result.serverInfo.name', 'House');
+    expect(await init.json()).toHaveProperty('result.serverInfo.name', 'Home');
     const denied = await post(url, 'tools/list', 'https://hostile.example');
     expect(denied.status).toBe(403);
   } finally {
