@@ -41,6 +41,7 @@ export * from './building/building-spaces';
 export * from './physical-walls';
 export * from './building/building-command-schema';
 export * from './building/building-issues';
+export * from './metrics/building-metrics';
 export * from './wall-quantities';
 export { nextElementId } from './building/building-initialize';
 export * from './polygon-clip';
