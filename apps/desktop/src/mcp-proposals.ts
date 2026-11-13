@@ -6,20 +6,14 @@ import {
   executeBuildingRequest,
   activeWorkspace,
   modelProjectId,
-  commandAccessEpoch,
 } from './document-command-channel';
-import type { BuildingCommand, ProjectFile } from '@house/project-model';
-interface Proposal {
-  epoch: number;
-  projectId?: string | undefined;
-  revision: number;
-  command: BuildingCommand;
-  before: string;
-  after: ProjectFile;
-  expires: number;
-}
-const proposals = new Map<string, Proposal>();
-const applied = new Map<string, { payload: string; result: Promise<unknown> }>();
+import {
+  claimProposal,
+  discardProposal,
+  recallApplied,
+  recordApplied,
+  stageProposal,
+} from './mcp-proposal-store';
 const reference = z
   .object({
     changeSetId: z.uuid(),
@@ -53,7 +47,7 @@ export async function proposalResult(name: string, value: unknown): Promise<unkn
   if (name === 'house_preview_changes') return preview(value);
   if (name === 'house_apply_changes') return apply(value);
   if (name === 'house_discard_changes')
-    return { discarded: proposals.delete(idSchema.parse(value).changeSetId) };
+    return { discarded: discardProposal(idSchema.parse(value).changeSetId) };
   return undefined;
 }
 function preview(value: unknown): object {
@@ -65,16 +59,7 @@ function preview(value: unknown): object {
     throw new Error('Active project changed.');
   const after = assertCommandPermission(request.command, state.file);
   const changeSetId = randomUUID();
-  pruneProposals();
-  if (proposals.size >= 100) throw new Error('Discard proposals before preparing more');
-  proposals.set(changeSetId, {
-    ...request,
-    epoch: commandAccessEpoch(),
-    projectId: state.projectId,
-    before: JSON.stringify(state.file),
-    after,
-    expires: Date.now() + 600000,
-  });
+  stageProposal(changeSetId, request, state);
   return {
     changeSetId,
     projectId: state.projectId,
@@ -87,19 +72,15 @@ function preview(value: unknown): object {
 async function apply(value: unknown): Promise<unknown> {
   const request = reference.parse(value);
   const { payload, key } = applicationIdentity(request);
-  const prior = applied.get(key);
-  if (prior) {
-    if (prior.payload !== payload)
-      throw new Error('Idempotency key was reused with different arguments');
-    return prior.result;
-  }
-  const proposal = applicable(request.changeSetId, request.revision);
+  const prior = recallApplied(key, payload);
+  if (prior) return prior;
+  const proposal = claimProposal(request.changeSetId, request.revision);
   const result = executeBuildingRequest({
     revision: proposal.revision,
     projectId: proposal.projectId,
     command: proposal.command,
   });
-  applied.set(key, { payload, result });
+  recordApplied(key, payload, result);
   return result;
 }
 function applicationIdentity(request: { idempotencyKey: string }): {
@@ -110,38 +91,4 @@ function applicationIdentity(request: { idempotencyKey: string }): {
     payload: JSON.stringify(request),
     key: JSON.stringify([modelProjectId(), request.idempotencyKey]),
   };
-}
-
-function applicable(id: string, revision: number): Proposal {
-  const proposal = proposals.get(id);
-  const state = activeWorkspace();
-  if (!proposal || proposal.expires < Date.now())
-    throw new Error('Proposal missing or expired');
-  if (!matchesContext(proposal, revision, state))
-    throw new Error('Stale proposal; prepare a new preview');
-  if (applied.size >= 500)
-    throw new Error('Operation ledger is full; check outcomes before restart');
-  return proposal;
-}
-
-function pruneProposals(): void {
-  for (const [id, proposal] of proposals) {
-    if (proposal.expires < Date.now() || proposal.epoch !== commandAccessEpoch())
-      proposals.delete(id);
-  }
-}
-
-function matchesContext(
-  proposal: Proposal,
-  revision: number,
-  state: ReturnType<typeof activeWorkspace>,
-): boolean {
-  return (
-    !!state &&
-    proposal.epoch === commandAccessEpoch() &&
-    proposal.revision === revision &&
-    state.revision === proposal.revision &&
-    state.projectId === proposal.projectId &&
-    JSON.stringify(state.file) === proposal.before
-  );
 }

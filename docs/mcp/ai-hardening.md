@@ -86,3 +86,69 @@ over loopback was not measured; the change is hygiene, not a demonstrated attack
 - No audit log of rejected requests and no per-client credentials (B09, open).
 - Browser-based MCP clients that need CORS are unsupported by design.
 - `[::1]` is allowed in the Host header only; the listener binds IPv4 loopback.
+
+## S2 `fix(mcp): retry rejected proposals safely and bound proposal memory`
+
+Fixture: `mcp-proposal-limits.test.ts` and `mcp-proposal-ledger.test.ts` drive
+`proposalResult` against the real `document-command-channel` with a fake renderer
+that acknowledges a commit (revision 4 -> 5) or a rejection. Only `Date` is faked,
+so the channel's real 5 s ack timer is untouched.
+
+### Findings: reproduced on master with a throwaway copy of `mcp-proposals.ts`
+
+| Finding                             | master observed                                                                                     |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| rejected apply cached under its key | writes off -> apply fails; enable writes; same key replays `Model writes are disabled`              |
+| ledger never pruned                 | 500th entry reached, then `Operation ledger is full; check outcomes before restart` for every apply |
+| `before` + `after` retained         | 5000 elements (1.07 MB): 20 previews retain 61,679 KiB heap (~3.0 MiB each; 100 proposals ~300 MiB) |
+
+The ledger lockout needed 500 commits in one process. Proposals are not freed by
+apply, so the 100-proposal cap binds first unless write access is toggled or ten
+minutes pass between applies; the repro toggled access. It is a long-session
+failure, not a quick one. Not reproduced: a lockout through apply alone.
+
+### Decisions
+
+- Only a committed receipt (`revision` set, `error` empty) stays under its key. A
+  thrown rejection or a resolved `error` (renderer rejection, ack timeout,
+  revocation) is forgotten so the same key can retry. A second commit stays
+  impossible: apply re-checks epoch, revision and the sha256 of the document.
+- A duplicate call with the same key and payload while the first is in flight gets
+  the same promise. A different payload under a key that holds a receipt is refused;
+  under a forgotten key it is allowed.
+- Ledger: 500 entries, 1 h lifetime, oldest evicted, and dropped when write access
+  is revoked (epoch change), so an old key cannot replay after a stop/rotate.
+- Proposals keep `command` (apply needs it) plus a sha256 of the before document;
+  the previewed `after` was never read back and is no longer stored. Total stored
+  command bytes are capped at 4 MB beside the unchanged 100-count and 10-minute caps.
+- The tool result is unchanged: preview still returns whole before/after; the
+  diff-style return is another owner's change and merges in `preview()`.
+- New logic lives in `mcp-proposal-store.ts`; `mcp-proposals.ts` only orchestrates.
+
+### Measurement after
+
+Same fixture: 3,165 and 3,235 KiB total for two runs of 20 previews, flat between
+runs (a fixed floor, not per proposal), against 61,679 KiB on master.
+
+### Tests added (+12 in 2 files; the 6 in `mcp-proposals.test.ts` are unchanged)
+
+Retry after write grant restored; retry after a permission denial is reverted;
+renderer rejection is not replayed; committed receipt replays without a second
+delivery, changed payload and stale reuse refused; expiry exactly at and 1 ms past
+ten minutes; same-revision document change rejected by hash; 100-proposal cap with
+discard and expiry; 500-receipt cap does not lock out; 1 h receipt lifetime;
+revocation drops receipts; byte cap counts the command only; restart forgets
+receipts (fresh module graph).
+
+### Commands and results
+
+- `pnpm vitest run apps/desktop/src/mcp-proposal`: 18 passed.
+- `pnpm check`: passed.
+
+### Known limits
+
+- Still non-durable: receipts and proposals vanish on restart, a retry then gets
+  `Proposal missing or expired`. Durable receipts are B09 and stay planned.
+- A renderer that applies a command after the 5 s ack timeout leaves the channel
+  pending (open wedge); that is outside these files.
+- Keys are scoped by project id only, not by client; no per-client credentials.
