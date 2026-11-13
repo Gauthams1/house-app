@@ -91,6 +91,7 @@ it('marks an unacknowledged delivery as unconfirmed', async () => {
   const unknown = await pending;
   expect(unknown.structuredContent).toMatchObject({ errorCode: 'DELIVERY_UNCONFIRMED' });
   expect(text(unknown)).toContain('did not acknowledge');
+  expect(unknown.structuredContent['data']).toHaveProperty('deliveryId', deliveries[0]);
   acknowledgeCommand(JSON.stringify({ id: deliveries[0], revision: 5, error: '' }));
 });
 it('leaves successful receipts free of error fields', async () => {

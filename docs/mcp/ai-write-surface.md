@@ -121,3 +121,67 @@ produced HTTP 400). Permission denial in `mcpReply` is a tool result, not a prot
   unmatched messages become `COMMAND_REJECTED` with a generic hint. The drift test
   fails if project-model wording changes.
 - `valid` lists at most 20 ids; the stale hint asks for a re-read, it does not retry.
+
+## W3 Return created, changed and deleted ids from writes
+
+Fixture: a real editor store (`createEditorStore`) plays the renderer, wired through
+`syncWorkspace` and `acknowledgeCommand` as in `building-mcp.integration.test.ts`.
+Each test starts from `house_create_building` with one upper level (levels G, L1),
+default policy, writes enabled. Calls go through `mcpCommandReply` and `mcpReply`.
+
+### Expected vs observed
+
+| Write                                | Expected                                                | Observed    |
+| ------------------------------------ | ------------------------------------------------------- | ----------- |
+| `house_create_room` on G             | `created: [R1]`, `id` is not `R1`, read by id works     | as expected |
+| `house_add_level` basement           | `levels.created: [B1]`                                  | as expected |
+| `house_update_element` rename R1     | `changed: [R1]`, nothing created or deleted             | as expected |
+| delete room with door, window, chair | `deleted: [R1, D1, W1]`, `changed: [F1]` (link cleared) | as expected |
+| batch: room, room, window            | `created: [R1, R2, W1]`, one undo entry, undo restores  | as expected |
+| apply a staged proposal              | same receipt shape                                      | as expected |
+
+Receipt of an accepted write (`id` kept for older clients; it is a delivery UUID):
+
+```json
+{
+  "id": "<uuid>",
+  "deliveryId": "<uuid>",
+  "revision": 7,
+  "error": "",
+  "created": ["R1"],
+  "changed": [],
+  "deleted": [],
+  "levels": { "created": [], "changed": [], "deleted": [] },
+  "counts": { "created": 1, "changed": 0, "deleted": 0 },
+  "truncated": false
+}
+```
+
+The lists come from diffing the file before and after the command in the main
+process (`mcp-receipt-diff.ts`), using the `after` file the permission check already
+builds. Values are compared with sorted keys, so reordering is not a change. Each
+element list stops at 100 ids; `counts` keeps the full totals and `truncated` says so.
+Errors, timeouts and revoked deliveries carry no lists. `commandResultSchema` and
+`writeChangesSchema` (project-model) describe the shape; the renderer receipt
+`commandReceiptSchema` is unchanged. `instructions` and the creating tools now say
+where the new id appears. After this item `tools/list` is 88,261 bytes and the
+`initialize` reply 1,748 bytes (baseline 95,622 and 452).
+
+### Commands and results
+
+- New files: `mcp-write-receipts.test.ts` (5, store-backed) and
+  `mcp-receipt-diff.test.ts` (2: key order, 100-id cap).
+- `pnpm check`: passed, exit 0. Tests 510 in 123 files before, 517 in 125 after.
+  The existing atomic-batch and undo coverage in `building-mcp.integration.test.ts`
+  stayed green without edits.
+
+### Known limits
+
+- The diff is computed from the synced snapshot, not re-read after the renderer
+  acknowledges. Both run the same pure function at the same revision, so they agree
+  unless the renderer has drifted, which the revision check rejects.
+- Plot, footprint and other non-element edits list nothing; read `house_get_plot`.
+- `changed` includes side effects, so `house_rotate_building` lists every element
+  (capped at 100, with `counts`).
+- `house_preview_changes` still returns full before/after documents; it could reuse
+  `receiptChanges` (not touched, owned elsewhere).

@@ -3,7 +3,8 @@ import { assertCommandPermission } from './mcp-command-access';
 import { randomUUID } from 'node:crypto';
 import { buildingRequestSchema, commandReceiptSchema } from '@house/project-model';
 import { workspaceSyncSchema } from '@house/project-model';
-import type { SyncedWorkspace } from '@house/project-model';
+import type { SyncedWorkspace, WriteChanges } from '@house/project-model';
+import { receiptChanges } from './mcp-receipt-diff';
 import { staleRevision, toolError } from './mcp-errors';
 import type { ToolErrorCode } from './mcp-errors';
 let snapshot: SyncedWorkspace | undefined;
@@ -11,14 +12,17 @@ let send: ((text: string) => void) | undefined;
 let writes = false;
 let grantScope: 'project' | 'session' = 'project';
 let accessEpoch = 0;
-export interface CommandResult {
+// `id` is the delivery id, never an element id; created/changed/deleted name elements.
+export interface CommandResult extends Partial<WriteChanges> {
   error: string;
   errorCode?: ToolErrorCode;
   revision?: number;
   id?: string;
+  deliveryId?: string;
 }
 interface Pending {
   id: string;
+  changes: WriteChanges;
   resolve: (value: CommandResult) => void;
   timer: ReturnType<typeof setTimeout>;
 }
@@ -56,6 +60,7 @@ function revokePending(): void {
   revoked.add(active.id);
   active.resolve({
     id: active.id,
+    deliveryId: active.id,
     error: 'Write access was revoked; read the model to confirm outcome.',
     errorCode: 'DELIVERY_UNCONFIRMED',
   });
@@ -64,11 +69,12 @@ export async function executeBuildingRequest(value: unknown): Promise<CommandRes
   const request = buildingRequestSchema.parse(value);
   const current = editableWorkspace();
   assertCurrentProject(request, current);
-  assertCommandPermission(request.command, current.file);
+  const after = assertCommandPermission(request.command, current.file);
   const id = randomUUID();
   return new Promise((resolve): void => {
     pending = {
       id,
+      changes: receiptChanges(current.file, after),
       resolve,
       timer: setTimeout((): void => {
         revoked.add(id);
@@ -77,6 +83,7 @@ export async function executeBuildingRequest(value: unknown): Promise<CommandRes
           error:
             'Renderer did not acknowledge the command. Read the model before retrying.',
           errorCode: 'DELIVERY_UNCONFIRMED',
+          deliveryId: id,
         });
       }, 5000),
     };
@@ -131,7 +138,9 @@ export function acknowledgeCommand(value: unknown): void {
   if (receipt.id !== pending?.id) throw new Error('Unknown command receipt');
   clearTimeout(pending.timer);
   pending.resolve(
-    receipt.error ? { ...receipt, errorCode: 'COMMAND_REJECTED' } : receipt,
+    receipt.error
+      ? { ...receipt, errorCode: 'COMMAND_REJECTED' }
+      : { ...receipt, deliveryId: receipt.id, ...pending.changes },
   );
   pending = undefined;
 }

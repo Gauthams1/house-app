@@ -131,6 +131,42 @@ export const commandReceiptSchema = z
   })
   .strict();
 
+const changedIds = z.array(z.string().min(1).max(80)).max(100);
+const idChanges = {
+  created: changedIds.describe('Ids that did not exist before the write.'),
+  changed: changedIds.describe('Ids whose value differs, including side effects.'),
+  deleted: changedIds.describe('Ids removed by the write, including cascades.'),
+};
+// What a write changed: element ids, level ids and totals (lists cap at 100 ids).
+export const writeChangesSchema = z
+  .object({
+    ...idChanges,
+    levels: z
+      .object({
+        created: z.array(z.string().max(80)).describe('Level ids created, e.g. L1.'),
+        changed: z.array(z.string().max(80)).describe('Level ids edited.'),
+        deleted: z.array(z.string().max(80)).describe('Level ids removed.'),
+      })
+      .strict(),
+    counts: z
+      .object({
+        created: z.number().int().nonnegative(),
+        changed: z.number().int().nonnegative(),
+        deleted: z.number().int().nonnegative(),
+      })
+      .strict()
+      .describe('Full totals; the id lists above stop at 100 each.'),
+    truncated: z.boolean().describe('True when an id list was cut at 100.'),
+  })
+  .strict();
+export type WriteChanges = z.infer<typeof writeChangesSchema>;
+// MCP-facing result of an accepted write. `id` is the delivery id, kept for older
+// clients; it never names an element.
+export const commandResultSchema = commandReceiptSchema
+  .extend({ deliveryId: z.string().min(1).max(80), ...writeChangesSchema.shape })
+  .strict();
+export type CommandResultData = z.infer<typeof commandResultSchema>;
+
 export const workspaceSyncSchema = z
   .object({
     file: projectFileSchema,
