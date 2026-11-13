@@ -2,6 +2,8 @@ import { expect, it } from 'vitest';
 import { mcpReply } from './mcp-protocol';
 import { writeTools } from './mcp-write-tools';
 import { serverInstructions } from './mcp-write-docs';
+import { installMcpPolicy } from './mcp-policy-state';
+import { allowAllMcpPolicy, defaultMcpPolicy } from '@house/desktop-bridge';
 interface Tool {
   name: string;
   description?: string;
@@ -13,6 +15,16 @@ function listed(): { tools: Tool[]; bytes: number } {
   const reply = mcpReply({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, undefined);
   const result = (reply as { result: { tools: Tool[] } }).result;
   return { tools: result.tools, bytes: JSON.stringify(reply).length };
+}
+// tools/list follows the saved policy, and a new policy deliberately leaves the
+// project-library and app writes unexposed, so "no tool hidden" needs allow-all.
+function listedAll(): { tools: Tool[]; bytes: number } {
+  installMcpPolicy(allowAllMcpPolicy());
+  try {
+    return listed();
+  } finally {
+    installMcpPolicy(defaultMcpPolicy());
+  }
 }
 function missingDescription(value: unknown): boolean {
   const schema = value as { type?: unknown; description?: unknown } | null;
@@ -68,7 +80,7 @@ it('describes every numeric field of the command and element schemas', (): void 
     );
 });
 it('aligns legacy aliases and view-only hints without hiding any tool', (): void => {
-  const { tools } = listed();
+  const { tools } = listedAll();
   const byName = new Map(tools.map((t) => [t.name, t]));
   expect(tools).toHaveLength(61);
   for (const [legacy, target] of [
@@ -85,7 +97,10 @@ it('aligns legacy aliases and view-only hints without hiding any tool', (): void
     expect(byName.get(edit)?.annotations.destructiveHint, edit).toBe(true);
 });
 it('keeps tools/list smaller than before the documentation was added', (): void => {
-  expect(listed().bytes).toBeLessThan(BASELINE_TOOLS_LIST_BYTES);
+  expect(listedAll().bytes).toBeLessThan(BASELINE_TOOLS_LIST_BYTES);
+});
+it('lists fewer tools under a new policy than under allow-all', (): void => {
+  expect(listed().tools.length).toBeLessThan(listedAll().tools.length);
 });
 const instructionFacts = [
   /metres and degrees/,
