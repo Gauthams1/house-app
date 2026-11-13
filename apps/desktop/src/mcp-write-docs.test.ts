@@ -70,7 +70,7 @@ it('describes every numeric field of the command and element schemas', (): void 
 it('aligns legacy aliases and view-only hints without hiding any tool', (): void => {
   const { tools } = listed();
   const byName = new Map(tools.map((t) => [t.name, t]));
-  expect(tools).toHaveLength(60);
+  expect(tools).toHaveLength(61);
   for (const [legacy, target] of [
     ['house_project', 'house_get_project'],
     ['house_assets', 'house_list_assets'],
