@@ -1,6 +1,6 @@
 # App-wide local MCP
 
-Implemented: 60 tools, comprising the existing 44 model tools and 16 app tools.
+Implemented: 61 tools, comprising 45 model tools (including house_get_metrics) and 16 app tools.
 The authenticated loopback server controls navigation, the ordinary local project
 library, view/selection and supported model commands. It is no longer described as
 a read-only server. Browser preview cannot start native MCP.
@@ -60,7 +60,7 @@ OpenDesign run `71a894a4-59d9-4fa4-851b-e82fb47200ad` succeeded with no unfinish
 work. Entry `app-mcp/index.html` was retrieved with truncated:false, source and
 SPEC read, and light session/dark permissions visually reviewed before UI work.
 The design proposed 12 app tools; runtime adds explicit selection, history and
-allowlisted preference read/write tools, giving 16 app tools and 60 total.
+allowlisted preference read/write tools, giving 16 app tools and 61 total.
 
 Automated: native authenticated HTTP discovery/navigation/denials/export gates;
 channel stale/pending/unknown outcomes; project/session grant lifecycle; legacy

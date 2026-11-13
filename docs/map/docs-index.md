@@ -47,3 +47,5 @@ never read whole docs/ or this index unless the task spans documentation.
 - acceptance/NATIVE.md — repeatable native Electron harness: command, scenarios, layout, limits
 
 - branding/Home.md — Home courtyard identity, website references, rename compatibility and native proof
+- mcp/ai-write-surface, ai-read-domain, ai-hardening, ai-ui-quickwins — AI surface uplift evidence per slice
+- mcp/design-briefs/ — OpenDesign briefs for agent review, presence and connect flows (design not run)

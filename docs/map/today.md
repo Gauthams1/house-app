@@ -141,52 +141,25 @@
 
 ## Previous — clean Git baseline
 
-- Goal: first source commit in existing house-app Git repository; no remote push.
-- Exclude dependencies, builds/installers, local secrets, logs, editor metadata,
-  original memory backups and generated visual evidence. Preserve local files.
-- Retain bundled runtime assets/licenses required for offline builds; exclude raw
-  parent asset archive. Pin shipped asset hashes for independent checkout checks.
-- Copy four required legacy MCP fixtures into packages/project-model/src/examples; keep parent originals.
-- Verify strict checks, staged file/size and secret audit, ignored build paths,
-  then commit clean baseline. No user source reset or deleted-ticket restoration.
-- Audit: no credential-signature matches; required runtime assets remain versioned.
-  Generated audit JSON/images excluded alongside builds and dependency caches.
+First source commit in the existing Git repository; no remote push. Excluded
+dependencies, builds, secrets, logs and the raw parent asset archive; kept bundled
+runtime assets (hashes pinned) and four legacy MCP fixtures. No credential matches.
 
 ### 25 October — B13 continuation
 
-B13.2: cohesive projects/drawings/building moves; roots 55/51; temporary directory
-exceptions removed. Full check: 390 tests pass. Fresh Electron legacy project
-opens in plan. Evidence: docs/monorepo/B13.md. B13.3 contracts/native views next.
-
-B13.3: public bridge/settings contracts add 36 cases. Full check passes 109 files /
-426 tests. Native legacy plan/3D/settings inspected in both themes; dark contrast
-issues retained for UI/native acceptance. Evidence: docs/monorepo/B13.md.
-
-B13 complete: d274794 (budgets), eaa999f (ownership), 10fe094 (contracts).
+B13 complete: d274794 (budgets), eaa999f (ownership), 10fe094 (contracts). Roots
+55/51, 36 contract cases, 109 files / 426 tests; native legacy plan/3D/settings seen
+in both themes (dark contrast issues retained). Evidence: docs/monorepo/B13.md.
 SPLIT01 completed; 56 active tickets remain. Default next batch: B01.
 
-## 2026-10-25 — Home brand (completed)
+## 2026-10-25 — Home brand and identity refinement (completed)
 
-User-directed identity slice: original architectural roof/doorway vector logo,
-Home display name in app/native dialogs/MCP copy/distribution; header/favicon and
-macOS icon. Keep package/tool/IPC IDs and .house files compatible, preserve the
-installed profile. No OpenDesign (user waiver), no agents. Verify full pnpm check,
-actual native branding in both themes and packaged metadata/icon.
-
-Home identity complete: 110 files / 430 tests; actual packaged Home.app and matching
-ICNS verified; Home/plan/3D inspected both themes. Evidence: docs/branding/Home.md.
-
-## 2026-10-25 — Home identity refinement (completed)
-
-User requested a stronger logo informed by website references. Visually researched
-Norm Architects, The Modern House and Goodside/Follow. Original courtyard/H plan
-mark, outlined Baskerville wordmark, clay/limestone/charcoal palette. Replace logo
-assets consistently in header/favicon/Dock/packaging; preserve rename compatibility.
-Verify vector small sizes, native both themes, full check and packaged icon.
-
-Courtyard refinement verified: 430 tests/full check; fresh packaged app both
-themes, 800px header fit, matching native icon and strict codesign verification.
-Source/reference/evidence details: docs/branding/Home.md.
+User-directed (no OpenDesign, no agents): original roof/doorway mark, then a courtyard/H
+plan mark with outlined Baskerville wordmark and clay/limestone/charcoal palette,
+informed by Norm Architects, The Modern House and Goodside/Follow. Home name in app,
+dialogs, MCP copy and packaging; package/tool/IPC IDs and .house files unchanged.
+Verified: 430 tests; packaged Home.app and ICNS, both themes, 800px header, strict
+codesign. Evidence: docs/branding/Home.md.
 
 ## 2026-11-13 — OpenDesign resync and B01 (in progress)
 
@@ -197,3 +170,17 @@ native Electron acceptance. 462 tests. Limits: VoiceOver not run, CDP-injected i
 four-level fixture not the 66-element house. UX02/HB04/B01 open; dependent batches gated.
 Native harness: pnpm acceptance:native (tooling/acceptance, docs/acceptance/NATIVE.md), 6 scenarios / 65 checks;
 it found and 08b704b fixed a 3D remount-on-select bug that cancelled the first drag.
+
+## 2026-11-14 — AI surface uplift (in progress)
+
+User: multi-agent pass to make "the AI" better. No in-app LLM exists, so AI = external
+agents driving the model over MCP. Five read-only expert audits (tool design, architect,
+security, UI/UX, eval), parallel implementers in git worktrees with disjoint file
+ownership, cherry-picked in; the combined pnpm check caught two cross-slice bugs (b566476).
+Not B09: durable receipts, per-client credentials and commit-time revocation stay planned.
+Read: 8dfab52 622ca8e 1209f34. Write: c1af593 49300bb 25f1771. Hardening: dcd8915
+1fe1b4b e013a14. UI: f0cbd1b 3239e0b 0c5cf94. Briefs ae6d014. Integration: 7dff4e9
+b087864 beec205 b566476. Tests 473 -> 722. Evidence: docs/mcp/ai-*.md.
+OpenDesign MCP was down: new flows exist only as briefs (docs/mcp/design-briefs/), design not run.
+Open: UI drag/place still escapes the plot, write-channel wedge after 5 s ack, house_history
+can undo user edits, no audit log or per-client identity, VoiceOver/native Connections unrun.

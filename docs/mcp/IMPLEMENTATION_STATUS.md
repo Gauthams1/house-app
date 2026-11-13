@@ -1,6 +1,6 @@
 # MCP implementation status
 
-Updated 15 October 2026. OpenDesign handoff run:
+Updated 14 November 2026 (see "Since 15 October"). OpenDesign handoff run:
 `961be5a5-229b-4c9f-800a-1cdd51b903ab` (`mcp-workspace/index.html`).
 
 ## Delivered in code
@@ -17,6 +17,16 @@ Updated 15 October 2026. OpenDesign handoff run:
   and a glazed top floor. Geometry is schematic, not code or engineering approval.
 - Regression coverage for floor-level door destinations, glass and car rendering.
 
+## Since 15 October (AI surface uplift, evidence in `ai-*.md` here)
+
+- Agent ergonomics: documented write tools, orientation text, typed `errorCode`s,
+  write receipts with created/changed/deleted ids, `house_get_metrics`, issue
+  `severity`/`checked`/`notChecked`, trust marking of user-authored text.
+- Safety: Host/Origin/token hardening, retry-safe proposals, batch budget, and
+  application/library writes off by default for new policies.
+- Not done: durable receipts, per-client credentials, commit-time revocation (B09),
+  write-channel wedge recovery, audit log, in-app review/presence (briefs only).
+
 ## Still open
 
 - Per-client identities, scopes and independently revocable credentials. Current
@@ -28,7 +38,8 @@ Updated 15 October 2026. OpenDesign handoff run:
   tabs and live-client acceptance. No provider key is stored in this app.
 - Tools requiring unimplemented geometry, project lifecycle or file export. The
   proposed catalog lists 69 core and 15 later tools; it does not mean all 84 have
-  handlers. The app currently lists 43 names including legacy tools.
+  handlers. The source now defines 61 tools (16 app, 20 read, 18 write, 3 legacy, `house_command`,
+  3 proposal); a new policy lists 49 because application/library writes start off.
 - Live native provider/MCP acceptance. Native project creation, canvas selection,
   room edit/save and switching received manual coverage; see
   `../project-library-verification.md` for the exact boundary.
