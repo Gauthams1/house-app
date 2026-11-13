@@ -1,6 +1,5 @@
 import {
   assetCatalog,
-  buildingIssues,
   buildingMetrics,
   elementRelationships,
   wallQuantities,
@@ -10,7 +9,7 @@ import { page } from './mcp-read-schema';
 import type { ReadArguments } from './mcp-read-schema';
 import { requiredById } from './mcp-read-lookup';
 import { serverInfo } from './mcp-server-info';
-import { plotView, roomView } from './mcp-read-views';
+import { issuesView, plotView, roomView } from './mcp-read-views';
 export function readData(
   name: string,
   args: ReadArguments,
@@ -40,6 +39,7 @@ function scalar(
     house_get_project: (): unknown => file,
     house_get_building: (): unknown => file.building ?? null,
     house_get_plot: (): unknown => plotView(file),
+    house_get_issues: (): unknown => issuesView(file, args, revision),
     house_get_metrics: (): unknown => buildingMetrics(file),
     house_get_level: (): unknown =>
       requiredById(file.building?.levels ?? [], args.id, 'level'),
@@ -51,10 +51,6 @@ function scalar(
 }
 function collection(name: string, args: ReadArguments, file: ProjectFile): unknown[] {
   if (name === 'house_list_levels') return file.building?.levels ?? [];
-  if (name === 'house_get_issues')
-    return buildingIssues(file).filter(
-      (e): boolean => !args.levelId || e.levelId === args.levelId,
-    );
   if (name === 'house_get_quantities')
     return wallQuantities(file).filter(
       (q): boolean => !args.levelId || q.levelId === args.levelId,

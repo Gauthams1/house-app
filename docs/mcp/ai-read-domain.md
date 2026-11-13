@@ -107,3 +107,71 @@ Known limits:
 - `trust` marks the result; it cannot stop an agent obeying text. Treat as a hint.
 - The `initialize` instructions string lives in `mcp-protocol.ts` (not edited here)
   and does not yet point agents at `house_server_info`.
+
+## R3 - keep placed objects inside the plot and report outside-footprint objects
+
+Fixture: test-mcp project. Its three cars are centre-placed at y = 2 with depth 4.8,
+so they span y -0.40 to 4.40 and overhang the plot by 0.4 m. The basement ramp V4
+sits at x 26-29, outside the footprint (x 5-25) but inside the plot (31 m wide).
+Modules: `building/placement-bounds.ts` (guard), `object-issues.ts`,
+`issue-catalog.ts`; `applyBuildingCommand` calls the guard after every command.
+
+Rule on the mutation path (every command, including each step of a batch): a
+furniture, vehicle, stair or ramp footprint (all four rotated corners) must lie inside
+the plot rectangle (0,0)-(width,depth). Setbacks are not part of this rule.
+
+Legacy decision: file load is NOT checked, so existing files and the four
+`examples/*.house.json` still load. Each command records every object's overflow
+(metres outside the plot) before it runs; afterwards an object is rejected only if its
+overflow is now larger than before. Consequences, all tested on the fixture:
+
+| Edit on the fixture                     | Result                                  |
+| --------------------------------------- | --------------------------------------- |
+| rename car F1 (already 0.4 m out)       | accepted                                |
+| rename room R1, change `plot.north`     | accepted                                |
+| move F1 inward (y 3)                    | accepted                                |
+| move F1 further out (y 1.5)             | rejected                                |
+| move F2 to x 45                         | rejected, names F2, x 44-46, 31 x 32.64 |
+| move stair V2 or ramp V4 past x 31      | rejected                                |
+| house move to y 2 (cars to y -5.4)      | rejected                                |
+| batch whose 2nd command leaves the plot | rejected, input file unchanged          |
+| copy level G (copies repeat geometry)   | accepted (`level-copy` is exempt)       |
+| place VEH-CAR on a 4 x 4 m plot         | rejected                                |
+
+Rejected through a real store (`buildingCommandIssued`): `commandError` carries the
+message, document, revision and history are unchanged (past stays empty); an accepted
+move adds exactly one undo step and undo restores the elements.
+
+Issues: `BuildingIssue` gains `severity` (`error` | `advisory`) and a stable `code`;
+text is unchanged. New codes: `object-outside-plot` (error), `object-outside-footprint`,
+`vehicle-in-setback`, `circulation-crosses-room` (advisory); existing checks are coded
+(`room-overlap` and `door-destination-mismatch` are errors). `house_get_issues` now
+returns `{issues, total, nextCursor, counts, checked, notChecked}`; `checked` and
+`notChecked` name 14 checks run and 7 areas not covered (structure, fire/egress,
+accessibility, daylight, zoning, room standards, MEP). With no building, the four
+plot-based checks move to `notChecked` as "Not run".
+
+Observed issues per example: test-mcp 18 (3 error: F1-F3 outside plot; 15 advisory
+incl. 3 `vehicle-in-setback`, V4 `object-outside-footprint`); two-floor-starter 3 and
+basement-connections 9 (each stair `circulation-crosses-room`); glass-pavilion 0, but
+its report still lists 14 checked and 7 not covered. Payload: issues read 5,586 B.
+
+Commands and results:
+
+- `pnpm exec vitest run apps/desktop packages/project-model packages/editor-state`:
+  65 files / 289 tests passed. No existing test depended on unbounded placement.
+- `pnpm check`: passed (format, lint, budgets, typecheck, tests, builds): 125 files /
+  522 tests, up from 122 / 500 after R2 and 118 / 473 on the unmodified base.
+- Budget: project-model cap raised 86 to 89 (three new source files).
+
+Known limits and findings (not fixed here):
+
+- UI paths (`spatialGestureCommitted`, `elementChanged`, `catalogAssetPlaced`,
+  `furnitureAdded` in editor-state) call `acceptElements`, not `applyBuildingCommand`,
+  so dragging in the plan still escapes the plot. `assertPlacedInsidePlot` and
+  `placementOverflows` are exported for that package to adopt.
+- `circulationPosition` auto-places stairs at footprint +0.5 m while rooms start at +1 m,
+  so two shipped examples have stairs poking 0.5 m out of their room.
+- The test-mcp cars overhang the plot by 0.4 m; the fixture was left unchanged.
+- Crossing and footprint tests use axis-aligned bounds of rotated rectangles.
+- Issue severity is a schematic triage, not a code verdict; `notChecked` is not exhaustive.

@@ -131,3 +131,29 @@ it('gates house_get_metrics on the reports and model read scopes', (): void => {
   }
   expect(tool ? mcpToolGroup(tool) : '').toBe('reports');
 });
+it('returns issues with severity, code, counts and the checks run and not run', (): void => {
+  const data = dataOf(read('house_get_issues', { limit: 200 }));
+  const issues = data['issues'] as { code: string; severity: string; id: string }[];
+  expect(data['total']).toBe(issues.length);
+  expect(data['counts']).toEqual({ error: 3, advisory: issues.length - 3 });
+  expect(
+    issues.filter((i): boolean => i.severity === 'error').map((i): string => i.id),
+  ).toEqual(['F1', 'F2', 'F3']);
+  expect(data['checked']).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: 'room-overlap' })]),
+  );
+  expect(data['notChecked']).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: 'structure' })]),
+  );
+  expect(data).not.toHaveProperty('items');
+});
+it('filters issues by level and still reports what was not checked', (): void => {
+  const data = dataOf(read('house_get_issues', { levelId: 'B1' }));
+  expect(data['counts']).toEqual({ error: 0, advisory: 2 });
+  expect(data['notChecked']).toEqual(
+    expect.arrayContaining([expect.objectContaining({ code: 'fire-egress' })]),
+  );
+  const page = dataOf(read('house_get_issues', { limit: 2 }));
+  expect(page['issues']).toHaveLength(2);
+  expect(page['nextCursor']).toBe('1:2');
+});

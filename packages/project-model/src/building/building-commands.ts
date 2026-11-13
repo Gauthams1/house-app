@@ -12,6 +12,7 @@ import { initializeBuilding, newBuilding } from './building-initialize';
 import { levelCommand } from '../level-commands';
 import { transformHouse } from '../house-transform';
 import { objectCommand } from './building-object-commands';
+import { assertPlacedInsidePlot, placementOverflows } from './placement-bounds';
 export type SingleBuildingCommand =
   | { type: 'topology-migrate' }
   | AttachmentCommand
@@ -46,13 +47,24 @@ export function applyBuildingCommand(
   if (command.type === 'new')
     return projectFileSchema.parse(newBuilding(next.name, command));
   if (!next.building) throw new Error('Set up the building first.');
+  const overflows = placementOverflows(next);
   if (command.type === 'topology-migrate') migrateTopology(next);
   else mutate(next, command);
-  if (!footprintFits(next.building))
-    throw new Error('House footprint must stay inside the plot setbacks.');
-  if (!roomsFit(next.building, next.elements))
-    throw new Error('Rooms must stay inside the house footprint.');
+  assertGeometry(next, overflows, command);
   return projectFileSchema.parse(next);
+}
+function assertGeometry(
+  file: ProjectFile,
+  overflows: Map<string, number>,
+  command: BuildingCommand,
+): void {
+  if (!file.building) return;
+  if (!footprintFits(file.building))
+    throw new Error('House footprint must stay inside the plot setbacks.');
+  if (!roomsFit(file.building, file.elements))
+    throw new Error('Rooms must stay inside the house footprint.');
+  // A copied level repeats geometry that already exists; nothing new is placed.
+  if (command.type !== 'level-copy') assertPlacedInsidePlot(overflows, file);
 }
 function mutate(file: ProjectFile, command: SingleBuildingCommand): void {
   if (!file.building) return;

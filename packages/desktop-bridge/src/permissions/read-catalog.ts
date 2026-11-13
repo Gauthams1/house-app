@@ -52,7 +52,7 @@ export const mcpReadCatalog: McpToolPermission[] = [
   read('house_get_circulation', 'Read stairs, ramps and floor links', ['circulation']),
   read(
     'house_get_issues',
-    'Read schematic model issues; requires full model read access',
+    'Read schematic issues (severity, code) with the checks run and not run; not an approval; requires full model read access',
     allReadScopes,
   ),
   read(
