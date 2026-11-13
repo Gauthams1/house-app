@@ -10,15 +10,18 @@ import type { ProjectFile } from '@house/project-model';
 import type { EditorStore } from '@house/editor-state';
 import { syncWorkspace, acknowledgeCommand } from './document-command-channel';
 import { handleMcp } from './mcp-http';
-export function policyStore(): EditorStore {
+export const policyToken = 'policy-fixture';
+export function policyStore(file?: ProjectFile): EditorStore {
   const store = createEditorStore();
   store.dispatch(
-    projectFileOpened({
-      version: 1,
-      name: 'Policy HTTP',
-      building: defaultBuilding(),
-      elements: [],
-    }),
+    projectFileOpened(
+      file ?? {
+        version: 1,
+        name: 'Policy HTTP',
+        building: defaultBuilding(),
+        elements: [],
+      },
+    ),
   );
   sync(store);
   return store;
@@ -55,7 +58,7 @@ export async function servePolicy(
   store: EditorStore,
 ): Promise<{ server: Server; url: string }> {
   const server = createServer((request, response) => {
-    void handleMcp(request, response, 'policy-fixture', document(store));
+    void handleMcp(request, response, policyToken, document(store));
   });
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
@@ -88,7 +91,7 @@ export async function policyRpc(
   const response = await fetch(url, {
     method: 'POST',
     headers: {
-      Authorization: 'Bearer policy-fixture',
+      Authorization: `Bearer ${policyToken}`,
       Accept: 'application/json, text/event-stream',
       'Content-Type': 'application/json',
     },
