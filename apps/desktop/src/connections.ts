@@ -11,6 +11,7 @@ import { parseProject } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 import type { ConnectionStatus } from '@house/desktop-bridge';
 import { handleMcp } from './mcp-http';
+import { resetAuthThrottle } from './mcp-auth';
 let server: Server | undefined;
 let file: ProjectFile | undefined;
 let state: ConnectionStatus = { running: false, endpoint: '', token: '', requests: 0 };
@@ -29,6 +30,7 @@ export function connectionStatus(): ConnectionStatus {
 export async function stopConnection(): Promise<ConnectionStatus> {
   setCommandAccess(false);
   resetObservedClients();
+  resetAuthThrottle();
   const active = server;
   server = undefined;
   state = { running: false, endpoint: '', token: '', requests: 0 };

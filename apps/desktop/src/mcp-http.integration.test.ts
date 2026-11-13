@@ -35,16 +35,12 @@ it('serves authenticated MCP requests over HTTP and rejects hostile origins', as
     await close(server);
   }
 });
-async function post(
-  url: string,
-  method: string,
-  origin = 'http://localhost',
-): Promise<Response> {
+async function post(url: string, method: string, origin?: string): Promise<Response> {
   return fetch(url, {
     method: 'POST',
     headers: {
       Authorization: 'Bearer fixture-token',
-      Origin: origin,
+      ...(origin ? { Origin: origin } : {}),
       Accept: 'application/json, text/event-stream',
       'Content-Type': 'application/json',
     },

@@ -5,14 +5,17 @@ import { IncomingMessage } from 'node:http';
 import { Socket } from 'node:net';
 function request(
   authorization = 'Bearer fixture-token',
-  origin = 'http://localhost',
+  origin?: string,
 ): IncomingMessage {
-  const value = new IncomingMessage(new Socket());
+  const socket = new Socket();
+  Object.defineProperty(socket, 'localPort', { value: 4100 });
+  const value = new IncomingMessage(socket);
   value.method = 'POST';
   value.url = '/mcp';
   value.headers = {
     authorization,
-    origin,
+    host: '127.0.0.1:4100',
+    ...(origin ? { origin } : {}),
     accept: 'application/json, text/event-stream',
     'content-type': 'application/json',
     'mcp-protocol-version': '2025-11-25',
@@ -46,7 +49,7 @@ it('reads active geometry and refuses nonexistent or write tools', (): void => {
   ).toHaveProperty('error');
 });
 it('rejects missing authorization, hostile origins and unsupported versions', (): void => {
-  expect(httpStatus(request(''), 'fixture-token')).toBe(403);
+  expect(httpStatus(request(''), 'fixture-token')).toBe(401);
   expect(
     httpStatus(
       request('Bearer fixture-token', 'https://hostile.example'),

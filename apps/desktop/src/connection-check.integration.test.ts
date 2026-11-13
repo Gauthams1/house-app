@@ -59,7 +59,7 @@ it('revokes old credentials, diagnostics and client observations on stop/restart
   await expect(checkConnection()).rejects.toThrow('Enable local MCP');
   const after = await startConnection(Number(new URL(before.endpoint).port));
   expect(connectionStatus().clients).toEqual([]);
-  expect((await initialize(after.endpoint, before.token)).status).toBe(403);
+  expect((await initialize(after.endpoint, before.token)).status).toBe(401);
   expect((await initialize(after.endpoint, after.token)).status).toBe(200);
 });
 
