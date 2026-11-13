@@ -61,7 +61,8 @@ export function mcpToolAllowed(name: string, policy: McpPolicy): boolean {
 
 export function mcpToolGroup(tool: McpToolPermission): import('./scopes').McpScope {
   if (tool.name === 'house_get_relationships') return 'relationships';
-  if (tool.name === 'house_get_issues') return 'reports';
+  if (tool.name === 'house_get_issues' || tool.name === 'house_get_metrics')
+    return 'reports';
   if (tool.name === 'house_create_building') return 'building';
   if (
     [

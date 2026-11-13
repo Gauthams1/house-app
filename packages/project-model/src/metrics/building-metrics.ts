@@ -6,7 +6,13 @@ import type { FloorAreaSummary, LevelMetrics } from './level-metrics';
 import { metricsBasis, metricsNotEvaluated, ratio } from './metrics-basis';
 import { coverageRatio, footprintMetrics, plotMetrics } from './site-metrics';
 import type { FootprintMetrics, PlotMetrics } from './site-metrics';
-export { SQUARE_METRES_PER_CENT } from './metrics-basis';
+export {
+  SQUARE_METRES_PER_CENT,
+  metricsBasis,
+  metricsNotEvaluated,
+} from './metrics-basis';
+export { levelMetrics, roomAreaM2 } from './level-metrics';
+export { coverageRatio, footprintMetrics, plotMetrics } from './site-metrics';
 export type { FootprintMetrics, PlotMetrics } from './site-metrics';
 export type { FloorAreaSummary, LevelMetrics } from './level-metrics';
 export type { GlazingMetrics, LevelGlazing } from './glazing-metrics';

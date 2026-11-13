@@ -19,7 +19,7 @@ it('has exact parity between the reviewable catalog and runtime discovery', () =
   expect(result.result.tools.map((t) => t.name).sort()).toEqual(
     mcpToolCatalog.map((t) => t.name).sort(),
   );
-  expect(new Set(mcpToolCatalog.map((t) => t.name)).size).toBe(60);
+  expect(new Set(mcpToolCatalog.map((t) => t.name)).size).toBe(61);
   expect(mcpToolCatalog.every((t) => t.description.length > 0)).toBe(true);
 });
 it('removes category-denied broad aliases and hides exact tools even for cached reads', () => {

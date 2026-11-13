@@ -21,6 +21,10 @@ export interface FloorAreaSummary {
   aboveGroundLevels: number;
   basementLevels: number;
 }
+/** Modelled rectangle area (width x depth) in m2, rounded to 0.001 m2. */
+export function roomAreaM2(e: ModelElement): number {
+  return area(e.width * e.depth);
+}
 function sumArea(items: ModelElement[]): number {
   return items.reduce((sum, e): number => sum + e.width * e.depth, 0);
 }

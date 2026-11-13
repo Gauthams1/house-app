@@ -4,7 +4,11 @@ function read(name: string, description: string, read: McpScope[]): McpToolPermi
   return { name, description, mode: 'read', read, write: [] };
 }
 export const mcpReadCatalog: McpToolPermission[] = [
-  read('house_server_info', 'Read server limits and permitted tool names', ['project']),
+  read(
+    'house_server_info',
+    'Read coordinate frame, conventions, limits, active levels and permitted tool names',
+    ['project'],
+  ),
   read(
     'house_get_project',
     'Read the entire project: requires every read category',
@@ -15,10 +19,14 @@ export const mcpReadCatalog: McpToolPermission[] = [
     'plot',
     'levels',
   ]),
-  read('house_get_plot', 'Read measured plot, setbacks and north', ['plot']),
+  read('house_get_plot', 'Read measured plot, setbacks, north, area and coverage', [
+    'plot',
+  ]),
   read('house_list_levels', 'Read paginated levels and elevations', ['levels']),
   read('house_get_level', 'Read one level by ID', ['levels']),
-  read('house_list_rooms', 'Read floor-scoped rooms and their properties', ['spaces']),
+  read('house_list_rooms', 'Read floor-scoped rooms with area and level elevation', [
+    'spaces',
+  ]),
   read('house_get_room', 'Read one room by ID', ['spaces']),
   read(
     'house_list_elements',
@@ -51,6 +59,11 @@ export const mcpReadCatalog: McpToolPermission[] = [
     'house_get_relationships',
     'Read typed incoming and outgoing model relationships',
     elementReadScopes,
+  ),
+  read(
+    'house_get_metrics',
+    'Read derived plot, footprint, floor-area and glazing metrics with basis and limits',
+    ['reports', 'plot', 'levels', 'spaces', 'openings', 'materials'],
   ),
   read('house_get_quantities', 'Read physical wall quantities and assumptions', [
     'reports',
