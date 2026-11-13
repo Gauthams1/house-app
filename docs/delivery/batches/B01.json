@@ -4,7 +4,7 @@
   "title": "Authoring feedback and project view memory",
   "order": 2,
   "phase": "authoring",
-  "state": "planned",
+  "state": "in-progress",
   "ticketIds": ["UX02", "HB04"],
   "dependsOn": [],
   "entryCriteria": [
@@ -19,7 +19,8 @@
       "verify": [
         "No rejected/no-op edit consumes history",
         "Plot and object fields agree with committed SI values"
-      ]
+      ],
+      "state": "completed"
     },
     {
       "id": "B01.2",
@@ -29,7 +30,8 @@
       "verify": [
         "Switch/restart two projects without floor/view leakage",
         "Deleted floor falls back safely; model document unchanged"
-      ]
+      ],
+      "state": "completed"
     },
     {
       "id": "B01.3",
@@ -39,12 +41,13 @@
       "verify": [
         "Room/furniture gesture and atomic undo in plan/3D",
         "Actual native keyboard/VoiceOver results, not browser inference"
-      ]
+      ],
+      "state": "in-progress"
     }
   ],
   "exitCriteria": [
     "All remaining UX02/HB04 criteria have actual results; unavailable native/VoiceOver checks keep them open."
   ],
-  "evidence": [],
-  "commits": []
+  "evidence": ["docs/authoring/B01.md"],
+  "commits": ["4b3a9f0", "b2b4e09"]
 }
