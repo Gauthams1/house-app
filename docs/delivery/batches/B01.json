@@ -49,5 +49,5 @@
     "All remaining UX02/HB04 criteria have actual results; unavailable native/VoiceOver checks keep them open."
   ],
   "evidence": ["docs/authoring/B01.md"],
-  "commits": ["4b3a9f0", "b2b4e09"]
+  "commits": ["4b3a9f0", "b2b4e09", "a8fe00c"]
 }

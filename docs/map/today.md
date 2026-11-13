@@ -188,19 +188,10 @@ Courtyard refinement verified: 430 tests/full check; fresh packaged app both
 themes, 800px header fit, matching native icon and strict codesign verification.
 Source/reference/evidence details: docs/branding/Home.md.
 
-## 2026-11-13 — OpenDesign resync and B01 authoring feedback (in progress)
+## 2026-11-13 — OpenDesign resync and B01 (in progress)
 
-OpenDesign resync (project house-architecture-bim, folder resync-2026-11/, run
-bf1a8e1f via the generation pipeline): Home library, Home identity/courtyard brand,
-canvas modifier-drag and Developer settings. Full bundle read and rendered; findings in
-that folder's REVIEW.md. The OpenDesign MCP then disconnected; user directed B01 to
-proceed without a new design run (waiver recorded in docs/authoring/B01.md).
-
-B01.1 (4b3a9f0): CommitNumber reports field-specific rejections, restores the committed
-value and keeps history untouched; object and plot fields share it. 452 tests.
-B01.2 (b2b4e09): floor and plan/3D remembered per stable project ID with bounded,
-tolerant storage; no document or history effect. 462 tests.
-B01.3: native Electron acceptance recorded in docs/authoring/B01.md (plan/3D ⌘-drag,
-Escape, atomic undo, plot errors, focus, restart, HB04 plot scenarios).
-Limits: VoiceOver not run, input injected over CDP, four-level fixture rather than the
-66-element house. UX02/HB04 and B01 stay open; dependent batches remain gated.
+OpenDesign resync: house-architecture-bim/resync-2026-11/ (run bf1a8e1f, bundle read and
+rendered). MCP then dropped; user directed B01 without a new design run (docs/authoring/B01.md).
+B01.1 4b3a9f0 rejected edits; B01.2 b2b4e09 per-project floor/view memory; B01.3 a8fe00c
+native Electron acceptance. 462 tests. Limits: VoiceOver not run, CDP-injected input,
+four-level fixture not the 66-element house. UX02/HB04/B01 open; dependent batches gated.
