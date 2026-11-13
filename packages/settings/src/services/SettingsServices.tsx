@@ -21,3 +21,10 @@ export function useSettingsServices(): SettingsServices {
   if (!services) throw new Error('Settings requires app services');
   return services;
 }
+// useSyncExternalStore snapshot: a string is referentially stable, whereas
+// `projects()` builds a new array on every call, which React treats as a change on
+// every render (an endless update loop that white-screened Settings → Connections).
+export function activeProjectName(services: SettingsServices): string | undefined {
+  const id = services.projectId();
+  return services.projects().find((p) => p.id === id)?.name;
+}

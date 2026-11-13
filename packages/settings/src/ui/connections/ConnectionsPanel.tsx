@@ -1,7 +1,7 @@
 import { Input, Button } from '@house/ui';
 import { ConnectionViews } from './ConnectionViews';
 import { useSyncExternalStore } from 'react';
-import { useSettingsServices } from '../../services/SettingsServices';
+import { activeProjectName, useSettingsServices } from '../../services/SettingsServices';
 import type { ReactElement } from 'react';
 import { useWorkspace } from '@house/editor-react';
 import { ModelWriteAccess } from './ModelWriteAccess';
@@ -112,14 +112,15 @@ function ServerStep({
 function ProjectStep(): ReactElement {
   const services = useSettingsServices();
   const { revision, building } = useWorkspace();
-  const list = useSyncExternalStore(services.subscribeProjects, services.projects);
+  const name = useSyncExternalStore(services.subscribeProjects, () =>
+    activeProjectName(services),
+  );
   const projectId = useSyncExternalStore(services.subscribeProjects, services.projectId);
-  const active = list.find((p) => p.id === projectId);
   return (
     <SetupStep number="01" title="Application and project context">
       <p>
-        <strong>{active?.name ?? 'Open a project from Home'}</strong> · revision{' '}
-        {revision} · {building?.levels.length ?? 0} levels
+        <strong>{name ?? 'Open a project from Home'}</strong> · revision {revision} ·{' '}
+        {building?.levels.length ?? 0} levels
         {projectId && (
           <>
             <br />
