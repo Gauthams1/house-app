@@ -45,7 +45,7 @@ export function ModelWriteAccess({
       />
       <p role="status">
         {enabled && running
-          ? `Model edits allowed: ${scope === 'session' ? 'this local session across opened projects' : 'current project only'}.`
+          ? `Model edits allowed: ${scope === 'session' ? 'this local session across opened projects' : 'current project only'}. Select the pressed option again to revoke.`
           : 'Model editing not granted.'}
       </p>
       <small>
@@ -70,7 +70,7 @@ function GrantButtons({
   update: (scope: Props['scope'] | false) => Promise<void>;
 }): ReactElement {
   return (
-    <div className="connection-tabs">
+    <div role="group" aria-label="Model editing scope" className="flex flex-wrap gap-2">
       {(['project', 'session'] as const).map((id) => (
         <Button
           type="button"
@@ -82,12 +82,8 @@ function GrantButtons({
           }}
         >
           {id === 'project'
-            ? enabled && scope === id
-              ? 'Revoke current-project edits'
-              : 'Allow current-project edits'
-            : enabled && scope === id
-              ? 'Revoke local-session edits'
-              : 'Allow edits across projects this session'}
+            ? 'Allow edits in the current project'
+            : 'Allow edits across projects this session'}
         </Button>
       ))}
     </div>

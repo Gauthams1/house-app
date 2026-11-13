@@ -1,7 +1,8 @@
-import { Button } from '@house/ui';
+import { Button, ChoiceGroup } from '@house/ui';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { useConnection } from '@house/settings';
+const providers = ['Claude', 'OpenAI', 'OpenCode'];
 export function CommandsPanel({
   openSettings,
 }: {
@@ -11,20 +12,12 @@ export function CommandsPanel({
   const { status, refresh, busy, message } = useConnection();
   return (
     <section aria-label="Assistant command channels">
-      <div role="group" aria-label="Command provider">
-        {['Claude', 'OpenAI', 'OpenCode'].map((name) => (
-          <Button
-            type="button"
-            key={name}
-            aria-pressed={provider === name}
-            onClick={(): void => {
-              setProvider(name);
-            }}
-          >
-            {name}
-          </Button>
-        ))}
-      </div>
+      <ChoiceGroup
+        label="Command provider"
+        value={provider}
+        change={setProvider}
+        options={providers.map((name) => ({ id: name, label: name }))}
+      />
       <p>{provider} command sessions are not connected in this build.</p>
       <p>
         {status.running

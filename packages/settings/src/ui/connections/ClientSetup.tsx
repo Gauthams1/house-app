@@ -1,4 +1,4 @@
-import { Button } from '@house/ui';
+import { Button, ChoiceGroup } from '@house/ui';
 import { ClientAlternative } from './ClientAlternative';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
@@ -24,7 +24,7 @@ export function ClientSetup({
   const credentials = { client, endpoint, token, shown, running: status.running };
   return (
     <>
-      <ClientTabs
+      <ClientPicker
         client={client}
         select={(name): void => {
           setClient(name);
@@ -46,7 +46,7 @@ export function ClientSetup({
     </>
   );
 }
-function ClientTabs({
+function ClientPicker({
   client,
   select,
 }: {
@@ -54,20 +54,12 @@ function ClientTabs({
   select: (name: McpClient) => void;
 }): ReactElement {
   return (
-    <div className="connection-tabs" aria-label="MCP client">
-      {mcpClients.map((name): ReactElement => (
-        <Button
-          type="button"
-          key={name}
-          aria-pressed={client === name}
-          onClick={(): void => {
-            select(name);
-          }}
-        >
-          {name}
-        </Button>
-      ))}
-    </div>
+    <ChoiceGroup
+      label="MCP client"
+      value={client}
+      change={select}
+      options={mcpClients.map((name) => ({ id: name, label: name }))}
+    />
   );
 }
 
@@ -147,7 +139,7 @@ function CredentialReveal({
       </p>
     );
   return (
-    <Button type="button" aria-pressed={reveal} onClick={toggle}>
+    <Button type="button" onClick={toggle}>
       {reveal ? 'Hide token' : 'Reveal token'}
     </Button>
   );

@@ -30,7 +30,7 @@ function CatalogGroups({
   editor: McpPolicyEditor;
 }): ReactElement {
   return (
-    <div aria-label="Complete MCP tool inventory">
+    <div role="group" aria-label="Complete MCP tool inventory">
       {mcpScopes.map((scope): ReactElement => {
         const group = tools.filter((t) => mcpToolGroup(t) === scope.id);
         return group.length ? (
