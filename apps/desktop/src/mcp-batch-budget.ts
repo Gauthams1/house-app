@@ -1,4 +1,5 @@
 import type { ProjectFile } from '@house/project-model';
+import { toolError } from './mcp-errors';
 // Every sub-command re-parses the whole document twice on the Electron main
 // thread (assertCommandPermission) and again in the renderer, and that cost
 // grows faster than the element count. Measured here: 100 commands on 5000
@@ -15,7 +16,11 @@ export function maxBatchCommands(file: Sized): number {
 export function assertBatchBudget(file: Sized, commands: readonly unknown[]): void {
   const units = commands.length * weight(file);
   if (units <= batchBudget.units) return;
-  throw new Error(
-    `Batch too large for this project: ${String(commands.length)} commands on ${String(file.elements.length)} elements cost ${String(units)} units, over the budget of ${String(batchBudget.units)} (commands x max(elements, ${String(batchBudget.minElements)})). Split it into batches of at most ${String(maxBatchCommands(file))} commands, reading the revision between batches. No changes applied.`,
-  );
+  const max = maxBatchCommands(file);
+  throw toolError({
+    code: 'COMMAND_REJECTED',
+    message: `Batch too large for this project: ${String(commands.length)} commands on ${String(file.elements.length)} elements cost ${String(units)} units, over the budget of ${String(batchBudget.units)} (commands x max(elements, ${String(batchBudget.minElements)})).`,
+    hint: `Split it into batches of at most ${String(max)} commands, reading the revision between batches. No changes applied.`,
+    data: { maxCommands: max, units, budget: batchBudget.units },
+  });
 }

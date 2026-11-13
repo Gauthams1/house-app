@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { defaultBuilding } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 import { assertCommandPermission } from './mcp-command-access';
+import { ToolError } from './mcp-errors';
 import { assertBatchBudget, batchBudget, maxBatchCommands } from './mcp-batch-budget';
 function project(count: number): ProjectFile {
   const elements = Array.from({ length: count }, (_, index) => ({
@@ -65,4 +66,20 @@ it('keeps the largest allowed batch on 5000 elements inside the 5 s acknowledgem
   assertCommandPermission(batch, file);
   const elapsed = performance.now() - start;
   expect(elapsed).toBeLessThan(5000);
+});
+function refusal(file: ProjectFile, count: number): ToolError {
+  const batch = { type: 'batch' as const, commands: commands(count) as never };
+  try {
+    assertCommandPermission(batch, file);
+  } catch (error) {
+    if (error instanceof ToolError) return error;
+    throw error;
+  }
+  throw new Error('Expected the batch to be refused');
+}
+it('refuses an oversize batch at the permission gate with a typed, splittable error', () => {
+  const { detail } = refusal(project(5000), 100);
+  expect(detail.code).toBe('COMMAND_REJECTED');
+  expect(detail.data).toMatchObject({ maxCommands: 4, budget: 20_000 });
+  expect(detail.hint).toContain('No changes applied');
 });

@@ -11,6 +11,7 @@ import type { McpScope } from '@house/desktop-bridge';
 import { permissionState, policyUpdating } from './mcp-policy-state';
 import { ToolError, toolError } from './mcp-errors';
 import { domainError } from './mcp-domain-errors';
+import { assertBatchBudget } from './mcp-batch-budget';
 export function assertCommandPermission(
   command: BuildingCommand,
   before: ProjectFile,
@@ -21,7 +22,10 @@ export function assertCommandPermission(
       message: 'MCP permission update in progress.',
       hint: 'Retry in a few seconds, after the user finishes reviewing permissions.',
     });
-  if (command.type === 'batch') return command.commands.reduce(batchStep, before);
+  if (command.type === 'batch') {
+    assertBatchBudget(before, command.commands);
+    return command.commands.reduce(batchStep, before);
+  }
   const required = requestedScopes(command, before),
     reads = requestedReads(command, before);
   assertScopes(required, reads);

@@ -164,3 +164,14 @@ audit message, largest allowed batch under 5 s), 5 HTTP default-denied, 2 contra
 1 default-discovery, 1 stored opt-in. `pnpm check` passed (603 tests).
 Limits: the budget counts commands x elements only, not command type, and does
 not address renderer jank below the budget.
+
+## Integration: batch budget on the write path (lead)
+
+- Wired `assertBatchBudget(before, command.commands)` into the `batch` branch of
+  `assertCommandPermission` (`mcp-command-access.ts`), so preview, apply,
+  `house_command` and the named write tools share it. It now throws a typed
+  `ToolError` (`COMMAND_REJECTED`, `data.maxCommands`, `data.units`, `data.budget`)
+  instead of a plain `Error`, so agents get `errorCode` and a split size.
+- Test: an oversize batch (100 commands, 5000 elements) is refused through the real
+  permission gate with `maxCommands: 4` and "No changes applied" (16 tests in file).
+- Limit: not exercised end to end over HTTP or in the native app.
