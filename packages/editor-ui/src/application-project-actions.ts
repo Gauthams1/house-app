@@ -1,4 +1,4 @@
-import { projectFileOpened } from '@house/editor-state';
+import { activeLevelChanged, projectFileOpened } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
 import type { AppCommand } from '@house/project-model';
 import { changeAppSession } from '@house/editor-react';
@@ -65,8 +65,10 @@ function renameProject(store: EditorStore, id: string, name: string): void {
     currentProject(store),
     store.getState().preferences.localRecovery,
   );
-  if (id === activeProjectId())
-    store.dispatch(projectFileOpened({ ...currentProject(store), name }));
+  if (id !== activeProjectId()) return;
+  const floor = store.getState().workspace.activeLevel;
+  store.dispatch(projectFileOpened({ ...currentProject(store), name }));
+  store.dispatch(activeLevelChanged(floor));
 }
 function changeTrash(store: EditorStore, id: string, trashed: boolean): void {
   if (!libraryProjects().some((p) => p.id === id)) throw new Error('Unknown project.');

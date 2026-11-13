@@ -1,13 +1,16 @@
 import { encodeHouseFile } from '@house/project-model';
-import { changeAppSession } from '@house/editor-react';
+import { appSession, changeAppSession, subscribeAppSession } from '@house/editor-react';
 import { preserveUnreadableRecovery } from './unreadable-recovery';
-import { parseProject, projectFileOpened } from '@house/editor-state';
+import { activeLevelChanged, parseProject, projectFileOpened } from '@house/editor-state';
 import type { EditorStore, ProjectFile } from '@house/editor-state';
 import {
+  activeProjectId,
   createLibraryProject,
   openLibraryProject,
   saveActiveProject,
 } from './project-library';
+import { readViews, resolveView, writeViews } from './project-library-storage';
+import type { Views } from './project-library-storage';
 export function currentProject(store: EditorStore): ProjectFile {
   const state = store.getState();
   return {
@@ -61,4 +64,60 @@ export async function downloadHouseProject(file: ProjectFile): Promise<void> {
   const bytes = await encodeHouseFile(JSON.stringify(file));
   const name = file.name.replace(/[^a-zA-Z0-9 _-]/g, '_');
   downloadFile(`${name}.house`, bytes, 'application/octet-stream');
+}
+let stopTracking: (() => void) | undefined;
+interface ViewTracker {
+  views: Views;
+  tracked: string;
+  restoring: boolean;
+}
+function restoreView(store: EditorStore, tracker: ViewTracker, id: string): void {
+  const levels = store.getState().workspace.building?.levels ?? [];
+  const target = resolveView(
+    tracker.views[id],
+    levels.map((level): string => level.id),
+  );
+  tracker.restoring = true;
+  try {
+    if (target.level) store.dispatch(activeLevelChanged(target.level));
+    changeAppSession({ view: target.view });
+  } finally {
+    tracker.restoring = false;
+  }
+}
+function rememberView(store: EditorStore, tracker: ViewTracker, id: string): void {
+  const level = store.getState().workspace.activeLevel;
+  const view = appSession().view;
+  const known = tracker.views[id];
+  if (known?.level === level && known.view === view) return;
+  tracker.views[id] = { level, view, at: Date.now() };
+  if (store.getState().preferences.localRecovery) writeViews(tracker.views);
+}
+function syncView(store: EditorStore, tracker: ViewTracker): void {
+  const id = activeProjectId();
+  if (tracker.restoring || !id) return;
+  if (id === tracker.tracked) {
+    rememberView(store, tracker, id);
+    return;
+  }
+  tracker.tracked = id;
+  restoreView(store, tracker, id);
+}
+/**
+ * Remembers each project's floor and plan/3D view under its stable library ID and
+ * restores them when that project opens. View state never enters the document, the
+ * undo history or the saved project; unreadable or outdated memory falls back to the
+ * project's default floor and the plan view.
+ */
+export function trackProjectViews(store: EditorStore): void {
+  stopTracking?.();
+  const tracker: ViewTracker = { views: readViews(), tracked: '', restoring: false };
+  const sync = (): void => {
+    syncView(store, tracker);
+  };
+  const stops = [store.subscribe(sync), subscribeAppSession(sync)];
+  stopTracking = (): void => {
+    for (const stop of stops) stop();
+  };
+  sync();
 }

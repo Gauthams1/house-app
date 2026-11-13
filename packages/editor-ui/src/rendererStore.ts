@@ -1,6 +1,7 @@
 import { installApplicationCommands } from './native-application-commands';
 import { installBuildingCommands } from './native-building-commands';
-import { currentProject } from './projects/project-transfer';
+import { currentProject, trackProjectViews } from './projects/project-transfer';
+
 import {
   activeProjectId,
   initializeProjectLibrary,
@@ -78,6 +79,7 @@ export function createRendererStore(): EditorStore {
   installBuildingCommands(store);
   hydrate(store);
   enforcePolicy(store);
+  trackProjectViews(store);
   persist(store);
   installApplicationCommands(store);
   store.subscribe((): void => {

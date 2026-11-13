@@ -85,3 +85,71 @@ function deletedMetadata(value: unknown): { deletedAt?: number } {
 function validActiveProject(projects: SavedProject[], id: unknown): boolean {
   return id === '' || projects.some((p): boolean => p.id === id && !p.deletedAt);
 }
+
+export interface RememberedView {
+  level: string;
+  view: 'plan' | '3d';
+}
+export interface Entry extends RememberedView {
+  at: number;
+}
+export type Views = Record<string, Entry>;
+export const viewsKey = 'house-project-views-v1';
+const maxViews = 100;
+const idPattern = /^[\w-]{1,80}$/;
+const validLevel = (v: unknown): v is string =>
+  typeof v === 'string' && v.length > 0 && v.length <= 80;
+const validView = (v: unknown): v is RememberedView['view'] => v === 'plan' || v === '3d';
+function parseEntry(value: unknown): Entry | undefined {
+  if (typeof value !== 'object' || value === null) return;
+  const { level, view, at } = value as Partial<Record<keyof Entry, unknown>>;
+  if (!validLevel(level) || !validView(view)) return;
+  return typeof at === 'number' && Number.isFinite(at) ? { level, view, at } : undefined;
+}
+function entriesOf(data: { version?: unknown; views?: unknown }): Views {
+  if (data.version !== 1 || typeof data.views !== 'object' || !data.views) return {};
+  const views: Views = {};
+  for (const [id, value] of Object.entries(data.views)) {
+    const entry = idPattern.test(id) ? parseEntry(value) : undefined;
+    if (entry) views[id] = entry;
+  }
+  return views;
+}
+/** Tolerant reader: unreadable text or an unknown version means no memory at all. */
+export function parseViews(text: string | null): Views {
+  if (!text || text.length > 200_000) return {};
+  try {
+    return entriesOf(JSON.parse(text) as { version?: unknown; views?: unknown });
+  } catch {
+    return {};
+  }
+}
+/** Keeps the most recently used projects so the record stays bounded. */
+export function serializeViews(views: Views): string {
+  const newest = Object.entries(views)
+    .sort(([, a], [, b]): number => b.at - a.at)
+    .slice(0, maxViews);
+  return JSON.stringify({ version: 1, views: Object.fromEntries(newest) });
+}
+/** A remembered floor applies only while that floor still exists in the project. */
+export function resolveView(
+  entry: Entry | undefined,
+  levelIds: string[],
+): { level?: string; view: RememberedView['view'] } {
+  const level = entry && levelIds.includes(entry.level) ? entry.level : undefined;
+  return { ...(level ? { level } : {}), view: entry?.view ?? 'plan' };
+}
+export function readViews(): Views {
+  try {
+    return parseViews(localStorage.getItem(viewsKey));
+  } catch {
+    return {};
+  }
+}
+export function writeViews(views: Views): void {
+  try {
+    localStorage.setItem(viewsKey, serializeViews(views));
+  } catch {
+    return;
+  }
+}
