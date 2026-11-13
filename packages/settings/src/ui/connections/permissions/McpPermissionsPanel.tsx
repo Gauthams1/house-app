@@ -4,7 +4,7 @@ import {
   mcpToolCatalog,
   mcpToolAllowed,
   readOnlyMcpPolicy,
-  defaultMcpPolicy,
+  allowAllMcpPolicy,
   deniedMcpPolicy,
 } from '@house/desktop-bridge';
 import { useMcpPolicy } from './useMcpPolicy';
@@ -70,7 +70,7 @@ function PolicyPresets({ editor }: { editor: McpPolicyEditor }): ReactElement {
         type="button"
         disabled={editor.busy}
         onClick={(): void => {
-          editor.preset(defaultMcpPolicy());
+          editor.preset(allowAllMcpPolicy());
         }}
       >
         Allow all categories

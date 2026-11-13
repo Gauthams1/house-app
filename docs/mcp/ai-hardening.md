@@ -175,3 +175,15 @@ not address renderer jank below the budget.
 - Test: an oversize batch (100 commands, 5000 elements) is refused through the real
   permission gate with `maxCommands: 4` and "No changes applied" (16 tests in file).
 - Limit: not exercised end to end over HTTP or in the native app.
+
+## Integration: "Allow all categories" keeps its meaning (lead)
+
+- `McpPermissionsPanel.tsx` now applies `allowAllMcpPolicy()`. With the new default
+  (`defaultMcpPolicy()` leaves `application` and `library` writes off), the old call
+  would have made "Allow all categories" silently leave 12 tools denied.
+- Browser check (Vite on 127.0.0.1:5186, browser draft policy, Settings -> Connections
+  -> Tool permissions): before, "Draft exposure: 49/61" with 5 application and 7
+  library "Write access denied" notes; after clicking Allow all categories, 61/61
+  and 0 denied notes. The panel header reports 61 tools, matching the catalog.
+- Limits: browser draft only; the native save/apply path, light/dark rendering of
+  this panel and VoiceOver were not checked. No DOM test tooling exists in settings.
