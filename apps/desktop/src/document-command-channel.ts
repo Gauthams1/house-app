@@ -4,6 +4,8 @@ import { randomUUID } from 'node:crypto';
 import { buildingRequestSchema, commandReceiptSchema } from '@house/project-model';
 import { workspaceSyncSchema } from '@house/project-model';
 import type { SyncedWorkspace } from '@house/project-model';
+import { staleRevision, toolError } from './mcp-errors';
+import type { ToolErrorCode } from './mcp-errors';
 let snapshot: SyncedWorkspace | undefined;
 let send: ((text: string) => void) | undefined;
 let writes = false;
@@ -11,6 +13,7 @@ let grantScope: 'project' | 'session' = 'project';
 let accessEpoch = 0;
 export interface CommandResult {
   error: string;
+  errorCode?: ToolErrorCode;
   revision?: number;
   id?: string;
 }
@@ -54,6 +57,7 @@ function revokePending(): void {
   active.resolve({
     id: active.id,
     error: 'Write access was revoked; read the model to confirm outcome.',
+    errorCode: 'DELIVERY_UNCONFIRMED',
   });
 }
 export async function executeBuildingRequest(value: unknown): Promise<CommandResult> {
@@ -72,6 +76,7 @@ export async function executeBuildingRequest(value: unknown): Promise<CommandRes
         resolve({
           error:
             'Renderer did not acknowledge the command. Read the model before retrying.',
+          errorCode: 'DELIVERY_UNCONFIRMED',
         });
       }, 5000),
     };
@@ -79,13 +84,30 @@ export async function executeBuildingRequest(value: unknown): Promise<CommandRes
   });
 }
 function editableWorkspace(): SyncedWorkspace {
-  if (!writes || snapshot?.readOnly)
-    throw new Error('Model writes are disabled or this project is read-only.');
-  if (!snapshot || !send) throw new Error('Open a project first.');
+  if (!writes)
+    throw toolError({
+      code: 'WRITE_DISABLED',
+      message: 'Model writes are disabled.',
+      hint: 'The user must enable model writes for this connection in Settings > Connections; retrying will not help.',
+    });
+  if (snapshot?.readOnly)
+    throw toolError({
+      code: 'WRITE_DISABLED',
+      message: 'This project is read-only (reviewer mode).',
+      hint: 'Ask the user to open an editable project; retrying will not help.',
+    });
+  if (!snapshot || !send)
+    throw toolError({
+      code: 'UNAVAILABLE',
+      message: 'Open a project first.',
+      hint: 'Ask the user to open a project in Home, or call house_open_project.',
+    });
   if (commandPending() || applicationPending())
-    throw new Error(
-      'A model command outcome is pending or unknown. Wait for its acknowledgement or restart Home before retrying.',
-    );
+    throw toolError({
+      code: 'WRITE_BUSY',
+      message: 'A model command outcome is pending or unknown.',
+      hint: 'Wait for its acknowledgement or restart Home before retrying; read the model first, it may already have applied.',
+    });
   return snapshot;
 }
 function assertCurrentProject(
@@ -93,9 +115,14 @@ function assertCurrentProject(
   current: SyncedWorkspace,
 ): void {
   if (request.revision !== current.revision)
-    throw new Error('Stale revision. Read the project again.');
+    throw staleRevision('document', request.revision, current.revision);
   if (request.projectId !== undefined && request.projectId !== current.projectId)
-    throw new Error('Active project changed. Read the project again.');
+    throw toolError({
+      code: 'PROJECT_CHANGED',
+      message: 'Active project changed. Read the project again.',
+      hint: 'Call house_get_building; its projectId and revision are the current ones.',
+      data: { currentProjectId: current.projectId },
+    });
 }
 export function acknowledgeCommand(value: unknown): void {
   if (typeof value !== 'string') throw new Error('Invalid receipt');
@@ -103,7 +130,9 @@ export function acknowledgeCommand(value: unknown): void {
   if (revoked.delete(receipt.id)) return;
   if (receipt.id !== pending?.id) throw new Error('Unknown command receipt');
   clearTimeout(pending.timer);
-  pending.resolve(receipt);
+  pending.resolve(
+    receipt.error ? { ...receipt, errorCode: 'COMMAND_REJECTED' } : receipt,
+  );
   pending = undefined;
 }
 

@@ -1,26 +1,56 @@
 import { requestedReads } from './mcp-command-reads';
 import { requestedScopes, elementCategory } from './mcp-command-scopes';
 import { applyBuildingCommand } from '@house/project-model';
-import type { ProjectFile, ModelElement, BuildingCommand } from '@house/project-model';
+import type {
+  ProjectFile,
+  ModelElement,
+  BuildingCommand,
+  SingleBuildingCommand,
+} from '@house/project-model';
 import type { McpScope } from '@house/desktop-bridge';
 import { permissionState, policyUpdating } from './mcp-policy-state';
+import { ToolError, toolError } from './mcp-errors';
+import { domainError } from './mcp-domain-errors';
 export function assertCommandPermission(
   command: BuildingCommand,
   before: ProjectFile,
 ): ProjectFile {
   if (policyUpdating())
-    throw new Error('MCP permission update in progress. Try again after review.');
-  if (command.type === 'batch')
-    return command.commands.reduce(
-      (file, next) => assertCommandPermission(next, file),
-      before,
-    );
+    throw toolError({
+      code: 'WRITE_BUSY',
+      message: 'MCP permission update in progress.',
+      hint: 'Retry in a few seconds, after the user finishes reviewing permissions.',
+    });
+  if (command.type === 'batch') return command.commands.reduce(batchStep, before);
   const required = requestedScopes(command, before),
     reads = requestedReads(command, before);
   assertScopes(required, reads);
-  const after = applyBuildingCommand(before, command);
+  const after = applyChecked(before, command);
   assertScopes([...new Set([...required, ...affectedScopes(before, after)])], reads);
   return after;
+}
+function applyChecked(before: ProjectFile, command: BuildingCommand): ProjectFile {
+  try {
+    return applyBuildingCommand(before, command);
+  } catch (error) {
+    throw domainError(error, command, before);
+  }
+}
+function batchStep(
+  file: ProjectFile,
+  next: SingleBuildingCommand,
+  index: number,
+): ProjectFile {
+  try {
+    return assertCommandPermission(next, file);
+  } catch (error) {
+    if (!(error instanceof ToolError)) throw error;
+    const { detail } = error;
+    throw new ToolError({
+      ...detail,
+      message: `Batch rejected, nothing applied: commands[${String(index)}] (${next.type}): ${detail.message}`,
+    });
+  }
 }
 function assertScopes(writes: McpScope[], reads: McpScope[]): void {
   const policy = permissionState().policy;
@@ -28,12 +58,19 @@ function assertScopes(writes: McpScope[], reads: McpScope[]): void {
     (id) => !policy.scopes[id].read,
   );
   if (deniedReads.length)
-    throw new Error(
+    throw denied(
       `MCP read access denied for command targets/dependencies: ${deniedReads.join(', ')}. No changes applied.`,
     );
-  const denied = writes.filter((id) => !policy.scopes[id].write);
-  if (denied.length)
-    throw new Error(`MCP write access denied: ${denied.join(', ')}. No changes applied.`);
+  const refused = writes.filter((id) => !policy.scopes[id].write);
+  if (refused.length)
+    throw denied(`MCP write access denied: ${refused.join(', ')}. No changes applied.`);
+}
+function denied(message: string): ToolError {
+  return toolError({
+    code: 'PERMISSION_DENIED',
+    message,
+    hint: 'Ask the user to enable these categories in Settings > Connections > Tool permissions; retrying will not help.',
+  });
 }
 
 function affectedScopes(before: ProjectFile, after: ProjectFile): McpScope[] {

@@ -3,33 +3,35 @@ import { assertToolPermission } from './mcp-tool-access';
 import { proposalResult } from './mcp-proposals';
 import { namedWriteRequest } from './mcp-write-tools';
 import { executeBuildingRequest } from './document-command-channel';
+import {
+  RpcError,
+  rpcCodes,
+  rpcErrorBody,
+  toolErrorFrom,
+  toolErrorResult,
+} from './mcp-errors';
 interface CommandRpc {
   id: string | number;
   name: string;
   arguments: unknown;
 }
 export async function mcpCommandReply(value: unknown): Promise<object | undefined> {
-  const rpc = commandRpc(value);
-  if (!rpc) return undefined;
+  try {
+    const rpc = commandRpc(value);
+    return rpc ? await runTool(rpc) : undefined;
+  } catch (error) {
+    return { jsonrpc: '2.0', id: null, error: rpcErrorBody(error) };
+  }
+}
+async function runTool(rpc: CommandRpc): Promise<object | undefined> {
   try {
     assertToolPermission(rpc.name);
     const result = await executeTool(rpc);
     if (result === undefined) return undefined;
     return { jsonrpc: '2.0', id: rpc.id, result: toolContent(result) };
   } catch (error) {
-    return {
-      jsonrpc: '2.0',
-      id: rpc.id,
-      result: {
-        isError: true,
-        content: [
-          {
-            type: 'text',
-            text: error instanceof Error ? error.message : 'Model edit rejected',
-          },
-        ],
-      },
-    };
+    const failure = toolErrorFrom(error, rpc.name, rpc.arguments);
+    return { jsonrpc: '2.0', id: rpc.id, result: toolErrorResult(failure) };
   }
 }
 function commandRpc(value: unknown): CommandRpc | undefined {
@@ -44,7 +46,10 @@ function commandRpc(value: unknown): CommandRpc | undefined {
     return undefined;
   if (!rpc.params.name.startsWith('house_')) return undefined;
   if (rpc.jsonrpc !== '2.0' || !validRpcId(rpc.id))
-    throw new Error('Invalid command RPC');
+    throw new RpcError(
+      rpcCodes.invalidRequest,
+      'Invalid request: tools/call needs jsonrpc "2.0" and a string or number id.',
+    );
   return { id: rpc.id, name: rpc.params.name, arguments: rpc.params.arguments };
 }
 function validRpcId(value: unknown): value is string | number {
@@ -63,11 +68,12 @@ async function executeTool(rpc: CommandRpc): Promise<unknown> {
   return executeBuildingRequest(request);
 }
 function toolContent(result: unknown): object {
-  const error =
-    typeof result === 'object' && result !== null && 'error' in result && !!result.error;
+  const failed = typeof result === 'object' && result !== null && 'error' in result;
+  const error = failed && !!result.error;
+  const code = error && 'errorCode' in result ? { errorCode: result.errorCode } : {};
   return {
     isError: error,
-    structuredContent: { data: result },
+    structuredContent: { data: result, ...code },
     content: [{ type: 'text', text: JSON.stringify(result) }],
   };
 }

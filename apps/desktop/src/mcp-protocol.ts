@@ -9,6 +9,14 @@ import { readToolResult } from './mcp-read-results';
 import { modelRevision, modelProjectId } from './document-command-channel';
 import { commandTool } from './mcp-tool-schema';
 import { serverInstructions } from './mcp-write-docs';
+import {
+  RpcError,
+  ToolError,
+  rpcCodes,
+  rpcErrorBody,
+  toolError,
+  toolErrorResult,
+} from './mcp-errors';
 import { assetCatalog } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 interface RpcRequest {
@@ -29,34 +37,37 @@ const legacyDescriptions: Record<string, string> = {
     'plus projectId and revision.',
 };
 function request(value: unknown): RpcRequest {
-  if (typeof value !== 'object' || value === null) throw new Error('Invalid request');
-  const v = value as Partial<RpcRequest>;
+  const v = (
+    typeof value === 'object' && value !== null ? value : {}
+  ) as Partial<RpcRequest>;
   if (v.jsonrpc !== '2.0' || typeof v.method !== 'string')
-    throw new Error('Invalid request');
+    throw new RpcError(
+      rpcCodes.invalidRequest,
+      'Invalid request: expected {"jsonrpc":"2.0","method":string,"id"?:string|number}.',
+    );
   if (v.id !== undefined && typeof v.id !== 'number' && typeof v.id !== 'string')
-    throw new Error('Invalid ID');
+    throw new RpcError(
+      rpcCodes.invalidRequest,
+      'Invalid request: id must be a string or number.',
+    );
   return v as RpcRequest;
 }
 export function mcpReply(
   value: unknown,
   file: ProjectFile | undefined,
 ): object | undefined {
-  const rpc = request(value);
-  if (rpc.id === undefined) {
-    if (rpc.method === 'notifications/initialized') return undefined;
-    throw new Error('Unknown notification');
+  let rpc: RpcRequest;
+  try {
+    rpc = request(value);
+  } catch (error) {
+    return { jsonrpc: '2.0', id: null, error: rpcErrorBody(error) };
   }
+  // A notification never gets a response, known or not.
+  if (rpc.id === undefined) return undefined;
   try {
     return { jsonrpc: '2.0', id: rpc.id, result: rpcResult(rpc, file) };
   } catch (error) {
-    return {
-      jsonrpc: '2.0',
-      id: rpc.id,
-      error: {
-        code: -32601,
-        message: error instanceof Error ? error.message : 'Request failed',
-      },
-    };
+    return { jsonrpc: '2.0', id: rpc.id, error: rpcErrorBody(error) };
   }
 }
 function rpcResult(rpc: RpcRequest, file: ProjectFile | undefined): object {
@@ -91,14 +102,17 @@ function rpcResult(rpc: RpcRequest, file: ProjectFile | undefined): object {
       ].filter((tool) => toolPermitted((tool as { name: string }).name)),
     };
   if (rpc.method === 'tools/call') return invokeTool(rpc, file);
-  throw new Error('Unknown method');
+  throw new RpcError(rpcCodes.methodNotFound, `Method not found: ${rpc.method}.`);
 }
-function toolResult(name: string | undefined, file: ProjectFile | undefined): object {
+function toolResult(name: string, file: ProjectFile | undefined): object {
   if (name === 'house_project' && !file)
-    return {
-      isError: true,
-      content: [{ type: 'text', text: 'Open a project in Home first' }],
-    };
+    return toolErrorResult(
+      toolError({
+        code: 'UNAVAILABLE',
+        message: 'Open a project in Home first.',
+        hint: 'Ask the user to open one, or call house_open_project.',
+      }),
+    );
   const data =
     name === 'house_project'
       ? { ...file, projectId: modelProjectId(), revision: modelRevision() }
@@ -111,18 +125,35 @@ function toolResult(name: string | undefined, file: ProjectFile | undefined): ob
               revision: modelRevision(),
             }
           : undefined;
-  if (!data) throw new Error('Unknown tool');
+  if (!data) throw toolError({ code: 'NOT_FOUND', message: `Unknown tool ${name}.` });
   return { content: [{ type: 'text', text: JSON.stringify(data) }] };
 }
 
 function invokeTool(rpc: RpcRequest, file: ProjectFile | undefined): object {
-  assertToolPermission(rpc.params?.name ?? '');
-  return (
-    readToolResult(
-      rpc.params?.name ?? '',
-      rpc.params?.arguments,
-      file,
-      modelRevision() ?? 0,
-    ) ?? toolResult(rpc.params?.name, file)
-  );
+  const { name, arguments: args } = toolCall(rpc);
+  try {
+    assertToolPermission(name);
+  } catch (error) {
+    if (error instanceof ToolError && error.detail.code !== 'NOT_FOUND')
+      return toolErrorResult(error);
+    throw error;
+  }
+  return readToolResult(name, args, file, modelRevision() ?? 0) ?? toolResult(name, file);
+}
+function toolCall(rpc: RpcRequest): { name: string; arguments: unknown } {
+  const { name, arguments: args } = rpc.params ?? {};
+  if (typeof name !== 'string' || !name)
+    throw new RpcError(
+      rpcCodes.invalidParams,
+      'Invalid params: tools/call needs a string "name".',
+    );
+  if (
+    args !== undefined &&
+    (typeof args !== 'object' || args === null || Array.isArray(args))
+  )
+    throw new RpcError(
+      rpcCodes.invalidParams,
+      'Invalid params: "arguments" must be an object.',
+    );
+  return { name, arguments: args };
 }

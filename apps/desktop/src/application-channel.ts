@@ -6,6 +6,7 @@ import {
 } from '@house/project-model';
 import type { AppSnapshot } from '@house/project-model';
 import { commandPending } from './document-command-channel';
+import { staleRevision, toolError } from './mcp-errors';
 let snapshot: AppSnapshot | undefined;
 let deliver: ((text: string) => void) | undefined;
 let awaiting:
@@ -27,11 +28,20 @@ export function applicationState(): AppSnapshot {
 }
 export async function executeApplicationRequest(value: unknown): Promise<object> {
   const request = appRequestSchema.parse(value);
-  if (request.revision !== applicationState().revision)
-    throw new Error('Stale app revision; read app state again.');
+  const now = applicationState().revision;
+  if (request.revision !== now) throw staleRevision('app', request.revision, now);
   if (applicationPending() || commandPending())
-    throw new Error('A command is pending or its outcome is unknown.');
-  if (!deliver) throw new Error('Application is unavailable.');
+    throw toolError({
+      code: 'WRITE_BUSY',
+      message: 'A command is pending or its outcome is unknown.',
+      hint: 'Wait for its acknowledgement, then call house_get_app_state before retrying.',
+    });
+  if (!deliver)
+    throw toolError({
+      code: 'UNAVAILABLE',
+      message: 'Application is unavailable.',
+      hint: 'Ask the user to restart Home.',
+    });
   const id = randomUUID();
   return new Promise((resolve): void => {
     awaiting = {
@@ -43,6 +53,7 @@ export async function executeApplicationRequest(value: unknown): Promise<object>
         resolve({
           error:
             'App did not acknowledge. Read app state; wait for acknowledgement or restart before retrying.',
+          errorCode: 'DELIVERY_UNCONFIRMED',
         });
       }, 5000),
     };
@@ -59,6 +70,10 @@ export function acknowledgeApplication(text: unknown): void {
   }
   if (receipt.id !== awaiting?.id) throw new Error('Unknown app receipt');
   clearTimeout(awaiting.timer);
-  awaiting.resolve({ ...receipt, revision: applicationState().revision });
+  awaiting.resolve({
+    ...receipt,
+    revision: applicationState().revision,
+    ...(receipt.error ? { errorCode: 'COMMAND_REJECTED' } : {}),
+  });
   awaiting = undefined;
 }
