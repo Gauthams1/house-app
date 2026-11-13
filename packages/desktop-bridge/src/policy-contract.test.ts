@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import {
+  allowAllMcpPolicy,
   defaultMcpPolicy,
+  mcpScopes,
   parseMcpPolicy,
   parseMcpPolicyState,
   parseMcpPolicyUpdate,
@@ -13,7 +15,7 @@ it('round-trips policy without sharing mutable grants', () => {
   expect(input.scopes.plot.write).toBe(true);
 });
 it('migrates old policies with new application/library scopes denied', () => {
-  const { application, library, ...oldScopes } = defaultMcpPolicy().scopes;
+  const { application, library, ...oldScopes } = allowAllMcpPolicy().scopes;
   expect(application.write && library.write).toBe(true);
   const parsed = parseMcpPolicy({ version: 1, scopes: oldScopes, disabledTools: [] });
   expect(parsed.scopes.application).toEqual({ read: false, write: false });
@@ -44,4 +46,19 @@ it('preserves valid revision and error through the public boundary', () => {
   expect(parseMcpPolicyState({ policy, revision: 3, error: 'fixture' }).error).toBe(
     'fixture',
   );
+});
+it('defaults project-library and app-navigation writes off and every other writable scope on', () => {
+  const { scopes } = defaultMcpPolicy();
+  for (const id of ['application', 'library'] as const)
+    expect(scopes[id]).toEqual({ read: true, write: false });
+  for (const scope of mcpScopes.filter(
+    (s) => s.writable && s.id !== 'application' && s.id !== 'library',
+  ))
+    expect(scopes[scope.id]).toEqual({ read: true, write: true });
+});
+it('keeps an explicit opt-in through parsing and offers an allow-all policy for the UI', () => {
+  const policy = allowAllMcpPolicy();
+  expect(policy.scopes.application.write && policy.scopes.library.write).toBe(true);
+  expect(parseMcpPolicy(JSON.parse(JSON.stringify(policy)))).toEqual(policy);
+  expect(defaultMcpPolicy().scopes.library.write).toBe(false);
 });

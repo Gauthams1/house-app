@@ -1,5 +1,6 @@
 import { afterEach, expect, it } from 'vitest';
 import {
+  allowAllMcpPolicy,
   defaultMcpPolicy,
   deniedMcpPolicy,
   mcpToolCatalog,
@@ -13,6 +14,7 @@ afterEach(() => {
   installMcpPolicy(defaultMcpPolicy());
 });
 it('has exact parity between the reviewable catalog and runtime discovery', () => {
+  installMcpPolicy(allowAllMcpPolicy());
   const result = mcpReply({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, undefined) as {
     result: { tools: { name: string }[] };
   };
@@ -66,4 +68,23 @@ it('rejects malformed or unknown grants and tool names rather than widening acce
   ).toThrow();
   expect(mcpToolAllowed('house_unknown', p)).toBe(false);
   expect(mcpToolAllowed('house_apply_changes', deniedMcpPolicy())).toBe(false);
+});
+it('hides project-library and app-navigation write tools under a fresh default policy', () => {
+  const found = mcpReply({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, undefined) as {
+    result: { tools: { name: string }[] };
+  };
+  const names = found.result.tools.map((t) => t.name);
+  expect(names).toEqual(
+    expect.arrayContaining(['house_list_projects', 'house_get_app_state']),
+  );
+  for (const hidden of [
+    'house_create_project',
+    'house_rename_project',
+    'house_trash_project',
+    'house_import_project',
+    'house_open_project',
+    'house_navigate',
+    'house_history',
+  ])
+    expect(names).not.toContain(hidden);
 });

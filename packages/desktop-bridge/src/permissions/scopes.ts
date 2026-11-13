@@ -117,11 +117,25 @@ export interface McpToolPermission {
   write: McpScope[];
   dynamic?: boolean;
 }
+// Project-library and app-navigation writes (create, rename, import, trash,
+// page changes) reach beyond the open model, so a new policy leaves them off
+// until the user opts in. Stored policies are never rewritten by this default.
+const optInWriteScopes: McpScope[] = ['application', 'library'];
 export function defaultMcpPolicy(): McpPolicy {
   const scopes = Object.fromEntries(
-    mcpScopes.map((s) => [s.id, { read: true, write: s.writable }]),
+    mcpScopes.map((s) => [
+      s.id,
+      { read: true, write: s.writable && !optInWriteScopes.includes(s.id) },
+    ]),
   ) as McpPolicy['scopes'];
   return { version: 1, scopes, disabledTools: [] };
+}
+// Every writable category on, including the opt-in ones: for an explicit
+// "allow all" action, never for a policy created without a user choice.
+export function allowAllMcpPolicy(): McpPolicy {
+  const policy = defaultMcpPolicy();
+  for (const id of optInWriteScopes) policy.scopes[id].write = true;
+  return policy;
 }
 export function readOnlyMcpPolicy(): McpPolicy {
   const policy = defaultMcpPolicy();

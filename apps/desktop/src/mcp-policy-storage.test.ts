@@ -2,7 +2,11 @@ import { mkdtemp, rm, writeFile, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { defaultMcpPolicy, mcpToolCatalog } from '@house/desktop-bridge';
+import {
+  allowAllMcpPolicy,
+  defaultMcpPolicy,
+  mcpToolCatalog,
+} from '@house/desktop-bridge';
 import { getMcpPolicy, initializeMcpPolicy, updateMcpPolicy } from './mcp-policy-service';
 import {
   installMcpPolicy,
@@ -60,4 +64,14 @@ it('fails closed for corrupt saved policies and blocks calls during atomic polic
   expect(toolPermitted('house_get_plot')).toBe(false);
   finishPolicyUpdate();
   expect(toolPermitted('house_get_plot')).toBe(true);
+});
+it('creates new policies with library and application writes off but keeps a stored opt-in', async () => {
+  const stored = join(dir, 'opted-in.json');
+  await initializeMcpPolicy(join(dir, 'fresh.json'));
+  expect(getMcpPolicy().policy.scopes.library.write).toBe(false);
+  expect(getMcpPolicy().policy.scopes.application.write).toBe(false);
+  await writeFile(stored, JSON.stringify(allowAllMcpPolicy()));
+  await initializeMcpPolicy(stored);
+  expect(getMcpPolicy().policy).toEqual(allowAllMcpPolicy());
+  expect(getMcpPolicy().policy.scopes.library.write).toBe(true);
 });
