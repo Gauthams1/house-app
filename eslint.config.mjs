@@ -21,6 +21,10 @@ export default tseslint.config(
   },
   js.configs.recommended,
   { files: ['**/*.mjs'], languageOptions: { globals: { process: 'readonly' } } },
+  {
+    files: ['tooling/acceptance/**/*.mjs'],
+    languageOptions: { globals: { WebSocket: 'readonly', fetch: 'readonly' } },
+  },
   ...tseslint.configs.strictTypeChecked.map((config) => ({
     ...config,
     files: ['**/*.ts', '**/*.tsx'],

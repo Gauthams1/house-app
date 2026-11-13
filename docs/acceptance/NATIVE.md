@@ -1,0 +1,85 @@
+# Native acceptance harness
+
+13 November 2026. `pnpm acceptance:native` launches the compiled Home desktop app, drives
+it with real pointer and keyboard input, and checks the saved document, undo history and
+visible state after each step. It replaces the throwaway scripts used for B01.3, so the
+same native scenarios can be repeated on any build.
+
+## What it does
+
+1. Builds (`pnpm build`), then starts Electron on a fresh temporary profile through
+   `tooling/acceptance/native-launch.mjs` with a local debugging port.
+2. Connects over the Chrome DevTools Protocol, focuses the window (an unfocused window
+   throttles input) and runs scenarios in order. Input is sent with
+   `Input.dispatchMouseEvent` / `Input.dispatchKeyEvent` (Command = modifier 4).
+3. Reads results from the renderer: the persisted library document in local storage, the
+   undo-snapshot count in the footer, status text, field state and the focused element.
+4. Restarts the app through a graceful quit on the same profile where a scenario needs a
+   real restart (view memory, plot reopen).
+5. Writes `.acceptance/native-report.json` (ignored) plus a failure screenshot per failed
+   scenario, prints a summary and exits non-zero if any scenario failed.
+
+Options: `--scenario a,b` runs a subset, `--list` prints names, `--keep-profile` leaves the
+profile for inspection, `--report-dir path` moves the output. `node tooling/acceptance/run.mjs`
+skips the build step when the output is already fresh.
+
+## Scenarios (65 checks)
+
+| Scenario         | Asserts on the saved four-level house (`test mcp`)                                                                                                                     |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plan-gestures`  | Plain drag leaves the model alone; ⌘-drag shows the live readout and commits one undo entry; Undo restores exactly; Escape cancels; a room carries its hosted doorways |
+| `gestures-3d`    | Orbit does not edit; ⌘-drag of Car 1 shows the readout, commits one entry, Undo restores; Escape cancels                                                               |
+| `field-errors`   | Plot and object fields refuse bad input with the exact reason, restore the committed value, record nothing, move focus on; Escape restores text                        |
+| `keyboard-focus` | Keyboard-only Trash flow (menu → confirmation on Cancel → Escape returns focus, nothing deleted); ⌘] and ⌘[ change floor                                               |
+| `view-memory`    | A real restart restores Floor 1 in 3D with no history; another project opens on its own floor and view; returning restores                                             |
+| `plot-boundary`  | New project; a 24 × 30 m plot is 720 m²; zero and negative refused; one Undo; the plot survives a restart                                                              |
+
+## Layout
+
+| File                         | Role                                                              |
+| ---------------------------- | ----------------------------------------------------------------- |
+| `cdp.mjs`                    | CDP client (injectable socket); focuses the window on connect     |
+| `input.mjs`                  | Real-timing drag, click, key and text input                       |
+| `app.mjs`                    | Launch, graceful quit and restart on a chosen profile             |
+| `ui.mjs`, `scene.mjs`        | DOM helpers for the app; colour locator for the 3D canvas         |
+| `report.mjs`, `scenario.mjs` | Recorder (a mismatch is recorded, then thrown), report, step list |
+| `scenarios/*.mjs`, `cli.mjs` | The scenarios above and option parsing                            |
+| `run.mjs`                    | Runner                                                            |
+
+The pure parts (CDP correlation, input paths and modifiers, option parsing, scenario
+registry) have unit tests that run in `pnpm test`. The scenarios themselves need a display and
+the built app, so they run through `pnpm acceptance:native`, not in `pnpm check`.
+
+## Adding a scenario
+
+Write small async step functions that take the shared context (`client`, `rec`, `memo`,
+`restart()`), use `rec.check(name, actual, expected)` for every claim, and export
+`scenario('name', [stepOne, stepTwo])`. Register it in `scenarios/index.mjs`. Lint limits
+apply (50 lines, 10 statements per function), so keep steps short.
+
+## Result and what it found
+
+First full run on the compiled app: 6 scenarios, 65 checks, all passing. Building it exposed a
+defect: the first ⌘-drag of a 3D object that was not already selected cancelled itself
+("Move canceled.") and also reset the camera. `useEditorSelection` created a new `select`
+function on every render, which rebuilt the scene's actions and re-mounted the whole 3D scene
+whenever the selection changed. Fixed in 08b704b. With that commit reverted the `gestures-3d`
+scenario fails at its first live readout; with it the scenario passes, so the scenario is the
+regression test.
+
+## Limits
+
+- Input is injected into the Electron renderer over CDP. It is not OS-level trackpad or keyboard
+  input and does not exercise macOS focus, menus or native dialogs.
+- **VoiceOver is not covered and cannot be driven by this harness.** The accessibility checks in
+  scenarios read DOM state (`aria-invalid`, descriptions, focus); they are not screen-reader
+  results.
+- It runs the unpackaged Electron binary on the compiled output, not the signed Home.app, and
+  opens a real window on the display (leave it alone while it runs).
+- macOS only. Windows and Linux (Control instead of Command) are not run.
+- The 3D scenario finds Car 1 by colour on the canvas (a blue body, located before any selection)
+  and relies on "Fit 3D" being deterministic; a change to the fixture, lighting or palette needs
+  the locator updated.
+- Fixture-specific: scenarios use the repository's `test mcp` example and the default new-project
+  starter, so they assert on known element IDs and values.
+- Visual quality (contrast, layout) is not asserted; review screenshots separately.

@@ -44,5 +44,6 @@ never read whole docs/ or this index unless the task spans documentation.
 
 - monorepo/B13.md — recursive budgets, measured ownership moves, contract/native proof and limits
 - authoring/B01.md — rejected-edit feedback, per-project view memory, native acceptance evidence and limits
+- acceptance/NATIVE.md — repeatable native Electron harness: command, scenarios, layout, limits
 
 - branding/Home.md — Home courtyard identity, website references, rename compatibility and native proof

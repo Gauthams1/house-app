@@ -195,3 +195,5 @@ rendered). MCP then dropped; user directed B01 without a new design run (docs/au
 B01.1 4b3a9f0 rejected edits; B01.2 b2b4e09 per-project floor/view memory; B01.3 a8fe00c
 native Electron acceptance. 462 tests. Limits: VoiceOver not run, CDP-injected input,
 four-level fixture not the 66-element house. UX02/HB04/B01 open; dependent batches gated.
+Native harness: pnpm acceptance:native (tooling/acceptance, docs/acceptance/NATIVE.md), 6 scenarios / 65 checks;
+it found and 08b704b fixed a 3D remount-on-select bug that cancelled the first drag.

@@ -17,6 +17,7 @@
     "dev": "pnpm build && electron apps/desktop/dist/main.js",
     "dev:web": "pnpm --filter @house/editor-ui dev",
     "dev:acceptance": "pnpm build && electron --remote-debugging-address=127.0.0.1 --remote-debugging-port=9335 tooling/acceptance/native-launch.mjs",
+    "acceptance:native": "pnpm build && node tooling/acceptance/run.mjs",
     "package:mac": "pnpm build && node tooling/distribution/package-mac.mjs",
     "package:mac:dir": "pnpm build && node tooling/distribution/package-mac.mjs dir",
     "release:mac": "pnpm check && node tooling/distribution/package-mac.mjs release",
