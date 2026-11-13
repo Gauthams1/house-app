@@ -7,6 +7,7 @@ import { projectFileOpened } from './project-actions';
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { assetInstance } from './asset-commands';
+import { validElement } from './element-validity';
 import { projectFileSchema } from '@house/project-model';
 import { elements } from './workspace-data';
 import type { Element } from './workspace-data';
@@ -125,24 +126,10 @@ const workspaceSlice = createSlice({
     },
   },
 });
-export function validElement(element: Element): boolean {
-  return (
-    element.name.trim().length > 0 &&
-    element.name.length <= 120 &&
-    [element.x, element.y, element.width, element.depth, element.rotation].every(
-      Number.isFinite,
-    ) &&
-    element.width > 0 &&
-    element.width <= dimensionLimit(element) &&
-    element.depth > 0 &&
-    element.depth <= dimensionLimit(element) &&
-    Math.abs(element.x) <= 100 &&
-    Math.abs(element.y) <= 100
-  );
-}
 export const workspaceReducer = workspaceSlice.reducer;
 export const {
   buildingCommandIssued,
+  commandErrorCleared,
   activeLevelChanged,
   spatialGestureCommitted,
   roomAdded,
@@ -156,7 +143,3 @@ export const {
   editUndone,
   editRedone,
 } = workspaceSlice.actions;
-
-function dimensionLimit(e: Element): number {
-  return ['component', 'ramp'].includes(e.kind) ? 200 : 20;
-}

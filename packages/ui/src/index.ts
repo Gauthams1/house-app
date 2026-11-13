@@ -1,4 +1,4 @@
-export * from './fields/CommitNumber';
+export { CommitNumber } from './fields/CommitNumber';
 export * from './overlays/ConfirmAction';
 export * from './overlays/ConfirmationDialog';
 export { Icon } from './icons/Icon';

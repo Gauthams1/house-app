@@ -25,9 +25,9 @@ export function LevelProperties(): ReactElement | null {
           key={key}
           label={`${key} (m)`}
           value={level[key]}
-          commit={(n): void => {
-            command({ type: 'level-edit', level: { ...level, [key]: n } });
-          }}
+          commit={(n): string =>
+            command({ type: 'level-edit', level: { ...level, [key]: n } }, true)
+          }
         />
       ))}
     </Disclosure>

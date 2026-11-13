@@ -15,9 +15,9 @@ export function PlotFields(): ReactElement | null {
             key={key}
             label={key === 'north' ? 'North angle (°)' : `Plot ${key} (m)`}
             value={value}
-            commit={(n): void => {
-              command({ type: 'plot', plot: { ...building.plot, [key]: n } });
-            }}
+            commit={(n): string =>
+              command({ type: 'plot', plot: { ...building.plot, [key]: n } }, true)
+            }
           />
         ))}
         <p>

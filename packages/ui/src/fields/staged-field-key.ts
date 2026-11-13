@@ -17,3 +17,22 @@ export function stagedFieldKey(event: FieldKey, original: string): void {
   }
   event.stopPropagation();
 }
+export type DraftVerdict =
+  | { kind: 'unchanged' }
+  | { kind: 'rejected'; reason: string }
+  | { kind: 'commit'; value: number };
+export function judgeDraft(raw: string, shown: string, badInput: boolean): DraftVerdict {
+  if (badInput) return { kind: 'rejected', reason: 'Enter a valid number.' };
+  if (raw.trim() === '') return { kind: 'rejected', reason: 'Enter a number.' };
+  const value = Number(raw);
+  if (!Number.isFinite(value))
+    return { kind: 'rejected', reason: 'Enter a valid number.' };
+  if (value === Number(shown)) return { kind: 'unchanged' };
+  return { kind: 'commit', value };
+}
+export function rejectionText(label: string, reason: string): string {
+  return `${label} was not changed. ${reason}`;
+}
+export function staleText(label: string, shown: string): string {
+  return `${label} changed to ${shown} while you were editing. Your entry was not applied.`;
+}

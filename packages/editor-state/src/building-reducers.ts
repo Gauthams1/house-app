@@ -3,6 +3,7 @@ import { applyBuildingCommand } from '@house/project-model';
 import type { BuildingCommand } from '@house/project-model';
 import type { WorkspaceState } from './workspace-types';
 import { record, restore, snapshot } from './workspace-types';
+import { commandMessage } from './command-error';
 export const buildingReducers = {
   buildingCommandIssued(
     state: WorkspaceState,
@@ -29,9 +30,11 @@ export const buildingReducers = {
       record(state);
       restore(state, next);
     } catch (error) {
-      state.commandError =
-        error instanceof Error ? error.message : 'Invalid building edit.';
+      state.commandError = commandMessage(error, 'Invalid building edit.');
     }
+  },
+  commandErrorCleared(state: WorkspaceState): void {
+    state.commandError = '';
   },
   activeLevelChanged(state: WorkspaceState, action: PayloadAction<string>): void {
     if (state.building?.levels.some((l): boolean => l.id === action.payload)) {

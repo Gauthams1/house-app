@@ -14,7 +14,7 @@ export function FootprintFields(): ReactElement | null {
           key={key}
           label={`House ${key} (m)`}
           value={building.footprint[key]}
-          commit={(n): void => {
+          commit={(n): string =>
             command(
               key === 'x' || key === 'y'
                 ? {
@@ -22,8 +22,9 @@ export function FootprintFields(): ReactElement | null {
                     ...{ x: building.footprint.x, y: building.footprint.y, [key]: n },
                   }
                 : { type: 'footprint', footprint: { ...building.footprint, [key]: n } },
-            );
-          }}
+              true,
+            )
+          }
         />
       ))}
       <Button

@@ -11,9 +11,11 @@ export function ComponentFields({
   const command = useBuildingCommand();
   const a = e.architecture;
   if (!a) return null;
-  const update = (changes: Partial<typeof a>): void => {
-    command({ type: 'element', element: { ...e, architecture: { ...a, ...changes } } });
-  };
+  const update = (changes: Partial<typeof a>, inline = false): string =>
+    command(
+      { type: 'element', element: { ...e, architecture: { ...a, ...changes } } },
+      inline,
+    );
   return (
     <>
       <label>
@@ -33,9 +35,7 @@ export function ComponentFields({
       <CommitNumber
         label="Offset from floor (m)"
         value={a.offset}
-        commit={(offset): void => {
-          update({ offset });
-        }}
+        commit={(offset): string => update({ offset }, true)}
       />
       <label>
         Position anchor

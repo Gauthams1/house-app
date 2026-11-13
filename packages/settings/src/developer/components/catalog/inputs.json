@@ -61,6 +61,6 @@
     "group": "Inputs",
     "source": "packages/ui/src/fields/CommitNumber.tsx",
     "exports": ["CommitNumber"],
-    "description": "Draft input commits on blur; Escape restores the value."
+    "description": "Draft input commits on blur; Escape restores the value; a refused entry explains why and returns to the committed number."
   }
 ]

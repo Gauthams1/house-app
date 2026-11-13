@@ -12,7 +12,15 @@ export function NumericExample({
   return (
     <>
       {id === 'number' ? (
-        <CommitNumber label="Wall height (m)" value={value} commit={setValue} />
+        <CommitNumber
+          label="Wall height (m)"
+          value={value}
+          commit={(next): string => {
+            if (next < 2 || next > 6) return 'Use a height from 2 m to 6 m.';
+            setValue(next);
+            return '';
+          }}
+        />
       ) : (
         <>
           <span>Exposure</span>

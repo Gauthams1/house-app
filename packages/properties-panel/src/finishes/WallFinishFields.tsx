@@ -32,19 +32,22 @@ export function WallFinishFields({ element }: { element: Element }): ReactElemen
       <CommitNumber
         label="Wall thickness (m)"
         value={finishes.thickness}
-        commit={(n): void => {
-          command({
-            type: 'element',
-            element: { ...element, finishes: { ...finishes, thickness: n } },
-          });
-        }}
+        commit={(n): string =>
+          command(
+            {
+              type: 'element',
+              element: { ...element, finishes: { ...finishes, thickness: n } },
+            },
+            true,
+          )
+        }
       />
       <CommitNumber
         label="Wall height (m)"
         value={element.height ?? 2.8}
-        commit={(n): void => {
-          command({ type: 'element', element: { ...element, height: n } });
-        }}
+        commit={(n): string =>
+          command({ type: 'element', element: { ...element, height: n } }, true)
+        }
       />
     </fieldset>
   );

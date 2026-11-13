@@ -14,5 +14,8 @@
     "@house/ui": "workspace:*",
     "@house/project-model": "workspace:*",
     "@house/building-controls": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "*"
   }
 }

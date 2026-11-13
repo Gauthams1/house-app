@@ -11,5 +11,8 @@
     "react-redux": "^9.0.0",
     "@house/editor-state": "workspace:*",
     "@house/project-model": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "*"
   }
 }

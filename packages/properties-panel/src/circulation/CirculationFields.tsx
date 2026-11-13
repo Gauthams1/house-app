@@ -38,12 +38,15 @@ export function CirculationFields({
       <CommitNumber
         label="Landing length (m)"
         value={c.landing}
-        commit={(n): void => {
-          command({
-            type: 'element',
-            element: { ...element, circulation: { ...c, landing: n } },
-          });
-        }}
+        commit={(n): string =>
+          command(
+            {
+              type: 'element',
+              element: { ...element, circulation: { ...c, landing: n } },
+            },
+            true,
+          )
+        }
       />
       <CirculationReadout element={element} />
     </fieldset>

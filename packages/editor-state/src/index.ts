@@ -21,6 +21,9 @@ export { themeChanged, gridChanged } from './ui-slice';
 export { roomsAdapter } from './project-slice';
 
 export * from './workspace-slice';
+export { validElement, invalidElementReason } from './element-validity';
+export { commandMessage } from './command-error';
+export type { LengthFormat } from './element-validity';
 export { typeNames } from './workspace-data';
 export type { Element } from './workspace-data';
 

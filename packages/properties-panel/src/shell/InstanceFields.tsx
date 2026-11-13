@@ -1,39 +1,33 @@
 import { Input, stagedFieldKey } from '@house/ui';
 import { SpatialElementDetails } from '../registry/SpatialElementDetails';
-import { projectFileSchema, changedElements } from '@house/project-model';
 import { useWorkspace } from '@house/editor-react';
-import { usePreferences } from '@house/editor-react';
+import { usePreferences, lengthLabel } from '@house/editor-react';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { elementChanged, validElement } from '@house/editor-state';
+import { elementChanged } from '@house/editor-state';
 import type { Element } from '@house/editor-state';
 import { useEditorDispatch } from '@house/editor-react';
 import { FinishField } from '../finishes/FinishField';
 import { NumericFields } from '../common/NumericFields';
+import { elementEditReason } from '../common/element-edit-reason';
 interface Props {
   element: Element;
 }
 export function InstanceFields({ element }: Props): ReactElement {
   const state = useWorkspace();
-  const elements = state.elements;
-  const readOnly = usePreferences().role === 'reviewer';
+  const preferences = usePreferences();
+  const readOnly = preferences.role === 'reviewer';
   const [error, setError] = useState('');
   const dispatch = useEditorDispatch();
-  function commit(next: Element): void {
-    if (
-      !validElement(next) ||
-      !projectFileSchema.safeParse({
-        version: 1,
-        name: 'Edit',
-        building: state.building,
-        elements: changedElements(elements, next),
-      }).success
-    ) {
-      setError(editError(next));
-      return;
-    }
-    setError('');
-    dispatch(elementChanged(next));
+  function commit(next: Element): string {
+    const reason = elementEditReason(next, state.elements, state.building, (metres) =>
+      lengthLabel(metres, preferences),
+    );
+    if (!reason) dispatch(elementChanged(next));
+    return reason;
+  }
+  function commitText(next: Element): void {
+    setError(commit(next));
   }
   return (
     <fieldset className="fields" disabled={readOnly}>
@@ -47,29 +41,24 @@ export function InstanceFields({ element }: Props): ReactElement {
           onKeyDown={(event): void => {
             stagedFieldKey(event, element.name);
           }}
+          aria-describedby={error ? 'instance-error' : undefined}
           onBlur={(event): void => {
-            if (event.target.value !== element.name)
-              commit({ ...element, name: event.target.value });
+            if (event.target.value === element.name) return;
+            const reason = commit({ ...element, name: event.target.value });
+            setError(reason);
+            if (reason) event.target.value = element.name;
           }}
         />
       </label>
       <NumericFields element={element} commit={commit} />
-      <FinishField element={element} commit={commit} />
+      <FinishField element={element} commit={commitText} />
       <SpatialElementDetails element={element} />
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert" id="instance-error">
+          {error}
+        </p>
+      )}
       <small>Changes commit on leaving a field. Undo restores the previous value.</small>
     </fieldset>
   );
-}
-
-function editError(e: Element): string {
-  if (e.wallBindings)
-    return 'Edit the independent boundary walls to resize or move this space. All four boundaries must remain a valid rectangle.';
-  if (e.architecture?.type === 'wall')
-    return 'Move the wall perpendicular to its baseline. Keep all adjacent spaces positive and openings within the wall. Rotation and independent length changes require a topology operation.';
-  if (e.kind === 'void')
-    return 'The slab void must stay strictly inside its host room on the same floor. Dimensions must be finite and positive.';
-  if (e.kind === 'component')
-    return 'Use positive dimensions up to 200 m and keep the component inside the plot.';
-  return 'Enter a name and finite positive dimensions. Keep rooms inside the house, openings on their walls and floor links valid.';
 }

@@ -8,9 +8,8 @@ export function ArchitectureFields({ element: e }: { element: Element }): ReactE
   const command = useBuildingCommand();
   const state = useWorkspace();
   const a = e.architecture;
-  const update = (next: Element): void => {
-    command({ type: 'element', element: next });
-  };
+  const update = (next: Element, inline = false): string =>
+    command({ type: 'element', element: next }, inline);
   return (
     <fieldset disabled={state.readOnly} className="fields">
       <h3>{a ? 'Architecture' : 'Slab opening'}</h3>
@@ -18,9 +17,7 @@ export function ArchitectureFields({ element: e }: { element: Element }): ReactE
       <CommitNumber
         label="Height / thickness (m)"
         value={e.height ?? 0.2}
-        commit={(height): void => {
-          update({ ...e, height });
-        }}
+        commit={(height): string => update({ ...e, height }, true)}
       />
       <label>
         Component material

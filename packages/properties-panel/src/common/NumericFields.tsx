@@ -4,7 +4,7 @@ import type { Element } from '@house/editor-state';
 type Field = 'width' | 'depth' | 'x' | 'y' | 'rotation';
 interface Props {
   element: Element;
-  commit: (element: Element) => void;
+  commit: (element: Element) => string;
 }
 const labels: Record<Field, string> = {
   width: 'Width',
