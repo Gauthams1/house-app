@@ -1,4 +1,4 @@
-import { Input, Button } from '@house/ui';
+import { Input, Button, StatusMessage } from '@house/ui';
 import { ConnectionViews } from './ConnectionViews';
 import { useSyncExternalStore } from 'react';
 import { activeProjectName, useSettingsServices } from '../../services/SettingsServices';
@@ -11,6 +11,7 @@ import { ClientSetup } from './ClientSetup';
 import { ConnectionDiagnostics } from './ConnectionDiagnostics';
 import { ConnectionPrompts } from './ConnectionPrompts';
 import { ConnectionHelp } from './ConnectionHelp';
+const nativeNoticeId = 'connection-native-required';
 export function ConnectionsPanel(): ReactElement {
   const connection = useConnection();
   return (
@@ -20,7 +21,7 @@ export function ConnectionsPanel(): ReactElement {
         read or edit models using saved permissions. Model editing has a separate grant.
       </p>
       {!window.houseDesktop && (
-        <p className="connection-notice">
+        <p className="connection-notice" id={nativeNoticeId}>
           Native app required. Open Home for macOS to run the MCP server. This browser can
           show setup instructions, but cannot start the service.
         </p>
@@ -85,9 +86,21 @@ function ServerStep({
           }}
         />
       </label>
+      <ServerButtons c={c} />
+      {c.message && <StatusMessage error>{c.message}</StatusMessage>}
+      <ServerNotice />
+    </SetupStep>
+  );
+}
+
+function ServerButtons({ c }: { c: ReturnType<typeof useConnection> }): ReactElement {
+  const describedBy = window.houseDesktop ? undefined : nativeNoticeId;
+  return (
+    <>
       <Button
         type="button"
         disabled={!window.houseDesktop || c.busy}
+        aria-describedby={describedBy}
         onClick={(): void => {
           void c.toggle();
         }}
@@ -97,15 +110,14 @@ function ServerStep({
       <Button
         type="button"
         disabled={!window.houseDesktop || c.busy}
+        aria-describedby={describedBy}
         onClick={(): void => {
           void c.refresh();
         }}
       >
         Refresh connection status
       </Button>
-      <p role="status">{c.message}</p>
-      <ServerNotice />
-    </SetupStep>
+    </>
   );
 }
 

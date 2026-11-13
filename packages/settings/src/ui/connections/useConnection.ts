@@ -25,7 +25,7 @@ export function useConnection(): {
       );
       setMessage('');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Connection failed');
+      setMessage(connectionErrorMessage(error, port));
     } finally {
       setBusy(false);
     }
@@ -39,4 +39,13 @@ export function useConnection(): {
     }
   }
   return { status, port, setPort, message, busy, toggle, refresh };
+}
+
+// Electron wraps main-process errors as "Error invoking remote method 'x': Error: …".
+// Turn the common start failure into plain language and strip the IPC wrapper.
+export function connectionErrorMessage(error: unknown, port: number): string {
+  if (!(error instanceof Error)) return 'Connection failed.';
+  if (/EADDRINUSE|address already in use/i.test(error.message))
+    return `Port ${String(port)} is busy. Choose another port.`;
+  return error.message.replace(/^Error invoking remote method '[^']*': (Error: )?/, '');
 }

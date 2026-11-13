@@ -1,5 +1,5 @@
 import { Button } from '@house/ui';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { ReactElement } from 'react';
 import type { ConnectionCheck, ConnectionStatus } from '@house/desktop-bridge';
 export function ConnectionDiagnostics({
@@ -28,15 +28,13 @@ export function ConnectionDiagnostics({
   }
   return (
     <>
-      <Button
-        type="button"
-        disabled={!status.running || busy}
-        onClick={(): void => {
+      <CheckButton
+        running={status.running}
+        busy={busy}
+        check={(): void => {
           void check();
         }}
-      >
-        {busy ? 'Checking server…' : 'Check server and list tools'}
-      </Button>
+      />
       <p role="status">
         {result
           ? `Server check passed · MCP ${result.protocolVersion} · ${String(result.tools.length)} tools. This is Home’s own check, not an external client connection.`
@@ -44,6 +42,33 @@ export function ConnectionDiagnostics({
       </p>
       {error && <p role="alert">{error}</p>}
       <ClientHandshakes status={status} />
+    </>
+  );
+}
+
+function CheckButton({
+  running,
+  busy,
+  check,
+}: {
+  running: boolean;
+  busy: boolean;
+  check: () => void;
+}): ReactElement {
+  const reasonId = useId();
+  return (
+    <>
+      <Button
+        type="button"
+        disabled={!running || busy}
+        aria-describedby={running ? undefined : reasonId}
+        onClick={check}
+      >
+        {busy ? 'Checking server…' : 'Check server and list tools'}
+      </Button>
+      {!running && (
+        <small id={reasonId}>Start the server in step 02 to run this check.</small>
+      )}
     </>
   );
 }

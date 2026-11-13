@@ -1,5 +1,5 @@
 import { Button } from '@house/ui';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useWorkspace } from '@house/editor-react';
 interface Props {
@@ -38,8 +38,9 @@ export function ModelWriteAccess({
         edits require this additional grant.
       </p>
       <GrantButtons
-        disabled={!running || readOnly || busy}
-        enabled={enabled}
+        busy={busy}
+        reason={grantBlockedReason(running, readOnly)}
+        enabled={enabled && running}
         scope={scope}
         update={update}
       />
@@ -58,34 +59,49 @@ export function ModelWriteAccess({
   );
 }
 
+export function grantBlockedReason(
+  running: boolean,
+  readOnly: boolean,
+): string | undefined {
+  if (!running) return 'Start the server in step 02 to grant model edits.';
+  return readOnly ? 'Reviewer role blocks edits.' : undefined;
+}
+
 function GrantButtons({
-  disabled,
+  busy,
+  reason,
   enabled,
   scope,
   update,
 }: {
-  disabled: boolean;
+  busy: boolean;
+  reason: string | undefined;
   enabled: boolean;
   scope: Props['scope'];
   update: (scope: Props['scope'] | false) => Promise<void>;
 }): ReactElement {
+  const reasonId = useId();
   return (
-    <div role="group" aria-label="Model editing scope" className="flex flex-wrap gap-2">
-      {(['project', 'session'] as const).map((id) => (
-        <Button
-          type="button"
-          key={id}
-          disabled={disabled}
-          aria-pressed={enabled && scope === id}
-          onClick={(): void => {
-            void update(enabled && scope === id ? false : id);
-          }}
-        >
-          {id === 'project'
-            ? 'Allow edits in the current project'
-            : 'Allow edits across projects this session'}
-        </Button>
-      ))}
-    </div>
+    <>
+      <div role="group" aria-label="Model editing scope" className="flex flex-wrap gap-2">
+        {(['project', 'session'] as const).map((id) => (
+          <Button
+            type="button"
+            key={id}
+            disabled={busy || reason !== undefined}
+            aria-describedby={reason ? reasonId : undefined}
+            aria-pressed={enabled && scope === id}
+            onClick={(): void => {
+              void update(enabled && scope === id ? false : id);
+            }}
+          >
+            {id === 'project'
+              ? 'Allow edits in the current project'
+              : 'Allow edits across projects this session'}
+          </Button>
+        ))}
+      </div>
+      {reason && <small id={reasonId}>{reason}</small>}
+    </>
   );
 }
