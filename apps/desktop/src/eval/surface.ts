@@ -1,4 +1,4 @@
-import type { ListedTool } from './harness';
+import type { ListedTool } from './harness.test-support';
 
 export type Json = Record<string, unknown>;
 export interface PropertyRef {

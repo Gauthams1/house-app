@@ -7,8 +7,8 @@ import {
 import type { McpToolPermission } from '@house/desktop-bridge';
 import { defaultBuilding } from '@house/project-model';
 import { installMcpPolicy } from '../mcp-policy-state';
-import { startHarness } from './harness';
-import type { Harness, ListedTool } from './harness';
+import { startHarness } from './harness.test-support';
+import type { Harness, ListedTool } from './harness.test-support';
 import { rejects } from './rejects';
 import {
   defaultedRequiredGap,

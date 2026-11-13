@@ -1,4 +1,5 @@
 import { allowAllMcpPolicy, defaultMcpPolicy } from '@house/desktop-bridge';
+import { editUndone } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
 import { appSnapshotSchema } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
@@ -39,9 +40,26 @@ export interface HarnessOptions {
   /** Install the allow-all policy (default true): every tool is listed and permitted. */
   allowAll?: boolean;
 }
+export interface CallRecord {
+  tool: string;
+  args: unknown;
+  reply: ToolReply;
+}
+/** The document as the renderer holds it, plus how many Undo entries it has. */
+export interface Snapshot {
+  revision: number;
+  undoEntries: number;
+  elements: unknown[];
+  building: unknown;
+}
 export interface Harness {
   readonly store: EditorStore;
   readonly url: string;
+  /** Every tools/call made through `call`, in order. */
+  readonly log: CallRecord[];
+  snapshot(): Snapshot;
+  /** One Undo, exactly as the Undo button dispatches it. */
+  undo(): void;
   rpc(method: string, params?: unknown): Promise<RpcReply>;
   call(name: string, args?: unknown): Promise<ToolReply>;
   tools(): Promise<ListedTool[]>;
@@ -61,7 +79,7 @@ async function post(url: string, method: string, params: unknown): Promise<RpcRe
   });
   const text = await response.text();
   const body = JSON.parse(text) as Pick<RpcReply, 'result' | 'error'>;
-  return { bytes: text.length, result: body.result, error: body.error };
+  return { bytes: Buffer.byteLength(text), result: body.result, error: body.error };
 }
 interface ToolResult {
   isError?: boolean;
@@ -103,6 +121,15 @@ function syncApp(revision: number): void {
     throw new Error('A rejected write must not reach the renderer.');
   });
 }
+function snapshotOf(store: EditorStore): Snapshot {
+  const { revision, past, elements, building } = store.getState().workspace;
+  return {
+    revision,
+    undoEntries: past.length,
+    elements: structuredClone(elements),
+    building: structuredClone(building),
+  };
+}
 /** Real store + document-command channel + authenticated loopback MCP server. */
 export async function startHarness(options: HarnessOptions = {}): Promise<Harness> {
   installMcpPolicy(options.allowAll === false ? defaultMcpPolicy() : allowAllMcpPolicy());
@@ -110,12 +137,21 @@ export async function startHarness(options: HarnessOptions = {}): Promise<Harnes
   const { server, url } = await servePolicy(store);
   if (options.appRevision !== undefined) syncApp(options.appRevision);
   setCommandAccess(true);
+  const log: CallRecord[] = [];
   return {
     store,
     url,
+    log,
+    snapshot: () => snapshotOf(store),
+    undo: (): void => {
+      store.dispatch(editUndone());
+    },
     rpc: (method, params) => post(url, method, params),
-    call: async (name, args = {}) =>
-      toToolReply(await post(url, 'tools/call', { name, arguments: args })),
+    call: async (name, args = {}): Promise<ToolReply> => {
+      const reply = toToolReply(await post(url, 'tools/call', { name, arguments: args }));
+      log.push({ tool: name, args, reply });
+      return reply;
+    },
     tools: async () =>
       (await post(url, 'tools/list', undefined)).result?.['tools'] as ListedTool[],
     close: async (): Promise<void> => {

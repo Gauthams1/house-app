@@ -1,5 +1,5 @@
 import type { McpToolPermission } from '@house/desktop-bridge';
-import type { ListedTool } from './harness';
+import type { ListedTool } from './harness.test-support';
 import type { Allowance } from './known-gaps';
 import { numericProperties, propertiesOf, undescribedLeaves } from './surface';
 
