@@ -1,7 +1,7 @@
 import { assertCommandPermission } from './mcp-command-access';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { buildingRequestSchema } from '@house/project-model';
+import { buildingRequestSchema, buildingRequestJsonSchema } from '@house/project-model';
 import {
   executeBuildingRequest,
   activeWorkspace,
@@ -32,7 +32,7 @@ export const proposalTools = [
   {
     name: 'house_preview_changes',
     description: 'Validate a staged atomic command without changing the document',
-    inputSchema: z.toJSONSchema(buildingRequestSchema),
+    inputSchema: buildingRequestJsonSchema,
     annotations: { readOnlyHint: true },
   },
   {

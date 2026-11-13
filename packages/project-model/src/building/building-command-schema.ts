@@ -4,6 +4,15 @@ import { projectFileSchema } from '../project-file';
 import { z } from 'zod';
 import { buildingSchema, levelSchema } from './building-schema';
 import { elementSchema } from '../element-schema';
+const id = z.string().min(1).max(80);
+const levelId = id.describe('Existing level id, e.g. G, L1, B1.');
+const roomId = id.describe('Existing room id, e.g. R1.');
+const wallSide = z
+  .enum(['north', 'east', 'south', 'west'])
+  .describe('Room-local side: north is local y=0, not compass north.');
+const fullElement = elementSchema.describe(
+  'Complete element; read it first and change only what you need.',
+);
 export const singleBuildingCommandSchema = z.discriminatedUnion('type', [
   topologyCommandSchema,
   attachCommandSchema,
@@ -12,8 +21,13 @@ export const singleBuildingCommandSchema = z.discriminatedUnion('type', [
   z
     .object({
       type: z.literal('new'),
-      upper: z.number().int().min(0).max(20),
-      basements: z.number().int().min(0).max(20),
+      upper: z.number().int().min(0).max(20).describe('Upper floors above ground.'),
+      basements: z
+        .number()
+        .int()
+        .min(0)
+        .max(20)
+        .describe('Basement floors below ground.'),
     })
     .strict(),
   z.object({ type: z.literal('plot'), plot: buildingSchema.shape.plot }).strict(),
@@ -23,51 +37,68 @@ export const singleBuildingCommandSchema = z.discriminatedUnion('type', [
   z
     .object({
       type: z.literal('move'),
-      x: z.number().min(0).max(200),
-      y: z.number().min(0).max(200),
+      x: z.number().min(0).max(200).describe('Absolute new footprint x in plot, metres.'),
+      y: z.number().min(0).max(200).describe('Absolute new footprint y in plot, metres.'),
     })
     .strict(),
   z.object({ type: z.literal('rotate') }).strict(),
   z
-    .object({ type: z.literal('level-add'), kind: z.enum(['upper', 'basement']) })
+    .object({
+      type: z.literal('level-add'),
+      kind: z
+        .enum(['upper', 'basement'])
+        .describe('Adds above the top or below the lowest.'),
+    })
     .strict(),
   z.object({ type: z.literal('level-edit'), level: levelSchema }).strict(),
-  z.object({ type: z.literal('level-copy'), id: z.string().min(1).max(80) }).strict(),
+  z
+    .object({
+      type: z.literal('level-copy'),
+      id: levelId.describe('Level id to copy onto a new upper level.'),
+    })
+    .strict(),
   z
     .object({
       type: z.literal('level-delete'),
-      id: z.string().min(1).max(80),
-      reassign: z.string().min(1).max(80).optional(),
+      id: levelId.describe('Level id to delete; ground G cannot be deleted.'),
+      reassign: levelId
+        .optional()
+        .describe('Move its elements to this level instead of deleting them.'),
     })
     .strict(),
-  z.object({ type: z.literal('room'), levelId: z.string().min(1).max(80) }).strict(),
+  z.object({ type: z.literal('room'), levelId }).strict(),
   z
     .object({
       type: z.literal('asset'),
-      assetId: z.string().min(1).max(80),
-      levelId: z.string().min(1).max(80),
-      roomId: z.string().min(1).max(80).optional(),
+      assetId: id.describe('Catalog asset id from house_list_assets.'),
+      levelId,
+      roomId: roomId.optional().describe('Room to place it in; centres on that room.'),
     })
     .strict(),
-  z.object({ type: z.literal('doorway'), roomId: z.string().min(1).max(80) }).strict(),
-  z.object({ type: z.literal('delete-element'), id: z.string().min(1).max(80) }).strict(),
+  z.object({ type: z.literal('doorway'), roomId }).strict(),
+  z
+    .object({
+      type: z.literal('delete-element'),
+      id: id.describe('Element id; hosted doors/windows of a room go with it.'),
+    })
+    .strict(),
   z
     .object({
       type: z.literal('window'),
-      roomId: z.string().min(1).max(80),
-      wall: z.enum(['north', 'east', 'south', 'west']),
+      roomId,
+      wall: wallSide,
     })
     .strict(),
   z
     .object({
       type: z.literal('circulation'),
-      kind: z.enum(['stair', 'ramp']),
-      from: z.string().min(1).max(80),
-      to: z.string().min(1).max(80),
+      kind: z.enum(['stair', 'ramp']).describe('Vertical link type.'),
+      from: levelId.describe('Start level id.'),
+      to: levelId.describe('Adjacent level id (next level up or down by elevation).'),
     })
     .strict(),
-  z.object({ type: z.literal('insert'), element: elementSchema }).strict(),
-  z.object({ type: z.literal('element'), element: elementSchema }).strict(),
+  z.object({ type: z.literal('insert'), element: fullElement }).strict(),
+  z.object({ type: z.literal('element'), element: fullElement }).strict(),
 ]);
 export const buildingCommandSchema = z.union([
   singleBuildingCommandSchema,
@@ -80,8 +111,12 @@ export const buildingCommandSchema = z.union([
 ]);
 export const buildingRequestSchema = z
   .object({
-    projectId: z.string().min(1).max(80).optional(),
-    revision: z.number().int().nonnegative(),
+    projectId: id.optional().describe('Active project id guard; omit to accept.'),
+    revision: z
+      .number()
+      .int()
+      .nonnegative()
+      .describe('Document revision from your latest read; stale values are rejected.'),
     command: buildingCommandSchema,
   })
   .strict();
@@ -106,4 +141,7 @@ export const workspaceSyncSchema = z
   .strict();
 export type SyncedWorkspace = z.infer<typeof workspaceSyncSchema>;
 
-export const buildingRequestJsonSchema = z.toJSONSchema(buildingRequestSchema);
+// Shared sub-schemas (the command union appears twice, in a batch) become $defs.
+export const buildingRequestJsonSchema = z.toJSONSchema(buildingRequestSchema, {
+  reused: 'ref',
+});

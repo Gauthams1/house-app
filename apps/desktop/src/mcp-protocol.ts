@@ -8,6 +8,7 @@ import { readTools } from './mcp-read-tools';
 import { readToolResult } from './mcp-read-results';
 import { modelRevision, modelProjectId } from './document-command-channel';
 import { commandTool } from './mcp-tool-schema';
+import { serverInstructions } from './mcp-write-docs';
 import { assetCatalog } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 interface RpcRequest {
@@ -16,6 +17,17 @@ interface RpcRequest {
   method: string;
   params?: { name?: string; protocolVersion?: string; arguments?: unknown };
 }
+const legacyDescriptions: Record<string, string> = {
+  house_project:
+    'Compatibility alias of house_get_project: the complete active project in metres ' +
+    'plus projectId and revision. Requires every read category.',
+  house_assets:
+    'Compatibility alias of house_list_assets: the full local asset and material ' +
+    'catalog. Prefer house_list_assets or house_get_asset to search.',
+  house_building:
+    'Compatibility alias of house_get_building: plot, footprint and levels (metres) ' +
+    'plus projectId and revision.',
+};
 function request(value: unknown): RpcRequest {
   if (typeof value !== 'object' || value === null) throw new Error('Invalid request');
   const v = value as Partial<RpcRequest>;
@@ -54,22 +66,16 @@ function rpcResult(rpc: RpcRequest, file: ProjectFile | undefined): object {
       protocolVersion: negotiateMcpVersion(rpc.params?.protocolVersion),
       serverInfo: { name: 'Home', version: '0.0.0' },
       capabilities: { tools: {} },
-      instructions:
-        'Use house_get_app_state and house_list_projects to navigate the app and select projects. App commands use the app revision; model commands use the document revision. Saved category permissions apply to every call. Model edits additionally require a project or local-session grant and use Undo.',
+      instructions: serverInstructions,
     };
   }
   if (rpc.method === 'ping') return {};
   if (rpc.method === 'tools/list')
     return {
       tools: [
-        ...['house_project', 'house_assets', 'house_building'].map((name): object => ({
+        ...Object.entries(legacyDescriptions).map(([name, description]): object => ({
           name,
-          description:
-            name === 'house_project'
-              ? 'Read active project geometry in metres'
-              : name === 'house_building'
-                ? 'Read plot, footprint, levels and current revision'
-                : 'Read asset catalog and availability',
+          description,
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           annotations: {
             readOnlyHint: true,

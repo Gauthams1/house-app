@@ -2,33 +2,47 @@ import { z } from 'zod';
 const distance = z.number().min(0).max(200);
 export const levelSchema = z
   .object({
-    id: z.string().min(1).max(80),
-    name: z.string().trim().min(1).max(80),
-    kind: z.enum(['basement', 'ground', 'upper']),
-    elevation: z.number().min(-100).max(100),
-    height: z.number().min(2).max(10),
+    id: z.string().min(1).max(80).describe('Level id, e.g. G, L1, B1. Ground is G.'),
+    name: z.string().trim().min(1).max(80).describe('Display name.'),
+    kind: z
+      .enum(['basement', 'ground', 'upper'])
+      .describe('basement: elevation < 0. ground: id G, elevation 0. upper: > 0.'),
+    elevation: z
+      .number()
+      .min(-100)
+      .max(100)
+      .describe('Floor height above ground-floor level, metres (basements negative).'),
+    height: z.number().min(2).max(10).describe('Storey height, metres.'),
   })
   .strict();
 export const buildingSchema = z
   .object({
     plot: z
       .object({
-        width: distance.positive(),
-        depth: distance.positive(),
-        front: distance,
-        rear: distance,
-        left: distance,
-        right: distance,
-        north: z.number().min(0).max(360),
+        width: distance.positive().describe('Plot size along plan x, metres.'),
+        depth: distance
+          .positive()
+          .describe('Plot size along plan y, front (y=0) to rear, metres.'),
+        front: distance.describe('Front setback from y=0, metres.'),
+        rear: distance.describe('Rear setback from y=depth, metres.'),
+        left: distance.describe('Left setback from x=0, metres.'),
+        right: distance.describe('Right setback from x=width, metres.'),
+        north: z
+          .number()
+          .min(0)
+          .max(360)
+          .describe('North-arrow rotation, degrees clockwise from plan up.'),
       })
       .strict(),
     footprint: z
       .object({
-        x: distance,
-        y: distance,
-        width: distance.positive(),
-        depth: distance.positive(),
-        rotation: z.number(),
+        x: distance.describe('Footprint corner x in plot coordinates, metres.'),
+        y: distance.describe('Footprint corner y in plot coordinates, metres.'),
+        width: distance.positive().describe('Footprint size along x, metres.'),
+        depth: distance.positive().describe('Footprint size along y, metres.'),
+        rotation: z
+          .number()
+          .describe('Degrees, metadata only: setting it does not rotate elements.'),
       })
       .strict(),
     levels: z.array(levelSchema).min(1).max(50),

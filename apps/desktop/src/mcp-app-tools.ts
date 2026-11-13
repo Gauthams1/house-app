@@ -15,13 +15,22 @@ const aliases: Record<string, string> = {
   house_select_element: 'select',
   house_history: 'history',
 };
+// View state only: these never change the document or saved data.
+const viewTools = new Set(['house_navigate', 'house_set_view', 'house_select_element']);
 function aliasSchema(type: string): z.ZodObject {
   const shape = appCommandSchema.options.find((s) => s.shape.type.value === type)?.shape;
   if (!shape) throw new Error('Unknown application command');
   const fields = Object.fromEntries(
     Object.entries(shape).filter(([key]) => key !== 'type'),
   );
-  return z.strictObject({ ...fields, revision: z.number().int().nonnegative() });
+  return z.strictObject({
+    ...fields,
+    revision: z
+      .number()
+      .int()
+      .nonnegative()
+      .describe('App revision from house_get_app_state, not the document revision.'),
+  });
 }
 export const appTools = [
   ...[
@@ -39,7 +48,7 @@ function tool(name: string, schema: z.ZodObject): object {
     inputSchema: z.toJSONSchema(schema),
     annotations: {
       readOnlyHint: !aliases[name],
-      destructiveHint: !!aliases[name],
+      destructiveHint: !!aliases[name] && !viewTools.has(name),
       openWorldHint: false,
     },
   };

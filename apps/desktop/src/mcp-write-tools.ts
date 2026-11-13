@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { singleBuildingCommandSchema } from '@house/project-model';
+import { writeDescriptions } from './mcp-write-docs';
 interface Alias {
   type: string;
   defaults?: Record<string, string>;
@@ -35,13 +36,17 @@ function commandSchema(alias: Alias): z.ZodObject {
   );
   return z.strictObject({
     ...shape,
-    projectId: z.string().min(1).max(80).optional(),
-    revision: z.number().int().nonnegative(),
+    projectId: z.string().min(1).max(80).optional().describe('Active project id guard.'),
+    revision: z
+      .number()
+      .int()
+      .nonnegative()
+      .describe('Document revision from your latest read; stale values are rejected.'),
   });
 }
 export const writeTools = Object.entries(aliases).map(([name, type]): object => ({
   name,
-  description: `Apply ${type.type} through validated Redux history; requires write permission and current revision`,
+  description: writeDescriptions[name],
   inputSchema: z.toJSONSchema(commandSchema(type)),
   annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
 }));

@@ -1,8 +1,8 @@
 import { buildingRequestJsonSchema } from '@house/project-model';
+import { commandDescription } from './mcp-write-docs';
 export const commandTool = {
   name: 'house_command',
-  description:
-    'Apply one validated building command atomically through the active renderer. Requires enabled model writes and current revision. Read after errors/timeouts; Undo in Home reverses accepted edits.',
+  description: commandDescription,
   inputSchema: buildingRequestJsonSchema,
   annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
 };
