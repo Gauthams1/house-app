@@ -1,6 +1,7 @@
 import { fieldErrors } from './field-errors.mjs';
 import { gestures3d } from './gestures-3d.mjs';
 import { keyboardFocus } from './keyboard-focus.mjs';
+import { mcpAgent } from './mcp-agent.mjs';
 import { planGestures } from './plan-gestures.mjs';
 import { plotBoundary } from './plot-boundary.mjs';
 import { viewMemory } from './view-memory.mjs';
@@ -12,4 +13,5 @@ export const scenarios = [
   keyboardFocus,
   viewMemory,
   plotBoundary,
+  mcpAgent,
 ];

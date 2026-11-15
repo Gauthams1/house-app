@@ -2,8 +2,8 @@
 
 Branch `ai/eval` (from master b566476). One section per work item, appended in the
 commit that delivers it. Environment: macOS, Node 25.8.1, pnpm 11.9.0, vitest 5.0.3.
-Schematic modelling only: nothing here is code, structural or accessibility approval.
-Baseline on the unmodified base: 144 test files, 722 tests.
+Schematic only: no code, structural or accessibility approval.
+Baseline: 144 test files, 722 tests.
 
 ## E1 Contract tests for the agent tool surface
 
@@ -61,9 +61,8 @@ Observed 217-1,144 bytes (largest: a `house_command` typo, which lists every com
 | `STALE_REVISION`    | rotate_building, delete_element (document); the 12 application writes (app revision)          |
 | `TOOL_FAILED`       | apply_changes: an unknown change set is untyped, not `NOT_FOUND` (documented in W2)           |
 
-Every write tool has a row. Not exercised here: `PERMISSION_DENIED`, `WRITE_BUSY`,
-`WRITE_DISABLED`, `PROJECT_CHANGED`, `UNAVAILABLE`, `DELIVERY_UNCONFIRMED` (W2 tests cover
-them) and an application write that passes validation (no renderer exists here).
+Every write tool has a row. Not exercised here: the other typed codes (W2 tests cover them)
+and an application write that passes validation (no renderer exists here).
 
 `pnpm check` passed: 766 tests in 145 files (722 in 144 before); the eval suite is 44 tests.
 Limits: the rules read the listed JSON, not behaviour; the snapshot shows a wording change,
@@ -76,8 +75,8 @@ writes granted, app and library off). A brief is `{brief, start, script, assert}
 (`eval/briefs/`): `script` is a fixed sequence of real `tools/call` requests carrying the
 revision from each receipt; `assert` reads the outcome back through read tools, so the same
 oracle can grade any other agent. `eval/run-brief.ts` runs both; `briefs.test.ts` makes each
-check a test. `pnpm check` passed: 794 tests in 146 files (28 new). Mutating the script (no
-glass, 24 cents, a missing stair) fails exactly the matching assertion.
+check a test. `pnpm check` passed: 794 tests in 146 files. Mutating the script (no glass,
+24 cents, a missing stair) fails the matching assertion.
 
 ### Brief 1 `house-from-empty` (empty project, no building)
 
@@ -117,8 +116,8 @@ from `25 x 40.468564224 / 31`; footprint 20 m wide, depth from `10 x 40.46856422
 | house-from-empty | 29    | 0      | 32,310       | 8,078        | 67,987 B (~16,997)      | 1,748 B      |
 | hostile-session  | 11    | 3      | 20,782       | 5,196        | 67,988 B (~16,997)      | 1,749 B      |
 
-The tool list costs more context than either whole brief. `house_server_info` is the
-largest single result: 12,668 B on the empty project, 13,749 B on the 210-element one.
+The tool list outweighs either brief; `house_server_info` is the largest result (12,668 B
+empty, 13,749 B on 210 elements).
 
 ### Findings (production, not fixed here)
 
@@ -131,9 +130,8 @@ largest single result: 12,668 B on the empty project, 13,749 B on the 210-elemen
 ### Known limits
 
 - A script cannot be talked into anything: brief 2 shows the envelope, typed refusals and
-  policy, not that a model resists hostile text (that needs a live run).
-- 20 writes sit under the 50-entry Undo cap; a longer run would drop old entries.
-- Token figures count `tools/call` results only, not arguments or model output.
+  policy, not that a model resists hostile text. Figures count `tools/call` results only.
+- 20 writes sit under the 50-entry Undo cap; longer runs drop old entries.
 
 ## E3 Optional LLM-in-the-loop agent runner
 
@@ -177,3 +175,26 @@ the skill but is untested against the API (for example `$defs` in `house_command
 be overshot by one turn; unstated cache-read prices use 10% of input (approximate). A replay
 detects server and oracle drift, not model quality; the scripted transcript is not model
 output. More than 50 edits exceed the Undo cap and can fail the undo check.
+
+## E4 Native acceptance: an MCP agent write through the app
+
+Fixture: `tooling/acceptance/scenarios/mcp-agent.mjs` and helper `mcp.mjs` on the compiled
+Electron app (isolated profile, real window, CDP). A new project opens; the scenario starts
+the MCP server and sets the project grant through `window.houseDesktop`, then calls tools
+with Node `fetch` and the bearer token.
+
+| Step (checks)                                      | Observed in the native run                                    |
+| -------------------------------------------------- | ------------------------------------------------------------- |
+| Server runs, grant on (2); agent reads the project | running, `writeEnabled`, scope `project`; projectId returned  |
+| `house_create_room` (5)                            | accepted, 1 created id, in persisted model and Model browser  |
+| Undo snapshots +1; receipt revision +1             | 0 to 1; revision 2 to 3                                       |
+| One Undo (2)                                       | model deep-equal to before; snapshots back to 0               |
+| Stale revision (3)                                 | `STALE_REVISION`, `currentRevision` 4 = live; snapshots 0     |
+| Revoke grant (4)                                   | write fails `WRITE_DISABLED`; snapshots 0; stop leaves it off |
+
+Result: `pnpm acceptance:native` ran for real: 7 scenarios, 82 checks, all passed (17 new). A first full run failed the Model-browser check because an earlier scenario
+had closed that panel; the scenario now opens it. Offline: `mcp.test.mjs` (5) and the
+registry list; `pnpm check` passed with 835 tests in 153 files (830 in 152 before).
+
+Limits: a revoked grant gives `WRITE_DISABLED`, not `PERMISSION_DENIED` (hidden tools,
+denied categories). The agent is a script, not a model; `NATIVE.md` still lists six scenarios.

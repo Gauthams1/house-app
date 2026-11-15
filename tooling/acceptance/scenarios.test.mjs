@@ -12,6 +12,7 @@ it('registers uniquely named scenarios that can run', () => {
     'keyboard-focus',
     'view-memory',
     'plot-boundary',
+    'mcp-agent',
   ]);
   expect(scenarios.every((s) => typeof s.run === 'function')).toBe(true);
 });
