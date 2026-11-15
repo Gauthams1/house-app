@@ -49,3 +49,4 @@ never read whole docs/ or this index unless the task spans documentation.
 - branding/Home.md — Home courtyard identity, website references, rename compatibility and native proof
 - mcp/ai-write-surface, ai-read-domain, ai-hardening, ai-ui-quickwins — AI surface uplift evidence per slice
 - mcp/design-briefs/ — OpenDesign briefs for agent review, presence and connect flows (design not run)
+- mcp/ai-eval — contract tests, scripted agent briefs, optional LLM runner, native MCP scenario; live LLM unrun

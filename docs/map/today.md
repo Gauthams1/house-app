@@ -171,7 +171,7 @@ four-level fixture not the 66-element house. UX02/HB04/B01 open; dependent batch
 Native harness: pnpm acceptance:native (tooling/acceptance, docs/acceptance/NATIVE.md), 6 scenarios / 65 checks;
 it found and 08b704b fixed a 3D remount-on-select bug that cancelled the first drag.
 
-## 2026-11-14 — AI surface uplift (in progress)
+## 2026-11-14 — AI surface uplift (completed, B09 still planned)
 
 User: multi-agent pass to make "the AI" better. No in-app LLM exists, so AI = external
 agents driving the model over MCP. Five read-only expert audits (tool design, architect,
@@ -180,7 +180,8 @@ ownership, cherry-picked in; the combined pnpm check caught two cross-slice bugs
 Not B09: durable receipts, per-client credentials and commit-time revocation stay planned.
 Read: 8dfab52 622ca8e 1209f34. Write: c1af593 49300bb 25f1771. Hardening: dcd8915
 1fe1b4b e013a14. UI: f0cbd1b 3239e0b 0c5cf94. Briefs ae6d014. Integration: 7dff4e9
-b087864 beec205 b566476. Tests 473 -> 722. Evidence: docs/mcp/ai-*.md.
+b087864 beec205 b566476. Eval: ff23a58 e824f43 c5912d9 e5eebc7 (native MCP scenario ran, 7 scenarios / 82
+checks; live LLM path unrun, no API key or SDK). Tests 473 -> 835. Evidence: docs/mcp/ai-*.md.
 OpenDesign MCP was down: new flows exist only as briefs (docs/mcp/design-briefs/), design not run.
 Open: UI drag/place still escapes the plot, write-channel wedge after 5 s ack, house_history
 can undo user edits, no audit log or per-client identity, VoiceOver/native Connections unrun.
