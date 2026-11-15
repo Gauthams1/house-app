@@ -52,3 +52,6 @@ docs/**/*.webp
 
 # Native acceptance reports and screenshots
 .acceptance/
+
+# Paid/replayable LLM eval transcripts
+.eval/

@@ -7,12 +7,12 @@ Baseline on the unmodified base: 144 test files, 722 tests.
 
 ## E1 Contract tests for the agent tool surface
 
-Fixture: `apps/desktop/src/eval/harness.test-support.ts` starts the real `handleMcp` over loopback
-HTTP (authenticated), backed by a real editor store and the real document and
-application channels. It generalises `mcp-policy-http.test-support.ts` (edited: an
-optional `file` on `policyStore`, an exported `policyToken`; nothing else). The project
-is the default building (24 x 20 m plot, level G), writes granted, app snapshot at
-revision 10, allow-all policy. Run: `pnpm exec vitest run apps/desktop/src/eval`.
+Fixture: `apps/desktop/src/eval/harness.test-support.ts` runs the real `handleMcp` over
+authenticated loopback HTTP on a real editor store and the real document and application
+channels. It generalises `mcp-policy-http.test-support.ts` (edited: optional `file` on
+`policyStore`, exported `policyToken`). Project: default building (24 x 20 m, level G),
+writes granted, app snapshot at revision 10, allow-all policy. Run:
+`pnpm exec vitest run apps/desktop/src/eval`.
 
 ### Rules and observed result (61 tools listed under allow-all)
 
@@ -39,24 +39,19 @@ that no longer offends, so each can only shrink. Findings for the production own
 - `$schema` remains on every app, command, write and proposal tool (`mcp-app-tools.ts`,
   `mcp-write-tools.ts`, `mcp-tool-schema.ts`, `mcp-proposals.ts`); only read tools were fixed.
 - App schemas are emitted in output mode, so `house_create_project.template` and ten
-  `house_update_preferences` sub-fields read as required although zod defaults them
-  (`mcp-app-tools.ts`, `z.toJSONSchema` without `io: 'input'`).
-- No field descriptions on 11 application tools and `house_apply_changes` /
-  `house_discard_changes`. Paging `limit`, enum `kind` and wall-side keys are allowed with reasons.
-- `house_import_project` and `house_update_preferences` name no unit in the description;
-  preference numbers (zoom, lineWeight, scale) state none anywhere.
-  `house_create_building` is allowed: its inputs are floor counts.
-- `house_update_level` with an unknown id and `house_delete_element` with an unknown id
-  return success with empty `created/changed/deleted` and an unchanged revision
-  (`level-commands.ts:11-15`, `building-object-commands.ts:30-32`). Pinned by a test; an
-  agent must treat an all-empty receipt as "nothing happened".
+  `house_update_preferences` sub-fields read as required although zod defaults them.
+- No field descriptions on 11 application tools and the two proposal tools.
+- `house_import_project` and `house_update_preferences` name no unit; preference numbers
+  (zoom, lineWeight, scale) state none anywhere. `house_create_building` is allowed (counts).
+- `house_update_level` and `house_delete_element` with an unknown id succeed with an empty
+  receipt and an unchanged revision (`level-commands.ts:11-15`,
+  `building-object-commands.ts:30-32`); pinned by a test.
 
 ### Rejecting call per write tool (`eval/rejects.ts`)
 
-Each call must be `isError`, carry the typed `errorCode` (and, where listed, `valid` or
-`currentRevision`), stay at or under 1,500 bytes, and leave revision and undo history
-unchanged. Observed reply sizes 217-1,144 bytes (largest: `house_command` typo, which lists
-every command type).
+Each call must be `isError`, carry the typed `errorCode` (and `valid` or `currentRevision`
+where listed), stay within 1,500 bytes and leave revision and undo history unchanged.
+Observed 217-1,144 bytes (largest: a `house_command` typo, which lists every command type).
 
 | Code                | Tools                                                                                         |
 | ------------------- | --------------------------------------------------------------------------------------------- |
@@ -66,36 +61,23 @@ every command type).
 | `STALE_REVISION`    | rotate_building, delete_element (document); the 12 application writes (app revision)          |
 | `TOOL_FAILED`       | apply_changes: an unknown change set is untyped, not `NOT_FOUND` (documented in W2)           |
 
-Not covered: no write tool lacks a row. Not exercised: `PERMISSION_DENIED`, `WRITE_BUSY`,
-`WRITE_DISABLED`, `PROJECT_CHANGED`, `UNAVAILABLE` and `DELIVERY_UNCONFIRMED` (existing W2
-tests cover them through `mcpCommandReply`); an application write that passes validation
-is not delivered because no renderer exists here.
+Every write tool has a row. Not exercised here: `PERMISSION_DENIED`, `WRITE_BUSY`,
+`WRITE_DISABLED`, `PROJECT_CHANGED`, `UNAVAILABLE`, `DELIVERY_UNCONFIRMED` (W2 tests cover
+them) and an application write that passes validation (no renderer exists here).
 
-### Commands and results
-
-- `pnpm exec vitest run apps/desktop/src/eval`: 1 file, 44 tests pass (~1 s).
-- `pnpm check`: see the commit; tests 722 in 144 files before, 766 in 145 after.
-
-### Known limits
-
-- Contract rules read the listed JSON, not behaviour: a description can pass every rule and
-  still mislead. The snapshot makes a wording change visible, not correct.
-- The first-sentence projection cuts at `. ` plus a capital, so a sentence with "e.g. X"
-  is cut early; harmless for diffing.
-- Rejections run against one default building; model rules that need richer documents are
-  covered by the existing domain-error tests, not repeated here.
+`pnpm check` passed: 766 tests in 145 files (722 in 144 before); the eval suite is 44 tests.
+Limits: the rules read the listed JSON, not behaviour; the snapshot shows a wording change,
+not whether it is right. Rejections run on one default building.
 
 ## E2 Scripted agent briefs against the real MCP server
 
-Fixture: the E1 harness (real store, channels and authenticated loopback HTTP) under the
-**default policy**, as a fresh install ships it (49 tools; model writes granted, app and
-library off). A brief is `{brief, start, script, assert}` (`eval/briefs/`): `script` is a
-fixed sequence of real `tools/call` requests that carries the revision from each receipt;
-`assert` reads the outcome back through read tools, so the same oracle can grade any other
-agent. `eval/run-brief.ts` runs both and `briefs.test.ts` turns every check into a test.
-Run: `pnpm exec vitest run apps/desktop/src/eval` (about 6 s, 72 tests). `pnpm check`
-passed: 794 tests in 146 files (766 in 145 after E1). Mutating the script (no glass, 24
-cents, a missing stair) fails exactly the matching assertion.
+Fixture: the E1 harness under the **default policy** a fresh install ships (49 tools; model
+writes granted, app and library off). A brief is `{brief, start, script, assert}`
+(`eval/briefs/`): `script` is a fixed sequence of real `tools/call` requests carrying the
+revision from each receipt; `assert` reads the outcome back through read tools, so the same
+oracle can grade any other agent. `eval/run-brief.ts` runs both; `briefs.test.ts` makes each
+check a test. `pnpm check` passed: 794 tests in 146 files (28 new). Mutating the script (no
+glass, 24 cents, a missing stair) fails exactly the matching assertion.
 
 ### Brief 1 `house-from-empty` (empty project, no building)
 
@@ -140,16 +122,58 @@ largest single result: 12,668 B on the empty project, 13,749 B on the 210-elemen
 
 ### Findings (production, not fixed here)
 
-- Rooms, stairs and furniture wider or deeper than 20 m are refused with `COMMAND_REJECTED:
-Invalid building or floor relationship` although the schema allows 200
-  (`architecture-validation.ts:11-12`, `element-schema.ts:53-54`). The first draft of
-  brief 1 hit it with a footprint-sized room; the message does not name the size rule.
+- Rooms, stairs and furniture over 20 m wide or deep are refused as
+  `COMMAND_REJECTED: Invalid building or floor relationship`, though the schema allows 200
+  (`architecture-validation.ts:11-12`, `element-schema.ts:53-54`); the text names no size.
 - `house_get_room` returns `areaM2` and `levelElevationM`, which `house_update_element`
   refuses as unknown keys (clear `INVALID_ARGUMENTS`); read with `house_get_element`.
 
 ### Known limits
 
-- A script cannot be talked into anything: brief 2 shows the server's envelope, typed
-  refusals and policy, not that a model resists the hostile text (that needs E3 live).
-- The 20 writes sit under the 50-entry Undo cap; a longer agent run would drop old entries.
+- A script cannot be talked into anything: brief 2 shows the envelope, typed refusals and
+  policy, not that a model resists hostile text (that needs a live run).
+- 20 writes sit under the 50-entry Undo cap; a longer run would drop old entries.
 - Token figures count `tools/call` results only, not arguments or model output.
+
+## E3 Optional LLM-in-the-loop agent runner
+
+**The live path is UNRUN: no API key and no SDK were available.** Every "pass" below ran
+offline, against fakes or a synthetic transcript.
+
+Fixture: `tooling/eval/` (plain Node; not `*.test.*`, not in `pnpm check`). `server.mjs`
+bundles `apps/desktop/src/eval/headless.ts` with tsup into `node_modules/.cache/house-eval/`,
+so a model talks to the briefs' real server under the default policy. The oracle is the
+E2 house brief's 16 `assert` checks on the final document.
+
+Commands: `pnpm eval:agent` (live; needs `ANTHROPIC_API_KEY`, else exit 2), `pnpm
+eval:replay [files]` (default `.eval/*.jsonl`), `--scripted` (replay a synthetic transcript
+made from the E2 script). Env: `EVAL_MODEL` (default `claude-opus-5-5`), `EVAL_EFFORT`
+(high), `EVAL_REPEATS` (1), `EVAL_MAX_USD` (3, total), `EVAL_MAX_TURNS` (60 API calls per
+run), `EVAL_MAX_TOKENS`, `EVAL_PRICE_INPUT/OUTPUT` (unpriced models), `EVAL_FALLBACKS`.
+
+Loop (skill's manual loop): adaptive thinking, `output_config.effort`, `tool_choice: auto`,
+top-level `cache_control`, the server's tools and `instructions`; assistant content is
+appended unchanged; a turn's `tool_use` blocks run in order and all results return in ONE
+user message; cost comes from `usage` (cache writes 1.25x) and the skill's prices. Stops:
+`end_turn`, `max_turns`, `budget`, `refusal`, `max_tokens`, `api_error`. Refusal fallbacks
+are off so a run measures the model it names (`EVAL_FALLBACKS=default` opts in). Transcripts
+go to git-ignored `.eval/*.jsonl`. The key is never put in config, output or transcripts.
+
+| Offline check                                              | Result                                                   |
+| ---------------------------------------------------------- | -------------------------------------------------------- |
+| Loop, caps, pricing, config, request shape, replay, report | 36 unit tests in 6 files, fakes for every stop           |
+| `EVAL_MAX_TURNS=3`, model never stops                      | exactly 3 API calls, stop `max_turns`                    |
+| `EVAL_MAX_USD=1`, $0.40 per turn                           | 2 calls, stop `budget`, $0.80 spent                      |
+| API error message containing the key                       | `[redacted]` in result and log                           |
+| `pnpm eval:replay --scripted`                              | 30 turns, 29 tool calls, 0 errors, 16/16 checks, drift 0 |
+| Same replay, one recorded result edited                    | `drift=1`                                                |
+| No key, bad `EVAL_MAX_USD`, unpriced model                 | exit 2, one-line reason each                             |
+
+`pnpm check` passed: 830 tests in 152 files (794 in 146 before).
+
+Limits: `@anthropic-ai/sdk` is not installed and this branch may not add dependencies, so
+run `pnpm add -D -w @anthropic-ai/sdk` first (the runner says so). The request shape follows
+the skill but is untested against the API (for example `$defs` in `house_command`). A cap can
+be overshot by one turn; unstated cache-read prices use 10% of input (approximate). A replay
+detects server and oracle drift, not model quality; the scripted transcript is not model
+output. More than 50 edits exceed the Undo cap and can fail the undo check.

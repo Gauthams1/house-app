@@ -9,6 +9,7 @@ const excluded = new Set([
   'release',
   '.packaging',
   '.acceptance',
+  '.eval',
 ]);
 const extensions = new Set([
   '.ts',
