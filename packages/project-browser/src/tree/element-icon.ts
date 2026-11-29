@@ -1,4 +1,4 @@
-import type { Element } from '@house/editor-state';
+import type { Element, ElementKind } from '@house/editor-state';
 import type { IconName } from '@house/ui';
 const componentIcons: Partial<Record<string, IconName>> = {
   wall: 'wall',
@@ -11,11 +11,24 @@ const componentIcons: Partial<Record<string, IconName>> = {
   roof: 'building',
   boundary: 'wall',
 };
+type IconResolver = (element: Element) => IconName;
+
+function carOr(icon: IconName): IconResolver {
+  return (element): IconName => (element.assetId?.startsWith('CAR-') ? 'car' : icon);
+}
+
+const iconByKind: Record<ElementKind, IconResolver> = {
+  component: (element): IconName =>
+    componentIcons[element.architecture?.type ?? ''] ?? 'building',
+  stair: (): IconName => 'stair',
+  void: (): IconName => 'floor',
+  room: carOr('room'),
+  door: carOr('door'),
+  furniture: carOr('furniture'),
+  window: carOr('window'),
+  ramp: carOr('ramp'),
+};
+
 export function elementIcon(element: Element): IconName {
-  if (element.kind === 'component')
-    return componentIcons[element.architecture?.type ?? ''] ?? 'building';
-  if (element.kind === 'stair') return 'stair';
-  if (element.kind === 'void') return 'floor';
-  if (element.assetId?.startsWith('CAR-')) return 'car';
-  return element.kind;
+  return iconByKind[element.kind](element);
 }

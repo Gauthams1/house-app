@@ -4,21 +4,17 @@ import { planDoorPath } from '@house/project-model';
 import { usePreferences } from '@house/editor-react';
 import { areaLabel } from '@house/editor-react';
 import type { ReactElement } from 'react';
-import type { Element } from '@house/editor-state';
-export function ElementShape({
-  element: e,
-  prefix = '',
-}: {
-  element: Element;
-  prefix?: string;
-}): ReactElement {
-  if (e.architecture?.type === 'wall') return <PlanExplicitWall wall={e} />;
-  if (e.kind === 'void') return <VoidShape element={e} />;
-  if (e.circulation) return <CirculationShape element={e} />;
-  if (e.kind === 'window') return <rect x={-3} y={0} width={6} height={e.width * 50} />;
-  return e.kind === 'door' ? (
-    <path d={planDoorPath(e.width, e.opening)} />
-  ) : (
+import type { Element, ElementKind } from '@house/editor-state';
+import type { Preferences } from '@house/project-model';
+type ShapeRenderer = (e: Element, prefix: string) => ReactElement;
+
+function withCirculation(shape: ShapeRenderer): ShapeRenderer {
+  return (e, prefix): ReactElement =>
+    e.circulation ? <CirculationShape element={e} /> : shape(e, prefix);
+}
+
+function boxShape(e: Element, prefix: string): ReactElement {
+  return (
     <rect
       x={shapeOffset(e).x}
       y={shapeOffset(e).y}
@@ -30,23 +26,69 @@ export function ElementShape({
     />
   );
 }
+
+const shapeByKind: Record<ElementKind, ShapeRenderer> = {
+  room: withCirculation(boxShape),
+  furniture: withCirculation(boxShape),
+  stair: withCirculation(boxShape),
+  ramp: withCirculation(boxShape),
+  component: withCirculation(boxShape),
+  void: (e): ReactElement => <VoidShape element={e} />,
+  window: withCirculation((e): ReactElement => (
+    <rect x={-3} y={0} width={6} height={e.width * 50} />
+  )),
+  door: withCirculation((e): ReactElement => (
+    <path d={planDoorPath(e.width, e.opening)} />
+  )),
+};
+
+export function ElementShape({
+  element: e,
+  prefix = '',
+}: {
+  element: Element;
+  prefix?: string;
+}): ReactElement {
+  if (e.architecture?.type === 'wall') return <PlanExplicitWall wall={e} />;
+  return shapeByKind[e.kind](e, prefix);
+}
+interface LabelLayout {
+  x: number;
+  y: number;
+  idDy: number;
+  idSuffix: string;
+}
+type LabelPlacement = (e: Element, p: Preferences) => LabelLayout;
+
+const roomLabel: LabelPlacement = (e, p) => ({
+  x: e.width * 25,
+  y: e.depth * 25,
+  idDy: 18,
+  idSuffix: ` · ${areaLabel(e.width * e.depth, p)}`,
+});
+const hostedLabel: LabelPlacement = () => ({ x: 0, y: -12, idDy: -14, idSuffix: '' });
+
+const labelByKind: Record<ElementKind, LabelPlacement> = {
+  room: roomLabel,
+  furniture: hostedLabel,
+  stair: hostedLabel,
+  ramp: hostedLabel,
+  component: hostedLabel,
+  void: hostedLabel,
+  window: hostedLabel,
+  door: hostedLabel,
+};
+
 export function ElementLabel({ element: e }: { element: Element }): ReactElement {
-  const p = usePreferences();
-  const x = e.kind === 'room' ? e.width * 25 : 0;
-  const y = e.kind === 'room' ? e.depth * 25 : -12;
+  const { x, y, idDy, idSuffix } = labelByKind[e.kind](e, usePreferences());
   return (
     <>
       <text x={x} y={y} textAnchor="middle">
         {e.name}
       </text>
-      <text
-        className="plan-id"
-        x={x}
-        y={y + (e.kind === 'room' ? 18 : -14)}
-        textAnchor="middle"
-      >
+      <text className="plan-id" x={x} y={y + idDy} textAnchor="middle">
         {e.id}
-        {e.kind === 'room' ? ` · ${areaLabel(e.width * e.depth, p)}` : ''}
+        {idSuffix}
       </text>
     </>
   );

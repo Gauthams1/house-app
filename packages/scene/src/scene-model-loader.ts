@@ -2,7 +2,7 @@ import type { SceneContext, SceneActions } from './scene-types';
 import type { Element } from '@house/editor-state';
 import type { Group } from 'three';
 import { loadModel } from './load-model';
-import { proxyOnly } from './proxy-kind';
+import { assetFurniture, proxyOnly } from './proxy-kind';
 import { disposeObject } from './dispose';
 import { tagGroup } from './meshes/mesh-tools';
 import { refreshBuildingView } from './building-view';
@@ -61,6 +61,5 @@ function modelFailed(group: Group, element: Element, actions: SceneActions): voi
 }
 
 function furnitureModel(e: Element): boolean {
-  if (e.kind !== 'furniture' || e.assetId === 'VEH-CAR') return false;
-  return !e.assetId?.startsWith('BUILTIN-') && !proxyOnly(e);
+  return assetFurniture(e) && !e.assetId?.startsWith('BUILTIN-') && !proxyOnly(e);
 }

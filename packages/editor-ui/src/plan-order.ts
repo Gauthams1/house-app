@@ -1,9 +1,14 @@
-import type { Element } from '@house/editor-state';
+import type { Element, ElementKind } from '@house/editor-state';
+const rankByKind: Record<ElementKind, number> = {
+  component: 0,
+  room: 1,
+  furniture: 2,
+  door: 2,
+  window: 2,
+  stair: 2,
+  ramp: 2,
+  void: 4,
+};
 export function planOrder(elements: Element[]): Element[] {
-  return [...elements].sort((a, b): number => rank(a) - rank(b));
-}
-function rank(e: Element): number {
-  if (e.kind === 'void') return 4;
-  if (e.kind === 'component') return 0;
-  return e.kind === 'room' ? 1 : 2;
+  return [...elements].sort((a, b): number => rankByKind[a.kind] - rankByKind[b.kind]);
 }

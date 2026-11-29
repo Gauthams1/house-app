@@ -14,18 +14,31 @@ function quantities(e: Element): [string, number, Kind][] {
     ['Rotation', e.rotation, 'angle'],
   ];
 }
+type Check = (
+  label: string,
+  value: number,
+  limit: number,
+  format: LengthFormat,
+) => string;
+// Adding a quantity kind without a check here fails to compile.
+const checks: Record<Kind, Check> = {
+  size: (label, value, limit, format) => {
+    if (value <= 0) return `${label} must be greater than ${format(0)}.`;
+    return value > limit ? `${label} can be at most ${format(limit)}.` : '';
+  },
+  offset: (label, value, _limit, format) =>
+    Math.abs(value) > 100
+      ? `${label} must stay within ±${format(100)} of the origin.`
+      : '',
+  angle: () => '',
+};
 function quantityReason(
   [label, value, kind]: [string, number, Kind],
   limit: number,
   format: LengthFormat,
 ): string {
   if (!Number.isFinite(value)) return `${label} needs a finite number.`;
-  if (kind === 'size' && value <= 0) return `${label} must be greater than ${format(0)}.`;
-  if (kind === 'size' && value > limit)
-    return `${label} can be at most ${format(limit)}.`;
-  if (kind === 'offset' && Math.abs(value) > 100)
-    return `${label} must stay within ±${format(100)} of the origin.`;
-  return '';
+  return checks[kind](label, value, limit, format);
 }
 /** Empty when the element is acceptable, otherwise the first reason it is not. */
 export function invalidElementReason(

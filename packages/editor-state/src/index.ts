@@ -26,6 +26,7 @@ export { commandMessage } from './command-error';
 export type { LengthFormat } from './element-validity';
 export { typeNames } from './workspace-data';
 export type { Element } from './workspace-data';
+export type { ElementKind } from '@house/project-model';
 
 export { assetCatalog } from '@house/project-model';
 export type { AssetRecord } from '@house/project-model';
