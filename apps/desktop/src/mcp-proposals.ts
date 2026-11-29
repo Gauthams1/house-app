@@ -43,12 +43,16 @@ export const proposalTools = [
     annotations: { readOnlyHint: false, destructiveHint: false },
   },
 ];
+const proposalHandlers: Record<string, (value: unknown) => unknown> = {
+  house_preview_changes: (value) => preview(value),
+  house_apply_changes: (value) => apply(value),
+  house_discard_changes: (value) => ({
+    discarded: discardProposal(idSchema.parse(value).changeSetId),
+  }),
+};
 export async function proposalResult(name: string, value: unknown): Promise<unknown> {
-  if (name === 'house_preview_changes') return preview(value);
-  if (name === 'house_apply_changes') return apply(value);
-  if (name === 'house_discard_changes')
-    return { discarded: discardProposal(idSchema.parse(value).changeSetId) };
-  return undefined;
+  if (!Object.hasOwn(proposalHandlers, name)) return undefined;
+  return await proposalHandlers[name]?.(value);
 }
 function preview(value: unknown): object {
   const request = buildingRequestSchema.parse(value);

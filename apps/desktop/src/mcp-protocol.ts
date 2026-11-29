@@ -104,6 +104,19 @@ function rpcResult(rpc: RpcRequest, file: ProjectFile | undefined): object {
   if (rpc.method === 'tools/call') return invokeTool(rpc, file);
   throw new RpcError(rpcCodes.methodNotFound, `Method not found: ${rpc.method}.`);
 }
+const toolData: Record<string, (file: ProjectFile | undefined) => unknown> = {
+  house_project: (file) => ({
+    ...file,
+    projectId: modelProjectId(),
+    revision: modelRevision(),
+  }),
+  house_assets: () => assetCatalog,
+  house_building: (file) => ({
+    building: file?.building,
+    projectId: modelProjectId(),
+    revision: modelRevision(),
+  }),
+};
 function toolResult(name: string, file: ProjectFile | undefined): object {
   if (name === 'house_project' && !file)
     return toolErrorResult(
@@ -113,18 +126,8 @@ function toolResult(name: string, file: ProjectFile | undefined): object {
         hint: 'Ask the user to open one, or call house_open_project.',
       }),
     );
-  const data =
-    name === 'house_project'
-      ? { ...file, projectId: modelProjectId(), revision: modelRevision() }
-      : name === 'house_assets'
-        ? assetCatalog
-        : name === 'house_building'
-          ? {
-              building: file?.building,
-              projectId: modelProjectId(),
-              revision: modelRevision(),
-            }
-          : undefined;
+  const build = Object.hasOwn(toolData, name) ? toolData[name] : undefined;
+  const data = build?.(file);
   if (!data) throw toolError({ code: 'NOT_FOUND', message: `Unknown tool ${name}.` });
   return { content: [{ type: 'text', text: JSON.stringify(data) }] };
 }

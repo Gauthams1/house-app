@@ -10,6 +10,7 @@ import type { ReadArguments } from './mcp-read-schema';
 import { requiredById } from './mcp-read-lookup';
 import { serverInfo } from './mcp-server-info';
 import { issuesView, plotView, roomView } from './mcp-read-views';
+const isRoom = (e: ModelElement): boolean => e.kind === 'room';
 export function readData(
   name: string,
   args: ReadArguments,
@@ -25,7 +26,7 @@ export function readData(
   return page(collection(name, args, file), args, revision);
 }
 function rooms(file: ProjectFile): ModelElement[] {
-  return file.elements.filter((e): boolean => e.kind === 'room');
+  return file.elements.filter(isRoom);
 }
 function scalar(
   name: string,
@@ -49,21 +50,27 @@ function scalar(
   };
   return getters[name]?.();
 }
-function collection(name: string, args: ReadArguments, file: ProjectFile): unknown[] {
-  if (name === 'house_list_levels') return file.building?.levels ?? [];
-  if (name === 'house_get_quantities')
-    return wallQuantities(file).filter(
+type Collection = (args: ReadArguments, file: ProjectFile) => unknown[];
+const matching = (args: ReadArguments, file: ProjectFile): ModelElement[] =>
+  file.elements.filter((e): boolean => elementMatches(e, args));
+// Tools not listed here fall back to the filtered element list.
+const collections: Record<string, Collection> = {
+  house_list_levels: (_args, file) => file.building?.levels ?? [],
+  house_get_quantities: (args, file) =>
+    wallQuantities(file).filter(
       (q): boolean => !args.levelId || q.levelId === args.levelId,
-    );
-  const elements = file.elements.filter((e): boolean => elementMatches(e, args));
-  if (name === 'house_list_rooms')
-    return elements
-      .filter((e): boolean => e.kind === 'room')
-      .map((e) => roomView(e, file));
-  if (name === 'house_get_openings') return elements.filter((e): boolean => !!e.opening);
-  if (name === 'house_get_circulation')
-    return elements.filter((e): boolean => !!e.circulation);
-  return elements;
+    ),
+  house_list_rooms: (args, file) =>
+    matching(args, file)
+      .filter(isRoom)
+      .map((e) => roomView(e, file)),
+  house_get_openings: (args, file) => matching(args, file).filter((e) => !!e.opening),
+  house_get_circulation: (args, file) =>
+    matching(args, file).filter((e) => !!e.circulation),
+};
+function collection(name: string, args: ReadArguments, file: ProjectFile): unknown[] {
+  const list = Object.hasOwn(collections, name) ? collections[name] : undefined;
+  return (list ?? matching)(args, file);
 }
 function elementMatches(e: ModelElement, args: ReadArguments): boolean {
   return (

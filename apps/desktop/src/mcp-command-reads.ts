@@ -1,28 +1,44 @@
 import type {
-  SingleBuildingCommand,
   ProjectFile,
   ModelElement,
+  SingleBuildingCommand,
 } from '@house/project-model';
 import type { McpScope } from '@house/desktop-bridge';
-import { elementCategory } from './mcp-command-scopes';
-const reads: Partial<Record<SingleBuildingCommand['type'], McpScope[]>> = {
-  initialize: ['spaces', 'components', 'openings', 'circulation', 'relationships'],
-  room: ['building', 'levels'],
-  asset: ['assets', 'levels'],
-  doorway: ['spaces'],
-  window: ['spaces'],
-  circulation: ['levels'],
+import { applyRules, elementCategory, fixed } from './mcp-command-scopes';
+import type { ScopeRules } from './mcp-command-scopes';
+// Adding a command type without a read rule here fails to compile.
+const readRules: ScopeRules = {
+  initialize: fixed('spaces', 'components', 'openings', 'circulation', 'relationships'),
+  room: fixed('building', 'levels'),
+  asset: (command) => [
+    'assets',
+    'levels',
+    ...(command.roomId ? ['spaces' as const] : []),
+  ],
+  doorway: fixed('spaces'),
+  window: fixed('spaces'),
+  circulation: fixed('levels'),
+  attach: (command, file) => hostRead(command.hostId, file),
+  element: (command, file) => elementReads(command.element, file),
+  insert: (command, file) => elementReads(command.element, file),
+  new: fixed(),
+  plot: fixed(),
+  footprint: fixed(),
+  move: fixed(),
+  rotate: fixed(),
+  'level-add': fixed(),
+  'level-edit': fixed(),
+  'level-copy': fixed(),
+  'level-delete': fixed(),
+  detach: fixed(),
+  'topology-migrate': fixed(),
+  'delete-element': fixed(),
 };
 export function requestedReads(
   command: SingleBuildingCommand,
   file: ProjectFile,
 ): McpScope[] {
-  if (command.type === 'attach') return hostRead(command.hostId, file);
-  if (command.type === 'asset')
-    return [...(reads.asset ?? []), ...(command.roomId ? ['spaces' as const] : [])];
-  if (command.type === 'element' || command.type === 'insert')
-    return elementReads(command.element, file);
-  return reads[command.type] ?? [];
+  return applyRules(readRules, command, file);
 }
 function hostRead(id: string, file: ProjectFile): McpScope[] {
   const e = file.elements.find((e) => e.id === id);
