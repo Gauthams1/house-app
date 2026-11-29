@@ -11,30 +11,30 @@ import type { AppCommand } from '@house/project-model';
 import { changeAppSession } from '@house/editor-react';
 import { visibleSettingsSections } from '@house/settings';
 import { activeProjectId } from './projects/project-library';
-import { applicationProjectAction } from './application-project-actions';
+import { projectHandlers } from './application-project-actions';
+import type { CommandHandler } from './application-project-actions';
+const handlers: { [T in AppCommand['type']]: CommandHandler<T> } = {
+  ...projectHandlers,
+  navigate: (store, command) => {
+    navigate(command, store.getState().preferences.developerMode);
+  },
+  view: setView,
+  select: (store, command) => {
+    select(store, command.elementId);
+  },
+  preferences,
+  history: (store, command) => {
+    history(store, command.direction);
+  },
+};
 export function applyApplicationCommand(store: EditorStore, command: AppCommand): void {
   if (command.type.startsWith('project-') && store.getState().workspace.readOnly)
     throw new Error('Reviewer cannot modify the project library.');
-  if (applicationProjectAction(store, command)) return;
-  switch (command.type) {
-    case 'navigate':
-      navigate(command, store.getState().preferences.developerMode);
-      return;
-    case 'view':
-      setView(store, command);
-      return;
-    case 'select':
-      select(store, command.elementId);
-      return;
-    case 'preferences':
-      preferences(store, command);
-      return;
-    case 'history':
-      history(store, command.direction);
-      return;
-    default:
-      throw new Error('Unsupported application command');
-  }
+  if (!Object.hasOwn(handlers, command.type))
+    throw new Error('Unsupported application command');
+  // Each handler accepts exactly its own command type, which `command.type` selects.
+  const handler = handlers[command.type] as (s: EditorStore, c: AppCommand) => void;
+  handler(store, command);
 }
 function navigate(
   command: Extract<AppCommand, { type: 'navigate' }>,

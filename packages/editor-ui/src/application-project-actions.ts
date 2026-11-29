@@ -15,43 +15,45 @@ import {
   openSavedProject,
 } from './projects/project-transfer';
 import { startingProject } from './projects/starting-project';
-export function applicationProjectAction(
+export type CommandHandler<T extends AppCommand['type']> = (
   store: EditorStore,
-  command: AppCommand,
-): boolean {
-  switch (command.type) {
-    case 'project-open':
-      openSavedProject(store, command.projectId);
-      break;
-    case 'project-create':
-      loadProject(
-        store,
-        JSON.stringify(
-          startingProject(command.name, command.template, store.getState().preferences),
-        ),
-      );
-      break;
-    case 'project-import':
-      loadProject(store, JSON.stringify(command.file));
-      break;
-    case 'project-save':
-      saveLocal(store);
-      return true;
-    case 'project-rename':
-      renameProject(store, command.projectId, command.name);
-      return true;
-    case 'project-trash':
-      changeTrash(store, command.projectId, true);
-      return true;
-    case 'project-restore':
-      changeTrash(store, command.projectId, false);
-      return true;
-    default:
-      return false;
-  }
+  command: Extract<AppCommand, { type: T }>,
+) => void;
+export type ProjectCommandType = Extract<AppCommand['type'], `project-${string}`>;
+function showDesign(): void {
   changeAppSession({ page: 'design', selected: '' });
-  return true;
 }
+export const projectHandlers: { [T in ProjectCommandType]: CommandHandler<T> } = {
+  'project-open': (store, command) => {
+    openSavedProject(store, command.projectId);
+    showDesign();
+  },
+  'project-create': (store, command) => {
+    const project = startingProject(
+      command.name,
+      command.template,
+      store.getState().preferences,
+    );
+    loadProject(store, JSON.stringify(project));
+    showDesign();
+  },
+  'project-import': (store, command) => {
+    loadProject(store, JSON.stringify(command.file));
+    showDesign();
+  },
+  'project-save': (store) => {
+    saveLocal(store);
+  },
+  'project-rename': (store, command) => {
+    renameProject(store, command.projectId, command.name);
+  },
+  'project-trash': (store, command) => {
+    changeTrash(store, command.projectId, true);
+  },
+  'project-restore': (store, command) => {
+    changeTrash(store, command.projectId, false);
+  },
+};
 function saveLocal(store: EditorStore): void {
   if (!activeProjectId()) throw new Error('Open a project first.');
   if (!store.getState().preferences.localRecovery)

@@ -3,7 +3,7 @@ import { activeLevelChanged, preferencesChanged } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
 import { appSession, changeAppSession } from '@house/editor-react';
 import { createRendererStore } from '../rendererStore';
-import { applicationProjectAction } from '../application-project-actions';
+import { projectHandlers } from '../application-project-actions';
 import { currentProject, loadProject, openSavedProject } from './project-transfer';
 import { activeProjectId, libraryProjects } from './project-library';
 import { exampleProjects } from './example-projects';
@@ -129,7 +129,7 @@ it('does not write view memory while local storage is disabled', (): void => {
 it('keeps the floor when the open project is renamed', (): void => {
   const { store, a } = twoProjects();
   openSavedProject(store, a);
-  applicationProjectAction(store, {
+  projectHandlers['project-rename'](store, {
     type: 'project-rename',
     projectId: a,
     name: 'Renamed house',
