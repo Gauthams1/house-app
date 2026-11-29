@@ -1,27 +1,9 @@
 import type { ProjectFile } from './project-file';
-import type { BuildingCommand } from './building/building-commands';
-import { copyLevel, removeLevel } from './level-copy';
-export function levelCommand(file: ProjectFile, command: BuildingCommand): void {
+import type { BuildingLevel } from './building/building-schema';
+export function editLevel(file: ProjectFile, { level }: { level: BuildingLevel }): void {
   const building = file.building;
   if (!building) return;
-  switch (command.type) {
-    case 'level-add':
-      addLevel(file, command.kind);
-      break;
-    case 'level-edit':
-      building.levels = building.levels.map((l) =>
-        l.id === command.level.id ? command.level : l,
-      );
-      break;
-    case 'level-copy':
-      copyLevel(file, command.id);
-      break;
-    case 'level-delete':
-      removeLevel(file, command);
-      break;
-    default:
-      throw new Error('Unsupported building command.');
-  }
+  building.levels = building.levels.map((l) => (l.id === level.id ? level : l));
 }
 export function uniqueLevelId(file: ProjectFile, prefix: string): string {
   let n = 1;
@@ -30,7 +12,10 @@ export function uniqueLevelId(file: ProjectFile, prefix: string): string {
   return `${prefix}${String(n)}`;
 }
 
-function addLevel(file: ProjectFile, kind: 'basement' | 'upper'): void {
+export function addLevel(
+  file: ProjectFile,
+  { kind }: { kind: 'basement' | 'upper' },
+): void {
   const building = file.building;
   if (!building) return;
   const direction = kind === 'basement' ? -1 : 1;

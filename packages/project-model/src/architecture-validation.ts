@@ -1,5 +1,6 @@
 import type { ModelElement } from './element-schema';
 import type { Building } from './building/building-schema';
+import { traitsOf } from './element-schema';
 import { localPoint, worldPoint } from './spatial-geometry';
 export function validArchitecture(
   e: ModelElement,
@@ -7,8 +8,7 @@ export function validArchitecture(
   b?: Building,
 ): boolean {
   if ((e.kind === 'component') !== !!e.architecture) return false;
-  if (!['component', 'void', 'ramp'].includes(e.kind) && (e.width > 20 || e.depth > 20))
-    return false;
+  if (traitsOf(e).cappedFootprint && (e.width > 20 || e.depth > 20)) return false;
   if (e.kind === 'void') return validVoid(e, all);
   if (!e.architecture) return true;
   return (

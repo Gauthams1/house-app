@@ -92,5 +92,56 @@ export const elementSchema = z
   })
   .strict();
 export type ModelElement = z.infer<typeof elementSchema>;
+export type ElementKind = ModelElement['kind'];
 export type Opening = z.infer<typeof openingSchema>;
 export type Wall = Opening['wall'];
+/** Structural capabilities of an element kind. Adding a kind forces a decision here. */
+export interface KindTraits {
+  /** May reference a hosting room through `roomId`. */
+  roomHosted: boolean;
+  /** Freely placed object checked against the plot. */
+  placedObject: boolean;
+  /** Can be attached to a host element. */
+  attachable: boolean;
+  /** Can be the host of an attachment; the rest use dedicated hosting rules. */
+  attachmentHost: boolean;
+  /** Stair or ramp: the kinds that carry circulation between levels. */
+  vertical: boolean;
+  /** Architectural insert: a component or a void. */
+  architectural: boolean;
+  /** Plan footprint is capped at 20 m a side. */
+  cappedFootprint: boolean;
+}
+const none: KindTraits = {
+  roomHosted: false,
+  placedObject: false,
+  attachable: false,
+  attachmentHost: false,
+  vertical: false,
+  architectural: false,
+  cappedFootprint: true,
+};
+// A kind missing from this table fails to compile.
+export const kindTraits: Record<ElementKind, KindTraits> = {
+  room: { ...none, attachmentHost: true },
+  door: none,
+  window: none,
+  furniture: {
+    ...none,
+    roomHosted: true,
+    placedObject: true,
+    attachable: true,
+    attachmentHost: true,
+  },
+  stair: { ...none, placedObject: true, vertical: true },
+  ramp: { ...none, placedObject: true, vertical: true, cappedFootprint: false },
+  component: {
+    ...none,
+    attachable: true,
+    attachmentHost: true,
+    architectural: true,
+    cappedFootprint: false,
+  },
+  void: { ...none, roomHosted: true, architectural: true, cappedFootprint: false },
+};
+export const traitsOf = (e: ModelElement): KindTraits => kindTraits[e.kind];

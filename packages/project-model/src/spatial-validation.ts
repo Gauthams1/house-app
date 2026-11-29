@@ -2,6 +2,7 @@ import type { Opening } from './element-schema';
 import type { ModelElement } from './element-schema';
 import { wallLength, walls } from './spatial-geometry';
 import { wallOpenings } from './opening-intervals';
+import { traitsOf } from './element-schema';
 function invalidOpening(door: ModelElement, all: ModelElement[]): boolean {
   const opening = door.opening;
   if (!opening) return false;
@@ -31,7 +32,7 @@ export function validRelations(all: ModelElement[]): boolean {
       (e.kind !== 'window' || !!e.opening) &&
       !invalidOpening(e, all) &&
       (!e.roomId ||
-        (['furniture', 'void'].includes(e.kind) &&
+        (traitsOf(e).roomHosted &&
           all.some((room): boolean => room.id === e.roomId && room.kind === 'room'))) &&
       (e.kind !== 'room' || !overlappingDoors(e, all)),
   );

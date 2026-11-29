@@ -1,4 +1,5 @@
 import type { ModelElement } from '../element-schema';
+import { traitsOf } from '../element-schema';
 import { attachmentSupported } from './geometry';
 export function assertCompatible(e: ModelElement, host: ModelElement): void {
   if (!attachmentSupported(e) || dedicatedHost(host))
@@ -11,7 +12,7 @@ export function assertCompatible(e: ModelElement, host: ModelElement): void {
     throw new Error(`${e.id}: site and building anchors must match.`);
 }
 function dedicatedHost(e: ModelElement): boolean {
-  return !['room', 'component', 'furniture'].includes(e.kind);
+  return !traitsOf(e).attachmentHost;
 }
 function anchorsConflict(e: ModelElement, host: ModelElement): boolean {
   return (

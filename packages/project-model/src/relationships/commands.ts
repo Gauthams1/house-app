@@ -1,4 +1,3 @@
-import type { BuildingCommand } from '../building/building-commands';
 import type { ProjectFile } from '../project-file';
 import type { AttachmentCommand } from './schema';
 import { localPlacement } from './geometry';
@@ -27,13 +26,4 @@ export function assertNoDependents(all: ProjectFile['elements'], id: string): vo
     throw new Error(
       `Detach or rehost dependents before deleting ${id}: ${dependents.map((e) => e.id).join(', ')}`,
     );
-}
-
-export function relationshipCommand(
-  file: ProjectFile,
-  command: BuildingCommand,
-): boolean {
-  if (command.type !== 'attach' && command.type !== 'detach') return false;
-  applyAttachmentCommand(file, command);
-  return true;
 }

@@ -1,3 +1,4 @@
+import { traitsOf } from '../element-schema';
 import { validArchitecture } from '../architecture-validation';
 import { roomsFit } from './building-spaces';
 import type { Building } from './building-schema';
@@ -43,7 +44,7 @@ function validElementLevel(
   );
 }
 function validCirculation(e: ModelElement, building: Building): boolean {
-  const vertical = ['stair', 'ramp'].includes(e.kind);
+  const vertical = traitsOf(e).vertical;
   if (!e.circulation) return !vertical;
   if (!vertical) return false;
   const { from, to } = e.circulation;

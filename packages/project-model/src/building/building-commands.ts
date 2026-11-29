@@ -1,5 +1,5 @@
 import { migrateTopology } from '../topology/migrate';
-import { relationshipCommand } from '../relationships/commands';
+import { applyAttachmentCommand } from '../relationships/commands';
 import type { AttachmentCommand } from '../relationships/schema';
 import { footprintFits } from './building-validation';
 import { roomsFit } from './building-spaces';
@@ -9,9 +9,18 @@ import type { ModelElement, Wall } from '../element-schema';
 import type { ProjectFile } from '../project-file';
 import { projectFileSchema } from '../project-file';
 import { initializeBuilding, newBuilding } from './building-initialize';
-import { levelCommand } from '../level-commands';
+import { addLevel, editLevel } from '../level-commands';
+import { copyLevel, removeLevel } from '../level-copy';
 import { transformHouse } from '../house-transform';
-import { objectCommand } from './building-object-commands';
+import {
+  deleteElement,
+  insertArchitecture,
+  placeAsset,
+  placeCirculation,
+  placeDoor,
+  placeRoom,
+  placeWindow,
+} from './building-object-commands';
 import { assertPlacedInsidePlot, placementOverflows } from './placement-bounds';
 export type SingleBuildingCommand =
   | { type: 'topology-migrate' }
@@ -36,20 +45,65 @@ export type SingleBuildingCommand =
   | { type: 'element'; element: ModelElement };
 export type BuildingCommand =
   SingleBuildingCommand | { type: 'batch'; commands: SingleBuildingCommand[] };
+type CommandOf<K extends SingleBuildingCommand['type']> = Extract<
+  SingleBuildingCommand,
+  { type: K }
+>;
+// A project command replaces the whole file; a building command edits it in place.
+type CommandEntry<C> =
+  | { scope: 'project'; run: (file: ProjectFile, command: C) => ProjectFile }
+  | { scope: 'building'; run: (file: ProjectFile, command: C) => void };
+const entry = <C>(run: (file: ProjectFile, command: C) => void): CommandEntry<C> => ({
+  scope: 'building',
+  run,
+});
+// Adding a command type without an entry here fails to compile.
+export const commandRegistry: {
+  [K in SingleBuildingCommand['type']]: CommandEntry<CommandOf<K>>;
+} = {
+  initialize: { scope: 'project', run: (file) => initializeBuilding(file) },
+  new: { scope: 'project', run: (file, c) => newBuilding(file.name, c) },
+  'topology-migrate': entry(migrateTopology),
+  attach: entry(applyAttachmentCommand),
+  detach: entry(applyAttachmentCommand),
+  plot: entry((file, c) => {
+    if (file.building) file.building.plot = c.plot;
+  }),
+  footprint: entry((file, c) => {
+    if (file.building) file.building.footprint = c.footprint;
+  }),
+  move: entry(transformHouse),
+  rotate: entry(transformHouse),
+  element: entry((file, c) => {
+    replaceElement(file, c.element);
+  }),
+  'level-add': entry(addLevel),
+  'level-edit': entry(editLevel),
+  'level-copy': entry((file, c) => {
+    copyLevel(file, c.id);
+  }),
+  'level-delete': entry(removeLevel),
+  room: entry(placeRoom),
+  asset: entry(placeAsset),
+  doorway: entry(placeDoor),
+  'delete-element': entry(deleteElement),
+  window: entry(placeWindow),
+  circulation: entry(placeCirculation),
+  insert: entry(insertArchitecture),
+};
 export function applyBuildingCommand(
   file: ProjectFile,
   command: BuildingCommand,
 ): ProjectFile {
   const next = projectFileSchema.parse(file);
   if (command.type === 'batch') return applyBatch(next, command.commands);
-  if (command.type === 'initialize')
-    return projectFileSchema.parse(initializeBuilding(next));
-  if (command.type === 'new')
-    return projectFileSchema.parse(newBuilding(next.name, command));
+  const { scope, run } = commandRegistry[
+    command.type
+  ] as CommandEntry<SingleBuildingCommand>;
+  if (scope === 'project') return projectFileSchema.parse(run(next, command));
   if (!next.building) throw new Error('Set up the building first.');
   const overflows = placementOverflows(next);
-  if (command.type === 'topology-migrate') migrateTopology(next);
-  else mutate(next, command);
+  run(next, command);
   assertGeometry(next, overflows, command);
   return projectFileSchema.parse(next);
 }
@@ -66,29 +120,6 @@ function assertGeometry(
   // A copied level repeats geometry that already exists; nothing new is placed.
   if (command.type !== 'level-copy') assertPlacedInsidePlot(overflows, file);
 }
-function mutate(file: ProjectFile, command: SingleBuildingCommand): void {
-  if (!file.building) return;
-  if (relationshipCommand(file, command)) return;
-  if (objectCommand(file, command)) return;
-  switch (command.type) {
-    case 'plot':
-      file.building.plot = command.plot;
-      break;
-    case 'footprint':
-      file.building.footprint = command.footprint;
-      break;
-    case 'move':
-    case 'rotate':
-      transformHouse(file, command);
-      break;
-    case 'element':
-      replaceElement(file, command.element);
-      break;
-    default:
-      levelCommand(file, command);
-  }
-}
-
 function replaceElement(file: ProjectFile, element: ModelElement): void {
   if (!file.elements.some((e): boolean => e.id === element.id))
     throw new Error('Element no longer exists.');

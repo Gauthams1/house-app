@@ -1,3 +1,4 @@
+import { traitsOf } from '../element-schema';
 import type { ModelElement } from '../element-schema';
 import type { Attachment } from './schema';
 import { localPoint, worldPoint } from '../spatial-geometry';
@@ -32,5 +33,5 @@ export function placeAttached(e: ModelElement, host: ModelElement): ModelElement
   };
 }
 export function attachmentSupported(e: ModelElement): boolean {
-  return ['component', 'furniture'].includes(e.kind);
+  return traitsOf(e).attachable;
 }

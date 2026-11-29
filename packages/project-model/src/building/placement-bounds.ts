@@ -2,6 +2,7 @@ import type { ModelElement } from '../element-schema';
 import type { ProjectFile } from '../project-file';
 import { worldPoint } from '../spatial-coordinates';
 import type { Building } from './building-schema';
+import { traitsOf } from '../element-schema';
 const EPSILON = 1e-6;
 export interface Box {
   x: number;
@@ -11,7 +12,7 @@ export interface Box {
 }
 /** Furniture, vehicles, stairs and ramps: the freely placed objects. */
 export function isPlacedObject(e: ModelElement): boolean {
-  return e.kind === 'furniture' || e.kind === 'stair' || e.kind === 'ramp';
+  return traitsOf(e).placedObject;
 }
 /**
  * Axis-aligned bounds of the rotated footprint. Furniture and vehicles are placed by

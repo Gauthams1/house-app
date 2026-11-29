@@ -3,6 +3,7 @@ import { editTopologyWall, assertTopologyDeletion } from './topology/edit';
 import { rebaseAttachment, resolveAttachments } from './relationships/evaluate';
 import { assertNoDependents } from './relationships/commands';
 import type { ModelElement, Wall } from './element-schema';
+import { traitsOf } from './element-schema';
 import {
   localPoint,
   worldPoint,
@@ -19,7 +20,7 @@ export function changedElements(all: ModelElement[], next: ModelElement): ModelE
     if (e.id === next.id) return next;
     if (
       before.kind !== 'room' ||
-      !['furniture', 'void'].includes(e.kind) ||
+      !traitsOf(e).roomHosted ||
       !!e.attachment ||
       (e.roomId ??
         roomAt(
