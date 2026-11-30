@@ -23,6 +23,7 @@ const readRules: ScopeRules = {
   insert: (command, file) => elementReads(command.element, file),
   new: fixed(),
   plot: fixed(),
+  site: fixed(),
   footprint: fixed(),
   move: fixed(),
   rotate: fixed(),

@@ -2,7 +2,7 @@ import { topologyCommandSchema } from '../topology/schema';
 import { attachCommandSchema, detachCommandSchema } from '../relationships/schema';
 import { projectFileSchema } from '../project-file';
 import { z } from 'zod';
-import { buildingSchema, levelSchema } from './building-schema';
+import { buildingSchema, levelSchema, siteSchema } from './building-schema';
 import { elementSchema } from '../element-schema';
 const id = z.string().min(1).max(80);
 const levelId = id.describe('Existing level id, e.g. G, L1, B1.');
@@ -31,6 +31,7 @@ export const singleBuildingCommandSchema = z.discriminatedUnion('type', [
     })
     .strict(),
   z.object({ type: z.literal('plot'), plot: buildingSchema.shape.plot }).strict(),
+  z.object({ type: z.literal('site'), site: siteSchema }).strict(),
   z
     .object({ type: z.literal('footprint'), footprint: buildingSchema.shape.footprint })
     .strict(),

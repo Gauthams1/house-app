@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { useState } from 'react';
 import { useWorkspace } from '@house/editor-react';
 import { useBuildingCommand } from '@house/editor-react';
-import { PlotFields } from '../plot/PlotFields';
+import { PlotSection } from '../plot/PlotSection';
 import { LevelControls } from '../levels/LevelControls';
 import { NewHouseDialog } from './NewHouseDialog';
 export function BuildingControls(): ReactElement {
@@ -24,7 +24,7 @@ export function BuildingControls(): ReactElement {
       </Button>
       {state.building ? (
         <>
-          <PlotFields />
+          <PlotSection />
           <LevelControls />
         </>
       ) : (

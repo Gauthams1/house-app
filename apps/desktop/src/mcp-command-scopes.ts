@@ -36,6 +36,7 @@ const scopeRules: ScopeRules = {
   initialize: fixed('building'),
   new: fixed('building'),
   plot: fixed('plot'),
+  site: fixed('plot'),
   footprint: fixed('building'),
   move: fixed('building'),
   rotate: fixed('building'),

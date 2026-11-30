@@ -17,6 +17,7 @@ import { tagGroup } from './meshes/mesh-tools';
 import { disposeObject } from './dispose';
 import { sceneAppearance } from './scene-runtime';
 import { sceneKey } from './scene-key';
+import { applySiteEnvironment } from './site-environment';
 const indices = new WeakMap<Group, Map<string, Object3D>>();
 type ModelContext = Pick<SceneContext, 'model' | 'scene' | 'generation'>;
 export function updateScene(
@@ -34,9 +35,13 @@ export function updateScene(
   targetDaylight(ctx.scene, state);
   requestShadowRefresh(ctx.model);
   removeMissing(ctx, state);
-  sceneAppearance(ctx, state.dark);
+  sceneLook(ctx, state);
   for (const source of state.elements) updateElement(ctx, state, source, actions);
   updateSiteLayers(ctx.model, state);
+}
+function sceneLook(ctx: ModelContext, state: SpatialViewState): void {
+  sceneAppearance(ctx, state.dark);
+  applySiteEnvironment(ctx, state.building?.site);
 }
 function updateElement(
   ctx: ModelContext,

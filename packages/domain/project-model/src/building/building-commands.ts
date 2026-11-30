@@ -4,7 +4,7 @@ import type { AttachmentCommand } from '../relationships/schema';
 import { footprintFits } from './building-validation';
 import { roomsFit } from './building-spaces';
 import { changedElements } from '../spatial-edits';
-import type { Building, BuildingLevel } from './building-schema';
+import type { Building, BuildingLevel, Site } from './building-schema';
 import type { ModelElement, Wall } from '../element-schema';
 import type { ProjectFile } from '../project-file';
 import { projectFileSchema } from '../project-file';
@@ -28,6 +28,7 @@ export type SingleBuildingCommand =
   | { type: 'initialize' }
   | { type: 'new'; upper: number; basements: number }
   | { type: 'plot'; plot: Building['plot'] }
+  | { type: 'site'; site: Site }
   | { type: 'footprint'; footprint: Building['footprint'] }
   | { type: 'move'; x: number; y: number }
   | { type: 'rotate' }
@@ -68,6 +69,9 @@ export const commandRegistry: {
   detach: entry(applyAttachmentCommand),
   plot: entry((file, c) => {
     if (file.building) file.building.plot = c.plot;
+  }),
+  site: entry((file, c) => {
+    if (file.building) file.building.site = c.site;
   }),
   footprint: entry((file, c) => {
     if (file.building) file.building.footprint = c.footprint;

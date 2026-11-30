@@ -34,17 +34,19 @@ function gradeSurface(state: SpatialViewState, skin: boolean): Mesh {
         depthWrite: false,
         side: DoubleSide,
       })
-    : surfaceMaterial('SURF-grass');
+    : surfaceMaterial(desert(state) ? 'SURF-sand' : 'SURF-grass');
   const mesh = new Mesh(siteGroundGeometry(state), material);
   mesh.name = skin ? 'grade-skin' : 'grade-base';
   mesh.position.y = skin ? 0 : -0.025;
   mesh.receiveShadow = !skin;
   mesh.material.side = DoubleSide;
-  if (!skin) mesh.material.color.setHex(0x85917d);
+  if (!skin) mesh.material.color.setHex(desert(state) ? 0xf2e2c6 : 0x85917d);
   mesh.raycast = (): void => undefined;
   return mesh;
 }
 
+const desert = (state: SpatialViewState): boolean =>
+  state.building?.site?.ground === 'desert';
 function visibleGround(state: SpatialViewState): boolean {
   return ['stacked', 'exterior', 'site'].includes(state.buildingView ?? '');
 }
@@ -52,6 +54,7 @@ function visibleGround(state: SpatialViewState): boolean {
 function groundKey(state: SpatialViewState): string {
   return JSON.stringify([
     state.building?.plot,
+    state.building?.site?.ground,
     (state.allElements ?? state.elements).filter((e) => e.kind === 'ramp'),
   ]);
 }

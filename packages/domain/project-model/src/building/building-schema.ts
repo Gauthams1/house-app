@@ -15,6 +15,17 @@ export const levelSchema = z
     height: z.number().min(2).max(10).describe('Storey height, metres.'),
   })
   .strict();
+export const siteSchema = z
+  .object({
+    ground: z
+      .enum(['grass', 'desert'])
+      .describe('Ground surface across the plot: grass lawn or desert sand.'),
+    timeOfDay: z
+      .enum(['golden', 'midday', 'dusk'])
+      .describe('Lighting preset: sun angle, sky, haze and exposure.'),
+    haze: z.number().min(0).max(1).describe('Atmospheric haze, 0 clear to 1 heavy.'),
+  })
+  .strict();
 export const buildingSchema = z
   .object({
     plot: z
@@ -46,10 +57,14 @@ export const buildingSchema = z
       })
       .strict(),
     levels: z.array(levelSchema).min(1).max(50),
+    site: siteSchema
+      .optional()
+      .describe('Ground and lighting. Absent means the legacy lawn look.'),
   })
   .strict();
 export type Building = z.infer<typeof buildingSchema>;
 export type BuildingLevel = z.infer<typeof levelSchema>;
+export type Site = z.infer<typeof siteSchema>;
 export function defaultBuilding(): Building {
   return {
     plot: { width: 24, depth: 20, front: 2, rear: 2, left: 2, right: 2, north: 0 },

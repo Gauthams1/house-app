@@ -5,23 +5,32 @@ import type { SceneContext } from './scene-types';
 import { renderQuality } from './render-quality';
 import { requestShadowRefresh } from './shadow-refresh';
 import { updateSurfaceAppearance } from './surfaces/surface-appearance';
+import { withSiteLook } from './site-environment';
 const settings = new WeakMap<object, RenderSettings>();
 export function currentRenderSettings(scene: object): RenderSettings {
   return settings.get(scene) ?? defaultRenderSettings;
 }
-export function applyRenderSettings(ctx: SceneContext, value: RenderSettings): void {
-  const previous = settings.get(ctx.scene);
-  settings.set(ctx.scene, value);
+function remember(scene: object, value: RenderSettings): RenderSettings | undefined {
+  const previous = settings.get(scene);
+  settings.set(scene, value);
+  return previous;
+}
+export function applyRenderSettings(ctx: SceneContext, stored: RenderSettings): void {
+  const previous = remember(ctx.scene, stored);
+  const value = withSiteLook(ctx.scene, stored);
   ctx.renderer.toneMappingExposure = 2 ** value.exposure;
   ctx.scene.environmentIntensity = value.environment;
   ctx.scene.environmentRotation.y = MathUtils.degToRad(value.rotation);
   ctx.camera.fov = value.fov;
   ctx.camera.updateProjectionMatrix();
-  applySun(ctx, value);
+  applySunLight(ctx, value);
   if (previous?.quality !== value.quality) applyQuality(ctx, value);
   updateSurfaceAppearance(ctx, value);
 }
-function applySun(ctx: SceneContext, value: RenderSettings): void {
+export function applySunLight(
+  ctx: Pick<SceneContext, 'scene' | 'model'>,
+  value: RenderSettings,
+): void {
   const sun = ctx.scene.getObjectByName('residential-sun');
   if (!(sun instanceof DirectionalLight)) return;
   const azimuth = MathUtils.degToRad(value.azimuth),
