@@ -31,7 +31,7 @@ no private `src` imports, no Node in renderer packages) and by SPLIT01 budgets.
 
 ## Planned splits (each only with a clean dependency edge, one per work item)
 
-Measure the import graph first; thresholds from SPLIT01: package > 2000 LOC
+Measured first with `tooling/graph`; thresholds from SPLIT01: package > 2000 LOC
 and > 80 files may promote a cohesive subdomain; never split for count alone.
 
 | Split                                                                                         | Source        | Status                                  |
@@ -51,3 +51,13 @@ and > 80 files may promote a cohesive subdomain; never split for count alone.
 - Historical docs (tickets, evidence, design-system notes) keep their original paths.
 - Native Electron, plan and 3D were not re-run after the move; the web build and the
   full `pnpm check` (including the desktop bundle) were.
+
+## Graph findings (`pnpm graph`, project-model)
+
+- Catalog files import nothing from the rest of the package: clean cut (done).
+- `project-file` embeds the building schema, so the closure of `project-file` and
+  `element-schema` already contains `building-schema`, `building-validation`,
+  relationships and topology schemas. A building-vs-core domain split is not clean;
+  split by layer instead: schemas and validation (about 18 files) below, commands,
+  placement, issues and metrics above.
+- `building/` has 46 imports into the package root, so it cannot be a lower package.
