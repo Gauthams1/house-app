@@ -17,6 +17,7 @@
   },
   "main": "dist/main.js",
   "devDependencies": {
+    "@house/authoring": "workspace:*",
     "@house/editor-state": "workspace:*",
     "vitest": "*"
   }

@@ -44,5 +44,13 @@ differ, so regenerate after every recipe edit.
 
 - Replay is only deterministic from a blank start; element ids come from the
   command path, so a step that places hosted objects must come after its host.
-- MCP replay was not run against a live app in this work item; the runner uses the
-  same `applyBuildingCommand` the Electron main process uses.
+- MCP replay is proven in `apps/desktop/src/henderson-mcp.integration.test.ts`: the
+  recipe commands go through `house_command` (atomic `batch`, sized by
+  `maxBatchCommands`, revision read between batches) over the authenticated HTTP
+  fixture and the result equals the committed project. A write before the project
+  grants write access is refused. Not covered: a live Electron renderer, and the
+  two-step `house_preview_changes` / `house_apply_changes` path.
+- Batch budget: a batch may hold at most `20000 / max(elements, 200)` commands (100
+  at Henderson's size, 100 elements). A larger recipe must be sent in smaller
+  batches; the budget is a hard rejection, not a warning. No other MCP limit
+  (scopes, id generation) blocked replay.

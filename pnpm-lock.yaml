@@ -89,6 +89,9 @@ importers:
         specifier: 4.6.6
         version: 4.6.6
     devDependencies:
+      '@house/authoring':
+        specifier: workspace:*
+        version: link:../../packages/content/authoring
       '@house/editor-state':
         specifier: workspace:*
         version: link:../../packages/state/editor-state
