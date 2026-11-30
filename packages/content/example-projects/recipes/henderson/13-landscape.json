@@ -83,39 +83,5 @@
       "levelId": "G",
       "architecture": { "type": "path", "offset": 0, "anchor": "site" }
     }
-  },
-  {
-    "op": "insert",
-    "element": {
-      "id": "HS-6",
-      "name": "Plunge pool coping",
-      "kind": "component",
-      "x": 30.33,
-      "y": 11.28,
-      "width": 8.23,
-      "depth": 1.22,
-      "rotation": 0,
-      "material": "MAT-001",
-      "height": 0.21,
-      "levelId": "G",
-      "architecture": { "type": "slab", "offset": 0, "anchor": "site" }
-    }
-  },
-  {
-    "op": "insert",
-    "element": {
-      "id": "HS-7",
-      "name": "Plunge pool water",
-      "kind": "component",
-      "x": 30.48,
-      "y": 11.43,
-      "width": 7.92,
-      "depth": 0.91,
-      "rotation": 0,
-      "material": "glass",
-      "height": 0.02,
-      "levelId": "G",
-      "architecture": { "type": "slab", "offset": 0.19, "anchor": "site" }
-    }
   }
 ]

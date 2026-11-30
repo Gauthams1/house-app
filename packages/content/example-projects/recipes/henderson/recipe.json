@@ -51,6 +51,30 @@
       "label": "Desert planting (3/4)",
       "file": "16-planting-3.json"
     },
-    { "id": "planting-4", "label": "Desert planting (4/4)", "file": "17-planting-4.json" }
+    {
+      "id": "planting-4",
+      "label": "Desert planting (4/4)",
+      "file": "17-planting-4.json"
+    },
+    {
+      "id": "mullions-1",
+      "label": "Mullioned front bays (1/2)",
+      "file": "18-mullions-1.json"
+    },
+    {
+      "id": "mullions-2",
+      "label": "Mullioned front bays (2/2)",
+      "file": "19-mullions-2.json"
+    },
+    {
+      "id": "canopy-steel",
+      "label": "Canopy steel beams and fascia",
+      "file": "20-canopy-steel.json"
+    },
+    {
+      "id": "pool-basin",
+      "label": "Plunge pool basin, coping and water",
+      "file": "21-pool-basin.json"
+    }
   ]
 }

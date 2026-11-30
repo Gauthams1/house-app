@@ -1,0 +1,189 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-1",
+      "name": "Guest suite mullion 1",
+      "kind": "component",
+      "x": 13.015,
+      "y": 16.4,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "G",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-2",
+      "name": "Study mullion 1",
+      "kind": "component",
+      "x": 16.52,
+      "y": 16.4,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "G",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-3",
+      "name": "Kitchen and dining mullion 1",
+      "kind": "component",
+      "x": 28.625,
+      "y": 16.4,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "G",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-4",
+      "name": "Great room mullion 1",
+      "kind": "component",
+      "x": 33.227,
+      "y": 16.4,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "G",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-5",
+      "name": "Great room mullion 2",
+      "kind": "component",
+      "x": 34.335,
+      "y": 16.4,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "G",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-6",
+      "name": "Great room mullion 3",
+      "kind": "component",
+      "x": 35.442,
+      "y": 16.4,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "G",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-7",
+      "name": "Primary suite mullion 1",
+      "kind": "component",
+      "x": 12.77,
+      "y": 18.53,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-8",
+      "name": "Primary suite mullion 2",
+      "kind": "component",
+      "x": 13.99,
+      "y": 18.53,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-9",
+      "name": "Primary suite mullion 3",
+      "kind": "component",
+      "x": 15.21,
+      "y": 18.53,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-10",
+      "name": "Primary suite mullion 4",
+      "kind": "component",
+      "x": 16.43,
+      "y": 18.53,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.95,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-11",
+      "name": "Gallery and stair mullion 1",
+      "kind": "component",
+      "x": 23.44,
+      "y": 19.45,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.2,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  }
+]

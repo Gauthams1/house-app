@@ -1,0 +1,172 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PC-N",
+      "name": "Plunge pool coping north",
+      "kind": "component",
+      "x": 30.33,
+      "y": 11.28,
+      "width": 8.23,
+      "depth": 0.15,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 0.21,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PC-S",
+      "name": "Plunge pool coping south",
+      "kind": "component",
+      "x": 30.33,
+      "y": 12.35,
+      "width": 8.23,
+      "depth": 0.15,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 0.21,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PC-W",
+      "name": "Plunge pool coping west",
+      "kind": "component",
+      "x": 30.33,
+      "y": 11.43,
+      "width": 0.15,
+      "depth": 0.92,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 0.21,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PC-E",
+      "name": "Plunge pool coping east",
+      "kind": "component",
+      "x": 38.41,
+      "y": 11.43,
+      "width": 0.15,
+      "depth": 0.92,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 0.21,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PW-N",
+      "name": "Plunge pool basin wall north",
+      "kind": "component",
+      "x": 30.48,
+      "y": 11.43,
+      "width": 7.93,
+      "depth": 0.1,
+      "rotation": 0,
+      "material": "MAT-010",
+      "height": 1.0,
+      "levelId": "G",
+      "architecture": { "type": "retaining", "offset": -0.9, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PW-S",
+      "name": "Plunge pool basin wall south",
+      "kind": "component",
+      "x": 30.48,
+      "y": 12.25,
+      "width": 7.93,
+      "depth": 0.1,
+      "rotation": 0,
+      "material": "MAT-010",
+      "height": 1.0,
+      "levelId": "G",
+      "architecture": { "type": "retaining", "offset": -0.9, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PW-W",
+      "name": "Plunge pool basin wall west",
+      "kind": "component",
+      "x": 30.48,
+      "y": 11.53,
+      "width": 0.1,
+      "depth": 0.72,
+      "rotation": 0,
+      "material": "MAT-010",
+      "height": 1.0,
+      "levelId": "G",
+      "architecture": { "type": "retaining", "offset": -0.9, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PW-E",
+      "name": "Plunge pool basin wall east",
+      "kind": "component",
+      "x": 38.31,
+      "y": 11.53,
+      "width": 0.1,
+      "depth": 0.72,
+      "rotation": 0,
+      "material": "MAT-010",
+      "height": 1.0,
+      "levelId": "G",
+      "architecture": { "type": "retaining", "offset": -0.9, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PF",
+      "name": "Plunge pool basin floor",
+      "kind": "component",
+      "x": 30.48,
+      "y": 11.43,
+      "width": 7.93,
+      "depth": 0.92,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 0.05,
+      "levelId": "G",
+      "architecture": { "type": "path", "offset": -0.95, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-PWT",
+      "name": "Plunge pool water",
+      "kind": "component",
+      "x": 30.58,
+      "y": 11.53,
+      "width": 7.73,
+      "depth": 0.72,
+      "rotation": 0,
+      "material": "glass",
+      "height": 0.02,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": 0.04, "anchor": "site" }
+    }
+  }
+]

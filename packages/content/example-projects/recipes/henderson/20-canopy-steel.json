@@ -1,0 +1,189 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-F1",
+      "name": "Canopy front steel fascia",
+      "kind": "component",
+      "x": 10.0,
+      "y": 13.84,
+      "width": 31.06,
+      "depth": 0.08,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.5,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.5, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-F2",
+      "name": "Canopy west steel fascia",
+      "kind": "component",
+      "x": 10.0,
+      "y": 13.92,
+      "width": 0.06,
+      "depth": 2.54,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.5,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.5, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-F3",
+      "name": "Canopy east steel fascia",
+      "kind": "component",
+      "x": 41.0,
+      "y": 13.92,
+      "width": 0.06,
+      "depth": 2.54,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.5,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.5, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B0",
+      "name": "Canopy front steel beam",
+      "kind": "component",
+      "x": 10.06,
+      "y": 13.95,
+      "width": 30.94,
+      "depth": 0.31,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.25,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.22, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B7",
+      "name": "Canopy rear steel ledger",
+      "kind": "component",
+      "x": 10.06,
+      "y": 16.34,
+      "width": 30.94,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.3,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.17, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B1",
+      "name": "Canopy steel cross beam 1",
+      "kind": "component",
+      "x": 11.615,
+      "y": 13.95,
+      "width": 0.12,
+      "depth": 2.51,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.25,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.22, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B2",
+      "name": "Canopy steel cross beam 2",
+      "kind": "component",
+      "x": 16.795,
+      "y": 13.95,
+      "width": 0.12,
+      "depth": 2.51,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.25,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.22, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B3",
+      "name": "Canopy steel cross beam 3",
+      "kind": "component",
+      "x": 23.965,
+      "y": 13.95,
+      "width": 0.12,
+      "depth": 2.51,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.25,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.22, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B4",
+      "name": "Canopy steel cross beam 4",
+      "kind": "component",
+      "x": 29.295,
+      "y": 13.95,
+      "width": 0.12,
+      "depth": 2.51,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.25,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.22, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B5",
+      "name": "Canopy steel cross beam 5",
+      "kind": "component",
+      "x": 34.475,
+      "y": 13.95,
+      "width": 0.12,
+      "depth": 2.51,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.25,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.22, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-B6",
+      "name": "Canopy steel cross beam 6",
+      "kind": "component",
+      "x": 39.715,
+      "y": 13.95,
+      "width": 0.12,
+      "depth": 2.51,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.25,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.22, "anchor": "building" }
+    }
+  }
+]

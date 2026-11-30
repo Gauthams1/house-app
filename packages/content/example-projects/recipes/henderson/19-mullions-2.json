@@ -1,0 +1,155 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-12",
+      "name": "Gallery and stair mullion 2",
+      "kind": "component",
+      "x": 24.66,
+      "y": 19.45,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.2,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-13",
+      "name": "Glass living room mullion 1",
+      "kind": "component",
+      "x": 27.739,
+      "y": 17.19,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.01,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-14",
+      "name": "Glass living room mullion 2",
+      "kind": "component",
+      "x": 28.998,
+      "y": 17.19,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.01,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-15",
+      "name": "Glass living room mullion 3",
+      "kind": "component",
+      "x": 30.256,
+      "y": 17.19,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.01,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-16",
+      "name": "Glass living room mullion 4",
+      "kind": "component",
+      "x": 31.515,
+      "y": 17.19,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.01,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-17",
+      "name": "Glass living room mullion 5",
+      "kind": "component",
+      "x": 32.774,
+      "y": 17.19,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.01,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-18",
+      "name": "Glass living room mullion 6",
+      "kind": "component",
+      "x": 34.032,
+      "y": 17.19,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.01,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-19",
+      "name": "Glass living room mullion 7",
+      "kind": "component",
+      "x": 35.291,
+      "y": 17.19,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.01,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HM-20",
+      "name": "Guest bedroom mullion 1",
+      "kind": "component",
+      "x": 38.375,
+      "y": 18.53,
+      "width": 0.06,
+      "depth": 0.18,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 2.53,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.12, "anchor": "building" }
+    }
+  }
+]
