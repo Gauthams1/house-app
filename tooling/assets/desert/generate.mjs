@@ -7,6 +7,7 @@ import { encodeGlb } from './glb.mjs';
 import { buildGrass } from './grass.mjs';
 import { buildOcotillo } from './ocotillo.mjs';
 import { buildPaloVerde } from './paloverde.mjs';
+import { buildRock } from './rock.mjs';
 import { buildSaguaro } from './saguaro.mjs';
 import { buildYucca } from './yucca.mjs';
 
@@ -61,6 +62,27 @@ const kit = [
     name: 'Deer grass',
     build: buildGrass,
     roughness: 0.7,
+  },
+  {
+    id: 'LAND-ROCK-001',
+    ship: 'hero',
+    name: 'Desert boulder',
+    build: () => buildRock({ seed: 21, scale: [0.62, 0.45, 0.5], flat: 0.35 }),
+    roughness: 0.92,
+  },
+  {
+    id: 'LAND-ROCK-002',
+    ship: 'hero',
+    name: 'Granite cobble',
+    build: () => buildRock({ seed: 34, scale: [0.3, 0.2, 0.26], flat: 0.3 }),
+    roughness: 0.9,
+  },
+  {
+    id: 'LAND-ROCK-003',
+    ship: 'hero',
+    name: 'Tall desert outcrop',
+    build: () => buildRock({ seed: 57, scale: [0.55, 0.95, 0.45], flat: 0.25 }),
+    roughness: 0.94,
   },
 ];
 function footprint(mesh) {

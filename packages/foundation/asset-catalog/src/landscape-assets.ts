@@ -1,4 +1,19 @@
 import type { AssetRecord } from './asset-types';
+function rock(n: string, name: string, width: number, depth: number): AssetRecord {
+  return {
+    id: `LAND-ROCK-${n}`,
+    name: `${name} · procedural weathered rock`,
+    category: 'Site props',
+    kind: 'model',
+    status: 'ready',
+    source: 'House procedural generator · tooling/assets/desert',
+    license: 'Project owned',
+    texture: '',
+    model: `./library/LAND-ROCK-${n}/model.glb`,
+    width,
+    depth,
+  };
+}
 export const landscapeAssets: AssetRecord[] = [
   {
     id: 'LAND-TREE-001',
@@ -117,6 +132,9 @@ export const landscapeAssets: AssetRecord[] = [
     width: 1.72,
     depth: 1.73,
   },
+  rock('001', 'Desert boulder', 1.38, 1.14),
+  rock('002', 'Granite cobble', 0.67, 0.59),
+  rock('003', 'Tall desert outcrop', 1.22, 1.11),
   {
     id: 'SURF-sand',
     name: 'Desert sand \u00b7 aerial_sand',
