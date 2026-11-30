@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN02",
+  "title": "HEN02 — Extract mcp-server from apps/desktop",
+  "status": "planned",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": [
+    "HEN01 is not required; extract only after the document-layer imports it needs are stable."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN02-AC01",
+      "description": "A no-electron import check (boundary rule or test that imports the package under plain Node) fails if the package or its dependencies import electron."
+    },
+    {
+      "id": "HEN02-AC02",
+      "description": "The document command channel is injected through an interface; the package exposes handleMcp and the tool catalog, and apps/desktop only wires Electron IPC and storage."
+    },
+    {
+      "id": "HEN02-AC03",
+      "description": "All existing mcp-* tests and the loopback integration tests (including the Henderson replay) pass from the new package without behaviour change; security checks (token, Host/Origin, scopes, batch budget) are unchanged."
+    },
+    {
+      "id": "HEN02-AC04",
+      "description": "The package respects the 200-line and per-directory budgets; docs/map and LAYOUT.md are updated."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "Move the MCP HTTP transport, tools, policy and proposals out of apps/desktop into a server-group package that runs without Electron."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "List every apps/desktop import used by mcp-*.ts files (document-command-channel, connections, project-storage, electron). The cut must not require electron at import time."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Import the package in a Node-only test with electron unresolvable.\nRun mcp-http.integration, mcp-policy-http.integration and henderson-mcp.integration against the extracted package.\nA write without access is still refused and the batch budget still rejects an oversized batch."
+    }
+  ]
+}

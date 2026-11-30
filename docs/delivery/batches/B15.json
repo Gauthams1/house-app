@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "B15",
+  "title": "Henderson authoring follow-ups",
+  "order": 15,
+  "phase": "product",
+  "state": "planned",
+  "ticketIds": ["HEN01", "HEN02", "HEN03", "HEN04", "HEN05", "HEN06", "HEN07", "HEN08"],
+  "dependsOn": [],
+  "entryCriteria": [
+    "Henderson recipe replays through MCP (apps/desktop henderson-mcp.integration.test.ts) and the tree is green. HEN03 is in progress by another owner; coordinate before editing."
+  ],
+  "workItems": [
+    {
+      "id": "B15.1",
+      "title": "Confirm dimensions",
+      "scope": "Confirm the feet assumption for Henderson and record the source.",
+      "commit": "docs(henderson): confirm source dimensions",
+      "verify": ["Spot-check three dimensions", "Regenerate and replay through MCP"],
+      "state": "planned"
+    },
+    {
+      "id": "B15.2",
+      "title": "Document layer split",
+      "scope": "Split project-model into schemas and validation below, commands and placement above.",
+      "commit": "refactor(project-model): split document layers",
+      "verify": [
+        "No cycles or private imports",
+        "Legacy projects and Henderson replay still pass"
+      ],
+      "state": "planned"
+    },
+    {
+      "id": "B15.3",
+      "title": "Extract mcp-server",
+      "scope": "Move the MCP server out of apps/desktop behind a no-electron import check.",
+      "commit": "refactor(mcp): extract server from desktop",
+      "verify": ["Node-only import test", "Existing MCP integration tests unchanged"],
+      "state": "planned"
+    },
+    {
+      "id": "B15.4",
+      "title": "Terrain, sky and rocks",
+      "scope": "Finish site terrain, sky and rocks as validated document data driven by recipe commands.",
+      "commit": "feat(site): terrain sky and rocks",
+      "verify": ["Save and reopen", "Plan and 3D in both themes"],
+      "state": "planned"
+    },
+    {
+      "id": "B15.5",
+      "title": "Planting panel",
+      "scope": "Plant catalog panel with command-only placement after an OpenDesign review.",
+      "commit": "feat(planting): add planting panel",
+      "verify": ["Pointer place, undo, Escape", "Save and reopen"],
+      "state": "planned"
+    },
+    {
+      "id": "B15.6",
+      "title": "Dense planting profile",
+      "scope": "Measure frame time and memory with dense planting and optimise measured hot spots.",
+      "commit": "perf(planting): profile dense planting",
+      "verify": ["Before and after measurements", "Memory returns to baseline"],
+      "state": "planned"
+    },
+    {
+      "id": "B15.7",
+      "title": "Henderson fidelity",
+      "scope": "Close recorded differences between the recipe and the source drawings.",
+      "commit": "feat(henderson): close fidelity differences",
+      "verify": [
+        "Difference table has no open row",
+        "MCP replay equals committed project"
+      ],
+      "state": "planned"
+    },
+    {
+      "id": "B15.8",
+      "title": "Native smoke",
+      "scope": "Run native Electron plan, 3D and live MCP replay on Henderson and record results.",
+      "commit": "test(acceptance): native Henderson smoke",
+      "verify": ["Both themes", "Pointer edit, save and reopen"],
+      "state": "planned"
+    }
+  ],
+  "exitCriteria": [
+    "Every owned ticket exit criterion has evidence; native results are recorded and limits stay explicit."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN06",
+  "title": "HEN06 — Frame time and memory with dense planting",
+  "status": "planned",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": ["HEN04 planting panel."],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN06-AC01",
+      "description": "Model size, frame time (median and p95), pointer-interaction time and heap size are recorded for each density in docs, on stated hardware."
+    },
+    {
+      "id": "HEN06-AC02",
+      "description": "Plants share geometry and materials (instancing or equivalent) and GPU resources are disposed when plants are removed; stale async loads are cancelled."
+    },
+    {
+      "id": "HEN06-AC03",
+      "description": "Pointer movement does not rebuild the whole scene; hidden levels load no plant assets."
+    },
+    {
+      "id": "HEN06-AC04",
+      "description": "A budget (target frame time and memory per density) is written down and a regression check or documented manual procedure exists."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "Profile first: record frame time, interaction timing and memory for Henderson with dense planting, then optimise only measured hot spots."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "A reproducible dense-planting project (for example 500, 2000 and 5000 plants) can be generated from a recipe or script."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Measure before and after one change at the largest density.\nRemove all plants and confirm memory returns near baseline.\nSwitch levels and confirm no plant assets of hidden levels load."
+    }
+  ]
+}

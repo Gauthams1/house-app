@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN04",
+  "title": "HEN04 — Planting panel",
+  "status": "planned",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": [
+    "HEN03 terrain, so plants can sit on terrain heights.",
+    "OpenDesign review of the planting flow before UI work."
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN04-AC01",
+      "description": "The panel lists plants from the catalog and places one or a spaced group on the plot; every action is one command and one undo step; Escape cancels a gesture."
+    },
+    {
+      "id": "HEN04-AC02",
+      "description": "Plants outside the plot or overlapping the building footprint are rejected with a readable reason."
+    },
+    {
+      "id": "HEN04-AC03",
+      "description": "Plants appear in 2D plan and 3D; only the active level and visible plants are updated."
+    },
+    {
+      "id": "HEN04-AC04",
+      "description": "Save and reopen preserves plants; the panel has loading, empty and error states in both themes."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "A feature panel to browse plant types, place them on the plot and edit species, size and spacing through commands only."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "Design the flow in OpenDesign and review the render first. The plant catalog uses validated catalog ids; no native asset access outside the catalog."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Pointer place, drag and Escape on a plant.\nPlace a row of 20 plants, undo once, all are removed.\nReopen the saved project and compare plants."
+    }
+  ]
+}

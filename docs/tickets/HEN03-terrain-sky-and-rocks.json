@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN03",
+  "title": "HEN03 — Terrain, sky and rocks for the Henderson site",
+  "status": "partial",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN03-AC01",
+      "description": "Terrain heights, sky preset and rock placements are validated document fields with metre units; invalid values are rejected at the file and command boundaries."
+    },
+    {
+      "id": "HEN03-AC02",
+      "description": "The Henderson recipe adds terrain and rocks through commands only, and the replay test still equals the committed project."
+    },
+    {
+      "id": "HEN03-AC03",
+      "description": "The scene updates only dirty site objects, reuses geometry and materials, and disposes GPU resources; plan and 3D show the terrain in light and dark themes."
+    },
+    {
+      "id": "HEN03-AC04",
+      "description": "Save and reopen preserves terrain, sky and rocks; a legacy file without them opens unchanged."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "Natural site context for Henderson: sloping terrain, sky and rocks, modelled as document data (not scene-only decoration) and driven by recipe commands. Another agent has this in progress; update this ticket rather than starting a second implementation."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "Henderson recipe replays through MCP (henderson-mcp.integration.test.ts); site and plot commands exist. Check the in-progress branch before editing."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Command rejects a rock outside the plot and a negative elevation step.\nUndo removes one terrain edit as one history entry.\nSave, reopen and compare the whole document."
+    }
+  ]
+}

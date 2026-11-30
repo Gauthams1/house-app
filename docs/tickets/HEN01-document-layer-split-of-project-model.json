@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN01",
+  "title": "HEN01 — Document layer split of project-model",
+  "status": "planned",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN01-AC01",
+      "description": "The lower package (about 18 files: project-file, element-schema, building-schema, building-validation, relationships and topology schemas) imports nothing from the upper package; tooling/boundaries/check.mjs enforces the direction."
+    },
+    {
+      "id": "HEN01-AC02",
+      "description": "The 46 building/ to root imports are resolved by moving the imported schema/validation files down or the importing files up; no cycle and no deep private import is added."
+    },
+    {
+      "id": "HEN01-AC03",
+      "description": "Public APIs stay compatible: legacy project files still open (parseProject on the shipped examples and a pre-building legacy file) and the Henderson recipe replay test still matches the committed project."
+    },
+    {
+      "id": "HEN01-AC04",
+      "description": "pnpm check passes; LAYOUT.md and docs/map/packages.md show the new package, file counts before and after, and remaining limits."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "Split project-model by layer, not by domain: schemas and validation below, commands, placement, issues and metrics above. A domain split was rejected by the import graph (project-file embeds the building schema)."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "pnpm graph on project-model is recorded in docs/monorepo/LAYOUT.md; tree is green. Note building/ has 46 imports into the package root, so it cannot become a lower package as-is."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Open a legacy project and the test-mcp example through the lower package.\ntooling/authoring recipes.test.mjs and henderson-mcp.integration.test.ts still pass unchanged.\nA negative boundary fixture shows lower to upper imports are rejected."
+    }
+  ]
+}

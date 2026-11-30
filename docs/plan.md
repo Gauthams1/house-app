@@ -1,7 +1,7 @@
 # Delivery plan
 
-The current backlog has 56 active tickets: 19 implementation/mixed tickets and 37
-acceptance tickets. Three embedded-provider tickets remain optional. The 43 retired
+The current backlog has 64 active tickets: 27 implementation/mixed tickets and 37
+acceptance tickets (8 are HEN Henderson follow-ups in B15). Three embedded-provider tickets remain optional. The 43 retired
 records and four parent indexes are not scheduled as duplicate implementation.
 Developer Settings and the Home redesign are already delivered, not future scope.
 
@@ -28,6 +28,7 @@ checks plan integrity. No ticket is marked done merely because it appears in a b
 | 12    | [B11 Core native acceptance](delivery/batches/B11.json)            | HB01–03, HB08–12, HB15–17, HB24, HB26, HB30–31, SHELL01-26, REF01-04 | B01–03, B10 |
 | 13    | [B12 Installed-client interoperability](delivery/batches/B12.json) | APP-MCP, MCP02, MCP09, MCP-CONNECTIONS, MCP-EXPOSURE, HB28           | B09         |
 | 14    | [B14 Signed release / update](delivery/batches/B14.json)           | 10                                                                   | B10–13      |
+| 15    | [B15 Henderson authoring follow-ups](delivery/batches/B15.json)    | HEN01–HEN08                                                          | —           |
 
 B13 is completed with evidence in [monorepo/B13.md](monorepo/B13.md).
 The default next batch is **B01**. B09 and B10 also have no batch prerequisite;

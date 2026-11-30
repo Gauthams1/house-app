@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN07",
+  "title": "HEN07 — Native Electron plan and 3D smoke after the layout move",
+  "status": "planned",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN07-AC01",
+      "description": "The Electron app built from source opens Henderson, shows the 2D plan for each level and the 3D view, in light and dark themes, with screenshots recorded."
+    },
+    {
+      "id": "HEN07-AC02",
+      "description": "A pointer edit, undo, save and reopen succeeds natively and the reopened document equals the saved one."
+    },
+    {
+      "id": "HEN07-AC03",
+      "description": "The MCP server starts in the app and the Henderson replay works against the live app with write access granted; any difference from the in-process fixture is documented."
+    },
+    {
+      "id": "HEN07-AC04",
+      "description": "Results and exact remaining limits are appended to docs/monorepo/LAYOUT.md; an untested native flow stays listed as unverified."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "The package layout move and later splits were verified by web build and pnpm check only. Run the real Electron app on Henderson and record plan and 3D results."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "Use the repeatable native Electron harness under tooling; isolated project storage; do not share the browser session with other agents."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Launch, open Henderson, switch levels, orbit 3D.\nMove a room by pointer, undo, save, reopen.\nRun the recipe batches against the live MCP endpoint."
+    }
+  ]
+}

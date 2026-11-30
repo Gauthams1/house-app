@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN05",
+  "title": "HEN05 — Henderson fidelity to the source drawings",
+  "status": "planned",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": ["HEN08 dimension confirmation."],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN05-AC01",
+      "description": "A difference table (element, source value, model value, tolerance) is committed in docs and every row is either fixed or recorded as a known limit."
+    },
+    {
+      "id": "HEN05-AC02",
+      "description": "Fixes are recipe edits only; the committed project is regenerated with pnpm example:henderson and recipes.test.mjs passes."
+    },
+    {
+      "id": "HEN05-AC03",
+      "description": "The replay through MCP still equals the committed project within the batch budget."
+    },
+    {
+      "id": "HEN05-AC04",
+      "description": "Schematic checks are not presented as code or structural approval."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "Close the measured differences between the recipe-built Henderson and the source house: room sizes, openings, roof and finishes."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "HEN08 confirms the units. List each difference in docs with a source reference and a tolerance before editing the recipe."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Recompare each floor plan and elevation against the source after regeneration.\nReplay through MCP and compare the document.\nLegacy Henderson file (interim version) still opens."
+    }
+  ]
+}

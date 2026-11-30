@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "HEN08",
+  "title": "HEN08 — Confirm Henderson dimensions (feet assumption)",
+  "status": "planned",
+  "priority": "normal",
+  "area": "product",
+  "dependencies": [],
+  "acceptanceCriteria": [
+    {
+      "id": "HEN08-AC01",
+      "description": "The unit of the source drawings is confirmed in writing (feet or metres) with the source cited in docs/monorepo/AUTHORING.md or the recipe README."
+    },
+    {
+      "id": "HEN08-AC02",
+      "description": "If the assumption holds, a test or recipe note shows the conversion factor and three spot-checked dimensions; if not, the recipe is corrected and the project regenerated."
+    },
+    {
+      "id": "HEN08-AC03",
+      "description": "The plot, footprint and level heights stay within the validated model limits after any correction."
+    },
+    {
+      "id": "HEN08-AC04",
+      "description": "HEN05 is updated with the confirmed result."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Scope",
+      "text": "The Henderson recipe assumes the source drawings are in feet and converts to metres. Confirm this with the project owner or the source before fidelity work."
+    },
+    {
+      "heading": "Entry criteria",
+      "text": "Source drawings and the recipe unit conversion are at hand; list the dimensions the assumption affects (plot, footprint, levels, openings)."
+    },
+    {
+      "heading": "Test scenarios",
+      "text": "Spot-check plot width, one room and one door width in both units.\nRegenerate and run recipes.test.mjs and the MCP replay.\nAn invalid unit value in the recipe is rejected at the recipe schema."
+    }
+  ]
+}
