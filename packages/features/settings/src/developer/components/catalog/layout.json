@@ -52,7 +52,7 @@
     "id": "theme",
     "title": "Theme provider",
     "group": "Layout",
-    "source": "packages/foundation/ui/src/tokens/UiTheme.tsx",
+    "source": "packages/foundation/ui-tokens/src/UiTheme.tsx",
     "exports": ["UiTheme"],
     "description": "Device appearance integration, already active in this app."
   }

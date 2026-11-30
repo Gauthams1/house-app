@@ -7,7 +7,7 @@ export type { IconName } from './icons/catalog';
 export { ChoiceGroup } from './navigation/ChoiceGroup';
 export { EmptyState } from './feedback/EmptyState';
 export { StatusMessage } from './feedback/StatusMessage';
-export { UiTheme } from './tokens/UiTheme';
+export { UiTheme } from '@house/ui-tokens';
 export { NativeSelect } from './primitives/native-select';
 export * from './primitives/button';
 export * from './primitives/input';

@@ -11,7 +11,7 @@ A package may import its own group or a group listed before it, never one listed
 
 | Group      | Packages today                                          |
 | ---------- | ------------------------------------------------------- |
-| foundation | ui, desktop-bridge, asset-catalog                       |
+| foundation | ui, ui-tokens, desktop-bridge, asset-catalog            |
 | domain     | project-model                                           |
 | content    | authoring, example-projects                             |
 | state      | editor-state, editor-react                              |
@@ -40,7 +40,8 @@ and > 80 files may promote a cohesive subdomain; never split for count alone.
 | document-model by layer (schemas + validation below, commands/placement/issues/metrics above) | project-model | planned; domain split rejected by graph                 |
 | authoring, example-projects (content)                                                         | new           | done: recipe runner, Henderson replayed (100 elements)  |
 | plan-view (runtime)                                                                           | editor-ui     | done: 25 files, 0 leaving imports, editor-ui 132 to 109 |
-| ui-tokens, ui-icons (foundation)                                                              | ui            | planned                                                 |
+| ui-tokens (foundation)                                                                        | ui            | done: 0 leaving imports, ui 140 to 139 files            |
+| ui-icons (foundation)                                                                         | ui            | planned                                                 |
 | mcp-server (server)                                                                           | apps/desktop  | planned, needs no-electron check                        |
 
 `scene` (78 files) and `settings` (77) are below the 80-file threshold: not split.

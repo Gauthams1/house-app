@@ -1,5 +1,5 @@
 @import './overlays/dialogs.css';
-@import './tokens/theme.css';
+@import '@house/ui-tokens/theme.css';
 @import './controls/controls.css';
 .house-icon {
   width: 20px;

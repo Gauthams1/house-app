@@ -262,6 +262,9 @@ importers:
       '@base-ui/react':
         specifier: 1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@house/ui-tokens':
+        specifier: workspace:*
+        version: link:../ui-tokens
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -278,6 +281,12 @@ importers:
       vitest:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/foundation/ui-tokens:
+    dependencies:
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
 
   packages/runtime/plan-view:
     dependencies:
@@ -367,6 +376,9 @@ importers:
       '@house/ui':
         specifier: workspace:*
         version: link:../../foundation/ui
+      '@house/ui-tokens':
+        specifier: workspace:*
+        version: link:../../foundation/ui-tokens
       '@house/workspace-shell':
         specifier: workspace:*
         version: link:../workspace-shell

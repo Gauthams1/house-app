@@ -5,9 +5,16 @@ when the task touches that package. Fix stale rows via /sync-map, not by hand.
 
 ## ui (`packages/foundation/ui`)
 
-Leaf design system. Everything visual bottoms out here. Sections: controls,
-fields, feedback, icons, navigation, overlays, primitives, providers, tokens.
-Gotcha: it imports nothing in-repo; add shared primitives here, not per-feature.
+Design system. Everything visual bottoms out here. Sections: controls,
+fields, feedback, icons, navigation, overlays, primitives, providers.
+Gotcha: it imports only ui-tokens in-repo and re-exports UiTheme; add shared
+primitives here, not per-feature.
+
+## ui-tokens (`packages/foundation/ui-tokens`)
+
+Theme tokens: `theme.css`, `shadcn.css` (package exports `@house/ui-tokens/theme.css`,
+`/shadcn.css`) and the `UiTheme` provider. Imports nothing in-repo; `@house/ui`
+re-exports UiTheme and its styles.css imports theme.css.
 
 ## project-model (`packages/domain/project-model`)
 

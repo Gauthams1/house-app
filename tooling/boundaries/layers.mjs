@@ -1,5 +1,6 @@
 import { groupRank } from '../workspace/packages.mjs';
 export const rendererPackages = [
+  'ui-tokens',
   'ui',
   'panel-system',
   'editor-react',
@@ -17,7 +18,8 @@ export const rendererPackages = [
 ];
 const foundations = ['project-model', 'editor-state', 'editor-react', 'ui'];
 const allowed = {
-  ui: [],
+  'ui-tokens': [],
+  ui: ['ui-tokens'],
   'panel-system': ['ui'],
   'editor-react': ['editor-state', 'project-model'],
   scene: ['editor-state', 'project-model'],

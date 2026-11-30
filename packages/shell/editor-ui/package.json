@@ -25,6 +25,7 @@
     "@house/scene": "workspace:*",
     "@house/settings": "workspace:*",
     "@house/ui": "workspace:*",
+    "@house/ui-tokens": "workspace:*",
     "@house/workspace-shell": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
