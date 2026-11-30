@@ -26,7 +26,9 @@ export const appCommandSchema = z.discriminatedUnion('type', [
     .object({
       type: z.literal('project-create'),
       name: z.string().trim().min(1).max(80),
-      template: z.enum(['blank', 'defaults', 'reference-villa']).default('blank'),
+      template: z
+        .enum(['blank', 'defaults', 'reference-villa', 'henderson-residence'])
+        .default('blank'),
     })
     .strict(),
   z

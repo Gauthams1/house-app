@@ -9,15 +9,15 @@ differs from its folder.
 
 A package may import its own group or a group listed before it, never one listed after it.
 
-| Group      | Packages today                                          |
-| ---------- | ------------------------------------------------------- |
-| foundation | ui, desktop-bridge                                      |
-| domain     | project-model                                           |
-| content    | (none yet)                                              |
-| state      | editor-state, editor-react                              |
-| runtime    | scene                                                   |
-| features   | building-controls, properties-panel, asset-library, ... |
-| shell      | panel-system, workspace-shell, editor-ui                |
+| Group      | Packages today                                                  |
+| ---------- | --------------------------------------------------------------- |
+| foundation | ui, desktop-bridge                                              |
+| domain     | project-model                                                   |
+| content    | henderson (temporary; replaced by authoring + example-projects) |
+| state      | editor-state, editor-react                                      |
+| runtime    | scene                                                           |
+| features   | building-controls, properties-panel, asset-library, ...         |
+| shell      | panel-system, workspace-shell, editor-ui                        |
 
 Enforced by `tooling/boundaries` (group order, per-package allow lists, cycles,
 no private `src` imports, no Node in renderer packages) and by SPLIT01 budgets.

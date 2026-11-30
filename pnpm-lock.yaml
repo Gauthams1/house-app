@@ -96,6 +96,16 @@ importers:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
+  packages/content/henderson:
+    dependencies:
+      '@house/project-model':
+        specifier: workspace:*
+        version: link:../../domain/project-model
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
   packages/domain/project-model:
     dependencies:
       zod:
@@ -280,6 +290,9 @@ importers:
       '@house/editor-state':
         specifier: workspace:*
         version: link:../../state/editor-state
+      '@house/henderson':
+        specifier: workspace:*
+        version: link:../../content/henderson
       '@house/panel-system':
         specifier: workspace:*
         version: link:../panel-system

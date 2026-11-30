@@ -10,6 +10,7 @@ export const rendererPackages = [
   'asset-library',
   'settings',
   'workspace-shell',
+  'henderson',
   'editor-ui',
 ];
 const foundations = ['project-model', 'editor-state', 'editor-react', 'ui'];
@@ -18,6 +19,7 @@ const allowed = {
   'panel-system': ['ui'],
   'editor-react': ['editor-state', 'project-model'],
   scene: ['editor-state', 'project-model'],
+  henderson: ['project-model'],
   'project-browser': foundations,
   'building-controls': foundations,
   'properties-panel': [...foundations, 'building-controls'],

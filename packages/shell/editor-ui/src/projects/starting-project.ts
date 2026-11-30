@@ -1,6 +1,7 @@
 import { referenceVilla, defaultBuilding, projectFileSchema } from '@house/project-model';
 import type { Preferences, ProjectFile } from '@house/project-model';
 import { newProject } from '@house/editor-state';
+import { hendersonResidence } from '@house/henderson';
 import { exampleProjects } from './example-projects';
 export function startingProject(
   name: string,
@@ -8,6 +9,7 @@ export function startingProject(
   preferences: Preferences,
 ): ProjectFile {
   if (kind === 'reference-villa') return referenceVilla(name);
+  if (kind === 'henderson-residence') return hendersonResidence(name);
   if (kind === 'blank')
     return projectFileSchema.parse({
       version: 1,

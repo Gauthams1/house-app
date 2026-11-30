@@ -61,6 +61,9 @@ function StartingModelOptions(): ReactElement {
       <option value="reference-villa">
         Reference villa · 25-cent site, basement + two storeys
       </option>
+      <option value="henderson-residence">
+        Henderson Residence · desert concept house, 52 × 30 m plot, two storeys
+      </option>
       <option value="blank">Blank house</option>
       <option value="defaults">Residential starter from your defaults</option>
       {exampleProjects.map((file): ReactElement => (

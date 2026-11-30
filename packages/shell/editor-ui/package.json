@@ -16,6 +16,7 @@
     "@house/desktop-bridge": "workspace:*",
     "@house/editor-react": "workspace:*",
     "@house/editor-state": "workspace:*",
+    "@house/henderson": "workspace:*",
     "@house/panel-system": "workspace:*",
     "@house/project-browser": "workspace:*",
     "@house/project-model": "workspace:*",

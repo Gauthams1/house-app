@@ -15,6 +15,8 @@ const span = (b: Box): string =>
   `x ${m(b.x)}–${m(b.right)} m, y ${m(b.y)}–${m(b.bottom)} m`;
 const isVehicle = (e: ModelElement): boolean =>
   assetCatalog.find((a): boolean => a.id === e.assetId)?.kind === 'vehicle';
+const isVegetation = (e: ModelElement): boolean =>
+  assetCatalog.find((a): boolean => a.id === e.assetId)?.category === 'Vegetation';
 function inside(inner: Box, outer: Box): boolean {
   return (
     inner.x >= outer.x - EPSILON &&
@@ -62,7 +64,7 @@ function placement(e: ModelElement, box: Box, b: Building): IssueDraft[] {
             },
           ]),
     ];
-  if (outside || inside(box, footprintBox(b))) return outsidePlot;
+  if (outside || isVegetation(e) || inside(box, footprintBox(b))) return outsidePlot;
   return [
     {
       code: 'object-outside-footprint',
