@@ -1,16 +1,37 @@
 import { expect, it } from 'vitest';
 import { assetCatalog } from './asset-catalog';
 it('contains unique design inventory without dependency placeholders', (): void => {
-  expect(assetCatalog).toHaveLength(117);
-  expect(new Set(assetCatalog.map((asset): string => asset.id)).size).toBe(117);
+  expect(assetCatalog).toHaveLength(125);
+  expect(new Set(assetCatalog.map((asset): string => asset.id)).size).toBe(125);
   expect(assetCatalog.some((asset): boolean => asset.kind === 'dependency')).toBe(false);
 });
-it('has 19 textures and 23 measured models with local paths', (): void => {
+it('has 20 textures and 30 measured models with local paths', (): void => {
   expect(assetCatalog.filter((asset): boolean => Boolean(asset.texture))).toHaveLength(
-    19,
+    20,
   );
-  expect(assetCatalog.filter((asset): boolean => Boolean(asset.model))).toHaveLength(23);
+  expect(assetCatalog.filter((asset): boolean => Boolean(asset.model))).toHaveLength(30);
   expect(assetCatalog.every((asset): boolean => asset.width > 0 && asset.depth > 0)).toBe(
     true,
   );
+});
+it('ships the seven-species Henderson desert planting kit', (): void => {
+  const kit = assetCatalog.filter((asset): boolean =>
+    /^LAND-(SAGUARO|BARREL|AGAVE|YUCCA|OCOTILLO|PALOVERDE|GRASS)-/.test(asset.id),
+  );
+  expect(kit.map((asset): string => asset.id).sort()).toEqual([
+    'LAND-AGAVE-001',
+    'LAND-BARREL-001',
+    'LAND-GRASS-001',
+    'LAND-OCOTILLO-001',
+    'LAND-PALOVERDE-001',
+    'LAND-SAGUARO-001',
+    'LAND-YUCCA-001',
+  ]);
+  expect(
+    kit.every(
+      (asset): boolean =>
+        asset.category === 'Vegetation' && asset.license === 'Project owned',
+    ),
+  ).toBe(true);
+  expect(kit.every((asset): boolean => asset.width < 6 && asset.depth < 6)).toBe(true);
 });
