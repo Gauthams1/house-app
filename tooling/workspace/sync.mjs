@@ -5,11 +5,19 @@ import { packageEntry, workspacePackages } from './packages.mjs';
 
 const target = 'tsconfig.paths.json';
 
+/** One alias, wrapped the way Prettier (printWidth 90) wraps a long one. */
+function pathLine(pkg) {
+  const key = `      "@house/${pkg.name}": `;
+  const entry = `"./${packageEntry(pkg)}"`;
+  if (`${key}[${entry}],`.length <= 90) return `${key}[${entry}]`;
+  return `${key}[\n        ${entry}\n      ]`;
+}
+
 /** Path aliases for packages that publish a src/index.ts entry point. */
 export function renderPaths(root = process.cwd()) {
   const lines = workspacePackages(root)
     .filter((pkg) => packageEntry(pkg).endsWith('/src/index.ts'))
-    .map((pkg) => `      "@house/${pkg.name}": ["./${packageEntry(pkg)}"]`);
+    .map(pathLine);
   return [
     '{',
     '  "compilerOptions": {',

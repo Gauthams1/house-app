@@ -1,0 +1,23 @@
+{
+  "name": "@house/landscape-controls",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "@house/editor-react": "workspace:*",
+    "@house/ui": "workspace:*",
+    "@house/editor-state": "workspace:*",
+    "@house/project-model": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "*",
+    "react-dom": "^19.0.0",
+    "react-redux": "^9.0.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}
