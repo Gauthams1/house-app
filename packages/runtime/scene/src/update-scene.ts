@@ -18,6 +18,7 @@ import { disposeObject } from './dispose';
 import { sceneAppearance } from './scene-runtime';
 import { sceneKey } from './scene-key';
 import { applySiteEnvironment } from './site-environment';
+import { applyDuskLights } from './site-lights';
 const indices = new WeakMap<Group, Map<string, Object3D>>();
 type ModelContext = Pick<SceneContext, 'model' | 'scene' | 'generation'>;
 export function updateScene(
@@ -42,6 +43,7 @@ export function updateScene(
 function sceneLook(ctx: ModelContext, state: SpatialViewState): void {
   sceneAppearance(ctx, state.dark);
   applySiteEnvironment(ctx, state.building?.site);
+  applyDuskLights(ctx.scene, state.building?.site, state.building);
 }
 function updateElement(
   ctx: ModelContext,

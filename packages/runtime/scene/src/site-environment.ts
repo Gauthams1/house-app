@@ -3,6 +3,7 @@ import type { Scene } from 'three';
 import type { RenderSettings, Site } from '@house/project-model';
 import type { SceneContext } from './scene-types';
 import { applySunLight, currentRenderSettings } from './render-settings';
+import { applySky } from './site-sky';
 
 type Time = Site['timeOfDay'];
 export interface TimeLook {
@@ -90,6 +91,7 @@ function lightColours(scene: Scene, look: Colours): void {
 }
 function atmosphere(scene: Scene, site: Site, look: TimeLook): void {
   scene.background = new Color(look.sky);
+  applySky(scene, site.timeOfDay);
   const density = 0.0004 + site.haze * 0.006;
   scene.fog = site.haze > 0 ? new FogExp2(look.fog, density) : null;
 }
@@ -108,6 +110,7 @@ function siteLighting(ctx: Pick<SceneContext, 'scene' | 'model'>, site: Site): v
   environment(ctx, withSiteLook(ctx.scene, currentRenderSettings(ctx.scene)));
 }
 function legacyLighting(ctx: Pick<SceneContext, 'scene' | 'model'>): void {
+  applySky(ctx.scene, undefined);
   ctx.scene.fog = null;
   lightColours(ctx.scene, LEGACY);
   environment(ctx, currentRenderSettings(ctx.scene));
