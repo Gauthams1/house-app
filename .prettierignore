@@ -8,3 +8,6 @@ release/
 
 # Compact generated legacy example data
 packages/domain/project-model/src/examples/*.house.json
+
+# Compact project files replayed from recipes
+packages/content/example-projects/projects/*.house.json

@@ -1,0 +1,142 @@
+[
+  {
+    "op": "place",
+    "ref": "HP-21",
+    "command": { "type": "asset", "assetId": "LAND-BARREL-001", "levelId": "G" },
+    "set": {
+      "name": "Barrel 21",
+      "x": 32.31,
+      "y": 11.89,
+      "width": 0.78,
+      "depth": 0.79,
+      "rotation": 220,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-22",
+    "command": { "type": "asset", "assetId": "LAND-BARREL-001", "levelId": "G" },
+    "set": {
+      "name": "Barrel 22",
+      "x": 13.41,
+      "y": 12.8,
+      "width": 0.78,
+      "depth": 0.79,
+      "rotation": 267,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-23",
+    "command": { "type": "asset", "assetId": "LAND-BARREL-001", "levelId": "G" },
+    "set": {
+      "name": "Barrel 23",
+      "x": 34.75,
+      "y": 12.5,
+      "width": 0.78,
+      "depth": 0.79,
+      "rotation": 314,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-24",
+    "command": { "type": "asset", "assetId": "LAND-GRASS-001", "levelId": "G" },
+    "set": {
+      "name": "Grass 24",
+      "x": 20.42,
+      "y": 13.11,
+      "width": 1.72,
+      "depth": 1.73,
+      "rotation": 1,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-25",
+    "command": { "type": "asset", "assetId": "LAND-GRASS-001", "levelId": "G" },
+    "set": {
+      "name": "Grass 25",
+      "x": 22.56,
+      "y": 12.89,
+      "width": 1.72,
+      "depth": 1.73,
+      "rotation": 48,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-26",
+    "command": { "type": "asset", "assetId": "LAND-GRASS-001", "levelId": "G" },
+    "set": {
+      "name": "Grass 26",
+      "x": 25.3,
+      "y": 12.68,
+      "width": 1.72,
+      "depth": 1.73,
+      "rotation": 95,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-27",
+    "command": { "type": "asset", "assetId": "LAND-GRASS-001", "levelId": "G" },
+    "set": {
+      "name": "Grass 27",
+      "x": 28.35,
+      "y": 13.11,
+      "width": 1.72,
+      "depth": 1.73,
+      "rotation": 142,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-28",
+    "command": { "type": "asset", "assetId": "LAND-GRASS-001", "levelId": "G" },
+    "set": {
+      "name": "Grass 28",
+      "x": 31.09,
+      "y": 12.89,
+      "width": 1.72,
+      "depth": 1.73,
+      "rotation": 189,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-29",
+    "command": { "type": "asset", "assetId": "LAND-GRASS-001", "levelId": "G" },
+    "set": {
+      "name": "Grass 29",
+      "x": 15.24,
+      "y": 12.68,
+      "width": 1.72,
+      "depth": 1.73,
+      "rotation": 236,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-30",
+    "command": { "type": "asset", "assetId": "LAND-GRASS-001", "levelId": "G" },
+    "set": {
+      "name": "Grass 30",
+      "x": 37.8,
+      "y": 13.11,
+      "width": 1.72,
+      "depth": 1.73,
+      "rotation": 283,
+      "material": "foliage"
+    }
+  }
+]

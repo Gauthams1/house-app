@@ -1,0 +1,74 @@
+[
+  {
+    "op": "place",
+    "ref": "window-UP2-north-30",
+    "command": { "type": "window", "roomId": "UP2", "wall": "north" },
+    "set": {
+      "name": "Gallery and stair front glazing",
+      "x": 22.25,
+      "y": 19.51,
+      "width": 3.6599999999999997,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "UP2",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 3.2,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "window-UP3-north-30",
+    "command": { "type": "window", "roomId": "UP3", "wall": "north" },
+    "set": {
+      "name": "Glass living room front glazing",
+      "x": 26.51,
+      "y": 17.25,
+      "width": 10.07,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "UP3",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 3.0100000000000002,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "window-UP4-north-30",
+    "command": { "type": "window", "roomId": "UP4", "wall": "north" },
+    "set": {
+      "name": "Guest bedroom front glazing",
+      "x": 37.18,
+      "y": 18.59,
+      "width": 2.4499999999999997,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "UP4",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 2.5300000000000002,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  }
+]

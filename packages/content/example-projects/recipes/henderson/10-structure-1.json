@@ -1,0 +1,138 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-1",
+      "name": "Concrete plinth",
+      "kind": "component",
+      "x": 10.36,
+      "y": 13.26,
+      "width": 30.48,
+      "depth": 12.95,
+      "rotation": 0,
+      "material": "MAT-010",
+      "height": 0.29,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": -0.18, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-2",
+      "name": "Front canopy steel deck",
+      "kind": "component",
+      "x": 10.06,
+      "y": 13.9,
+      "width": 30.94,
+      "depth": 2.56,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.35,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.57, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-3",
+      "name": "Canopy timber soffit",
+      "kind": "component",
+      "x": 10.06,
+      "y": 13.93,
+      "width": 30.94,
+      "depth": 2.53,
+      "rotation": 0,
+      "material": "MAT-007",
+      "height": 0.09,
+      "levelId": "G",
+      "architecture": { "type": "canopy", "offset": 3.47, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-4",
+      "name": "West wing roof",
+      "kind": "component",
+      "x": 11.03,
+      "y": 18.23,
+      "width": 7.2,
+      "depth": 5.79,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.24,
+      "levelId": "L1",
+      "architecture": { "type": "roof", "offset": 3.35, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-5",
+      "name": "Gallery tower roof",
+      "kind": "component",
+      "x": 21.76,
+      "y": 19.26,
+      "width": 5,
+      "depth": 5.37,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.24,
+      "levelId": "L1",
+      "architecture": { "type": "roof", "offset": 4.72, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-6",
+      "name": "Glass living room roof",
+      "kind": "component",
+      "x": 26.27,
+      "y": 17.1,
+      "width": 11.1,
+      "depth": 5.03,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.24,
+      "levelId": "L1",
+      "architecture": { "type": "roof", "offset": 3.41, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-7",
+      "name": "Guest wing roof",
+      "kind": "component",
+      "x": 37,
+      "y": 18.35,
+      "width": 3.17,
+      "depth": 5.61,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.24,
+      "levelId": "L1",
+      "architecture": { "type": "roof", "offset": 2.93, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-8",
+      "name": "Glass living room cantilever slab",
+      "kind": "component",
+      "x": 26.58,
+      "y": 17.25,
+      "width": 10.3,
+      "depth": 4.7,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.15,
+      "levelId": "L1",
+      "architecture": { "type": "slab", "offset": 0, "anchor": "building" }
+    }
+  }
+]

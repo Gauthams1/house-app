@@ -1,0 +1,58 @@
+[
+  { "op": "command", "command": { "type": "level-add", "kind": "upper" } },
+  {
+    "op": "command",
+    "command": {
+      "type": "level-edit",
+      "level": {
+        "id": "G",
+        "name": "Ground floor",
+        "kind": "ground",
+        "elevation": 0,
+        "height": 3.54
+      }
+    }
+  },
+  {
+    "op": "command",
+    "command": {
+      "type": "level-edit",
+      "level": {
+        "id": "L1",
+        "name": "Upper level",
+        "kind": "upper",
+        "elevation": 3.92,
+        "height": 3.5
+      }
+    }
+  },
+  {
+    "op": "command",
+    "command": {
+      "type": "plot",
+      "plot": {
+        "width": 52,
+        "depth": 30,
+        "front": 0,
+        "rear": 1.5,
+        "left": 0,
+        "right": 0,
+        "north": 0
+      }
+    }
+  },
+  {
+    "op": "command",
+    "command": {
+      "type": "footprint",
+      "footprint": { "x": 11, "y": 16.46, "width": 29.26, "depth": 9.75, "rotation": 0 }
+    }
+  },
+  {
+    "op": "command",
+    "command": {
+      "type": "site",
+      "site": { "ground": "desert", "timeOfDay": "golden", "haze": 0.25 }
+    }
+  }
+]

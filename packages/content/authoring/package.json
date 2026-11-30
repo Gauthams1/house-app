@@ -1,0 +1,19 @@
+{
+  "name": "@house/authoring",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p ../../../tsconfig.json"
+  },
+  "dependencies": {
+    "@house/project-model": "workspace:*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "vitest": "*"
+  }
+}

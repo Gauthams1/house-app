@@ -1,0 +1,142 @@
+[
+  {
+    "op": "place",
+    "ref": "HP-11",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 11",
+      "x": 23.77,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 110,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-12",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 12",
+      "x": 25.91,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 157,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-13",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 13",
+      "x": 29.87,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 204,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-14",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 14",
+      "x": 33.53,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 251,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-15",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 15",
+      "x": 35.97,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 298,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-16",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 16",
+      "x": 12.19,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 345,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-17",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 17",
+      "x": 39.93,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 32,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-18",
+    "command": { "type": "asset", "assetId": "LAND-BARREL-001", "levelId": "G" },
+    "set": {
+      "name": "Barrel 18",
+      "x": 17.68,
+      "y": 12.5,
+      "width": 0.78,
+      "depth": 0.79,
+      "rotation": 79,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-19",
+    "command": { "type": "asset", "assetId": "LAND-BARREL-001", "levelId": "G" },
+    "set": {
+      "name": "Barrel 19",
+      "x": 24.69,
+      "y": 12.19,
+      "width": 0.78,
+      "depth": 0.79,
+      "rotation": 126,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-20",
+    "command": { "type": "asset", "assetId": "LAND-BARREL-001", "levelId": "G" },
+    "set": {
+      "name": "Barrel 20",
+      "x": 28.65,
+      "y": 12.8,
+      "width": 0.78,
+      "depth": 0.79,
+      "rotation": 173,
+      "material": "foliage"
+    }
+  }
+]

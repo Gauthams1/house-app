@@ -1,0 +1,18 @@
+[
+  {
+    "op": "place",
+    "ref": "HST-GL",
+    "command": { "type": "circulation", "kind": "stair", "from": "G", "to": "L1" },
+    "set": {
+      "name": "Ground to upper stair",
+      "x": 24.2,
+      "y": 19.6,
+      "width": 1.2,
+      "depth": 5.3,
+      "rotation": 0,
+      "material": "MAT-007",
+      "levelId": "G",
+      "circulation": { "from": "G", "to": "L1", "landing": 1.3 }
+    }
+  }
+]

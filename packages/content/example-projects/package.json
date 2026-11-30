@@ -1,10 +1,13 @@
 {
-  "name": "@house/henderson",
+  "name": "@house/example-projects",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p ../../../tsconfig.json"
   },
   "dependencies": {
     "@house/project-model": "workspace:*"

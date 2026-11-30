@@ -1,0 +1,30 @@
+[
+  {
+    "op": "place",
+    "ref": "HP-31",
+    "command": { "type": "asset", "assetId": "LAND-YUCCA-001", "levelId": "G" },
+    "set": {
+      "name": "Yucca 31",
+      "x": 10.36,
+      "y": 14.33,
+      "width": 1.43,
+      "depth": 1.42,
+      "rotation": 330,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-32",
+    "command": { "type": "asset", "assetId": "LAND-YUCCA-001", "levelId": "G" },
+    "set": {
+      "name": "Yucca 32",
+      "x": 31.7,
+      "y": 14.17,
+      "width": 1.43,
+      "depth": 1.42,
+      "rotation": 17,
+      "material": "foliage"
+    }
+  }
+]

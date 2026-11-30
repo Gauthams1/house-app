@@ -1,0 +1,76 @@
+[
+  {
+    "op": "place",
+    "ref": "door-UP2-east-90",
+    "command": { "type": "doorway", "roomId": "UP2" },
+    "set": {
+      "name": "Gallery and stair to Glass living room",
+      "x": 26.21,
+      "y": 20.41,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "UP2",
+        "wall": "east",
+        "offset": 0.9,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "UP3",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-UP3-east-200",
+    "command": { "type": "doorway", "roomId": "UP3" },
+    "set": {
+      "name": "Glass living room to Guest bedroom",
+      "x": 36.88,
+      "y": 19.25,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "UP3",
+        "wall": "east",
+        "offset": 2,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "UP4",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-GR4-north-75",
+    "command": { "type": "doorway", "roomId": "GR4" },
+    "set": {
+      "name": "Timber pivot entry door",
+      "x": 20.56,
+      "y": 16.46,
+      "width": 1.4,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR4",
+        "wall": "north",
+        "offset": 0.75,
+        "height": 2.4,
+        "sill": 0,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  }
+]

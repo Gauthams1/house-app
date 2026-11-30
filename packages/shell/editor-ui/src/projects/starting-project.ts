@@ -1,7 +1,7 @@
 import { referenceVilla, defaultBuilding, projectFileSchema } from '@house/project-model';
 import type { Preferences, ProjectFile } from '@house/project-model';
 import { newProject } from '@house/editor-state';
-import { hendersonResidence } from '@house/henderson';
+import { hendersonResidence } from '@house/example-projects';
 import { exampleProjects } from './example-projects';
 export function startingProject(
   name: string,

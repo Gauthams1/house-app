@@ -1,0 +1,146 @@
+[
+  {
+    "op": "place",
+    "ref": "window-GR1-north-30",
+    "command": { "type": "window", "roomId": "GR1", "wall": "north" },
+    "set": {
+      "name": "Guest suite front glazing",
+      "x": 11.58,
+      "y": 16.46,
+      "width": 2.9299999999999997,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "GR1",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 2.95,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "window-GR2-north-30",
+    "command": { "type": "window", "roomId": "GR2", "wall": "north" },
+    "set": {
+      "name": "Study front glazing",
+      "x": 15.110000000000001,
+      "y": 16.46,
+      "width": 2.88,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "GR2",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 2.95,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "window-GR6-north-30",
+    "command": { "type": "window", "roomId": "GR6", "wall": "north" },
+    "set": {
+      "name": "Kitchen and dining front glazing",
+      "x": 27.43,
+      "y": 16.46,
+      "width": 2.4499999999999997,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "GR6",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 2.95,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "window-GR7-north-30",
+    "command": { "type": "window", "roomId": "GR7", "wall": "north" },
+    "set": {
+      "name": "Family room front glazing",
+      "x": 30.48,
+      "y": 16.46,
+      "width": 1.0699999999999998,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "GR7",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 2.95,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "window-GR8-north-30",
+    "command": { "type": "window", "roomId": "GR8", "wall": "north" },
+    "set": {
+      "name": "Great room front glazing",
+      "x": 32.15,
+      "y": 16.46,
+      "width": 4.430000000000001,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "GR8",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 2.95,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "window-UP1-north-30",
+    "command": { "type": "window", "roomId": "UP1", "wall": "north" },
+    "set": {
+      "name": "Primary suite front glazing",
+      "x": 11.58,
+      "y": 18.59,
+      "width": 6.1000000000000005,
+      "depth": 0.12,
+      "rotation": -90,
+      "material": "glass",
+      "opening": {
+        "roomId": "UP1",
+        "wall": "north",
+        "offset": 0.3,
+        "height": 2.95,
+        "sill": 0.12,
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  }
+]

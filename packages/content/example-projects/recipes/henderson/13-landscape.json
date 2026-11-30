@@ -1,0 +1,121 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-1",
+      "name": "Stone retaining wall",
+      "kind": "component",
+      "x": 0,
+      "y": 26.82,
+      "width": 51.21,
+      "depth": 0.92,
+      "rotation": 0,
+      "material": "MAT-003",
+      "height": 4.57,
+      "levelId": "G",
+      "architecture": { "type": "retaining", "offset": -0.3, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-2",
+      "name": "Entry paver walk",
+      "kind": "component",
+      "x": 20.57,
+      "y": 4.27,
+      "width": 1.53,
+      "depth": 10.36,
+      "rotation": 0,
+      "material": "MAT-009",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "path", "offset": 0.03, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-3",
+      "name": "Concrete driveway",
+      "kind": "component",
+      "x": 32.61,
+      "y": 0,
+      "width": 10.98,
+      "depth": 15.54,
+      "rotation": 0,
+      "material": "MAT-010",
+      "height": 0.09,
+      "levelId": "G",
+      "architecture": { "type": "apron", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-4",
+      "name": "Gravel bed west",
+      "kind": "component",
+      "x": 4.88,
+      "y": 12.04,
+      "width": 15.69,
+      "depth": 3.96,
+      "rotation": 0,
+      "material": "MAT-011",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "path", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-5",
+      "name": "Gravel bed centre",
+      "kind": "component",
+      "x": 22.1,
+      "y": 12.04,
+      "width": 10.51,
+      "depth": 3.96,
+      "rotation": 0,
+      "material": "MAT-011",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "path", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-6",
+      "name": "Plunge pool coping",
+      "kind": "component",
+      "x": 30.33,
+      "y": 11.28,
+      "width": 8.23,
+      "depth": 1.22,
+      "rotation": 0,
+      "material": "MAT-001",
+      "height": 0.21,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": 0, "anchor": "site" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HS-7",
+      "name": "Plunge pool water",
+      "kind": "component",
+      "x": 30.48,
+      "y": 11.43,
+      "width": 7.92,
+      "depth": 0.91,
+      "rotation": 0,
+      "material": "glass",
+      "height": 0.02,
+      "levelId": "G",
+      "architecture": { "type": "slab", "offset": 0.19, "anchor": "site" }
+    }
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "op": "place",
+    "ref": "GR1",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Guest suite",
+      "x": 11.28,
+      "y": 16.46,
+      "width": 3.53,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-005",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR2",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Study",
+      "x": 14.81,
+      "y": 16.46,
+      "width": 3.48,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR3",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Utility and pantry",
+      "x": 18.29,
+      "y": 16.46,
+      "width": 1.52,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR4",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Entry hall",
+      "x": 19.81,
+      "y": 16.46,
+      "width": 2.9,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR5",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Stair hall",
+      "x": 22.71,
+      "y": 16.46,
+      "width": 4.42,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR6",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Kitchen and dining",
+      "x": 27.13,
+      "y": 16.46,
+      "width": 3.05,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR7",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Family room",
+      "x": 30.18,
+      "y": 16.46,
+      "width": 1.67,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR8",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Great room",
+      "x": 31.85,
+      "y": 16.46,
+      "width": 5.03,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "GR9",
+    "command": { "type": "room", "levelId": "G" },
+    "set": {
+      "name": "Pool store",
+      "x": 36.88,
+      "y": 16.46,
+      "width": 3.05,
+      "depth": 9.75,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  }
+]

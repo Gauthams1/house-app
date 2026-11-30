@@ -1,0 +1,82 @@
+[
+  {
+    "op": "place",
+    "ref": "UP1",
+    "command": { "type": "room", "levelId": "L1" },
+    "set": {
+      "name": "Primary suite",
+      "x": 11.28,
+      "y": 18.59,
+      "width": 6.7,
+      "depth": 5.18,
+      "rotation": 0,
+      "material": "MAT-005",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "UP5",
+    "command": { "type": "room", "levelId": "L1" },
+    "set": {
+      "name": "Upper terrace",
+      "x": 17.98,
+      "y": 18.59,
+      "width": 3.97,
+      "depth": 5.79,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.35,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "UP2",
+    "command": { "type": "room", "levelId": "L1" },
+    "set": {
+      "name": "Gallery and stair",
+      "x": 21.95,
+      "y": 19.51,
+      "width": 4.26,
+      "depth": 6.7,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 4.72,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "UP3",
+    "command": { "type": "room", "levelId": "L1" },
+    "set": {
+      "name": "Glass living room",
+      "x": 26.21,
+      "y": 17.25,
+      "width": 10.67,
+      "depth": 4.7,
+      "rotation": 0,
+      "material": "MAT-004",
+      "height": 3.41,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  },
+  {
+    "op": "place",
+    "ref": "UP4",
+    "command": { "type": "room", "levelId": "L1" },
+    "set": {
+      "name": "Guest bedroom",
+      "x": 36.88,
+      "y": 18.59,
+      "width": 3.05,
+      "depth": 5.18,
+      "rotation": 0,
+      "material": "MAT-005",
+      "height": 2.93,
+      "finishes": { "interior": "MAT-002", "exterior": "MAT-001", "thickness": 0.2 }
+    }
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-1",
+      "name": "Canopy downlight 1",
+      "kind": "component",
+      "x": 12.19,
+      "y": 15.04,
+      "width": 0.14,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-2",
+      "name": "Canopy downlight 2",
+      "kind": "component",
+      "x": 15.85,
+      "y": 15.04,
+      "width": 0.14,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-3",
+      "name": "Canopy downlight 3",
+      "kind": "component",
+      "x": 19.51,
+      "y": 15.04,
+      "width": 0.13,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-4",
+      "name": "Canopy downlight 4",
+      "kind": "component",
+      "x": 23.16,
+      "y": 15.04,
+      "width": 0.14,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-5",
+      "name": "Canopy downlight 5",
+      "kind": "component",
+      "x": 26.82,
+      "y": 15.04,
+      "width": 0.14,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-6",
+      "name": "Canopy downlight 6",
+      "kind": "component",
+      "x": 30.48,
+      "y": 15.04,
+      "width": 0.14,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-7",
+      "name": "Canopy downlight 7",
+      "kind": "component",
+      "x": 34.14,
+      "y": 15.04,
+      "width": 0.13,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-LIT-8",
+      "name": "Canopy downlight 8",
+      "kind": "component",
+      "x": 37.8,
+      "y": 15.04,
+      "width": 0.13,
+      "depth": 0.14,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 0.03,
+      "levelId": "G",
+      "architecture": { "type": "light", "offset": 3.44, "anchor": "building" }
+    }
+  }
+]

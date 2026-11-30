@@ -1,0 +1,127 @@
+[
+  {
+    "op": "place",
+    "ref": "door-GR6-east-443",
+    "command": { "type": "doorway", "roomId": "GR6" },
+    "set": {
+      "name": "Kitchen and dining to Family room",
+      "x": 30.18,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR6",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR7",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-GR7-east-443",
+    "command": { "type": "doorway", "roomId": "GR7" },
+    "set": {
+      "name": "Family room to Great room",
+      "x": 31.85,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR7",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR8",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-GR8-east-443",
+    "command": { "type": "doorway", "roomId": "GR8" },
+    "set": {
+      "name": "Great room to Pool store",
+      "x": 36.88,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR8",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR9",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-UP1-east-214",
+    "command": { "type": "doorway", "roomId": "UP1" },
+    "set": {
+      "name": "Primary suite to Upper terrace",
+      "x": 17.98,
+      "y": 20.73,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "UP1",
+        "wall": "east",
+        "offset": 2.1399999999999997,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "UP5",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-UP5-east-240",
+    "command": { "type": "doorway", "roomId": "UP5" },
+    "set": {
+      "name": "Upper terrace to Gallery and stair",
+      "x": 21.95,
+      "y": 20.99,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "UP5",
+        "wall": "east",
+        "offset": 2.4,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "UP2",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "L1"
+    }
+  }
+]

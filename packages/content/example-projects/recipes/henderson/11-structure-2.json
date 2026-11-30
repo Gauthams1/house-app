@@ -1,0 +1,138 @@
+[
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-9",
+      "name": "Brise-soleil west fins",
+      "kind": "component",
+      "x": 11.46,
+      "y": 18.32,
+      "width": 0.67,
+      "depth": 3.02,
+      "rotation": 90,
+      "material": "timber",
+      "height": 2.62,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.58, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-10",
+      "name": "Brise-soleil east fins",
+      "kind": "component",
+      "x": 16.82,
+      "y": 18.32,
+      "width": 0.68,
+      "depth": 3.02,
+      "rotation": 90,
+      "material": "timber",
+      "height": 2.62,
+      "levelId": "L1",
+      "architecture": { "type": "screen", "offset": 0.58, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-COL-1",
+      "name": "Canopy column 1",
+      "kind": "component",
+      "x": 11.58,
+      "y": 14.01,
+      "width": 0.19,
+      "depth": 0.19,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.55,
+      "levelId": "G",
+      "architecture": { "type": "column", "offset": 0, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-COL-2",
+      "name": "Canopy column 2",
+      "kind": "component",
+      "x": 16.76,
+      "y": 14.01,
+      "width": 0.19,
+      "depth": 0.19,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.55,
+      "levelId": "G",
+      "architecture": { "type": "column", "offset": 0, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-COL-3",
+      "name": "Canopy column 3",
+      "kind": "component",
+      "x": 23.93,
+      "y": 14.01,
+      "width": 0.19,
+      "depth": 0.19,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.55,
+      "levelId": "G",
+      "architecture": { "type": "column", "offset": 0, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-COL-4",
+      "name": "Canopy column 4",
+      "kind": "component",
+      "x": 29.26,
+      "y": 14.01,
+      "width": 0.19,
+      "depth": 0.19,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.55,
+      "levelId": "G",
+      "architecture": { "type": "column", "offset": 0, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-COL-5",
+      "name": "Canopy column 5",
+      "kind": "component",
+      "x": 34.44,
+      "y": 14.01,
+      "width": 0.19,
+      "depth": 0.19,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.55,
+      "levelId": "G",
+      "architecture": { "type": "column", "offset": 0, "anchor": "building" }
+    }
+  },
+  {
+    "op": "insert",
+    "element": {
+      "id": "HC-COL-6",
+      "name": "Canopy column 6",
+      "kind": "component",
+      "x": 39.68,
+      "y": 14.01,
+      "width": 0.19,
+      "depth": 0.19,
+      "rotation": 0,
+      "material": "MAT-013",
+      "height": 3.55,
+      "levelId": "G",
+      "architecture": { "type": "column", "offset": 0, "anchor": "building" }
+    }
+  }
+]

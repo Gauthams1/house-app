@@ -1,0 +1,127 @@
+[
+  {
+    "op": "place",
+    "ref": "door-GR1-east-443",
+    "command": { "type": "doorway", "roomId": "GR1" },
+    "set": {
+      "name": "Guest suite to Study",
+      "x": 14.809999999999999,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR1",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR2",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-GR2-east-443",
+    "command": { "type": "doorway", "roomId": "GR2" },
+    "set": {
+      "name": "Study to Utility and pantry",
+      "x": 18.29,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR2",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR3",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-GR3-east-443",
+    "command": { "type": "doorway", "roomId": "GR3" },
+    "set": {
+      "name": "Utility and pantry to Entry hall",
+      "x": 19.81,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR3",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR4",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-GR4-east-443",
+    "command": { "type": "doorway", "roomId": "GR4" },
+    "set": {
+      "name": "Entry hall to Stair hall",
+      "x": 22.709999999999997,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR4",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR5",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "door-GR5-east-443",
+    "command": { "type": "doorway", "roomId": "GR5" },
+    "set": {
+      "name": "Stair hall to Kitchen and dining",
+      "x": 27.130000000000003,
+      "y": 20.885,
+      "width": 0.9,
+      "depth": 0.12,
+      "rotation": 0,
+      "material": "MAT-007",
+      "opening": {
+        "roomId": "GR5",
+        "wall": "east",
+        "offset": 4.425,
+        "height": 2.4,
+        "sill": 0,
+        "destinationId": "GR6",
+        "hinge": "left",
+        "swing": "in"
+      },
+      "levelId": "G"
+    }
+  }
+]

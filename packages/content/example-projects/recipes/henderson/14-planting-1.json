@@ -1,0 +1,142 @@
+[
+  {
+    "op": "place",
+    "ref": "HP-1",
+    "command": { "type": "asset", "assetId": "LAND-SAGUARO-001", "levelId": "G" },
+    "set": {
+      "name": "Saguaro 1",
+      "x": 43.28,
+      "y": 14.63,
+      "width": 2.11,
+      "depth": 1.81,
+      "rotation": 0,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-2",
+    "command": { "type": "asset", "assetId": "LAND-SAGUARO-001", "levelId": "G" },
+    "set": {
+      "name": "Saguaro 2",
+      "x": 4.27,
+      "y": 12.8,
+      "width": 2.11,
+      "depth": 1.81,
+      "rotation": 47,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-3",
+    "command": { "type": "asset", "assetId": "LAND-PALOVERDE-001", "levelId": "G" },
+    "set": {
+      "name": "Paloverde 3",
+      "x": 14.02,
+      "y": 11.28,
+      "width": 4.7,
+      "depth": 5,
+      "rotation": 94,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-4",
+    "command": { "type": "asset", "assetId": "LAND-PALOVERDE-001", "levelId": "G" },
+    "set": {
+      "name": "Paloverde 4",
+      "x": 44.5,
+      "y": 10.36,
+      "width": 4.7,
+      "depth": 5,
+      "rotation": 141,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-5",
+    "command": { "type": "asset", "assetId": "LAND-PALOVERDE-001", "levelId": "G" },
+    "set": {
+      "name": "Paloverde 5",
+      "x": 3.05,
+      "y": 17.07,
+      "width": 4.7,
+      "depth": 5,
+      "rotation": 188,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-6",
+    "command": { "type": "asset", "assetId": "LAND-OCOTILLO-001", "levelId": "G" },
+    "set": {
+      "name": "Ocotillo 6",
+      "x": 41.76,
+      "y": 12.8,
+      "width": 2.35,
+      "depth": 2.22,
+      "rotation": 235,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-7",
+    "command": { "type": "asset", "assetId": "LAND-OCOTILLO-001", "levelId": "G" },
+    "set": {
+      "name": "Ocotillo 7",
+      "x": 42.52,
+      "y": 12.19,
+      "width": 2.35,
+      "depth": 2.22,
+      "rotation": 282,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-8",
+    "command": { "type": "asset", "assetId": "LAND-OCOTILLO-001", "levelId": "G" },
+    "set": {
+      "name": "Ocotillo 8",
+      "x": 7.92,
+      "y": 13.41,
+      "width": 2.35,
+      "depth": 2.22,
+      "rotation": 329,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-9",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 9",
+      "x": 16.46,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 16,
+      "material": "foliage"
+    }
+  },
+  {
+    "op": "place",
+    "ref": "HP-10",
+    "command": { "type": "asset", "assetId": "LAND-AGAVE-001", "levelId": "G" },
+    "set": {
+      "name": "Agave 10",
+      "x": 18.9,
+      "y": 13.56,
+      "width": 1.71,
+      "depth": 1.66,
+      "rotation": 63,
+      "material": "foliage"
+    }
+  }
+]
