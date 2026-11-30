@@ -1,9 +1,10 @@
-import { Color, FogExp2, HemisphereLight, MathUtils } from 'three';
+import { Color, FogExp2, Group, HemisphereLight, MathUtils, PointLight } from 'three';
 import type { Scene } from 'three';
-import type { RenderSettings, Site } from '@house/project-model';
+import type { Building, RenderSettings, Site } from '@house/project-model';
 import type { SceneContext } from './scene-types';
 import { applySunLight, currentRenderSettings } from './render-settings';
-import { applySky } from './site-sky';
+import { applySky } from './site-backdrop';
+import { disposeObject } from './dispose';
 
 type Time = Site['timeOfDay'];
 export interface TimeLook {
@@ -126,4 +127,63 @@ export function applySiteEnvironment(
   ctx.scene.userData[SITE] = site;
   if (site) siteLighting(ctx, site);
   else legacyLighting(ctx);
+}
+
+const DUSK = '__dusk_lights';
+const DUSK_KEY = 'duskKey';
+/** Hard cap on warm lights so dusk stays cheap on large plots. */
+export const DUSK_LIGHT_LIMIT = 4;
+const WARM = 0xffb36b;
+const SPOTS: [number, number][] = [
+  [0.25, 0.3],
+  [0.75, 0.3],
+  [0.25, 0.7],
+  [0.75, 0.7],
+];
+
+function groundLevel(building: Building): { elevation: number; height: number } {
+  const level = building.levels.find((l) => l.kind === 'ground') ?? building.levels[0];
+  return { elevation: level?.elevation ?? 0, height: level?.height ?? 2.8 };
+}
+function lightKey(building: Building): string {
+  return JSON.stringify([building.footprint, groundLevel(building)]);
+}
+function createLights(building: Building): Group {
+  const group = new Group();
+  group.name = DUSK;
+  const { footprint } = building;
+  const { elevation, height } = groundLevel(building);
+  for (const [u, v] of SPOTS.slice(0, DUSK_LIGHT_LIMIT)) {
+    const light = new PointLight(WARM, 9, 11, 2);
+    light.position.set(
+      footprint.x + footprint.width * u,
+      elevation + height * 0.8,
+      footprint.y + footprint.depth * v,
+    );
+    group.add(light);
+  }
+  return group;
+}
+function removeDusk(scene: Scene): void {
+  const current = scene.getObjectByName(DUSK);
+  if (!current) return;
+  scene.remove(current);
+  disposeObject(current);
+  scene.userData[DUSK_KEY] = '';
+}
+/** Warm interior lights, only at dusk; at most DUSK_LIGHT_LIMIT, rebuilt when the footprint changes. */
+export function applyDuskLights(
+  scene: Scene,
+  site: Site | undefined,
+  building: Building | undefined,
+): void {
+  if (site?.timeOfDay !== 'dusk' || !building) {
+    removeDusk(scene);
+    return;
+  }
+  const key = lightKey(building);
+  if (scene.getObjectByName(DUSK) && scene.userData[DUSK_KEY] === key) return;
+  removeDusk(scene);
+  scene.userData[DUSK_KEY] = key;
+  scene.add(createLights(building));
 }

@@ -15,6 +15,18 @@ export const levelSchema = z
     height: z.number().min(2).max(10).describe('Storey height, metres.'),
   })
   .strict();
+export const terrainSchema = z
+  .object({
+    undulation: z
+      .number()
+      .min(0)
+      .max(1)
+      .describe(
+        'Gentle ground undulation, 0 flat to 1 rolling (about ±0.25 m). Stays flat near the building footprint.',
+      ),
+    mountains: z.boolean().describe('Show a distant mountain-ridge backdrop.'),
+  })
+  .strict();
 export const siteSchema = z
   .object({
     ground: z
@@ -24,6 +36,9 @@ export const siteSchema = z
       .enum(['golden', 'midday', 'dusk'])
       .describe('Lighting preset: sun angle, sky, haze and exposure.'),
     haze: z.number().min(0).max(1).describe('Atmospheric haze, 0 clear to 1 heavy.'),
+    terrain: terrainSchema
+      .optional()
+      .describe('Ground undulation and mountain backdrop. Absent means flat, no ridge.'),
   })
   .strict();
 export const buildingSchema = z

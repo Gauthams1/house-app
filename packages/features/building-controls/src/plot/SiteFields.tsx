@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { useWorkspace, useBuildingCommand } from '@house/editor-react';
 import type { Site } from '@house/project-model';
 import { ChoiceGroup, CommitNumber, Disclosure } from '@house/ui';
+import { TerrainFields } from './TerrainFields';
 
 type Time = Site['timeOfDay'] | 'none';
 const fallback: Site = { ground: 'grass', timeOfDay: 'golden', haze: 0 };
@@ -14,6 +15,15 @@ const times: { id: Time; label: string }[] = [
   { id: 'midday', label: 'Midday' },
   { id: 'dusk', label: 'Dusk' },
 ];
+function SiteNote({ saved }: { saved: boolean }): ReactElement {
+  return (
+    <p>
+      {saved
+        ? 'Ground and lighting are saved with the project. Camera moves are not.'
+        : 'Legacy lighting. Choose a time of day to switch to site lighting.'}
+    </p>
+  );
+}
 export function SiteFields(): ReactElement | null {
   const { building, readOnly } = useWorkspace();
   const command = useBuildingCommand();
@@ -49,11 +59,8 @@ export function SiteFields(): ReactElement | null {
             command({ type: 'site', site: { ...(site ?? fallback), haze } }, true)
           }
         />
-        <p>
-          {site
-            ? 'Ground and lighting are saved with the project. Camera moves are not.'
-            : 'Legacy lighting. Choose a time of day to switch to site lighting.'}
-        </p>
+        <TerrainFields site={site ?? fallback} command={command} />
+        <SiteNote saved={Boolean(site)} />
       </fieldset>
     </Disclosure>
   );

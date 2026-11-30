@@ -1,5 +1,5 @@
 import { Group, Mesh, MeshStandardMaterial, DoubleSide } from 'three';
-import { siteGroundGeometry } from './site-ground-geometry';
+import { groundGeometry } from './site-terrain-geometry';
 import { surfaceMaterial } from '../surfaces/surface-material';
 import type { SpatialViewState } from '../scene-types';
 import { disposeObject } from '../dispose';
@@ -35,7 +35,7 @@ function gradeSurface(state: SpatialViewState, skin: boolean): Mesh {
         side: DoubleSide,
       })
     : surfaceMaterial(desert(state) ? 'SURF-sand' : 'SURF-grass');
-  const mesh = new Mesh(siteGroundGeometry(state), material);
+  const mesh = new Mesh(groundGeometry(state), material);
   mesh.name = skin ? 'grade-skin' : 'grade-base';
   mesh.position.y = skin ? 0 : -0.025;
   mesh.receiveShadow = !skin;
@@ -55,6 +55,12 @@ function groundKey(state: SpatialViewState): string {
   return JSON.stringify([
     state.building?.plot,
     state.building?.site?.ground,
+    terrainKey(state),
     (state.allElements ?? state.elements).filter((e) => e.kind === 'ramp'),
   ]);
+}
+
+function terrainKey(state: SpatialViewState): unknown {
+  const undulation = state.building?.site?.terrain?.undulation ?? 0;
+  return undulation > 0 ? [undulation, state.building?.footprint] : 0;
 }

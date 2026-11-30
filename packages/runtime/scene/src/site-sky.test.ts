@@ -2,8 +2,8 @@ import { Group, Mesh, PointLight, Scene } from 'three';
 import { expect, it } from 'vitest';
 import { defaultBuilding } from '@house/project-model';
 import { applySiteEnvironment } from './site-environment';
-import { DUSK_LIGHT_LIMIT, applyDuskLights } from './site-lights';
-import { skyGradients } from './site-sky';
+import { DUSK_LIGHT_LIMIT, applyDuskLights } from './site-environment';
+import { skyGradients } from './site-backdrop';
 
 const site = (timeOfDay: 'golden' | 'midday' | 'dusk') =>
   ({ ground: 'desert', timeOfDay, haze: 0 }) as const;
