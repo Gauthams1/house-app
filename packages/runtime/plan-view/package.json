@@ -1,0 +1,24 @@
+{
+  "name": "@house/plan-view",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p ../../../tsconfig.json"
+  },
+  "dependencies": {
+    "@house/editor-react": "workspace:*",
+    "@house/editor-state": "workspace:*",
+    "@house/project-model": "workspace:*",
+    "@house/scene": "workspace:*",
+    "@house/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vitest": "*"
+  }
+}

@@ -14,7 +14,7 @@ import {
 } from './projects/project-transfer';
 import { activeProjectId } from './projects/project-library';
 import { drawingSvg, scheduleCsv } from './drawings/export-project';
-import { planBounds } from './plan-bounds';
+import { planBounds } from '@house/plan-view';
 import { areaLabel, lengthLabel } from '@house/editor-react';
 beforeEach((): void => {
   vi.stubGlobal('localStorage', new MemoryStorage());

@@ -1,7 +1,7 @@
 import { ExchangePreview } from '../drawings/ExchangePreview';
 import type { ReactElement } from 'react';
 import { ThemeControl } from '../ThemeControl';
-import { PlanSnapshot } from '../PlanSnapshot';
+import { PlanSnapshot } from '@house/plan-view';
 import { DrawingPreview } from '../drawings/DrawingPreview';
 import { SettingsAssets } from '@house/asset-library';
 import { CanvasPreferences } from '../CanvasPreferences';

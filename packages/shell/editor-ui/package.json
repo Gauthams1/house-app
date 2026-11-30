@@ -18,6 +18,7 @@
     "@house/editor-state": "workspace:*",
     "@house/example-projects": "workspace:*",
     "@house/panel-system": "workspace:*",
+    "@house/plan-view": "workspace:*",
     "@house/project-browser": "workspace:*",
     "@house/project-model": "workspace:*",
     "@house/properties-panel": "workspace:*",

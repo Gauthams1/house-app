@@ -1,7 +1,7 @@
 import { Icon } from '@house/ui';
 import type { ReactElement } from 'react';
 import type { ProjectFile } from '@house/project-model';
-import { PlanSnapshot } from '../PlanSnapshot';
+import { PlanSnapshot } from '@house/plan-view';
 export function ProjectPreview({
   file,
   active,

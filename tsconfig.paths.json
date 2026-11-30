@@ -9,6 +9,7 @@
       "@house/example-projects": ["./packages/content/example-projects/src/index.ts"],
       "@house/editor-react": ["./packages/state/editor-react/src/index.ts"],
       "@house/editor-state": ["./packages/state/editor-state/src/index.ts"],
+      "@house/plan-view": ["./packages/runtime/plan-view/src/index.ts"],
       "@house/scene": ["./packages/runtime/scene/src/index.ts"],
       "@house/asset-library": ["./packages/features/asset-library/src/index.ts"],
       "@house/building-controls": ["./packages/features/building-controls/src/index.ts"],

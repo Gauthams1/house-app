@@ -279,6 +279,34 @@ importers:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
+  packages/runtime/plan-view:
+    dependencies:
+      '@house/editor-react':
+        specifier: workspace:*
+        version: link:../../state/editor-react
+      '@house/editor-state':
+        specifier: workspace:*
+        version: link:../../state/editor-state
+      '@house/project-model':
+        specifier: workspace:*
+        version: link:../../domain/project-model
+      '@house/scene':
+        specifier: workspace:*
+        version: link:../scene
+      '@house/ui':
+        specifier: workspace:*
+        version: link:../../foundation/ui
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.0(react@19.3.0)
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
   packages/runtime/scene:
     dependencies:
       '@house/editor-state':
@@ -318,6 +346,9 @@ importers:
       '@house/panel-system':
         specifier: workspace:*
         version: link:../panel-system
+      '@house/plan-view':
+        specifier: workspace:*
+        version: link:../../runtime/plan-view
       '@house/project-browser':
         specifier: workspace:*
         version: link:../../features/project-browser

@@ -1,17 +1,19 @@
 import { CanvasFrame } from './CanvasFrame';
 import { useLevelName } from '@house/editor-react';
-import { usePlanDrag } from './usePlanDrag';
-import { usePlanFrame } from './usePlanFrame';
 import { CanvasOverlay } from './CanvasOverlay';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@house/editor-state';
-import { useCanvasZoom } from './useCanvasZoom';
-import { usePlanPanWheel } from './usePlanPanWheel';
 import { useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useVisibleWorkspace } from '@house/editor-react';
-import { PlanDrawing } from './PlanDrawing';
-import { PlanCanvasControls } from './PlanCanvasControls';
+import {
+  PlanCanvasControls,
+  PlanDrawing,
+  useCanvasZoom,
+  usePlanDrag,
+  usePlanFrame,
+  usePlanPanWheel,
+} from '@house/plan-view';
 interface Props {
   selected: string;
   select: (id: string) => void;

@@ -6,7 +6,7 @@ import { useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useThreeState, useSceneActions } from './useThreeState';
 import { useThreeScene } from './useThreeScene';
-import { useViewKey } from './useViewKey';
+import { useViewKey } from '@house/plan-view';
 export function ThreeCanvas({
   selected,
   select,

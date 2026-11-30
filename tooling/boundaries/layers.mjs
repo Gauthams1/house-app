@@ -11,6 +11,7 @@ export const rendererPackages = [
   'settings',
   'workspace-shell',
   'authoring',
+  'plan-view',
   'example-projects',
   'editor-ui',
 ];
@@ -23,6 +24,7 @@ const allowed = {
   'asset-catalog': [],
   'project-model': ['asset-catalog'],
   authoring: ['project-model'],
+  'plan-view': ['editor-react', 'editor-state', 'project-model', 'scene', 'ui'],
   'example-projects': ['project-model'],
   'project-browser': foundations,
   'building-controls': foundations,
