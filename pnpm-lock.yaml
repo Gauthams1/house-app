@@ -395,6 +395,9 @@ importers:
       '@house/example-projects':
         specifier: workspace:*
         version: link:../../content/example-projects
+      '@house/landscape-controls':
+        specifier: workspace:*
+        version: link:../../features/landscape-controls
       '@house/panel-system':
         specifier: workspace:*
         version: link:../panel-system

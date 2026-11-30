@@ -13,6 +13,7 @@
   "dependencies": {
     "@house/asset-library": "workspace:*",
     "@house/building-controls": "workspace:*",
+    "@house/landscape-controls": "workspace:*",
     "@house/desktop-bridge": "workspace:*",
     "@house/editor-react": "workspace:*",
     "@house/editor-state": "workspace:*",
