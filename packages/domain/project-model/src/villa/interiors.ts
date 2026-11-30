@@ -1,5 +1,5 @@
 import type { ModelElement } from '../element-schema';
-import { assetCatalog } from '../asset-catalog';
+import { assetCatalog } from '@house/asset-catalog';
 type Row = [string, string, string, number, number, number, number, number];
 const rows: Row[] = [
   ['GL', 'Living sofa', 'FUR-001-ALT', 9.2, 13.2, 2.8, 1, 0.8],

@@ -19,6 +19,8 @@ const allowed = {
   'panel-system': ['ui'],
   'editor-react': ['editor-state', 'project-model'],
   scene: ['editor-state', 'project-model'],
+  'asset-catalog': [],
+  'project-model': ['asset-catalog'],
   henderson: ['project-model'],
   'project-browser': foundations,
   'building-controls': foundations,

@@ -11,7 +11,7 @@ A package may import its own group or a group listed before it, never one listed
 
 | Group      | Packages today                                                  |
 | ---------- | --------------------------------------------------------------- |
-| foundation | ui, desktop-bridge                                              |
+| foundation | ui, desktop-bridge, asset-catalog                               |
 | domain     | project-model                                                   |
 | content    | henderson (temporary; replaced by authoring + example-projects) |
 | state      | editor-state, editor-react                                      |
@@ -36,7 +36,7 @@ and > 80 files may promote a cohesive subdomain; never split for count alone.
 
 | Split                                                                                         | Source        | Status                                  |
 | --------------------------------------------------------------------------------------------- | ------------- | --------------------------------------- |
-| asset-catalog (foundation)                                                                    | project-model | planned                                 |
+| asset-catalog (foundation)                                                                    | project-model | done: 0 leaving imports, 89 to 70 files |
 | document-model by layer (schemas + validation below, commands/placement/issues/metrics above) | project-model | planned; domain split rejected by graph |
 | authoring, example-projects (content)                                                         | new           | planned                                 |
 | plan-view (runtime)                                                                           | editor-ui     | planned                                 |

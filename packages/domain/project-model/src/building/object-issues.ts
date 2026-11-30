@@ -1,4 +1,4 @@
-import { assetCatalog } from '../asset-catalog';
+import { assetCatalog } from '@house/asset-catalog';
 import type { ModelElement } from '../element-schema';
 import type { ProjectFile } from '../project-file';
 import { isPlacedObject, objectBox, plotOverflow } from './placement-bounds';

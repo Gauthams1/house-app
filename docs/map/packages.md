@@ -16,6 +16,11 @@ validation. topology/ and relationships/ retain their stable subdomains; generat
 asset shards stay untouched. Public index preserves imports. Metres, explicit
 elevations and negative basements; validate at mutation and file boundaries.
 
+## asset-catalog (`packages/foundation/asset-catalog`)
+
+Asset catalog data: types, built-in/landscape/vehicle records, 14 generated shards
+(untouched), sha256 file list. Imports nothing; project-model re-exports its API.
+
 ## editor-state (`packages/state/editor-state`)
 
 Redux document state and commands. building-reducers, project-slice/actions,

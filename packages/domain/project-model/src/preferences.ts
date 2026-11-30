@@ -1,5 +1,5 @@
 import { renderSettingsSchema } from './render-settings';
-import { assetCatalog } from './asset-catalog';
+import { assetCatalog } from '@house/asset-catalog';
 import { z } from 'zod';
 export const preferencesSchema = z
   .object({

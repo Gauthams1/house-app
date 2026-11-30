@@ -41,7 +41,7 @@ The reviewed OpenDesign Home, Design and 15 Settings pages are translated into t
 Commit source, tests, configuration, lockfile, documentation and licensed offline
 runtime assets. Keep original downloads in `../assets/` outside this app repository.
 Required example projects live in `packages/domain/project-model/src/examples/`; tests verify bundled assets
-against `packages/domain/project-model/src/asset-files.csv` without sibling directories.
+against `packages/foundation/asset-catalog/src/asset-files.csv` without sibling directories.
 Compact legacy fixture JSON is data, kept minified and excluded from autoformatting.
 
 `.gitignore` excludes dependencies, dist, release installers, packaging staging,

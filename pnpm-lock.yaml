@@ -108,6 +108,9 @@ importers:
 
   packages/domain/project-model:
     dependencies:
+      '@house/asset-catalog':
+        specifier: workspace:*
+        version: link:../../foundation/asset-catalog
       zod:
         specifier: ^4.0.0
         version: 4.6.6
@@ -225,6 +228,12 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.0(react@19.3.0)
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/foundation/asset-catalog:
+    devDependencies:
       vitest:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))

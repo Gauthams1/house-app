@@ -7,7 +7,7 @@ import { newBuildingRoom } from './building-room';
 import { deletedElements } from '../spatial-edits';
 import { newDoor } from '../door-placement';
 import { nextElementId } from './building-initialize';
-import { assetCatalog } from '../asset-catalog';
+import { assetCatalog } from '@house/asset-catalog';
 export function placeDoor(file: ProjectFile, { roomId: id }: { roomId: string }): void {
   const room = file.elements.find((e): boolean => e.id === id && e.kind === 'room');
   if (!room) throw new Error('Select an existing room.');

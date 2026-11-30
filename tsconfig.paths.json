@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "paths": {
+      "@house/asset-catalog": ["./packages/foundation/asset-catalog/src/index.ts"],
       "@house/desktop-bridge": ["./packages/foundation/desktop-bridge/src/index.ts"],
       "@house/ui": ["./packages/foundation/ui/src/index.ts"],
       "@house/project-model": ["./packages/domain/project-model/src/index.ts"],
