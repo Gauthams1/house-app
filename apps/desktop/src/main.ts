@@ -34,7 +34,7 @@ function createWindow(): void {
   void window
     .loadFile(
       fileURLToPath(
-        new URL('../../../packages/editor-ui/dist/index.html', import.meta.url),
+        new URL('../../../packages/shell/editor-ui/dist/index.html', import.meta.url),
       ),
     )
     .catch(console.error);
@@ -71,7 +71,10 @@ void app
     installMenu();
     app.dock?.setIcon(
       fileURLToPath(
-        new URL('../../../packages/editor-ui/dist/brand/home-app.png', import.meta.url),
+        new URL(
+          '../../../packages/shell/editor-ui/dist/brand/home-app.png',
+          import.meta.url,
+        ),
       ),
     );
     createWindow();

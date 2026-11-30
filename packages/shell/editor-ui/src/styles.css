@@ -1,7 +1,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import '../../ui/src/tokens/shadcn.css';
-@source '../../';
+@import '../../../foundation/ui/src/tokens/shadcn.css';
+@source '../../../';
 @import '@house/building-controls/styles.css';
 @import '@house/settings/styles.css';
 @import '@house/asset-library/styles.css';

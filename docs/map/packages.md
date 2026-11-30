@@ -3,38 +3,38 @@
 Detail per package: responsibility, key modules, gotchas. Read a section only
 when the task touches that package. Fix stale rows via /sync-map, not by hand.
 
-## ui (`packages/ui`)
+## ui (`packages/foundation/ui`)
 
 Leaf design system. Everything visual bottoms out here. Sections: controls,
 fields, feedback, icons, navigation, overlays, primitives, providers, tokens.
 Gotcha: it imports nothing in-repo; add shared primitives here, not per-feature.
 
-## project-model (`packages/project-model`)
+## project-model (`packages/domain/project-model`)
 
 Document truth. building/ owns building/level schema, commands, placement and
 validation. topology/ and relationships/ retain their stable subdomains; generated
 asset shards stay untouched. Public index preserves imports. Metres, explicit
 elevations and negative basements; validate at mutation and file boundaries.
 
-## editor-state (`packages/editor-state`)
+## editor-state (`packages/state/editor-state`)
 
 Redux document state and commands. building-reducers, project-slice/actions,
 preferences-slice, asset-commands. One gesture = one undo entry. Gotcha:
 feature packages must not mutate state directly — only via commands defined here.
 
-## editor-react (`packages/editor-react`)
+## editor-react (`packages/state/editor-react`)
 
 State ↔ React binding. app-session, store, commands, levels, selection,
 preferences. Gotcha: prefer selectors for visible elements; don't subscribe
 top-of-tree in hot components.
 
-## scene (`packages/scene`)
+## scene (`packages/runtime/scene`)
 
 Public 2D/3D runtime contracts, gesture model, picking, model loading, render settings
 and capture. meshes/ owns geometric objects; surfaces/ owns material/texture state.
 Imports editor-state/project-model only. Dispose owned resources; retain shared maps.
 
-## panel-system, workspace-shell (`packages/panel-system`, `packages/workspace-shell`)
+## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 
 Panel contracts/frames/layout/state/accessibility above ui; below it the shell
 (toolbar, bottom bars, composition). Both leaf-ward; feature packages mount here.
@@ -47,21 +47,21 @@ Per-domain editors and panels, all above editor-react. properties-panel also
 imports building-controls. Gotcha: keep domain concepts separate — plot ≠
 building ≠ level ≠ space ≠ opening; interior ≠ exterior finishes.
 
-## Developer tools (`packages/settings/src/developer`)
+## Developer tools (`packages/features/settings/src/developer`)
 
 Settings owns the gated Tickets and UI Components screens; preferencesSchema owns
 the persisted developerMode flag. Tickets load validated docs/tickets/**/*.json
 lazily, with device-local manual checks/export. UI examples use @house/ui public
 exports and isolated local state. MCP tab visibility uses the same registry gate.
 
-## editor-ui (`packages/editor-ui`)
+## editor-ui (`packages/shell/editor-ui`)
 
 Root composes screens/canvases; public/brand owns Home SVG identity/Dock assets. projects/ owns project library, recovery, portable
 file services/UI; drawings/ owns model-derived export/preview adapters; home/ owns
 presentation. Native file coordination stays in files/. Public capability packages
 stay independent; BIM mutations use commands and no renderer filesystem APIs.
 
-## desktop-bridge + apps/desktop (`packages/desktop-bridge`, `apps/desktop/src`)
+## desktop-bridge + apps/desktop (`packages/foundation/desktop-bridge`, `apps/desktop/src`)
 
 Bridge exposes IPC client, permissions and docs to the renderer. Electron main
 owns IPC channels, MCP servers and policy (mcp-*, connection-, document-command-),

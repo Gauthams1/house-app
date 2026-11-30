@@ -12,7 +12,10 @@ export async function modelData(value: unknown): Promise<Uint8Array> {
   )
     throw new Error('Unknown bundled model');
   const path = fileURLToPath(
-    new URL(`../../../packages/editor-ui/dist/${asset.model.slice(2)}`, import.meta.url),
+    new URL(
+      `../../../packages/shell/editor-ui/dist/${asset.model.slice(2)}`,
+      import.meta.url,
+    ),
   );
   const file = await open(path, 'r');
   try {

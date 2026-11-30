@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { parseProject } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 const fixture = new URL(
-  '../../../packages/project-model/src/examples/test-mcp.house.json',
+  '../../../packages/domain/project-model/src/examples/test-mcp.house.json',
   import.meta.url,
 );
 /** The shipped basement + three-floor example, parsed through the real file boundary. */

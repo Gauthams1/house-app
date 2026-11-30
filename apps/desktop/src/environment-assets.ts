@@ -5,7 +5,7 @@ export async function environmentData(id: unknown): Promise<Uint8Array> {
   if (id !== 'ENV-001') throw new Error('Unknown bundled environment');
   const path = fileURLToPath(
     new URL(
-      '../../../packages/editor-ui/dist/environment/residential-sunset.hdr',
+      '../../../packages/shell/editor-ui/dist/environment/residential-sunset.hdr',
       import.meta.url,
     ),
   );

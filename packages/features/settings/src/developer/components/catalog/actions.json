@@ -3,7 +3,7 @@
     "id": "button",
     "title": "Buttons",
     "group": "Actions",
-    "source": "packages/ui/src/primitives/button.ts",
+    "source": "packages/foundation/ui/src/primitives/button.ts",
     "exports": ["Button", "buttonVariants"],
     "description": "Variants, sizes, disabled state and click feedback."
   },
@@ -11,7 +11,7 @@
     "id": "icons",
     "title": "Icons & icon buttons",
     "group": "Actions",
-    "source": "packages/ui/src/controls/IconButton.tsx",
+    "source": "packages/foundation/ui/src/controls/IconButton.tsx",
     "exports": ["IconButton", "Icon"],
     "description": "Licensed icons and accessible tooltip buttons."
   }

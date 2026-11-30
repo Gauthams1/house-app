@@ -25,7 +25,7 @@ import {
 function trusted(event: IpcMainInvokeEvent): void {
   const url = event.senderFrame?.url;
   const expected = fileURLToPath(
-    new URL('../../../packages/editor-ui/dist/index.html', import.meta.url),
+    new URL('../../../packages/shell/editor-ui/dist/index.html', import.meta.url),
   );
   if (!url?.startsWith('file:') || fileURLToPath(url) !== expected)
     throw new Error('Untrusted renderer');

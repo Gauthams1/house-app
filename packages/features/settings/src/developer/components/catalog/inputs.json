@@ -3,7 +3,7 @@
     "id": "input",
     "title": "Text & numeric input",
     "group": "Inputs",
-    "source": "packages/ui/src/primitives/input.ts",
+    "source": "packages/foundation/ui/src/primitives/input.ts",
     "exports": ["Input"],
     "description": "Labels, editable values, validation and disabled fields."
   },
@@ -11,7 +11,7 @@
     "id": "textarea",
     "title": "Text areas",
     "group": "Inputs",
-    "source": "packages/ui/src/primitives/textarea.ts",
+    "source": "packages/foundation/ui/src/primitives/textarea.ts",
     "exports": ["Textarea"],
     "description": "Long-form notes and bounded text input."
   },
@@ -19,7 +19,7 @@
     "id": "label",
     "title": "Field labels",
     "group": "Inputs",
-    "source": "packages/ui/src/primitives/label.ts",
+    "source": "packages/foundation/ui/src/primitives/label.ts",
     "exports": ["Label"],
     "description": "Explicit labels connected to their inputs."
   },
@@ -27,7 +27,7 @@
     "id": "checkbox",
     "title": "Checkboxes",
     "group": "Inputs",
-    "source": "packages/ui/src/primitives/checkbox.ts",
+    "source": "packages/foundation/ui/src/primitives/checkbox.ts",
     "exports": ["Checkbox"],
     "description": "Independent choices and mixed state."
   },
@@ -35,7 +35,7 @@
     "id": "switch",
     "title": "Switches",
     "group": "Inputs",
-    "source": "packages/ui/src/primitives/switch.ts",
+    "source": "packages/foundation/ui/src/primitives/switch.ts",
     "exports": ["Switch"],
     "description": "An immediately applied boolean preference."
   },
@@ -43,7 +43,7 @@
     "id": "select",
     "title": "Select menus",
     "group": "Inputs",
-    "source": "packages/ui/src/primitives/native-select.tsx",
+    "source": "packages/foundation/ui/src/primitives/native-select.tsx",
     "exports": ["NativeSelect"],
     "description": "Native options with predictable keyboard navigation."
   },
@@ -51,7 +51,7 @@
     "id": "slider",
     "title": "Sliders",
     "group": "Inputs",
-    "source": "packages/ui/src/primitives/slider.ts",
+    "source": "packages/foundation/ui/src/primitives/slider.ts",
     "exports": ["Slider"],
     "description": "A bounded numeric value with keyboard support."
   },
@@ -59,7 +59,7 @@
     "id": "number",
     "title": "Committed numbers",
     "group": "Inputs",
-    "source": "packages/ui/src/fields/CommitNumber.tsx",
+    "source": "packages/foundation/ui/src/fields/CommitNumber.tsx",
     "exports": ["CommitNumber"],
     "description": "Draft input commits on blur; Escape restores the value; a refused entry explains why and returns to the committed number."
   }

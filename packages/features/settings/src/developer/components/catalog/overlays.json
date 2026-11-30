@@ -3,7 +3,7 @@
     "id": "dialog",
     "title": "Dialogs",
     "group": "Overlays",
-    "source": "packages/ui/src/primitives/dialog.ts",
+    "source": "packages/foundation/ui/src/primitives/dialog.ts",
     "exports": [
       "Dialog",
       "DialogClose",
@@ -22,7 +22,7 @@
     "id": "confirmation",
     "title": "Confirmation dialog",
     "group": "Overlays",
-    "source": "packages/ui/src/overlays/ConfirmationDialog.tsx",
+    "source": "packages/foundation/ui/src/overlays/ConfirmationDialog.tsx",
     "exports": ["ConfirmationDialog"],
     "description": "The composed Home dialog shell."
   },
@@ -30,7 +30,7 @@
     "id": "alert",
     "title": "Alert dialogs",
     "group": "Overlays",
-    "source": "packages/ui/src/primitives/alert-dialog.ts",
+    "source": "packages/foundation/ui/src/primitives/alert-dialog.ts",
     "exports": [
       "AlertDialog",
       "AlertDialogAction",
@@ -51,7 +51,7 @@
     "id": "confirm",
     "title": "Confirm action",
     "group": "Overlays",
-    "source": "packages/ui/src/overlays/ConfirmAction.tsx",
+    "source": "packages/foundation/ui/src/overlays/ConfirmAction.tsx",
     "exports": ["ConfirmAction"],
     "description": "Reusable confirmation for a named operation."
   },
@@ -59,7 +59,7 @@
     "id": "dropdown",
     "title": "Dropdown menus",
     "group": "Overlays",
-    "source": "packages/ui/src/primitives/dropdown-menu.ts",
+    "source": "packages/foundation/ui/src/primitives/dropdown-menu.ts",
     "exports": [
       "DropdownMenu",
       "DropdownMenuPortal",
@@ -83,7 +83,7 @@
     "id": "context",
     "title": "Context menus",
     "group": "Overlays",
-    "source": "packages/ui/src/primitives/context-menu.ts",
+    "source": "packages/foundation/ui/src/primitives/context-menu.ts",
     "exports": [
       "ContextMenu",
       "ContextMenuTrigger",
@@ -107,7 +107,7 @@
     "id": "popover",
     "title": "Popovers",
     "group": "Overlays",
-    "source": "packages/ui/src/primitives/popover.ts",
+    "source": "packages/foundation/ui/src/primitives/popover.ts",
     "exports": [
       "Popover",
       "PopoverContent",
@@ -122,7 +122,7 @@
     "id": "tooltip",
     "title": "Tooltips",
     "group": "Overlays",
-    "source": "packages/ui/src/primitives/tooltip.ts",
+    "source": "packages/foundation/ui/src/primitives/tooltip.ts",
     "exports": ["Tooltip", "TooltipTrigger", "TooltipContent", "TooltipProvider"],
     "description": "Short help available on hover and focus."
   }

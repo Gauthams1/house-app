@@ -19,7 +19,9 @@ it('returns only a size-bounded bundled model for a known ID', async (): Promise
   });
   expect(await modelData('FUR-001-ALT')).toBeInstanceOf(Uint8Array);
   expect(mocks.open).toHaveBeenCalledWith(
-    expect.stringContaining('/packages/editor-ui/dist/library/FUR-001-ALT/model.glb'),
+    expect.stringContaining(
+      '/packages/shell/editor-ui/dist/library/FUR-001-ALT/model.glb',
+    ),
     'r',
   );
   expect(close).toHaveBeenCalledOnce();

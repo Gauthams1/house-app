@@ -5,13 +5,13 @@ the former Material Icons home symbol in the app identity; navigation pictograms
 retain their own licenses. Brand artwork is covered by the repository's proprietary
 UNLICENSED terms. No third-party logo or downloaded graphic is used.
 
-- `packages/editor-ui/public/brand/home-mark.svg`: transparent monochrome master.
-- `packages/editor-ui/public/brand/home-icon.svg`: clay/limestone tile, header/favicon.
-- `packages/editor-ui/public/brand/home-wordmark.svg`: standalone outlined lettering.
-- `packages/editor-ui/public/brand/home-logo.svg`: outlined wordmark lockup.
+- `packages/shell/editor-ui/public/brand/home-mark.svg`: transparent monochrome master.
+- `packages/shell/editor-ui/public/brand/home-icon.svg`: clay/limestone tile, header/favicon.
+- `packages/shell/editor-ui/public/brand/home-wordmark.svg`: standalone outlined lettering.
+- `packages/shell/editor-ui/public/brand/home-logo.svg`: outlined wordmark lockup.
 - `build/home-logo.png`: transparent 960px lockup export.
 - `build/home-identity.svg` / `.png`: presentation sheet and small-size study.
-- `packages/editor-ui/public/brand/home-app.png`: runtime Dock icon.
+- `packages/shell/editor-ui/public/brand/home-app.png`: runtime Dock icon.
 - `build/icon.svg`: 1024px macOS icon master with transparent outer margins.
 - `build/icon.png` and `build/icon.icns`: generated native distribution assets.
 
@@ -31,8 +31,8 @@ Rebuild PNG with ImageMagick, then ICNS with macOS tools:
 
 ```sh
 magick -background none -density 384 build/icon.svg -resize 1024x1024 build/icon.png
-cp build/icon.png packages/editor-ui/public/brand/home-app.png
-magick -background none -density 384 packages/editor-ui/public/brand/home-logo.svg -resize 960x build/home-logo.png
+cp build/icon.png packages/shell/editor-ui/public/brand/home-app.png
+magick -background none -density 384 packages/shell/editor-ui/public/brand/home-logo.svg -resize 960x build/home-logo.png
 node tooling/distribution/icons.mjs
 ```
 

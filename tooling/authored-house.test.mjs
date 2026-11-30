@@ -6,7 +6,7 @@ import {
   roomCollisions,
   buildingIssues,
   hasOutsideRoute,
-} from '../packages/project-model/src/index.ts';
+} from '../packages/domain/project-model/src/index.ts';
 const house = projectFileSchema.parse(
   JSON.parse(
     readFileSync(

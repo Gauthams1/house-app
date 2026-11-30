@@ -39,8 +39,15 @@ function unitsAt(root, parent) {
     .map((e) => join(path, e.name))
     .filter((unit) => existsSync(join(unit, 'src')));
 }
+function packageUnits(root) {
+  const path = join(root, 'packages');
+  if (!existsSync(path)) return [];
+  return readdirSync(path, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !excluded.has(e.name))
+    .flatMap((group) => unitsAt(root, join('packages', group.name)));
+}
 export function measureWorkspace(root) {
-  const units = [...unitsAt(root, 'packages'), ...unitsAt(root, 'apps')];
+  const units = [...packageUnits(root), ...unitsAt(root, 'apps')];
   const groups = units.map((path) => ({
     path: key(root, path),
     directories: inspectDirectory(root, join(path, 'src')),

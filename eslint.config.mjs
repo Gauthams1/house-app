@@ -63,7 +63,7 @@ export default tseslint.config(
   },
   { rules: limits },
   {
-    files: rendererPackages.map((name) => `packages/${name}/src/**/*.{ts,tsx}`),
+    files: rendererPackages.map((name) => `packages/*/${name}/src/**/*.{ts,tsx}`),
     rules: {
       'no-restricted-imports': [
         'error',

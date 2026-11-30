@@ -78,10 +78,10 @@ importers:
     dependencies:
       '@house/desktop-bridge':
         specifier: workspace:*
-        version: link:../../packages/desktop-bridge
+        version: link:../../packages/foundation/desktop-bridge
       '@house/project-model':
         specifier: workspace:*
-        version: link:../../packages/project-model
+        version: link:../../packages/domain/project-model
       electron:
         specifier: ^44.7.0
         version: 44.7.0
@@ -91,22 +91,32 @@ importers:
     devDependencies:
       '@house/editor-state':
         specifier: workspace:*
-        version: link:../../packages/editor-state
+        version: link:../../packages/state/editor-state
       vitest:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
-  packages/asset-library:
+  packages/domain/project-model:
+    dependencies:
+      zod:
+        specifier: ^4.0.0
+        version: 4.6.6
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/features/asset-library:
     dependencies:
       '@house/editor-react':
         specifier: workspace:*
-        version: link:../editor-react
+        version: link:../../state/editor-react
       '@house/editor-state':
         specifier: workspace:*
-        version: link:../editor-state
+        version: link:../../state/editor-state
       '@house/ui':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../../foundation/ui
       react:
         specifier: ^19.0.0
         version: 19.3.0
@@ -114,100 +124,183 @@ importers:
         specifier: ^9.0.0
         version: 9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
 
-  packages/building-controls:
+  packages/features/building-controls:
     dependencies:
       '@house/editor-react':
         specifier: workspace:*
-        version: link:../editor-react
+        version: link:../../state/editor-react
       '@house/editor-state':
         specifier: workspace:*
-        version: link:../editor-state
+        version: link:../../state/editor-state
       '@house/project-model':
         specifier: workspace:*
-        version: link:../project-model
+        version: link:../../domain/project-model
       '@house/ui':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../../foundation/ui
       react:
         specifier: ^19.0.0
         version: 19.3.0
 
-  packages/desktop-bridge:
-    devDependencies:
-      vitest:
-        specifier: '*'
-        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
-
-  packages/editor-react:
+  packages/features/project-browser:
     dependencies:
+      '@house/editor-react':
+        specifier: workspace:*
+        version: link:../../state/editor-react
       '@house/editor-state':
         specifier: workspace:*
-        version: link:../editor-state
-      '@house/project-model':
+        version: link:../../state/editor-state
+      '@house/ui':
         specifier: workspace:*
-        version: link:../project-model
+        version: link:../../foundation/ui
       react:
         specifier: ^19.0.0
         version: 19.3.0
-      react-redux:
-        specifier: ^9.0.0
-        version: 9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
-    devDependencies:
-      vitest:
-        specifier: '*'
-        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
-  packages/editor-state:
+  packages/features/properties-panel:
     dependencies:
+      '@house/building-controls':
+        specifier: workspace:*
+        version: link:../building-controls
+      '@house/editor-react':
+        specifier: workspace:*
+        version: link:../../state/editor-react
+      '@house/editor-state':
+        specifier: workspace:*
+        version: link:../../state/editor-state
       '@house/project-model':
         specifier: workspace:*
-        version: link:../project-model
-      '@reduxjs/toolkit':
-        specifier: ^2.0.0
-        version: 2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1))(react@19.3.0)
+        version: link:../../domain/project-model
+      '@house/ui':
+        specifier: workspace:*
+        version: link:../../foundation/ui
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
     devDependencies:
       vitest:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
-  packages/editor-ui:
+  packages/features/settings:
     dependencies:
       '@house/asset-library':
         specifier: workspace:*
         version: link:../asset-library
-      '@house/building-controls':
-        specifier: workspace:*
-        version: link:../building-controls
       '@house/desktop-bridge':
         specifier: workspace:*
-        version: link:../desktop-bridge
+        version: link:../../foundation/desktop-bridge
       '@house/editor-react':
         specifier: workspace:*
-        version: link:../editor-react
+        version: link:../../state/editor-react
       '@house/editor-state':
         specifier: workspace:*
-        version: link:../editor-state
+        version: link:../../state/editor-state
+      '@house/ui':
+        specifier: workspace:*
+        version: link:../../foundation/ui
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+      react-redux:
+        specifier: ^9.0.0
+        version: 9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
+      zod:
+        specifier: ^4.0.0
+        version: 4.6.6
+    devDependencies:
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.0(react@19.3.0)
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/foundation/desktop-bridge:
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/foundation/ui:
+    dependencies:
+      '@base-ui/react':
+        specifier: 1.9.0
+        version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      class-variance-authority:
+        specifier: 0.7.1
+        version: 0.7.1
+      clsx:
+        specifier: 2.1.1
+        version: 2.1.1
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+      tailwind-merge:
+        specifier: 3.7.0
+        version: 3.7.0
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/runtime/scene:
+    dependencies:
+      '@house/editor-state':
+        specifier: workspace:*
+        version: link:../../state/editor-state
+      '@house/project-model':
+        specifier: workspace:*
+        version: link:../../domain/project-model
+      three:
+        specifier: ^0.186.1
+        version: 0.186.1
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/shell/editor-ui:
+    dependencies:
+      '@house/asset-library':
+        specifier: workspace:*
+        version: link:../../features/asset-library
+      '@house/building-controls':
+        specifier: workspace:*
+        version: link:../../features/building-controls
+      '@house/desktop-bridge':
+        specifier: workspace:*
+        version: link:../../foundation/desktop-bridge
+      '@house/editor-react':
+        specifier: workspace:*
+        version: link:../../state/editor-react
+      '@house/editor-state':
+        specifier: workspace:*
+        version: link:../../state/editor-state
       '@house/panel-system':
         specifier: workspace:*
         version: link:../panel-system
       '@house/project-browser':
         specifier: workspace:*
-        version: link:../project-browser
+        version: link:../../features/project-browser
       '@house/project-model':
         specifier: workspace:*
-        version: link:../project-model
+        version: link:../../domain/project-model
       '@house/properties-panel':
         specifier: workspace:*
-        version: link:../properties-panel
+        version: link:../../features/properties-panel
       '@house/scene':
         specifier: workspace:*
-        version: link:../scene
+        version: link:../../runtime/scene
       '@house/settings':
         specifier: workspace:*
-        version: link:../settings
+        version: link:../../features/settings
       '@house/ui':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../../foundation/ui
       '@house/workspace-shell':
         specifier: workspace:*
         version: link:../workspace-shell
@@ -240,11 +333,11 @@ importers:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
-  packages/panel-system:
+  packages/shell/panel-system:
     dependencies:
       '@house/ui':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../../foundation/ui
       react:
         specifier: ^19.0.0
         version: 19.3.0
@@ -256,142 +349,49 @@ importers:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
-  packages/project-browser:
-    dependencies:
-      '@house/editor-react':
-        specifier: workspace:*
-        version: link:../editor-react
-      '@house/editor-state':
-        specifier: workspace:*
-        version: link:../editor-state
-      '@house/ui':
-        specifier: workspace:*
-        version: link:../ui
-      react:
-        specifier: ^19.0.0
-        version: 19.3.0
-
-  packages/project-model:
-    dependencies:
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.6
-    devDependencies:
-      vitest:
-        specifier: '*'
-        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
-
-  packages/properties-panel:
-    dependencies:
-      '@house/building-controls':
-        specifier: workspace:*
-        version: link:../building-controls
-      '@house/editor-react':
-        specifier: workspace:*
-        version: link:../editor-react
-      '@house/editor-state':
-        specifier: workspace:*
-        version: link:../editor-state
-      '@house/project-model':
-        specifier: workspace:*
-        version: link:../project-model
-      '@house/ui':
-        specifier: workspace:*
-        version: link:../ui
-      react:
-        specifier: ^19.0.0
-        version: 19.3.0
-    devDependencies:
-      vitest:
-        specifier: '*'
-        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
-
-  packages/scene:
-    dependencies:
-      '@house/editor-state':
-        specifier: workspace:*
-        version: link:../editor-state
-      '@house/project-model':
-        specifier: workspace:*
-        version: link:../project-model
-      three:
-        specifier: ^0.186.1
-        version: 0.186.1
-    devDependencies:
-      vitest:
-        specifier: '*'
-        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
-
-  packages/settings:
-    dependencies:
-      '@house/asset-library':
-        specifier: workspace:*
-        version: link:../asset-library
-      '@house/desktop-bridge':
-        specifier: workspace:*
-        version: link:../desktop-bridge
-      '@house/editor-react':
-        specifier: workspace:*
-        version: link:../editor-react
-      '@house/editor-state':
-        specifier: workspace:*
-        version: link:../editor-state
-      '@house/ui':
-        specifier: workspace:*
-        version: link:../ui
-      react:
-        specifier: ^19.0.0
-        version: 19.3.0
-      react-redux:
-        specifier: ^9.0.0
-        version: 9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.6
-    devDependencies:
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.0)
-      react-dom:
-        specifier: ^19.0.0
-        version: 19.3.0(react@19.3.0)
-      vitest:
-        specifier: '*'
-        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
-
-  packages/ui:
-    dependencies:
-      '@base-ui/react':
-        specifier: 1.9.0
-        version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      class-variance-authority:
-        specifier: 0.7.1
-        version: 0.7.1
-      clsx:
-        specifier: 2.1.1
-        version: 2.1.1
-      react:
-        specifier: ^19.0.0
-        version: 19.3.0
-      tailwind-merge:
-        specifier: 3.7.0
-        version: 3.7.0
-    devDependencies:
-      vitest:
-        specifier: '*'
-        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
-
-  packages/workspace-shell:
+  packages/shell/workspace-shell:
     dependencies:
       '@house/panel-system':
         specifier: workspace:*
         version: link:../panel-system
       '@house/ui':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../../foundation/ui
       react:
         specifier: ^19.0.0
         version: 19.3.0
+
+  packages/state/editor-react:
+    dependencies:
+      '@house/editor-state':
+        specifier: workspace:*
+        version: link:../editor-state
+      '@house/project-model':
+        specifier: workspace:*
+        version: link:../../domain/project-model
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+      react-redux:
+        specifier: ^9.0.0
+        version: 9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/state/editor-state:
+    dependencies:
+      '@house/project-model':
+        specifier: workspace:*
+        version: link:../../domain/project-model
+      '@reduxjs/toolkit':
+        specifier: ^2.0.0
+        version: 2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1))(react@19.3.0)
+    devDependencies:
+      vitest:
+        specifier: '*'
+        version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
 
 packages:
 

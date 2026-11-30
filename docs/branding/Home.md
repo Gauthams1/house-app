@@ -12,7 +12,7 @@ This supersedes the initial pitched-roof / Avenir identity at commit 4cc9e0e.
 ## Delivered assets and integration
 
 Editable SVG masters and header/favicon assets live in
-packages/editor-ui/public/brand. home-logo.svg is the horizontal lockup;
+packages/shell/editor-ui/public/brand. home-logo.svg is the horizontal lockup;
 home-mark.svg is the transparent monochrome mark; home-wordmark.svg is standalone
 lettering; home-icon.svg is the colour
 tile. build/home-logo.png exports the transparent lockup. build/icon.svg, icon.png

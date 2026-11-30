@@ -2,7 +2,7 @@
 
 Residential architecture, thoughtfully at home.
 
-[Logo and identity](docs/branding/Home.md) · [SVG logo](packages/editor-ui/public/brand/home-logo.svg)
+[Logo and identity](docs/branding/Home.md) · [SVG logo](packages/shell/editor-ui/public/brand/home-logo.svg)
 
 Electron + React + Redux Toolkit with the Adaptive Canvas + Precision BIM workspace.
 
@@ -40,8 +40,8 @@ The reviewed OpenDesign Home, Design and 15 Settings pages are translated into t
 
 Commit source, tests, configuration, lockfile, documentation and licensed offline
 runtime assets. Keep original downloads in `../assets/` outside this app repository.
-Required example projects live in `packages/project-model/src/examples/`; tests verify bundled assets
-against `packages/project-model/src/asset-files.csv` without sibling directories.
+Required example projects live in `packages/domain/project-model/src/examples/`; tests verify bundled assets
+against `packages/domain/project-model/src/asset-files.csv` without sibling directories.
 Compact legacy fixture JSON is data, kept minified and excluded from autoformatting.
 
 `.gitignore` excludes dependencies, dist, release installers, packaging staging,

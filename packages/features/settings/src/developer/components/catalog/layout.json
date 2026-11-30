@@ -3,7 +3,7 @@
     "id": "card",
     "title": "Cards",
     "group": "Layout",
-    "source": "packages/ui/src/primitives/card.ts",
+    "source": "packages/foundation/ui/src/primitives/card.ts",
     "exports": [
       "Card",
       "CardHeader",
@@ -19,7 +19,7 @@
     "id": "table",
     "title": "Tables",
     "group": "Layout",
-    "source": "packages/ui/src/primitives/table.ts",
+    "source": "packages/foundation/ui/src/primitives/table.ts",
     "exports": [
       "Table",
       "TableHeader",
@@ -36,7 +36,7 @@
     "id": "separator",
     "title": "Separators",
     "group": "Layout",
-    "source": "packages/ui/src/primitives/separator.ts",
+    "source": "packages/foundation/ui/src/primitives/separator.ts",
     "exports": ["Separator"],
     "description": "A visual division between related sections."
   },
@@ -44,7 +44,7 @@
     "id": "scroll",
     "title": "Scroll areas",
     "group": "Layout",
-    "source": "packages/ui/src/primitives/scroll-area.ts",
+    "source": "packages/foundation/ui/src/primitives/scroll-area.ts",
     "exports": ["ScrollArea", "ScrollBar"],
     "description": "Constrained overflow regions."
   },
@@ -52,7 +52,7 @@
     "id": "theme",
     "title": "Theme provider",
     "group": "Layout",
-    "source": "packages/ui/src/tokens/UiTheme.tsx",
+    "source": "packages/foundation/ui/src/tokens/UiTheme.tsx",
     "exports": ["UiTheme"],
     "description": "Device appearance integration, already active in this app."
   }

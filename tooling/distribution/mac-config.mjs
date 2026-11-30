@@ -5,7 +5,7 @@ export function macConfig(release) {
     appId: 'com.house.architecture',
     productName: 'Home',
     directories: { app: '.packaging/app', output: 'release' },
-    files: ['package.json', 'apps/desktop/dist/**', 'packages/editor-ui/dist/**'],
+    files: ['package.json', 'apps/desktop/dist/**', 'packages/shell/editor-ui/dist/**'],
     asar: true,
     forceCodeSigning: release,
     npmRebuild: false,

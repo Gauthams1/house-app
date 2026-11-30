@@ -1,0 +1,53 @@
+# Workspace layout
+
+Packages live in `packages/<group>/<name>`; the package name stays flat
+(`@house/<name>`), so the folder never appears in an import. Discovery is
+`tooling/workspace/packages.mjs`; it fails on an unknown group or a name that
+differs from its folder.
+
+## Groups (dependency rule)
+
+A package may import its own group or a group listed before it, never one listed after it.
+
+| Group      | Packages today                                          |
+| ---------- | ------------------------------------------------------- |
+| foundation | ui, desktop-bridge                                      |
+| domain     | project-model                                           |
+| content    | (none yet)                                              |
+| state      | editor-state, editor-react                              |
+| runtime    | scene                                                   |
+| features   | building-controls, properties-panel, asset-library, ... |
+| shell      | panel-system, workspace-shell, editor-ui                |
+
+Enforced by `tooling/boundaries` (group order, per-package allow lists, cycles,
+no private `src` imports, no Node in renderer packages) and by SPLIT01 budgets.
+
+## Generated and derived config
+
+- `tsconfig.paths.json` is generated: `pnpm workspace:sync`; `pnpm lint` fails when stale.
+- `vitest.config.ts` derives its aliases from the layout; a new package needs no edit.
+- Budget caps in `tooling/budgets/policy.json` are keyed by `packages/<group>/<name>`
+  and are not raised to make room; split instead (SPLIT01 thresholds apply).
+
+## Planned splits (each only with a clean dependency edge, one per work item)
+
+Measure the import graph first; thresholds from SPLIT01: package > 2000 LOC
+and > 80 files may promote a cohesive subdomain; never split for count alone.
+
+| Split                                                                                         | Source        | Status                                  |
+| --------------------------------------------------------------------------------------------- | ------------- | --------------------------------------- |
+| asset-catalog (foundation)                                                                    | project-model | planned                                 |
+| document-model by layer (schemas + validation below, commands/placement/issues/metrics above) | project-model | planned; domain split rejected by graph |
+| authoring, example-projects (content)                                                         | new           | planned                                 |
+| plan-view (runtime)                                                                           | editor-ui     | planned                                 |
+| ui-tokens, ui-icons (foundation)                                                              | ui            | planned                                 |
+| mcp-server (server)                                                                           | apps/desktop  | planned, needs no-electron check        |
+
+`scene` (78 files) and `settings` (77) are below the 80-file threshold: not split.
+
+## Known limits
+
+- The layout move changed no behaviour: file moves plus path updates only.
+- Historical docs (tickets, evidence, design-system notes) keep their original paths.
+- Native Electron, plan and 3D were not re-run after the move; the web build and the
+  full `pnpm check` (including the desktop bundle) were.

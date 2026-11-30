@@ -16,7 +16,7 @@ const expected = new Map(
 );
 function checkCopy(path: string): void {
   const relative = path.replace('./', '');
-  const bundled = new URL(`../../editor-ui/public/${relative}`, import.meta.url);
+  const bundled = new URL(`../../../shell/editor-ui/public/${relative}`, import.meta.url);
   expect(digest(bundled)).toBe(expected.get(relative));
 }
 it('bundles every available texture and model byte-identically', (): void => {

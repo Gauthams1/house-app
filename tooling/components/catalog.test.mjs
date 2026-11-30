@@ -3,7 +3,10 @@ import { resolve, dirname } from 'node:path';
 import { URL } from 'node:url';
 import { expect, it } from 'vitest';
 const root = new URL('../../', import.meta.url).pathname;
-const directory = resolve(root, 'packages/settings/src/developer/components/catalog');
+const directory = resolve(
+  root,
+  'packages/features/settings/src/developer/components/catalog',
+);
 const entries = readdirSync(directory).flatMap((name) =>
   JSON.parse(readFileSync(resolve(directory, name), 'utf8')),
 );
@@ -28,7 +31,7 @@ function sourcePath(file, specifier) {
 }
 it('catalogs every public UI runtime export with existing source paths', () => {
   const names = entries.flatMap((entry) => entry.exports);
-  const publicNames = exportsOf(resolve(root, 'packages/ui/src/index.ts'));
+  const publicNames = exportsOf(resolve(root, 'packages/foundation/ui/src/index.ts'));
   expect(
     publicNames.filter((name) => !names.includes(name) && name !== 'stagedFieldKey'),
   ).toEqual([]);

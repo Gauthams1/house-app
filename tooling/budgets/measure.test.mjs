@@ -21,24 +21,24 @@ afterEach(() => {
 });
 it('measures arbitrary depth in renderer packages and desktop apps without an allowlist', () => {
   const root = fixture();
-  write(root, 'packages/ui/src/a/b/c/view.tsx');
-  write(root, 'packages/scene/src/a/b/model.ts');
+  write(root, 'packages/foundation/ui/src/a/b/c/view.tsx');
+  write(root, 'packages/runtime/scene/src/a/b/model.ts');
   write(root, 'apps/desktop/src/a/b/native.ts');
   const result = measureWorkspace(root);
   expect(result.units.map((p) => p.files)).toEqual([1, 1, 1]);
-  expect(result.directories.find((d) => d.path === 'packages/ui/src/a/b/c')?.files).toBe(
-    1,
-  );
+  expect(
+    result.directories.find((d) => d.path === 'packages/foundation/ui/src/a/b/c')?.files,
+  ).toBe(1);
 });
 it('counts physical source lines consistently and excludes test/build/dependency output', () => {
   const root = fixture();
-  write(root, 'packages/example/src/view.ts', 'a\nb\n');
-  write(root, 'packages/example/src/view.test.ts', 'ignored');
-  write(root, 'packages/example/src/view.test.tsx', 'ignored');
-  write(root, 'packages/example/src/dist/generated.ts', 'ignored');
-  write(root, 'packages/example/src/node_modules/dependency.ts', 'ignored');
+  write(root, 'packages/foundation/example/src/view.ts', 'a\nb\n');
+  write(root, 'packages/foundation/example/src/view.test.ts', 'ignored');
+  write(root, 'packages/foundation/example/src/view.test.tsx', 'ignored');
+  write(root, 'packages/foundation/example/src/dist/generated.ts', 'ignored');
+  write(root, 'packages/foundation/example/src/node_modules/dependency.ts', 'ignored');
   expect(measureWorkspace(root).units[0]).toEqual({
-    path: 'packages/example',
+    path: 'packages/foundation/example',
     files: 1,
     lines: 2,
   });
@@ -46,7 +46,7 @@ it('counts physical source lines consistently and excludes test/build/dependency
 
 function workspace(path, count) {
   const root = fixture();
-  for (const unit of ['ui', 'project-model', 'editor-ui'])
+  for (const unit of ['foundation/ui', 'domain/project-model', 'shell/editor-ui'])
     write(root, `packages/${unit}/src/base.ts`);
   for (let i = 1; i < count; i += 1)
     write(root, `${path}/source-${i}.ts`, '// measured line\n'.repeat(40));
@@ -61,14 +61,14 @@ function run(root) {
   );
 }
 it('fails the actual lint gate for deeply nested UI growth', () => {
-  const result = run(workspace('packages/ui/src/a/b', 61));
+  const result = run(workspace('packages/foundation/ui/src/a/b', 61));
   expect(result.status).toBe(1);
   expect(result.stderr).toContain(
-    'packages/ui/src/a/b: 61 direct source files exceeds 60',
+    'packages/foundation/ui/src/a/b: 61 direct source files exceeds 60',
   );
 });
 it('fails the actual lint gate for root growth after debt removal', () => {
-  const result = run(workspace('packages/editor-ui/src', 87));
+  const result = run(workspace('packages/shell/editor-ui/src', 87));
   expect(result.status).toBe(1);
   expect(result.stderr).toContain('87 direct source files exceeds 60');
 });

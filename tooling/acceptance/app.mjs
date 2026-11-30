@@ -12,7 +12,10 @@ const root = resolve(here, '../..');
 const launcher = join(here, 'native-launch.mjs');
 const electronPath = createRequire(import.meta.url)('electron');
 export function assertBuilt() {
-  const outputs = ['apps/desktop/dist/main.js', 'packages/editor-ui/dist/index.html'];
+  const outputs = [
+    'apps/desktop/dist/main.js',
+    'packages/shell/editor-ui/dist/index.html',
+  ];
   const missing = outputs.filter((file) => !existsSync(join(root, file)));
   if (missing.length)
     throw new Error(`Run pnpm build first; missing ${missing.join(', ')}`);

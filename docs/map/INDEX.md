@@ -29,6 +29,12 @@ Boundary rules (enforced by lint): no renderer→Node/Electron; feature packages
 mutate the document only via commands; validation happens at every model and
 file boundary in project-model and apps/desktop storage.
 
+## Layout
+
+Packages sit in `packages/<group>/<name>` (foundation, domain, content, state,
+runtime, features, shell; lower groups never import higher). Names stay flat
+`@house/<name>`. Details and planned splits: `docs/monorepo/LAYOUT.md`.
+
 ## Slices (read only what the task needs)
 
 - `packages.md` — per-package detail: key modules + gotchas (≤6 lines each)

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@house/desktop-bridge": ["./packages/foundation/desktop-bridge/src/index.ts"],
+      "@house/ui": ["./packages/foundation/ui/src/index.ts"],
+      "@house/project-model": ["./packages/domain/project-model/src/index.ts"],
+      "@house/editor-react": ["./packages/state/editor-react/src/index.ts"],
+      "@house/editor-state": ["./packages/state/editor-state/src/index.ts"],
+      "@house/scene": ["./packages/runtime/scene/src/index.ts"],
+      "@house/asset-library": ["./packages/features/asset-library/src/index.ts"],
+      "@house/building-controls": ["./packages/features/building-controls/src/index.ts"],
+      "@house/project-browser": ["./packages/features/project-browser/src/index.ts"],
+      "@house/properties-panel": ["./packages/features/properties-panel/src/index.ts"],
+      "@house/settings": ["./packages/features/settings/src/index.ts"],
+      "@house/panel-system": ["./packages/shell/panel-system/src/index.ts"],
+      "@house/workspace-shell": ["./packages/shell/workspace-shell/src/index.ts"]
+    }
+  }
+}

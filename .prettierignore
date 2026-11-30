@@ -7,4 +7,4 @@ release/
 .packaging/
 
 # Compact generated legacy example data
-packages/project-model/src/examples/*.house.json
+packages/domain/project-model/src/examples/*.house.json

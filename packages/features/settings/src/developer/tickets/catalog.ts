@@ -1,5 +1,5 @@
 import { parseTicketCatalog } from './schema';
-const documents = import.meta.glob('../../../../../docs/tickets/**/*.json', {
+const documents = import.meta.glob('../../../../../../docs/tickets/**/*.json', {
   eager: true,
   import: 'default',
 });

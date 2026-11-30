@@ -1,12 +1,17 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { join } from 'node:path';
-import { assertAcyclic, assertDependency, rendererPackages } from './layers.mjs';
+import { workspacePackages } from '../workspace/packages.mjs';
+import {
+  assertAcyclic,
+  assertDependency,
+  assertGroupOrder,
+  rendererPackages,
+} from './layers.mjs';
 const builtins = new Set([...builtinModules, 'electron']);
-const manifests = Object.fromEntries(readdirSync('packages').map(readPackage));
-function readPackage(name) {
-  return [name, JSON.parse(readFileSync(join('packages', name, 'package.json'), 'utf8'))];
-}
+const packages = workspacePackages();
+const manifests = Object.fromEntries(packages.map((p) => [p.name, p.manifest]));
+const groups = Object.fromEntries(packages.map((p) => [p.name, p.group]));
 function sourceFiles(path) {
   return readdirSync(path, { withFileTypes: true }).flatMap((entry) => {
     const target = join(path, entry.name);
@@ -32,7 +37,11 @@ function verifySpecifier(name, spec, file) {
   if (!manifest.dependencies?.[`@house/${target}`])
     throw new Error(`${file}: undeclared ${target}`);
   assertDependency(name, target);
+  assertGroupOrder(name, groups[name], target, groups[target]);
   if (spec.includes('/src/')) throw new Error(`${file}: private source import ${spec}`);
+}
+function packageDir(name) {
+  return packages.find((p) => p.name === name).dir;
 }
 const graph = Object.fromEntries(
   Object.entries(manifests).map(([name, manifest]) => [
@@ -45,6 +54,6 @@ const graph = Object.fromEntries(
 for (const name of Object.keys(manifests)) {
   assertAcyclic(graph, name);
   for (const dependency of graph[name]) assertDependency(name, dependency);
-  for (const file of sourceFiles(join('packages', name, 'src')))
+  for (const file of sourceFiles(join(packageDir(name), 'src')))
     verifyImports(name, file);
 }

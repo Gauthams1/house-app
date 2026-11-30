@@ -1,3 +1,4 @@
+import { groupRank } from '../workspace/packages.mjs';
 export const rendererPackages = [
   'ui',
   'panel-system',
@@ -34,4 +35,11 @@ export function assertAcyclic(graph, name, stack = []) {
   if (stack.includes(name))
     throw new Error(`Package cycle: ${[...stack, name].join(' -> ')}`);
   for (const next of graph[name] ?? []) assertAcyclic(graph, next, [...stack, name]);
+}
+/** A package may import its own group or a lower one, never a higher one. */
+export function assertGroupOrder(source, sourceGroup, target, targetGroup) {
+  if (groupRank(targetGroup) <= groupRank(sourceGroup)) return;
+  throw new Error(
+    `${source} (${sourceGroup}) cannot depend on ${target} (${targetGroup}): higher group`,
+  );
 }

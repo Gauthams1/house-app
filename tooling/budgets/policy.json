@@ -10,15 +10,15 @@
   },
   "directories": {},
   "packages": {
-    "packages/editor-ui": {
+    "packages/shell/editor-ui": {
       "maxFiles": 132,
       "reason": "Reviewed application composition, session and persistence ownership; directory concentration is addressed by B13.2. A new package needs a clean dependency edge."
     },
-    "packages/project-model": {
+    "packages/domain/project-model": {
       "maxFiles": 89,
       "reason": "Reviewed canonical model with shared validation, topology and generated catalog shards. Keep one model owner; organize building modules inside the package. Raised 81 to 89: derived metrics (src/metrics, five files) and placement/issue checks (src/building, three files)."
     },
-    "packages/ui": {
+    "packages/foundation/ui": {
       "maxFiles": 140,
       "reason": "Reviewed shared primitives and compound component parts with one public API. This is a package count baseline, never a directory or fragmentation exemption."
     }

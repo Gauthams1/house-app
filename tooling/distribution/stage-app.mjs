@@ -7,7 +7,7 @@ export async function stageApp() {
   await rm(root, { recursive: true, force: true });
   await mkdir(root, { recursive: true });
   await cp('apps/desktop/dist', `${root}/apps/desktop/dist`, { recursive: true });
-  await cp('packages/editor-ui/dist', `${root}/packages/editor-ui/dist`, {
+  await cp('packages/shell/editor-ui/dist', `${root}/packages/shell/editor-ui/dist`, {
     recursive: true,
   });
   await writeFile(`${root}/package.json`, JSON.stringify(metadata(source)));
