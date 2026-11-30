@@ -1,16 +1,7 @@
 @import './overlays/dialogs.css';
 @import '@house/ui-tokens/theme.css';
 @import './controls/controls.css';
-.house-icon {
-  width: 20px;
-  height: 20px;
-  display: inline-block;
-  background-color: currentColor;
-  mask-size: contain;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  flex-shrink: 0;
-}
+@import '@house/ui-icons/icons.css';
 
 .house-choice-group {
   display: flex;

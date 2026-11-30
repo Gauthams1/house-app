@@ -4,6 +4,7 @@
       "@house/asset-catalog": ["./packages/foundation/asset-catalog/src/index.ts"],
       "@house/desktop-bridge": ["./packages/foundation/desktop-bridge/src/index.ts"],
       "@house/ui": ["./packages/foundation/ui/src/index.ts"],
+      "@house/ui-icons": ["./packages/foundation/ui-icons/src/index.ts"],
       "@house/ui-tokens": ["./packages/foundation/ui-tokens/src/index.ts"],
       "@house/project-model": ["./packages/domain/project-model/src/index.ts"],
       "@house/authoring": ["./packages/content/authoring/src/index.ts"],

@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactElement } from 'react';
-import { Icon } from '../icons/Icon';
+import { Icon } from '@house/ui-icons';
 type Glyph = 'close' | 'check' | 'right' | 'down' | 'dot';
 const glyphs = { close: '', check: '✓', right: '›', down: '⌄', dot: '●' };
 export function PrimitiveGlyph({

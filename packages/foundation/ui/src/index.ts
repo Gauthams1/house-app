@@ -1,9 +1,9 @@
 export { CommitNumber } from './fields/CommitNumber';
 export * from './overlays/ConfirmAction';
 export * from './overlays/ConfirmationDialog';
-export { Icon } from './icons/Icon';
+export { Icon } from '@house/ui-icons';
 export { IconButton } from './controls/IconButton';
-export type { IconName } from './icons/catalog';
+export type { IconName } from '@house/ui-icons';
 export { ChoiceGroup } from './navigation/ChoiceGroup';
 export { EmptyState } from './feedback/EmptyState';
 export { StatusMessage } from './feedback/StatusMessage';

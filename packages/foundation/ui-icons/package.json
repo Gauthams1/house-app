@@ -1,0 +1,13 @@
+{
+  "name": "@house/ui-icons",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons.css": "./src/icons.css"
+  },
+  "dependencies": {
+    "react": "^19.0.0"
+  }
+}

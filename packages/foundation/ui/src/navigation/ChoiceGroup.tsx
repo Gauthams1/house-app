@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Button } from '../primitives/button';
-import { Icon } from '../icons/Icon';
-import type { IconName } from '../icons/catalog';
+import { Icon } from '@house/ui-icons';
+import type { IconName } from '@house/ui-icons';
 interface Choice<T> {
   id: T;
   label: string;

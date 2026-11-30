@@ -1,8 +1,8 @@
 import { Tooltip, TooltipTrigger, TooltipContent } from '../primitives/tooltip';
 import type { ButtonHTMLAttributes, ReactElement } from 'react';
 import { Button } from '../primitives/button';
-import { Icon } from '../icons/Icon';
-import type { IconName } from '../icons/catalog';
+import { Icon } from '@house/ui-icons';
+import type { IconName } from '@house/ui-icons';
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: IconName;
   label: string;

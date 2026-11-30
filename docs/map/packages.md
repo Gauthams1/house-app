@@ -6,9 +6,15 @@ when the task touches that package. Fix stale rows via /sync-map, not by hand.
 ## ui (`packages/foundation/ui`)
 
 Design system. Everything visual bottoms out here. Sections: controls,
-fields, feedback, icons, navigation, overlays, primitives, providers.
-Gotcha: it imports only ui-tokens in-repo and re-exports UiTheme; add shared
-primitives here, not per-feature.
+fields, feedback, navigation, overlays, primitives, providers.
+Gotcha: it imports only ui-tokens and ui-icons in-repo and re-exports UiTheme,
+Icon, IconName; add shared primitives here, not per-feature.
+
+## ui-icons (`packages/foundation/ui-icons`)
+
+Raster icon set: `Icon`, `IconName`, catalog (56 PNG assets, provenance JSON,
+sources.csv, reviewed list) and `icons.css` (`.house-icon` mask styles, imported by
+ui styles.css). Imports nothing in-repo. Add a glyph here with provenance.
 
 ## ui-tokens (`packages/foundation/ui-tokens`)
 

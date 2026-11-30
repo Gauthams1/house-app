@@ -262,6 +262,9 @@ importers:
       '@base-ui/react':
         specifier: 1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@house/ui-icons':
+        specifier: workspace:*
+        version: link:../ui-icons
       '@house/ui-tokens':
         specifier: workspace:*
         version: link:../ui-tokens
@@ -281,6 +284,12 @@ importers:
       vitest:
         specifier: '*'
         version: 5.0.3(@types/node@26.6.5)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.27.7)(jiti@2.7.0))
+
+  packages/foundation/ui-icons:
+    dependencies:
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
 
   packages/foundation/ui-tokens:
     dependencies:
