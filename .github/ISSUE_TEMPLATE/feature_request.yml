@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose an improvement or a new capability
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the architecture or modelling task you cannot do well today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What do you propose?
+      description: Include a sketch or mock for anything that adds a new user flow.
+    validations:
+      required: true
+  - type: textarea
+    id: model
+    attributes:
+      label: How does it fit the building model?
+      description: Which of plot, building, level, space, hosted opening or circulation does it touch? Which commands would change the document?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this myself

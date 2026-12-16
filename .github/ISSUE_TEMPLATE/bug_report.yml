@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in Home behaves incorrectly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For a security issue, use the private reporting link on the issue chooser instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A starting model (for example Henderson Residence) and the exact steps. Attach a project JSON or MCP command batch if you can.
+      placeholder: |
+        1. New project, Starting model: Henderson Residence
+        2. Whole house 3D, Building view: Cutaway
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - Desktop app (Electron)
+        - Browser build (pnpm dev:web)
+        - MCP server or a client
+        - Tooling, build or CI
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - 2D plan
+        - 3D view
+        - Properties or finishes
+        - Levels, stairs or ramps
+        - Doors or windows
+        - Landscape or planting
+        - Asset library
+        - Save, open or recovery
+        - MCP
+        - Settings
+        - Other
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and version, Node version, commit hash or app version
+      placeholder: macOS 15, Node 24, 86c82b7
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, logs or console output
+      description: Say whether it happens in light and dark themes.

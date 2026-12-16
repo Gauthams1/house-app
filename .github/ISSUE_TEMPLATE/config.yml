@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Gauthams1/house-app/security/advisories/new
+    about: Please report vulnerabilities privately. Do not open a public issue.
+  - name: Read the contribution guide
+    url: https://github.com/Gauthams1/house-app/blob/master/CONTRIBUTING.md
+    about: Setup, rules for the building model, and how to open a pull request.

@@ -2,8 +2,10 @@
 
 Original courtyard/H floor-plan mark created for this product. This mark replaces
 the former Material Icons home symbol in the app identity; navigation pictograms
-retain their own licenses. Brand artwork is covered by the repository's proprietary
-UNLICENSED terms. No third-party logo or downloaded graphic is used.
+retain their own licenses. The repository's MIT license covers the source code. The
+Home name and this brand artwork are reserved: do not use them to suggest that a fork
+or derived product is the official Home app. No third-party logo or downloaded graphic
+is used.
 
 - `packages/shell/editor-ui/public/brand/home-mark.svg`: transparent monochrome master.
 - `packages/shell/editor-ui/public/brand/home-icon.svg`: clay/limestone tile, header/favicon.
