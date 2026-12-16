@@ -27,12 +27,16 @@ free-hand drawing. Every edit is a reversible command.
 | :----------------------------------------------------------------: | :-------------------------------------------------------------------------: |
 | ![Cutaway view showing every floor](.github/readme/3d-cutaway.jpg) | ![Top-down site view with plot, house and cars](.github/readme/3d-site.jpg) |
 
-|                          Project library                          |                      2D plan with properties (earlier build)                      |
-| :---------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
-| ![Project library with two projects](.github/readme/projects.jpg) | ![2D plan with model browser and properties panel](.github/readme/plan-light.jpg) |
+|                           2D plan with properties                           |                                    Asset library                                    |
+| :-------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
+| ![2D plan with model browser and properties panel](.github/readme/plan.jpg) | ![Asset library listing vegetation and furniture models](.github/readme/assets.jpg) |
 
-The first three images come from the current web build, captured on 16 Dec 2026. The 2D plan is from an earlier
-design-system pass and predates the Home rebrand. More verification captures live in [`docs/`](docs/).
+|                          Project library                          |
+| :---------------------------------------------------------------: |
+| ![Project library with two projects](.github/readme/projects.jpg) |
+
+All screenshots come from the web build (`pnpm dev:web`), captured on 16 Dec 2026. More verification captures
+live in [`docs/`](docs/).
 
 ## What it does
 
@@ -46,8 +50,9 @@ design-system pass and predates the Home rebrand. More verification captures liv
   texture repeat in metres.
 - **Landscape.** Seeded plant scatter, optional terrain undulation, a mountain backdrop, procedural desert rocks,
   a gradient sky dome and dusk interior lighting.
-- **Asset library.** Local GLB models (furniture, kitchen, vehicles, decor) and materials, applied through
-  validated catalog ids only.
+- **Asset library.** 132 catalog entries (71 models and 20 textures): desert and coastal vegetation, furniture,
+  kitchen, decor, vehicles and a motorbike, plus built-in procedural beds, cabinets, vanities and kitchens.
+  Assets are applied through validated catalog ids only.
 - **Undo and persistence.** One gesture is one undo entry, and Escape cancels. Projects autosave with bounded
   recovery checkpoints, and save and reopen round-trips the whole document.
 - **Exports.** Project JSON round-trips. SVG sheets are schematic, and CSV is a metre-based schedule.
