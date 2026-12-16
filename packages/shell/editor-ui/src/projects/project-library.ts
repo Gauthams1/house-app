@@ -1,178 +1,167 @@
+import { Observable } from '@house/editor-react';
 import { projectFileSchema } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 import { readLibrary, savedProject, writeLibrary } from './project-library-storage';
 import type { ProjectLibrary, SavedProject } from './project-library-storage';
-let library: ProjectLibrary = { version: 2, activeId: '', projects: [] };
-let blocked = false;
-let dirty = true;
-let lastDocument: ProjectFile | undefined;
-let lastId = '';
-const listeners = new Set<() => void>();
-export function subscribeProjects(listener: () => void): () => void {
-  listeners.add(listener);
-  return (): void => {
-    listeners.delete(listener);
-  };
-}
-export function libraryProjects(): SavedProject[] {
-  return library.projects;
-}
-export function activeProjectId(): string {
-  return library.activeId;
-}
-function commit(next: ProjectLibrary, persistent: boolean): void {
-  const changed =
-    next.activeId !== library.activeId || next.projects !== library.projects;
-  persistLibrary(next, persistent, changed);
-  if (!changed) return;
-  library = next;
-  for (const listener of listeners) listener();
-}
-function persistLibrary(
-  next: ProjectLibrary,
-  persistent: boolean,
-  changed: boolean,
-): void {
-  if (persistent && blocked)
-    throw new Error('Saved project storage is invalid; original data is preserved.');
-  if (persistent && (changed || dirty)) writeLibrary(next);
-  dirty = !persistent && (changed || dirty);
-}
+const sameLibrary = (a: ProjectLibrary, b: ProjectLibrary): boolean =>
+  a.activeId === b.activeId && a.projects === b.projects;
+const missing = (): Error => new Error('Project no longer exists.');
+const sameFile = (a: unknown, b: unknown): boolean =>
+  JSON.stringify(a) === JSON.stringify(b);
 
-export function initializeProjectLibrary(
-  file: ProjectFile,
-  persistent: boolean,
-): ProjectFile {
-  resetSession();
-  try {
-    library = readLibrary(file);
-  } catch (error) {
-    blocked = true;
-    const active = savedProject(file);
-    library = { version: 2, activeId: active.id, projects: [active] };
-    throw error;
+/** Saved-project library: observable state plus the persistence bookkeeping around it. */
+export class ProjectLibraryService {
+  private readonly state = new Observable<ProjectLibrary>(
+    { version: 2, activeId: '', projects: [] },
+    sameLibrary,
+  );
+  private readonly now: () => number;
+  private blocked = false;
+  private dirty = true;
+  private lastDocument: ProjectFile | undefined;
+  private lastId = '';
+  readonly subscribe = this.state.subscribe;
+
+  constructor(now: () => number = Date.now) {
+    this.now = now;
   }
-  commit(library, persistent);
-  return structuredClone(
-    library.projects.find((p): boolean => p.id === library.activeId)?.file ?? file,
-  );
+  projects(): SavedProject[] {
+    return this.state.get().projects;
+  }
+  activeId(): string {
+    return this.state.get().activeId;
+  }
+  initialize(file: ProjectFile, persistent: boolean): ProjectFile {
+    this.blocked = false;
+    this.dirty = true;
+    this.lastDocument = undefined;
+    this.lastId = '';
+    const library = this.load(file);
+    this.commit(library, persistent);
+    return structuredClone(
+      library.projects.find((p): boolean => p.id === library.activeId)?.file ?? file,
+    );
+  }
+  private load(file: ProjectFile): ProjectLibrary {
+    try {
+      this.state.reset(readLibrary(file));
+    } catch (error) {
+      this.blocked = true;
+      const active = savedProject(file);
+      this.state.reset({ version: 2, activeId: active.id, projects: [active] });
+      throw error;
+    }
+    return this.state.get();
+  }
+  save(file: ProjectFile, persistent: boolean): void {
+    const library = this.state.get();
+    if (!library.activeId) return;
+    const projects = this.unchanged(file) ? library.projects : this.withCurrent(file);
+    this.commit({ ...library, projects }, persistent);
+    this.lastDocument = file;
+    this.lastId = library.activeId;
+  }
+  open(id: string, current: ProjectFile, persistent: boolean): ProjectFile {
+    const target = this.state.get().projects.find((p) => p.id === id && !p.deletedAt);
+    if (!target) throw missing();
+    this.commit(
+      { ...this.state.get(), activeId: id, projects: this.withCurrent(current) },
+      persistent,
+    );
+    return structuredClone(target.file);
+  }
+  create(file: ProjectFile, current: ProjectFile, persistent: boolean): ProjectFile {
+    if (this.projects().length >= 100)
+      throw new Error('Export projects before adding more.');
+    const project = savedProject(file);
+    const projects = [...this.withCurrent(current), project];
+    this.commit({ ...this.state.get(), activeId: project.id, projects }, persistent);
+    return structuredClone(project.file);
+  }
+  setTrashed(
+    id: string,
+    trashed: boolean,
+    current: ProjectFile,
+    persistent: boolean,
+  ): void {
+    const library = this.state.get();
+    const target = library.projects.find((p): boolean => p.id === id);
+    if (!target || Boolean(target.deletedAt) === trashed)
+      throw new Error('Project state changed; refresh the project list.');
+    const projects = this.withCurrent(current).map((p): SavedProject => {
+      if (p.id !== id) return p;
+      const record = { ...p };
+      delete record.deletedAt;
+      return trashed ? { ...record, deletedAt: this.now() } : record;
+    });
+    const activeId = trashed && id === library.activeId ? '' : library.activeId;
+    this.commit({ ...library, projects, activeId }, persistent);
+    this.lastDocument = undefined;
+  }
+  rename(id: string, name: string, current: ProjectFile, persistent: boolean): void {
+    const parsed = projectFileSchema.shape.name.parse(name.trim());
+    if (!this.live(id)) throw missing();
+    const projects = this.withCurrent(current).map((p) =>
+      p.id === id
+        ? { ...p, updatedAt: this.now(), file: { ...p.file, name: parsed } }
+        : p,
+    );
+    this.commit({ ...this.state.get(), projects }, persistent);
+    this.lastDocument = undefined;
+  }
+  replaceFile(
+    id: string,
+    file: ProjectFile,
+    current: ProjectFile,
+    persistent: boolean,
+  ): void {
+    if (!this.live(id)) throw missing();
+    const parsed = projectFileSchema.parse(file);
+    const projects = this.withCurrent(current).map((p) =>
+      p.id === id ? { ...p, file: parsed, updatedAt: this.now() } : p,
+    );
+    this.commit({ ...this.state.get(), activeId: id, projects }, persistent);
+    this.lastDocument = undefined;
+  }
+  private live(id: string): boolean {
+    return this.projects().some((p) => p.id === id && !p.deletedAt);
+  }
+  private commit(next: ProjectLibrary, persistent: boolean): void {
+    const changed = !sameLibrary(this.state.get(), next);
+    if (persistent && this.blocked)
+      throw new Error('Saved project storage is invalid; original data is preserved.');
+    if (persistent && (changed || this.dirty)) writeLibrary(next);
+    this.dirty = !persistent && (changed || this.dirty);
+    this.state.set(next);
+  }
+  private withCurrent(file: ProjectFile): SavedProject[] {
+    const parsed = projectFileSchema.parse(file);
+    const { activeId, projects } = this.state.get();
+    if (sameFile(projects.find((p): boolean => p.id === activeId)?.file, parsed))
+      return projects;
+    return projects.map((p): SavedProject =>
+      p.id !== activeId || sameFile(p.file, parsed)
+        ? p
+        : { ...p, file: parsed, updatedAt: this.now() },
+    );
+  }
+  private unchanged(file: ProjectFile): boolean {
+    return (
+      this.lastId === this.activeId() &&
+      this.lastDocument?.name === file.name &&
+      this.lastDocument.elements === file.elements &&
+      this.lastDocument.building === file.building
+    );
+  }
 }
-function withCurrent(file: ProjectFile): SavedProject[] {
-  const parsed = projectFileSchema.parse(file);
-  const active = library.projects.find((p): boolean => p.id === library.activeId);
-  if (JSON.stringify(active?.file) === JSON.stringify(parsed)) return library.projects;
-  return library.projects.map((p): SavedProject =>
-    p.id !== library.activeId || JSON.stringify(p.file) === JSON.stringify(parsed)
-      ? p
-      : { ...p, file: parsed, updatedAt: Date.now() },
-  );
-}
-export function saveActiveProject(file: ProjectFile, persistent: boolean): void {
-  if (!library.activeId) return;
-  commit(
-    {
-      ...library,
-      projects: documentUnchanged(file) ? library.projects : withCurrent(file),
-    },
-    persistent,
-  );
-  lastDocument = file;
-  lastId = library.activeId;
-}
-function documentUnchanged(file: ProjectFile): boolean {
-  return (
-    lastId === library.activeId &&
-    lastDocument?.name === file.name &&
-    lastDocument.elements === file.elements &&
-    lastDocument.building === file.building
-  );
-}
-export function openLibraryProject(
-  id: string,
-  current: ProjectFile,
-  persistent: boolean,
-): ProjectFile {
-  const target = library.projects.find((p): boolean => p.id === id && !p.deletedAt);
-  if (!target) throw new Error('Project no longer exists.');
-  commit({ ...library, activeId: id, projects: withCurrent(current) }, persistent);
-  return structuredClone(target.file);
-}
-export function createLibraryProject(
-  file: ProjectFile,
-  current: ProjectFile,
-  persistent: boolean,
-): ProjectFile {
-  if (library.projects.length >= 100)
-    throw new Error('Export projects before adding more.');
-  const project = savedProject(file);
-  commit(
-    { ...library, activeId: project.id, projects: [...withCurrent(current), project] },
-    persistent,
-  );
-  return structuredClone(project.file);
-}
-
-function resetSession(): void {
-  blocked = false;
-  dirty = true;
-  lastDocument = undefined;
-  lastId = '';
-}
-
-export function setProjectTrashed(
-  id: string,
-  trashed: boolean,
-  current: ProjectFile,
-  persistent: boolean,
-): void {
-  const target = library.projects.find((p): boolean => p.id === id);
-  if (!target || Boolean(target.deletedAt) === trashed)
-    throw new Error('Project state changed; refresh the project list.');
-  const projects = withCurrent(current).map((p): SavedProject => {
-    if (p.id !== id) return p;
-    const record = { ...p };
-    delete record.deletedAt;
-    return trashed ? { ...record, deletedAt: Date.now() } : record;
-  });
-  commit(
-    {
-      ...library,
-      projects,
-      activeId: trashed && id === library.activeId ? '' : library.activeId,
-    },
-    persistent,
-  );
-  lastDocument = undefined;
-}
-
-export function renameLibraryProject(
-  id: string,
-  name: string,
-  current: ProjectFile,
-  persistent: boolean,
-): void {
-  const parsed = projectFileSchema.shape.name.parse(name.trim());
-  if (!library.projects.some((p) => p.id === id && !p.deletedAt))
-    throw new Error('Project no longer exists.');
-  const projects = withCurrent(current).map((p) =>
-    p.id === id ? { ...p, updatedAt: Date.now(), file: { ...p.file, name: parsed } } : p,
-  );
-  commit({ ...library, projects }, persistent);
-  lastDocument = undefined;
-}
-
-export function openLibraryFile(
-  id: string,
-  file: ProjectFile,
-  current: ProjectFile,
-  persistent: boolean,
-): void {
-  if (!library.projects.some((project) => project.id === id && !project.deletedAt))
-    throw new Error('Project no longer exists.');
-  const parsed = projectFileSchema.parse(file);
-  const projects = withCurrent(current).map((project) =>
-    project.id === id ? { ...project, file: parsed, updatedAt: Date.now() } : project,
-  );
-  commit({ ...library, activeId: id, projects }, persistent);
-  lastDocument = undefined;
-}
+const library = new ProjectLibraryService();
+export const subscribeProjects = library.subscribe;
+export const libraryProjects = library.projects.bind(library);
+export const activeProjectId = library.activeId.bind(library);
+export const initializeProjectLibrary = library.initialize.bind(library);
+export const saveActiveProject = library.save.bind(library);
+export const openLibraryProject = library.open.bind(library);
+export const createLibraryProject = library.create.bind(library);
+export const setProjectTrashed = library.setTrashed.bind(library);
+export const renameLibraryProject = library.rename.bind(library);
+export const openLibraryFile = library.replaceFile.bind(library);

@@ -4,8 +4,20 @@ import type { AppSnapshot } from '@house/project-model';
 import { visibleSettingsSections, visibleSettingsTab } from '@house/settings';
 import { appSession } from '@house/editor-react';
 import { libraryProjects, activeProjectId } from './projects/project-library';
-let fingerprint = '';
-let revision = 0;
+
+/** Counts distinct snapshots: the revision only moves when the fingerprint changes. */
+export class SnapshotRevision {
+  private fingerprint = '';
+  private revision = 0;
+  advance(fingerprint: string): number {
+    if (fingerprint !== this.fingerprint) {
+      this.revision += 1;
+      this.fingerprint = fingerprint;
+    }
+    return this.revision;
+  }
+}
+const revisions = new SnapshotRevision();
 export function applicationSnapshot(store: EditorStore): AppSnapshot {
   const state = store.getState();
   const data = {
@@ -41,9 +53,5 @@ export function applicationSnapshot(store: EditorStore): AppSnapshot {
     ...display,
     modelRevision: state.workspace.revision,
   });
-  if (next !== fingerprint) {
-    revision += 1;
-    fingerprint = next;
-  }
-  return { ...data, ...display, revision };
+  return { ...data, ...display, revision: revisions.advance(next) };
 }

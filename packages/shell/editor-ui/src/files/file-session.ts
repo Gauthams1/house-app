@@ -1,3 +1,4 @@
+import { Observable } from '@house/editor-react';
 import type { ProjectFileInfo } from '@house/desktop-bridge';
 export type FileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
 export interface FilePrompt {
@@ -11,26 +12,33 @@ interface FileSession {
   files: Readonly<Record<string, ProjectFileInfo | null>>;
   prompt: FilePrompt | null;
 }
-let state: FileSession = {
-  busy: false,
-  message: '',
-  files: {},
-  prompt: null,
-};
-const listeners = new Set<() => void>();
+const never = (): boolean => false;
+
+/** Native file-flow state; every change publishes a fresh snapshot, as before. */
+export class FileSessionStore {
+  private readonly state = new Observable<FileSession>(
+    { busy: false, message: '', files: {}, prompt: null },
+    never,
+  );
+  readonly get = this.state.get;
+  readonly subscribe = this.state.subscribe;
+  change(update: Partial<FileSession>): void {
+    this.state.update((current): FileSession => ({ ...current, ...update }));
+  }
+  remember(id: string, info: ProjectFileInfo | null): void {
+    this.change({ files: { ...this.get().files, [id]: info } });
+  }
+}
+const session = new FileSessionStore();
 export function fileSession(): FileSession {
-  return state;
+  return session.get();
 }
 export function subscribeFiles(listener: () => void): () => void {
-  listeners.add(listener);
-  return (): void => {
-    listeners.delete(listener);
-  };
+  return session.subscribe(listener);
 }
 export function changeFileSession(update: Partial<FileSession>): void {
-  state = { ...state, ...update };
-  for (const listener of listeners) listener();
+  session.change(update);
 }
 export function rememberFileInfo(id: string, info: ProjectFileInfo | null): void {
-  changeFileSession({ files: { ...state.files, [id]: info } });
+  session.remember(id, info);
 }

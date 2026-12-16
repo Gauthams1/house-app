@@ -9,3 +9,4 @@ export { useEditorSelection } from './selection/useEditorSelection';
 
 export { useEditorStore } from './store/useWorkspace';
 export * from './app-session';
+export * from './observable';
