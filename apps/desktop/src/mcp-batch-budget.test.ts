@@ -3,7 +3,12 @@ import { defaultBuilding } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 import { assertCommandPermission } from './mcp-command-access';
 import { ToolError } from './mcp-errors';
-import { assertBatchBudget, batchBudget, maxBatchCommands } from './mcp-batch-budget';
+import {
+  assertBatchBudget,
+  batchBudget,
+  createBatchBudget,
+  maxBatchCommands,
+} from './mcp-batch-budget';
 function project(count: number): ProjectFile {
   const elements = Array.from({ length: count }, (_, index) => ({
     id: `e${String(index)}`,
@@ -82,4 +87,19 @@ it('refuses an oversize batch at the permission gate with a typed, splittable er
   expect(detail.code).toBe('COMMAND_REJECTED');
   expect(detail.data).toMatchObject({ maxCommands: 4, budget: 20_000 });
   expect(detail.hint).toContain('No changes applied');
+});
+it('enforces whatever budget an instance is built with, independent of the default', () => {
+  const tight = createBatchBudget({ units: 1000, minElements: 100 });
+  const file = project(10);
+  expect(tight.maxCommands(file)).toBe(10);
+  expect(() => {
+    tight.assert(file, commands(10));
+  }).not.toThrow();
+  expect(() => {
+    tight.assert(file, commands(11));
+  }).toThrow(/11 commands on 10 elements cost 1100 units, over the budget of 1000/);
+  expect(maxBatchCommands(file)).toBe(100);
+  expect(() => {
+    assertBatchBudget(file, commands(11));
+  }).not.toThrow();
 });

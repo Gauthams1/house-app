@@ -3,6 +3,19 @@ import { dirname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { parseMcpPolicy } from '@house/desktop-bridge';
 import type { McpPolicy } from '@house/desktop-bridge';
+// Injection seam: the service persists through this gateway, never a path.
+export interface PolicyStore {
+  read(): Promise<McpPolicy | undefined>;
+  save(policy: McpPolicy): Promise<void>;
+}
+
+export function filePolicyStore(path: string): PolicyStore {
+  return {
+    read: (): Promise<McpPolicy | undefined> => readMcpPolicy(path),
+    save: (policy): Promise<void> => saveMcpPolicy(path, policy),
+  };
+}
+
 export async function readMcpPolicy(path: string): Promise<McpPolicy | undefined> {
   try {
     const text = await readFile(path, 'utf8');

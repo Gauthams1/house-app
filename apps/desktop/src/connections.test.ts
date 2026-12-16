@@ -39,7 +39,10 @@ function fakes(
     },
     commandAccessEnabled: (): boolean => true,
     commandGrantScope: (): 'session' => 'session',
-    observedClients: () => [{ name: 'fake', version: '0', lastSeenAt: 1 }],
+    clients: {
+      list: () => [{ name: 'fake', version: '0', lastSeenAt: 1 }],
+      reset: (): void => undefined,
+    },
   };
 }
 function pair(): {
@@ -83,8 +86,11 @@ it('uses injected collaborators for status and cleanup on stop', async () => {
     createConnectionManager({
       ...fakes([]),
       setCommandAccess,
-      resetObservedClients,
-      resetAuthThrottle,
+      clients: {
+        list: () => [{ name: 'fake', version: '0', lastSeenAt: 1 }],
+        reset: resetObservedClients,
+      },
+      auth: { resetThrottle: resetAuthThrottle },
     }),
   );
   expect(manager.status()).toMatchObject({

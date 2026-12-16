@@ -7,20 +7,38 @@ import { toolError } from './mcp-errors';
 // apply, far past the 5 s command acknowledgement window.
 export const batchBudget = { units: 20_000, minElements: 200 } as const;
 type Sized = Pick<ProjectFile, 'elements'>;
-function weight(file: Sized): number {
-  return Math.max(file.elements.length, batchBudget.minElements);
+interface Budget {
+  readonly units: number;
+  readonly minElements: number;
 }
+export class BatchBudget {
+  constructor(private readonly budget: Budget) {}
+  maxCommands(file: Sized): number {
+    return Math.max(1, Math.floor(this.budget.units / this.weight(file)));
+  }
+  assert(file: Sized, commands: readonly unknown[]): void {
+    const { units: budget, minElements } = this.budget;
+    const units = commands.length * this.weight(file);
+    if (units <= budget) return;
+    const max = this.maxCommands(file);
+    throw toolError({
+      code: 'COMMAND_REJECTED',
+      message: `Batch too large for this project: ${String(commands.length)} commands on ${String(file.elements.length)} elements cost ${String(units)} units, over the budget of ${String(budget)} (commands x max(elements, ${String(minElements)})).`,
+      hint: `Split it into batches of at most ${String(max)} commands, reading the revision between batches. No changes applied.`,
+      data: { maxCommands: max, units, budget },
+    });
+  }
+  private weight(file: Sized): number {
+    return Math.max(file.elements.length, this.budget.minElements);
+  }
+}
+export function createBatchBudget(budget: Budget = batchBudget): BatchBudget {
+  return new BatchBudget(budget);
+}
+const defaultBudget = createBatchBudget();
 export function maxBatchCommands(file: Sized): number {
-  return Math.max(1, Math.floor(batchBudget.units / weight(file)));
+  return defaultBudget.maxCommands(file);
 }
 export function assertBatchBudget(file: Sized, commands: readonly unknown[]): void {
-  const units = commands.length * weight(file);
-  if (units <= batchBudget.units) return;
-  const max = maxBatchCommands(file);
-  throw toolError({
-    code: 'COMMAND_REJECTED',
-    message: `Batch too large for this project: ${String(commands.length)} commands on ${String(file.elements.length)} elements cost ${String(units)} units, over the budget of ${String(batchBudget.units)} (commands x max(elements, ${String(batchBudget.minElements)})).`,
-    hint: `Split it into batches of at most ${String(max)} commands, reading the revision between batches. No changes applied.`,
-    data: { maxCommands: max, units, budget: batchBudget.units },
-  });
+  defaultBudget.assert(file, commands);
 }

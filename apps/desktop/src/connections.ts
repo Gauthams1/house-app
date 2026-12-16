@@ -1,4 +1,5 @@
-import { observedClients, resetObservedClients } from './mcp-clients';
+import { sharedClientRegistry } from './mcp-clients';
+import type { ClientRegistry } from './mcp-clients';
 import {
   setCommandAccess,
   commandAccessEnabled,
@@ -11,23 +12,22 @@ import { parseProject } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 import type { ConnectionStatus } from '@house/desktop-bridge';
 import { handleMcp } from './mcp-http';
-import { resetAuthThrottle } from './mcp-auth';
+import { sharedAuthGuard } from './mcp-auth';
+import type { AuthGuard } from './mcp-auth';
 export interface ConnectionDeps {
-  observedClients: typeof observedClients;
-  resetObservedClients: typeof resetObservedClients;
+  clients: Pick<ClientRegistry, 'list' | 'reset'>;
+  auth: Pick<AuthGuard, 'resetThrottle'>;
   setCommandAccess: typeof setCommandAccess;
   commandAccessEnabled: typeof commandAccessEnabled;
   commandGrantScope: typeof commandGrantScope;
-  resetAuthThrottle: typeof resetAuthThrottle;
   handleMcp: typeof handleMcp;
 }
 const realDeps: ConnectionDeps = {
-  observedClients,
-  resetObservedClients,
+  clients: sharedClientRegistry,
+  auth: sharedAuthGuard,
   setCommandAccess,
   commandAccessEnabled,
   commandGrantScope,
-  resetAuthThrottle,
   handleMcp,
 };
 const idle = (): ConnectionStatus => ({
@@ -50,13 +50,13 @@ export class ConnectionManager {
       ...this.state,
       writeEnabled: this.deps.commandAccessEnabled(),
       grantScope: this.deps.commandGrantScope(),
-      clients: this.deps.observedClients(),
+      clients: this.deps.clients.list(),
     };
   }
   async stop(): Promise<ConnectionStatus> {
     this.deps.setCommandAccess(false);
-    this.deps.resetObservedClients();
-    this.deps.resetAuthThrottle();
+    this.deps.clients.reset();
+    this.deps.auth.resetThrottle();
     const active = this.server;
     this.server = undefined;
     this.state = idle();

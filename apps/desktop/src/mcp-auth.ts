@@ -29,69 +29,92 @@ export function hostAllowed(
 export function originAllowed(origin: string | undefined): boolean {
   return origin === undefined;
 }
-export interface FailureThrottle {
-  record: () => void;
-  retryAfterSeconds: () => number;
-  reset: () => void;
+export class FailureThrottle {
+  private windowStart = 0;
+  private count = 0;
+  constructor(
+    private readonly limit: number,
+    private readonly windowMs: number,
+    private readonly now: () => number,
+  ) {}
+  record(): void {
+    this.expire();
+    this.count += 1;
+  }
+  retryAfterSeconds(): number {
+    this.expire();
+    if (this.count <= this.limit) return 0;
+    return Math.max(1, Math.ceil((this.windowStart + this.windowMs - this.now()) / 1000));
+  }
+  reset(): void {
+    this.windowStart = 0;
+    this.count = 0;
+  }
+  private expire(): void {
+    if (this.now() - this.windowStart < this.windowMs) return;
+    this.windowStart = this.now();
+    this.count = 0;
+  }
 }
-export function createFailureThrottle(limit: number, windowMs: number): FailureThrottle {
-  let windowStart = 0;
-  let count = 0;
-  const expire = (): void => {
-    if (Date.now() - windowStart < windowMs) return;
-    windowStart = Date.now();
-    count = 0;
-  };
-  return {
-    record: (): void => {
-      expire();
-      count += 1;
-    },
-    retryAfterSeconds: (): number => {
-      expire();
-      if (count <= limit) return 0;
-      return Math.max(1, Math.ceil((windowStart + windowMs - Date.now()) / 1000));
-    },
-    reset: (): void => {
-      windowStart = 0;
-      count = 0;
-    },
-  };
+export function createFailureThrottle(
+  limit: number,
+  windowMs: number,
+  now: () => number = (): number => Date.now(),
+): FailureThrottle {
+  return new FailureThrottle(limit, windowMs, now);
 }
-const failures = createFailureThrottle(20, 60_000);
-export function resetAuthThrottle(): void {
-  failures.reset();
+export interface AuthGuardDeps {
+  throttle: FailureThrottle;
 }
-// A correct token is never throttled: every local process shares one loopback
-// address, so a lockout would let any of them deny service to the real client.
-// The 256-bit token, not this counter, is the brute-force defence.
-function failedToken(): TransportProblem {
-  failures.record();
-  const wait = failures.retryAfterSeconds();
-  if (wait > 0)
-    return problem(429, 'too_many_failures', 'Too many failed authentication attempts.', {
-      'Retry-After': String(wait),
+export class AuthGuard {
+  constructor(private readonly deps: AuthGuardDeps) {}
+  resetThrottle(): void {
+    this.deps.throttle.reset();
+  }
+  problemFor(request: IncomingMessage, token: string): TransportProblem | undefined {
+    if (!hostAllowed(request.headers.host, request.socket.localPort))
+      return problem(
+        403,
+        'host_not_allowed',
+        'Host header must name this loopback listener.',
+      );
+    if (!originAllowed(request.headers.origin))
+      return problem(
+        403,
+        'origin_not_allowed',
+        'Requests carrying a browser Origin are refused.',
+      );
+    if (tokenMatches(bearerToken(request.headers.authorization), token)) return undefined;
+    return this.failedToken();
+  }
+  // A correct token is never throttled: every local process shares one loopback
+  // address, so a lockout would let any of them deny service to the real client.
+  // The 256-bit token, not this counter, is the brute-force defence.
+  private failedToken(): TransportProblem {
+    this.deps.throttle.record();
+    const wait = this.deps.throttle.retryAfterSeconds();
+    if (wait > 0)
+      return problem(
+        429,
+        'too_many_failures',
+        'Too many failed authentication attempts.',
+        { 'Retry-After': String(wait) },
+      );
+    return problem(401, 'unauthorized', 'Missing or invalid bearer token.', {
+      'WWW-Authenticate': 'Bearer realm="Home MCP"',
     });
-  return problem(401, 'unauthorized', 'Missing or invalid bearer token.', {
-    'WWW-Authenticate': 'Bearer realm="Home MCP"',
-  });
+  }
+}
+export function createAuthGuard(deps: Partial<AuthGuardDeps> = {}): AuthGuard {
+  return new AuthGuard({ throttle: createFailureThrottle(20, 60_000), ...deps });
+}
+export const sharedAuthGuard = createAuthGuard();
+export function resetAuthThrottle(): void {
+  sharedAuthGuard.resetThrottle();
 }
 export function authProblem(
   request: IncomingMessage,
   token: string,
 ): TransportProblem | undefined {
-  if (!hostAllowed(request.headers.host, request.socket.localPort))
-    return problem(
-      403,
-      'host_not_allowed',
-      'Host header must name this loopback listener.',
-    );
-  if (!originAllowed(request.headers.origin))
-    return problem(
-      403,
-      'origin_not_allowed',
-      'Requests carrying a browser Origin are refused.',
-    );
-  if (tokenMatches(bearerToken(request.headers.authorization), token)) return undefined;
-  return failedToken();
+  return sharedAuthGuard.problemFor(request, token);
 }

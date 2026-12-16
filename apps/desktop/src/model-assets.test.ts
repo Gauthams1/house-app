@@ -7,7 +7,7 @@ beforeEach((): void => {
 });
 it('rejects arbitrary paths and unavailable catalog assets before filesystem access', async (): Promise<void> => {
   await expect(modelData('../../secret')).rejects.toThrow();
-  await expect(modelData('FUR-001')).rejects.toThrow();
+  await expect(modelData('GEO-001')).rejects.toThrow();
   expect(mocks.open).not.toHaveBeenCalled();
 });
 it('returns only a size-bounded bundled model for a known ID', async (): Promise<void> => {

@@ -1,11 +1,13 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
   bearerToken,
+  createAuthGuard,
   createFailureThrottle,
   hostAllowed,
   originAllowed,
   tokenMatches,
 } from './mcp-auth';
+import type { IncomingMessage } from 'node:http';
 const compare = vi.hoisted(() => vi.fn());
 vi.mock('node:crypto', async (importOriginal) => {
   const actual = await importOriginal<typeof import('node:crypto')>();
@@ -110,4 +112,33 @@ it('holds constant state however many failures arrive and can be reset', () => {
   expect(throttle.retryAfterSeconds()).toBeGreaterThan(0);
   throttle.reset();
   expect(throttle.retryAfterSeconds()).toBe(0);
+});
+it('drives the window from an injected clock without touching Date', () => {
+  let clock = 100_000;
+  const throttle = createFailureThrottle(1, 10_000, (): number => clock);
+  throttle.record();
+  throttle.record();
+  expect(throttle.retryAfterSeconds()).toBe(10);
+  clock += 4_000;
+  expect(throttle.retryAfterSeconds()).toBe(6);
+  clock += 6_000;
+  expect(throttle.retryAfterSeconds()).toBe(0);
+});
+function loopback(authorization: string | undefined): IncomingMessage {
+  return {
+    headers: { host: '127.0.0.1:4100', authorization },
+    socket: { localPort: 4100 },
+  } as unknown as IncomingMessage;
+}
+it('keeps failure counts isolated per guard and never throttles a valid token', () => {
+  const strict = (): ReturnType<typeof createAuthGuard> =>
+    createAuthGuard({ throttle: createFailureThrottle(1, 60_000, (): number => 1_000) });
+  const a = strict();
+  const b = strict();
+  expect(a.problemFor(loopback('Bearer bad'), 'good')?.status).toBe(401);
+  expect(a.problemFor(loopback('Bearer bad'), 'good')?.status).toBe(429);
+  expect(a.problemFor(loopback('Bearer good'), 'good')).toBeUndefined();
+  expect(b.problemFor(loopback('Bearer bad'), 'good')?.status).toBe(401);
+  a.resetThrottle();
+  expect(a.problemFor(loopback('Bearer bad'), 'good')?.status).toBe(401);
 });

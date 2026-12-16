@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { activeWorkspace, commandAccessEpoch } from './document-command-channel';
+import { ReceiptLedger } from './mcp-receipt-ledger';
 import type { BuildingCommand, ProjectFile } from '@house/project-model';
 export const proposalLimits = {
   count: 100,
@@ -9,6 +10,16 @@ export const proposalLimits = {
   ledgerTtlMs: 3_600_000,
 };
 type Limits = typeof proposalLimits;
+interface Stats {
+  proposals: number;
+  bytes: number;
+  ledger: number;
+}
+interface Claimed {
+  revision: number;
+  projectId?: string | undefined;
+  command: BuildingCommand;
+}
 interface Proposal {
   epoch: number;
   projectId?: string | undefined;
@@ -18,126 +29,139 @@ interface Proposal {
   bytes: number;
   expires: number;
 }
-interface Entry {
-  payload: string;
-  result: Promise<unknown>;
-  epoch: number;
-  at: number;
-}
-const proposals = new Map<string, Proposal>();
-const ledger = new Map<string, Entry>();
 export function sha256(text: string): string {
   return createHash('sha256').update(text, 'utf8').digest('hex');
 }
-export function proposalStats(): { proposals: number; bytes: number; ledger: number } {
-  return { proposals: proposals.size, bytes: storedBytes(), ledger: ledger.size };
+export interface ProposalStoreDeps {
+  now: () => number;
+  epoch: () => number;
+  workspace: () => ReturnType<typeof activeWorkspace>;
+  limits: Limits;
 }
-function storedBytes(): number {
-  let total = 0;
-  for (const proposal of proposals.values()) total += proposal.bytes;
-  return total;
-}
-function pruneProposals(): void {
-  for (const [id, proposal] of proposals) {
-    if (proposal.expires < Date.now() || proposal.epoch !== commandAccessEpoch())
-      proposals.delete(id);
+export class ProposalStore {
+  private readonly proposals = new Map<string, Proposal>();
+  private readonly receipts: ReceiptLedger;
+  constructor(private readonly deps: ProposalStoreDeps) {
+    this.receipts = new ReceiptLedger(deps);
+  }
+  stats(): Stats {
+    return {
+      proposals: this.proposals.size,
+      bytes: this.storedBytes(),
+      ledger: this.receipts.size(),
+    };
+  }
+  // Only a hash of the "before" document is kept: apply needs equality, not the
+  // text. The previewed "after" is returned to the caller and never read again.
+  stage(
+    id: string,
+    request: { revision: number; command: BuildingCommand },
+    state: { projectId?: string | undefined; file: ProjectFile },
+    limits: Limits = this.deps.limits,
+  ): void {
+    const bytes = Buffer.byteLength(JSON.stringify(request.command));
+    this.prune();
+    if (this.proposals.size >= limits.count)
+      throw new Error('Discard proposals before preparing more');
+    if (this.storedBytes() + bytes > limits.bytes)
+      throw new Error(
+        'Proposal memory limit reached; discard proposals before preparing more',
+      );
+    this.proposals.set(id, {
+      revision: request.revision,
+      command: request.command,
+      epoch: this.deps.epoch(),
+      projectId: state.projectId,
+      beforeHash: sha256(JSON.stringify(state.file)),
+      bytes,
+      expires: this.deps.now() + limits.ttlMs,
+    });
+  }
+  discard(id: string): boolean {
+    return this.proposals.delete(id);
+  }
+  claim(id: string, revision: number): Claimed {
+    const proposal = this.proposals.get(id);
+    if (!proposal || proposal.expires < this.deps.now())
+      throw new Error('Proposal missing or expired');
+    if (!this.matchesContext(proposal, revision))
+      throw new Error('Stale proposal; prepare a new preview');
+    return proposal;
+  }
+  recall(key: string, payload: string): Promise<unknown> | undefined {
+    return this.receipts.recall(key, payload);
+  }
+  record(
+    key: string,
+    payload: string,
+    result: Promise<unknown>,
+    limits: Limits = this.deps.limits,
+  ): void {
+    this.receipts.record(key, payload, result, limits.ledger);
+  }
+  private storedBytes(): number {
+    let total = 0;
+    for (const proposal of this.proposals.values()) total += proposal.bytes;
+    return total;
+  }
+  private prune(): void {
+    for (const [id, proposal] of this.proposals) {
+      if (proposal.expires < this.deps.now() || proposal.epoch !== this.deps.epoch())
+        this.proposals.delete(id);
+    }
+  }
+  private matchesContext(proposal: Proposal, revision: number): boolean {
+    const state = this.deps.workspace();
+    return (
+      !!state &&
+      proposal.epoch === this.deps.epoch() &&
+      proposal.revision === revision &&
+      state.revision === proposal.revision &&
+      state.projectId === proposal.projectId &&
+      sha256(JSON.stringify(state.file)) === proposal.beforeHash
+    );
   }
 }
-// Only a hash of the "before" document is kept: apply needs equality, not the
-// text. The previewed "after" is returned to the caller and never read again.
+export function createProposalStore(
+  deps: Partial<ProposalStoreDeps> = {},
+): ProposalStore {
+  return new ProposalStore({
+    now: (): number => Date.now(),
+    epoch: (): number => commandAccessEpoch(),
+    workspace: (): ReturnType<typeof activeWorkspace> => activeWorkspace(),
+    limits: proposalLimits,
+    ...deps,
+  });
+}
+const defaultStore = createProposalStore();
+export function proposalStats(): Stats {
+  return defaultStore.stats();
+}
 export function stageProposal(
   id: string,
   request: { revision: number; command: BuildingCommand },
   state: { projectId?: string | undefined; file: ProjectFile },
-  limits: Limits = proposalLimits,
+  limits?: Limits,
 ): void {
-  const bytes = Buffer.byteLength(JSON.stringify(request.command));
-  pruneProposals();
-  if (proposals.size >= limits.count)
-    throw new Error('Discard proposals before preparing more');
-  if (storedBytes() + bytes > limits.bytes)
-    throw new Error(
-      'Proposal memory limit reached; discard proposals before preparing more',
-    );
-  proposals.set(id, {
-    revision: request.revision,
-    command: request.command,
-    epoch: commandAccessEpoch(),
-    projectId: state.projectId,
-    beforeHash: sha256(JSON.stringify(state.file)),
-    bytes,
-    expires: Date.now() + limits.ttlMs,
-  });
+  defaultStore.stage(id, request, state, limits);
 }
 export function discardProposal(id: string): boolean {
-  return proposals.delete(id);
+  return defaultStore.discard(id);
 }
-export function claimProposal(
-  id: string,
-  revision: number,
-): { revision: number; projectId?: string | undefined; command: BuildingCommand } {
-  const proposal = proposals.get(id);
-  if (!proposal || proposal.expires < Date.now())
-    throw new Error('Proposal missing or expired');
-  if (!matchesContext(proposal, revision))
-    throw new Error('Stale proposal; prepare a new preview');
-  return proposal;
-}
-function matchesContext(proposal: Proposal, revision: number): boolean {
-  const state = activeWorkspace();
-  return (
-    !!state &&
-    proposal.epoch === commandAccessEpoch() &&
-    proposal.revision === revision &&
-    state.revision === proposal.revision &&
-    state.projectId === proposal.projectId &&
-    sha256(JSON.stringify(state.file)) === proposal.beforeHash
-  );
-}
-function live(entry: Entry): boolean {
-  return (
-    entry.epoch === commandAccessEpoch() &&
-    Date.now() - entry.at <= proposalLimits.ledgerTtlMs
-  );
+export function claimProposal(id: string, revision: number): Claimed {
+  return defaultStore.claim(id, revision);
 }
 export function recallApplied(
   key: string,
   payload: string,
 ): Promise<unknown> | undefined {
-  const entry = ledger.get(key);
-  if (entry && !live(entry)) ledger.delete(key);
-  const current = ledger.get(key);
-  if (!current) return undefined;
-  if (current.payload !== payload)
-    throw new Error('Idempotency key was reused with different arguments');
-  return current.result;
+  return defaultStore.recall(key, payload);
 }
-// Only a delivered, committed receipt stays under its key. A rejected or
-// failed outcome is forgotten so the caller can retry once the cause is fixed;
-// the revision and "before" hash checks still refuse a second commit.
 export function recordApplied(
   key: string,
   payload: string,
   result: Promise<unknown>,
-  limits: Limits = proposalLimits,
+  limits?: Limits,
 ): void {
-  for (const [name, entry] of ledger) if (!live(entry)) ledger.delete(name);
-  while (ledger.size >= limits.ledger) ledger.delete(ledger.keys().next().value ?? '');
-  const entry = { payload, result, epoch: commandAccessEpoch(), at: Date.now() };
-  ledger.set(key, entry);
-  const forget = (): void => {
-    if (ledger.get(key) === entry) ledger.delete(key);
-  };
-  void result.then((outcome): void => {
-    if (!committed(outcome)) forget();
-  }, forget);
-}
-function committed(outcome: unknown): boolean {
-  return (
-    typeof outcome === 'object' &&
-    outcome !== null &&
-    'revision' in outcome &&
-    typeof outcome.revision === 'number' &&
-    !('error' in outcome && outcome.error)
-  );
+  defaultStore.record(key, payload, result, limits);
 }
