@@ -46,8 +46,14 @@ it('counts physical source lines consistently and excludes test/build/dependency
 
 function workspace(path, count) {
   const root = fixture();
-  for (const unit of ['foundation/ui', 'domain/project-model', 'shell/editor-ui'])
+  for (const unit of [
+    'foundation/ui',
+    'domain/project-model',
+    'shell/editor-ui',
+    'runtime/scene',
+  ])
     write(root, `packages/${unit}/src/base.ts`);
+  write(root, 'apps/desktop/src/base.ts');
   for (let i = 1; i < count; i += 1)
     write(root, `${path}/source-${i}.ts`, '// measured line\n'.repeat(40));
   write(root, `${path}/base.ts`, '// measured line\n'.repeat(40));
@@ -71,4 +77,19 @@ it('fails the actual lint gate for root growth after debt removal', () => {
   const result = run(workspace('packages/shell/editor-ui/src', 87));
   expect(result.status).toBe(1);
   expect(result.stderr).toContain('87 direct source files exceeds 60');
+});
+
+it('requires a new scene review above the measured asset baseline', () => {
+  const root = workspace('packages/runtime/scene/src/meshes', 42);
+  for (let i = 0; i < 42; i += 1)
+    write(
+      root,
+      `packages/runtime/scene/src/other/part-${i}.ts`,
+      '// measured line\n'.repeat(40),
+    );
+  const result = run(root);
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain(
+    'packages/runtime/scene: 85 source files exceeds reviewed baseline 84',
+  );
 });

@@ -21,6 +21,14 @@
     "packages/foundation/ui": {
       "maxFiles": 140,
       "reason": "Reviewed shared primitives and compound component parts with one public API. This is a package count baseline, never a directory or fragmentation exemption."
+    },
+    "packages/runtime/scene": {
+      "maxFiles": 84,
+      "reason": "Reviewed 84 sources and 4025 lines. Joinery, wall UVs and basin geometry belong with mesh construction. Geometry retention pairs with cache eviction and scene disposal. No new public API or dependency edge."
+    },
+    "apps/desktop": {
+      "maxFiles": 81,
+      "reason": "Reviewed Electron main ownership at 81 sources and 5687 lines. 37 modules form the MCP server (auth, policy, proposals, receipts, clients, batch budget); the rest are IPC channels, project storage, documentation and update services. All stay in the main process behind desktop-bridge. New this slice: document-command-guards and mcp-receipt-ledger. No new public API or dependency edge."
     }
   }
 }
