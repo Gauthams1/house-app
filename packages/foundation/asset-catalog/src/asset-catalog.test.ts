@@ -1,15 +1,18 @@
 import { expect, it } from 'vitest';
 import { assetCatalog } from './asset-catalog';
 it('contains unique design inventory without dependency placeholders', (): void => {
-  expect(assetCatalog).toHaveLength(128);
-  expect(new Set(assetCatalog.map((asset): string => asset.id)).size).toBe(128);
+  expect(assetCatalog).toHaveLength(132);
+  expect(new Set(assetCatalog.map((asset): string => asset.id)).size).toBe(132);
   expect(assetCatalog.some((asset): boolean => asset.kind === 'dependency')).toBe(false);
 });
-it('has 20 textures and 33 measured models with local paths', (): void => {
+it('has 20 textures and a local file for every model with local paths', (): void => {
   expect(assetCatalog.filter((asset): boolean => Boolean(asset.texture))).toHaveLength(
     20,
   );
-  expect(assetCatalog.filter((asset): boolean => Boolean(asset.model))).toHaveLength(33);
+  expect(assetCatalog.filter((asset): boolean => Boolean(asset.model))).toHaveLength(71);
+  expect(assetCatalog.filter((entry) => entry.kind === 'model' && !entry.model)).toEqual(
+    [],
+  );
   expect(assetCatalog.every((asset): boolean => asset.width > 0 && asset.depth > 0)).toBe(
     true,
   );

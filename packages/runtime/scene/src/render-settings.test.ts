@@ -1,5 +1,8 @@
+import { applyModelFiltering } from './surfaces/surface-appearance';
 import { expect, it, vi, afterEach } from 'vitest';
 import {
+  Texture,
+  MeshStandardMaterial,
   Scene,
   Group,
   PerspectiveCamera,
@@ -79,4 +82,21 @@ it('retains AO preference while clipped views and Edit quality suppress the pass
   expect(contactEnabled({ ...defaultRenderSettings, quality: 'edit' }, 'exterior')).toBe(
     false,
   );
+});
+it('filters late model maps within GPU limits without changing authored UVs', () => {
+  const ctx = context(),
+    map = new Texture();
+  map.repeat.set(3, 2);
+  const mesh = new Mesh(new BoxGeometry(), new MeshStandardMaterial({ map, aoMap: map }));
+  applyRenderSettings(ctx, {
+    ...defaultRenderSettings,
+    quality: 'presentation',
+    texture: 2,
+  });
+  applyModelFiltering(ctx.scene, ctx.model.add(mesh));
+  expect(map.anisotropy).toBe(4);
+  applyRenderSettings(ctx, { ...defaultRenderSettings, quality: 'edit', texture: 2 });
+  expect(map.anisotropy).toBe(2);
+  expect([map.repeat.toArray(), map.version]).toEqual([[3, 2], 2]);
+  disposeObject(ctx.model);
 });

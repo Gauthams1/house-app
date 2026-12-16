@@ -2,7 +2,7 @@ import { EmptyState } from '@house/ui';
 import { usePreferences } from '@house/editor-react';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { assetCatalog } from '@house/editor-state';
+import { assetCatalog, isPlaceable } from '@house/editor-state';
 import type { Element } from '@house/editor-state';
 import { AssetFilters } from '../search/AssetFilters';
 import { AssetCard } from '../cards/AssetCard';
@@ -20,9 +20,8 @@ export function AssetTray({ selected, onPlaced }: Props): ReactElement {
       (category === 'All' || asset.category === category) &&
       `${asset.id} ${asset.name}`.toLowerCase().includes(query.toLowerCase()) &&
       (!(ready || !preferences.showUnavailable) ||
-        Boolean(
-          asset.model || asset.texture || ['vehicle', 'builtin'].includes(asset.kind),
-        )),
+        Boolean(asset.texture) ||
+        isPlaceable(asset)),
   );
   matches.sort(
     (a, b): number =>

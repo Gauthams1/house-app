@@ -1,12 +1,34 @@
 import { expect, it } from 'vitest';
-import { Mesh } from 'three';
+import { Box3, Mesh, Vector3 } from 'three';
+import type { BufferGeometry, Group } from 'three';
 import type { Element } from '@house/editor-state';
 import { objectMesh } from './meshes/object-mesh';
 import { proxyOnly } from './proxy-kind';
 import { disposeObject } from './dispose';
-it.each(['BED', 'CABINET', 'VANITY', 'KITCHEN'])(
-  'places %s as editable detailed geometry instead of a box proxy',
-  (type) => {
+
+function checkBatches(group: Group): void {
+  expect(group.children.length).toBeLessThanOrEqual(5);
+  let triangles = 0;
+  for (const child of group.children) {
+    if (!(child instanceof Mesh)) throw new Error('Expected a furniture mesh');
+    expect(child.castShadow && child.receiveShadow).toBe(true);
+    const index = (child.geometry as BufferGeometry).getIndex();
+    if (!index) throw new Error('Expected indexed geometry');
+    triangles += index.count / 3;
+  }
+  expect(triangles).toBeGreaterThan(400);
+  expect(triangles).toBeLessThan(3500);
+}
+
+it.each([
+  ['BED', 1.8, 2.1, 0.6],
+  ['CABINET', 0.6, 3, 2.5],
+  ['CABINET', 1.6, 0.55, 0.9],
+  ['VANITY', 1.4, 0.55, 0.85],
+  ['KITCHEN', 2.2, 1, 0.9],
+] as const)(
+  'batches %s details inside its %s × %s footprint',
+  (type, width, depth, height) => {
     const element: Element = {
       id: 'F',
       name: type,
@@ -14,18 +36,21 @@ it.each(['BED', 'CABINET', 'VANITY', 'KITCHEN'])(
       kind: 'furniture',
       x: 2,
       y: 2,
-      width: 1.8,
-      depth: 2.1,
-      height: 0.8,
+      width,
+      depth,
+      height,
       rotation: 0,
       material: 'timber',
     };
-    expect(element.kind).toBe('furniture');
     expect(proxyOnly(element)).toBe(false);
     const group = objectMesh(element, false);
-    expect(group.children.length).toBeGreaterThan(5);
-    expect(group.children.every((child) => child instanceof Mesh)).toBe(true);
+    checkBatches(group);
     expect(group.position.x).toBe(element.x);
+    const bounds = new Box3().setFromObject(group, true),
+      size = bounds.getSize(new Vector3());
+    expect(bounds.min.y).toBeCloseTo(0, 5);
+    expect(size.x).toBeCloseTo(width, 5);
+    expect(size.z).toBeCloseTo(depth, 5);
     disposeObject(group);
   },
 );

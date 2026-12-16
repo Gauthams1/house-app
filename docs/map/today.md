@@ -1,5 +1,11 @@
 # Today — delivery planning and commits
 
+## 2026-12-15 — Realistic residential assets
+
+- Scene meshes own built-ins, opening profiles, wall alignment, skirting, palms and car geometry.
+- Decoded templates retain geometry until eviction and final release. Imported maps follow scene filtering limits.
+- Evidence and limitations in [asset review](../asset-review.md). Preserve the 491 source hashes.
+
 ## 2026-10-25 — B13 monorepo enforcement (completed)
 
 - B13.1: recursive package/app measurements, bounded legacy directory caps and

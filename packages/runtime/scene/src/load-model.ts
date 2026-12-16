@@ -14,10 +14,11 @@ export async function loadModel(element: Element): Promise<Group | undefined> {
         (element.id === 'F01' && element.name === 'Sofa' ? 'FUR-001-ALT' : undefined)),
   );
   if (!asset?.model) return undefined;
-  const group = await cachedModel(asset.id, async (): Promise<Group> =>
-    decodeModel(asset),
-  );
-  if (asset.category === 'Vegetation') prepareVegetation(group);
+  const group = await cachedModel(asset.model, async (): Promise<Group> => {
+    const source = await decodeModel(asset);
+    if (asset.category === 'Vegetation') prepareVegetation(source);
+    return source;
+  });
   normalizeModel(group, element);
   group.traverse((child): void => {
     child.castShadow = child.receiveShadow = true;
@@ -38,9 +39,17 @@ function normalizeModel(group: Group, element: Element): void {
       : element.width / Math.max(size.x, 0.001),
     element.depth / Math.max(size.z, 0.001),
   );
+  centerModel(group, element);
+}
+
+function centerModel(group: Group, element: Element): void {
   const measured = new Box3().setFromObject(group);
   const center = measured.getCenter(new Vector3());
   group.position.set(-center.x, -measured.min.y, -center.z);
+  if (element.kind === 'component') {
+    group.position.x += element.width / 2;
+    group.position.z += element.depth / 2;
+  }
 }
 
 async function decodeModel(asset: {

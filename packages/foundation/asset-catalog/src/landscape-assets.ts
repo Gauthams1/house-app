@@ -17,7 +17,7 @@ function rock(n: string, name: string, width: number, depth: number): AssetRecor
 export const landscapeAssets: AssetRecord[] = [
   {
     id: 'LAND-TREE-001',
-    name: 'Island tree · textured coastal tree (LOD)',
+    name: 'Island tree · textured coastal tree',
     category: 'Vegetation',
     kind: 'model',
     status: 'ready',
@@ -30,7 +30,7 @@ export const landscapeAssets: AssetRecord[] = [
   },
   {
     id: 'LAND-PLANT-001',
-    name: 'Potted plant · textured foliage (LOD)',
+    name: 'Potted plant · textured foliage',
     category: 'Vegetation',
     kind: 'model',
     status: 'ready',
@@ -43,7 +43,7 @@ export const landscapeAssets: AssetRecord[] = [
   },
   {
     id: 'LAND-SAGUARO-001',
-    name: 'Saguaro · procedural, ribbed and detailed (LOD)',
+    name: 'Saguaro · procedural, ribbed and detailed',
     category: 'Vegetation',
     kind: 'model',
     status: 'ready',
@@ -108,7 +108,7 @@ export const landscapeAssets: AssetRecord[] = [
   },
   {
     id: 'LAND-PALOVERDE-001',
-    name: 'Blue palo verde · procedural, ribbed and detailed (LOD)',
+    name: 'Blue palo verde · procedural, ribbed and detailed',
     category: 'Vegetation',
     kind: 'model',
     status: 'ready',

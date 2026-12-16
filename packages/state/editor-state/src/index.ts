@@ -30,6 +30,7 @@ export type { ElementKind } from '@house/project-model';
 
 export { assetCatalog } from '@house/project-model';
 export type { AssetRecord } from '@house/project-model';
+export { isPlaceable } from '@house/project-model';
 
 export { preferencesChanged } from './preferences-slice';
 export {

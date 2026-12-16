@@ -7,7 +7,7 @@ import { newBuildingRoom } from './building-room';
 import { deletedElements } from '../spatial-edits';
 import { newDoor } from '../door-placement';
 import { nextElementId } from './building-initialize';
-import { assetCatalog } from '@house/asset-catalog';
+import { assetCatalog, isPlaceable } from '@house/asset-catalog';
 export function placeDoor(file: ProjectFile, { roomId: id }: { roomId: string }): void {
   const room = file.elements.find((e): boolean => e.id === id && e.kind === 'room');
   if (!room) throw new Error('Select an existing room.');
@@ -22,7 +22,7 @@ export function placeAsset(
   const asset = assetCatalog.find((a): boolean => a.id === command.assetId);
   const host = file.elements.find((e): boolean => e.id === command.roomId);
   const f = file.building?.footprint;
-  if (!asset || (!asset.model && !['vehicle', 'builtin'].includes(asset.kind)) || !f)
+  if (!asset || !isPlaceable(asset) || !f)
     throw new Error('Choose a local catalog model.');
   file.elements.push({
     id: nextElementId(file.elements, 'F'),

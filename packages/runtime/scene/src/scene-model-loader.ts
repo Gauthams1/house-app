@@ -1,6 +1,8 @@
 import type { SceneContext, SceneActions } from './scene-types';
 import type { Element } from '@house/editor-state';
+import { PointLight } from 'three';
 import type { Group } from 'three';
+import { applyModelFiltering } from './surfaces/surface-appearance';
 import { loadModel } from './load-model';
 import { assetFurniture, proxyOnly } from './proxy-kind';
 import { disposeObject } from './dispose';
@@ -22,14 +24,17 @@ async function addModel(
       disposeObject(model);
       return;
     }
-    replaceModel(group, model, element.id);
+    replaceModel(group, model, element.id, ctx);
     requestShadowRefresh(ctx.model);
   } catch {
     modelFailed(group, element, actions);
   }
 }
 
-function replaceModel(group: Group, model: Group, id: string): void {
+function replaceModel(group: Group, model: Group, id: string, ctx: ModelContext): void {
+  applyModelFiltering(ctx.scene, model);
+  const light = group.children.find((child) => child instanceof PointLight);
+  if (light) model.add(light);
   group.children.forEach(disposeObject);
   group.clear();
   group.userData['assetState'] = 'ready';
@@ -44,7 +49,8 @@ export function queueModel(
   e: Element,
   actions: SceneActions,
 ): void {
-  const supported = e.architecture?.type === 'planting' || furnitureModel(e);
+  const supported =
+    e.architecture?.type === 'planting' || fixtureModel(e) || furnitureModel(e);
   if (
     supported &&
     group.visible &&
@@ -58,6 +64,10 @@ export function queueModel(
 function modelFailed(group: Group, element: Element, actions: SceneActions): void {
   group.userData['assetState'] = 'failed';
   actions.status(`${element.name}: model unavailable; measured proxy shown.`);
+}
+
+function fixtureModel(e: Element): boolean {
+  return e.kind === 'component' && (e.assetId === 'LGT-005' || e.assetId === 'SITE-001');
 }
 
 function furnitureModel(e: Element): boolean {

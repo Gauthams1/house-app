@@ -1,3 +1,4 @@
+import { resolveSceneAsset } from './proxy-kind';
 import { explicitWallMesh } from './meshes/explicit-wall-mesh';
 import { requestShadowRefresh } from './shadow-refresh';
 import { queueModel } from './scene-model-loader';
@@ -52,7 +53,7 @@ function updateElement(
   source: Element,
   actions: SceneActions,
 ): void {
-  const e = resolveOpening(source, state.elements);
+  const e = resolveSceneAsset(resolveOpening(source, state.elements));
   const key = sceneKey(e, state);
   const existing = indices.get(ctx.model)?.get(e.id);
   if (existing instanceof Group && existing.userData['sceneKey'] === key) {

@@ -1,10 +1,11 @@
+import { wallUV } from './wall-uv';
 import { MeshStandardMaterial } from 'three';
 import type { Group, Mesh } from 'three';
 import { explicitWallParts, wallFaceFinishes } from '@house/project-model';
 import type { WallPart } from '@house/project-model';
 import type { Element } from '@house/editor-state';
 import { box, elementGroup } from './mesh-tools';
-import { metreBoxUV } from '../surfaces/surface-uv';
+
 import { surfaceMaterial } from '../surfaces/surface-material';
 export function explicitWallMesh(
   wall: Element,
@@ -39,7 +40,7 @@ function segment(
     if (appearance.selected) m.color.setHex(0x93b18a);
     return m;
   });
-  metreBoxUV(mesh.geometry);
+  wallUV(mesh);
   mesh.castShadow = mesh.receiveShadow = true;
   mesh.userData['wall'] = true;
   return mesh;

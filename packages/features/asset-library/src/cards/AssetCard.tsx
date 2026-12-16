@@ -3,6 +3,7 @@ import { Button } from '@house/ui';
 import { AssetPreview } from './AssetPreview';
 import { usePreferences } from '@house/editor-react';
 import type { ReactElement } from 'react';
+import { isPlaceable } from '@house/editor-state';
 import type { AssetRecord, Element } from '@house/editor-state';
 import { useAssetAction } from '../placement/useAssetAction';
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 export function AssetCard({ asset, selected, onPlaced }: Props): ReactElement {
   const preferences = usePreferences();
   const act = useAssetAction(selected, onPlaced);
-  const placeable = Boolean(asset.model || ['vehicle', 'builtin'].includes(asset.kind));
+  const placeable = isPlaceable(asset);
   return (
     <Card className="asset-card">
       <AssetPreview

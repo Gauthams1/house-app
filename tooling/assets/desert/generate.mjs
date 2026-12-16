@@ -15,7 +15,7 @@ const OUT = process.argv[2];
 const kit = [
   {
     id: 'LAND-SAGUARO-001',
-    ship: 'lod',
+    ship: 'hero',
     name: 'Saguaro',
     build: (o) => buildSaguaro({ seed: 11, height: 5.6, ...o }),
     roughness: 0.78,
@@ -51,7 +51,7 @@ const kit = [
   },
   {
     id: 'LAND-PALOVERDE-001',
-    ship: 'lod',
+    ship: 'hero',
     name: 'Blue palo verde',
     build: buildPaloVerde,
     roughness: 0.8,

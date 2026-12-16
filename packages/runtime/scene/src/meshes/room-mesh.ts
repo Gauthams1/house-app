@@ -1,9 +1,10 @@
+import { wallUV } from './wall-uv';
 import type { Building } from '@house/project-model';
 import { wallTrim } from './wall-trim';
 import { slabMesh } from './slab-mesh';
 import { MeshStandardMaterial } from 'three';
 import { surfaceMaterial } from '../surfaces/surface-material';
-import { metreBoxUV, metreFloorUV } from '../surfaces/surface-uv';
+import { metreFloorUV } from '../surfaces/surface-uv';
 import type { Group, Mesh } from 'three';
 import { ownedWallParts } from './owned-wall-parts';
 import { wallMaterials, partitionWallFaces } from '../surfaces/wall-materials';
@@ -67,7 +68,7 @@ function wallThickness(room: Element, part: WallPart): number {
 }
 
 function prepareWall(mesh: Mesh): void {
-  metreBoxUV(mesh.geometry);
+  wallUV(mesh);
   mesh.castShadow = mesh.receiveShadow = true;
   mesh.userData['wall'] = true;
 }
