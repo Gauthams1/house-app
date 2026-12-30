@@ -39,13 +39,6 @@ export {
 export { assetCatalog } from '@house/project-model';
 export type { AssetRecord } from '@house/project-model';
 export { assetCategoryName, isPlaceable, shortAssetName } from '@house/project-model';
-export {
-  assetCategories,
-  assetOrigin,
-  findAssets,
-  isOffline,
-} from '@house/project-model';
-export type { AssetQuery, FoundAssets } from '@house/project-model';
 
 export { preferencesChanged } from './preferences-slice';
 export {

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import type { ReactElement, ReactNode, RefObject } from 'react';
 import {
   pieceInHand,
@@ -24,7 +24,11 @@ interface Props {
   children?: ReactNode;
 }
 /** Everything a house is made of: take a piece in hand, then set it down on the drawing. */
-export function BuildPanel({ selected, inspect, children }: Props): ReactElement {
+export const BuildPanel = memo(function BuildPanel({
+  selected,
+  inspect,
+  children,
+}: Props): ReactElement {
   const { building, readOnly } = useWorkspace();
   const build = useBuildTools();
   const root = useRef<HTMLDivElement>(null);
@@ -48,7 +52,7 @@ export function BuildPanel({ selected, inspect, children }: Props): ReactElement
       {children}
     </div>
   );
-}
+});
 /** A plan without a plot has nowhere for building parts to stand. */
 function SetUp({ disabled }: { disabled: boolean }): ReactElement {
   const command = useBuildingCommand();

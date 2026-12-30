@@ -22,13 +22,6 @@ export {
   shortAssetName,
 } from '@house/asset-catalog';
 export type { AssetRecord } from '@house/asset-catalog';
-export {
-  assetCategories,
-  assetOrigin,
-  findAssets,
-  isOffline,
-} from '@house/asset-catalog';
-export type { AssetQuery, FoundAssets } from '@house/asset-catalog';
 
 export * from './preferences';
 export * from './project-file';
