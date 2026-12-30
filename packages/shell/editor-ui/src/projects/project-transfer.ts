@@ -8,7 +8,6 @@ import {
   createLibraryProject,
   LibraryError,
   openLibraryProject,
-  saveActiveProject,
   setProjectTrashed,
 } from './project-library';
 import { readViews, resolveView, writeViews } from './project-library-storage';
@@ -22,23 +21,16 @@ export function currentProject(store: EditorStore): ProjectFile {
     ...(state.workspace.building ? { building: state.workspace.building } : {}),
   };
 }
-export function loadProject(
-  store: EditorStore,
-  text: string,
-  mode: 'import' | 'restore' = 'import',
-): void {
-  if (mode === 'restore' && store.getState().workspace.readOnly)
-    throw new Error('Reviewers cannot restore an earlier version.');
+/** Adds a project from its text and opens it. The one that was open stays as it is. */
+export function loadProject(store: EditorStore, text: string): void {
   const file = parseProject(text);
   if (!preserveUnreadableRecovery())
     throw new LibraryError('There is no room to keep the unreadable data.');
-  if (mode === 'import')
-    createLibraryProject(
-      file,
-      currentProject(store),
-      store.getState().preferences.localRecovery,
-    );
-  else saveActiveProject(file, store.getState().preferences.localRecovery);
+  createLibraryProject(
+    file,
+    currentProject(store),
+    store.getState().preferences.localRecovery,
+  );
   store.dispatch(projectFileOpened(file));
   changeAppSession({ selected: '' });
 }

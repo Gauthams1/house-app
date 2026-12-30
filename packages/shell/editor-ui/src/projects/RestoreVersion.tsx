@@ -1,35 +1,31 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { useEditorStore, usePreferences, useWorkspace } from '@house/editor-react';
-import { parseProject } from '@house/editor-state';
 import { ConfirmAction, NativeSelect } from '@house/ui';
-import { loadProject } from './project-transfer';
-import { checkpoints } from './recovery-storage';
-/** Brings back an earlier version of the open project. The present one is kept as well. */
+import { earlierVersions } from './recovery-storage';
+import { restoreVersion } from './restore-version';
+import { versionName } from './versions';
+import type { Version } from './versions';
+/** For Settings: goes back to an earlier version of the open project. */
 export function RestoreVersion(): ReactElement {
   const store = useEditorStore();
   const { localRecovery } = usePreferences();
   const { readOnly } = useWorkspace();
   const [chosen, setChosen] = useState(0);
   const [message, setMessage] = useState('');
-  const versions = checkpoints();
-  function restore(): void {
-    try {
-      loadProject(store, versions[chosen] ?? '', 'restore');
-      setMessage('Earlier version restored');
-    } catch {
-      setMessage("This version can't be read. Your project was not changed.");
-    }
-    setChosen(0);
-  }
+  const versions = earlierVersions();
+  const version = versions[chosen];
   return (
     <>
       <ConfirmAction
         label="Restore earlier version"
         confirm="Restore version"
-        message="This replaces the open project. The version you have now stays in this list."
-        disabled={!localRecovery || readOnly || !versions.length}
-        accept={restore}
+        message="The open project goes back to this version. Undo in Design brings the current one back."
+        disabled={!localRecovery || readOnly || !version}
+        accept={(): void => {
+          if (version) setMessage(restoreVersion(store, version).message);
+          setChosen(0);
+        }}
       >
         <VersionChoice versions={versions} chosen={chosen} choose={setChosen} />
       </ConfirmAction>
@@ -39,11 +35,10 @@ export function RestoreVersion(): ReactElement {
   );
 }
 interface ChoiceProps {
-  versions: string[];
+  versions: Version[];
   chosen: number;
   choose: (index: number) => void;
 }
-/** Versions have no time of their own, only their order: each saved change made one. */
 function VersionChoice({ versions, chosen, choose }: ChoiceProps): ReactElement {
   return (
     <label className="project-version">
@@ -54,22 +49,12 @@ function VersionChoice({ versions, chosen, choose }: ChoiceProps): ReactElement 
           choose(Number(event.target.value));
         }}
       >
-        {versions.map((text, index) => (
+        {versions.map((version, index) => (
           <option key={index} value={index}>
-            {versionText(text, index + 1)}
+            {versionName(version)}
           </option>
         ))}
       </NativeSelect>
     </label>
   );
-}
-/** 1 change ago · Reference villa · 412 elements. */
-export function versionText(text: string, changes: number): string {
-  const age = `${String(changes)} ${changes === 1 ? 'change' : 'changes'} ago`;
-  try {
-    const { name, elements } = parseProject(text);
-    return `${age} · ${name} · ${String(elements.length)} elements`;
-  } catch {
-    return `${age} · can't be read`;
-  }
 }

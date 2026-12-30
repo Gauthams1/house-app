@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactElement } from 'react';
 import {
   Button,
@@ -24,6 +25,7 @@ import {
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
+  RenameDialog,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -87,8 +89,40 @@ function Dialogs({ act, theme }: SampleProps): ReactElement {
           message="This only counts an example action."
           accept={act}
         />
+        <Rename act={act} />
       </div>
-      <Hint>The question before a deletion follows the appearance of Home.</Hint>
+      <Hint>Questions and renaming follow the appearance of Home.</Hint>
+    </>
+  );
+}
+function Rename({ act }: Pick<SampleProps, 'act'>): ReactElement {
+  const [shown, setShown] = useState(false);
+  const [name, setName] = useState('Ground floor');
+  return (
+    <>
+      <Button
+        variant="outline"
+        onClick={(): void => {
+          setShown(true);
+        }}
+      >
+        Rename {name}
+      </Button>
+      {shown && (
+        <RenameDialog
+          title="Rename floor"
+          label="Floor name"
+          name={name}
+          maxLength={120}
+          rename={(next): void => {
+            setName(next);
+            act();
+          }}
+          close={(): void => {
+            setShown(false);
+          }}
+        />
+      )}
     </>
   );
 }
@@ -107,7 +141,7 @@ export const overlays: Family[] = [
   { name: 'Popovers', parts: 'Popover', Sample: Popovers },
   {
     name: 'Dialogs',
-    parts: 'Dialog, AlertDialog, ConfirmationDialog, ConfirmAction',
+    parts: 'Dialog, AlertDialog, ConfirmationDialog, ConfirmAction, RenameDialog',
     Sample: Dialogs,
   },
   { name: 'Tooltips', parts: 'Tooltip', Sample: Tooltips },

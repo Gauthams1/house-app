@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import type { KeyboardEvent, ReactElement } from 'react';
 import { NativeSelect } from '@house/ui';
-import { usePreferences } from '@house/editor-react';
+import { gestureGroups, usePreferences } from '@house/editor-react';
+import type { ShortcutKeys } from '@house/editor-react';
 import { usePreferenceChange } from '../fields/usePreferenceChange';
 import { Page } from '../layout/Page';
 import { Plate, PlateSection, Result } from '../layout/Result';
 import { Hint, Section } from '../layout/Section';
 import { preferenceField } from '../registry/preference-fields';
 import { preferenceOption } from '../registry/preference-option';
-import { commandAction, gestureGroups, waysOf } from '../registry/shortcuts';
-import type { ShortcutKeys } from '../registry/shortcuts';
+import { commandAction, waysOf } from '../registry/shortcuts';
 const choices = ['undoKey', 'redoKey', 'assetKey'] as const;
 export function KeyboardPage(): ReactElement {
   const preferences = usePreferences();

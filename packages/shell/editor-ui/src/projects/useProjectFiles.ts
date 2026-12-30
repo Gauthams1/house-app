@@ -3,13 +3,12 @@ import { useState } from 'react';
 import { useStore } from 'react-redux';
 import type { RootState, EditorStore } from '@house/editor-state';
 import { currentProject, downloadHouseProject, loadProject } from './project-transfer';
-import { checkpoints, storageError, writeRecovery } from './recovery-storage';
+import { storageError, writeRecovery } from './recovery-storage';
 import { LibraryError, saveActiveProject } from './project-library';
 export function useProjectFiles(onOpened?: () => void): {
   message: string;
   save: () => void;
   backup: () => void;
-  restore: () => void;
   open: (file: File | undefined) => Promise<void>;
 } {
   const store = useStore<RootState>();
@@ -22,16 +21,6 @@ export function useProjectFiles(onOpened?: () => void): {
       onOpened?.();
     } catch (error) {
       setMessage(error instanceof LibraryError ? error.message : NOT_A_PROJECT);
-    }
-  }
-  function restore(): void {
-    try {
-      const previous = checkpoints()[0];
-      if (!previous) throw new Error('No earlier version');
-      loadProject(store, previous, 'restore');
-      setMessage('Earlier version restored');
-    } catch {
-      setMessage('No earlier version of this project can be read.');
     }
   }
   function save(): void {
@@ -51,7 +40,7 @@ export function useProjectFiles(onOpened?: () => void): {
       },
     );
   }
-  return { message: message || storageError(), save, backup, restore, open };
+  return { message: message || storageError(), save, backup, open };
 }
 
 const NOT_A_PROJECT =

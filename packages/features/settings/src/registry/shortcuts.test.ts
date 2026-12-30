@@ -1,14 +1,13 @@
 import { expect, it } from 'vitest';
-import { commandAction, gestureGroups } from './shortcuts';
+import { commandAction, waysOf } from './shortcuts';
 const keys = { undoKey: 'z', redoKey: 'r', assetKey: 'a' } as const;
-it('shows the keys that were chosen', () => {
-  const [editing] = gestureGroups(keys);
-  expect(editing?.gestures).toContainEqual(['Redo', '⌘R']);
-  expect(editing?.gestures).toContainEqual(['Show or hide library', '⌘A']);
-});
 it('names what already uses a key together with ⌘', () => {
   expect(commandAction('Z', keys)).toBe('Undo');
-  expect(commandAction(']', keys)).toBe('Previous / next floor');
+  expect(commandAction(']', keys)).toBe('Floor above');
   expect(commandAction('s', keys)).toBe('Save');
   expect(commandAction('q', keys)).toBeUndefined();
+});
+it('takes a list of keys apart', () => {
+  expect(waysOf('Right-click, Shift+F10')).toEqual(['Right-click', 'Shift+F10']);
+  expect(waysOf('⌘Z')).toEqual(['⌘Z']);
 });

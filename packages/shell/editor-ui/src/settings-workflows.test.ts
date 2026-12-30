@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { elementDeleted, preferencesChanged } from '@house/editor-state';
+import { editUndone, elementDeleted, preferencesChanged } from '@house/editor-state';
 import { createRendererStore } from './rendererStore';
 import { MemoryStorage } from './projects/storage-fixture';
 import {
   checkpoints,
   clearRecovery,
+  earlierVersions,
   recoveredProject,
 } from './projects/recovery-storage';
 import {
@@ -13,6 +14,7 @@ import {
   openSavedProject,
 } from './projects/project-transfer';
 import { activeProjectId } from './projects/project-library';
+import { restoreVersion } from './projects/restore-version';
 import { drawingSvg, scheduleCsv } from './drawings/export-project';
 import { planBounds } from '@house/plan-view';
 import { areaLabel, lengthLabel } from '@house/editor-react';
@@ -36,10 +38,13 @@ it('keeps recovery bounded and restores a previous checkpoint', (): void => {
     preferencesChanged({ ...store.getState().preferences, recoveryCount: 1 }),
   );
   store.dispatch(elementDeleted('F01'));
-  const previous = checkpoints()[0];
-  if (!previous) throw new Error('Missing checkpoint');
-  loadProject(store, previous, 'restore');
+  const [previous] = earlierVersions();
+  if (!previous) throw new Error('Missing version');
+  expect(restoreVersion(store, previous).restored).toBe(true);
   expect(store.getState().workspace.elements).toHaveLength(9);
+  expect(restoreVersion(store, previous).restored).toBe(false);
+  store.dispatch(editUndone());
+  expect(store.getState().workspace.elements).toHaveLength(8);
 });
 it('disables and clears recovery when privacy preference changes', (): void => {
   const store = createRendererStore();
