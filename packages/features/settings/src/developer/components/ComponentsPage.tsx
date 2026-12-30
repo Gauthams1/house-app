@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { FilterSelect, SearchField } from '../../fields/Filters';
 import { Page } from '../../layout/Page';
-import { PickList } from '../../layout/PickList';
+import { ResultList } from '../../layout/ResultList';
 import { NoMatches } from '../../layout/Result';
 import { Section } from '../../layout/Section';
 import { ComponentResult } from './ComponentResult';
@@ -53,7 +53,7 @@ export default function ComponentsPage(): ReactElement {
         <p className="settings-hint" role="status">
           {found.length} of {families.length} component families
         </p>
-        <PickList
+        <ResultList
           label="Component families"
           items={found}
           chosen={shown?.id}
@@ -65,7 +65,7 @@ export default function ComponentsPage(): ReactElement {
               <small>{family.group}</small>
             </>
           )}
-        </PickList>
+        </ResultList>
       </Section>
     </Page>
   );

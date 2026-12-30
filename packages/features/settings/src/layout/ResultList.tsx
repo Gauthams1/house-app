@@ -15,8 +15,8 @@ const steps: Record<string, (at: number, last: number) => number> = {
   Home: () => 0,
   End: (_, last) => last,
 };
-/** A long list is one stop for the keyboard: arrows move in it and show each item. */
-export function PickList<T extends { id: string }>({
+/** Chooses what the result shows. A long list is one stop for the keyboard: arrows move in it. */
+export function ResultList<T extends { id: string }>({
   label,
   items,
   chosen,
@@ -34,7 +34,7 @@ export function PickList<T extends { id: string }>({
   }
   return (
     <div
-      className="pick-list"
+      className="result-list"
       role="listbox"
       aria-label={label}
       tabIndex={-1}

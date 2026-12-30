@@ -1,5 +1,5 @@
 /* Tickets. Their ids stand in a column, so that the names line up. */
-[data-page='developer-tickets'] .pick-list small:first-child {
+[data-page='developer-tickets'] .result-list small:first-child {
   flex: none;
   min-width: 72px;
   white-space: nowrap;

@@ -6,7 +6,7 @@ import { usePreferences } from '@house/editor-react';
 import { Icon } from '@house/ui';
 import { FilterCheck, FilterSelect, SearchField } from '../fields/Filters';
 import { Page } from '../layout/Page';
-import { PickList } from '../layout/PickList';
+import { ResultList } from '../layout/ResultList';
 import { NoMatches } from '../layout/Result';
 import { Hint, Section } from '../layout/Section';
 import { ItemResult } from './ItemResult';
@@ -38,14 +38,14 @@ export function LibraryPage(): ReactElement {
         <p className="settings-hint" role="status">
           {found.length} of {all} items
         </p>
-        <PickList
+        <ResultList
           label="Library items"
           items={found}
           chosen={shown?.id}
           choose={setPicked}
         >
           {(item) => <ItemRow item={item} favourite={favorites.includes(item.id)} />}
-        </PickList>
+        </ResultList>
         <Hint>
           {textures} textures · {models} 3D models · saved offline
         </Hint>

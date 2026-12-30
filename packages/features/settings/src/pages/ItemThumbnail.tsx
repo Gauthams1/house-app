@@ -26,7 +26,7 @@ export function ItemThumbnail({ item }: { item: LibraryItem }): ReactElement {
         ([entry]): void => {
           if (entry?.isIntersecting) setSeen(true);
         },
-        { root: element.closest('.pick-list'), rootMargin: '300px' },
+        { root: element.closest('.result-list'), rootMargin: '300px' },
       );
       observer.observe(element);
       return (): void => {
