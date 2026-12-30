@@ -1,7 +1,7 @@
 # Redesign: the model table
 
-The user released the current look and asked for the best of several designers. Source of the design:
-OpenDesign projects "Home final: projects and dialogs", "Home final: settings" and the workspace pages.
+The user released the current look and asked for the best of several designers. Source of the design: OpenDesign
+project "Home: the final design"; its `index.html` opens every page and state, light and dark.
 
 ## How it was chosen
 
