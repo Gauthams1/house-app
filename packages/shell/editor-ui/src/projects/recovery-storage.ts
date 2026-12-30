@@ -5,6 +5,8 @@ import type { ProjectFile } from '@house/editor-state';
 import { activeProjectId } from './project-library';
 import { parseVersions, withVersion } from './versions';
 import type { Version } from './versions';
+const FULL =
+  'Storage on this device is full or unavailable. Save a copy of your project.';
 
 /** Crash-recovery copy and earlier versions, scoped per project, with the last storage error. */
 export class RecoveryStorage {
@@ -52,9 +54,23 @@ export class RecoveryStorage {
       this.persist(text, versions === known ? undefined : versions);
       this.error.set('');
     } catch {
-      this.error.set(
-        'Storage on this device is full or unavailable. Save a copy of your project.',
+      this.error.set(FULL);
+    }
+  }
+  /** Keeps the state of a project that something is about to replace. */
+  replaced(id: string, file: ProjectFile, count: number): void {
+    const key = `house-checkpoints:${id}`;
+    try {
+      const known = parseVersions(this.storage().getItem(key));
+      const text = JSON.stringify(file);
+      const versions = withVersion(
+        known,
+        { at: Date.now(), kind: 'replaced', text },
+        count,
       );
+      this.storage().setItem(key, JSON.stringify(versions));
+    } catch {
+      this.error.set(FULL);
     }
   }
   recovered(): ProjectFile | undefined {
@@ -120,6 +136,7 @@ export const checkpoints = recovery.checkpoints.bind(recovery);
 export const earlierVersions = recovery.versions.bind(recovery);
 export const keepOpened = recovery.opened.bind(recovery);
 export const writeRecovery = recovery.write.bind(recovery);
+export const keepReplaced = recovery.replaced.bind(recovery);
 export const recoveredProject = recovery.recovered.bind(recovery);
 export const clearRecovery = recovery.clear.bind(recovery);
 export const reportStorageError = recovery.reportUnavailable.bind(recovery);

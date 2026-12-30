@@ -2,7 +2,7 @@
 export interface Version {
   /** Milliseconds, or 0 for one from before versions had a time. */
   at: number;
-  kind: 'opened' | 'saved' | 'autosaved';
+  kind: 'opened' | 'saved' | 'autosaved' | 'replaced';
   text: string;
 }
 /** Autosave keeps a version at most this often, in milliseconds. */
@@ -30,7 +30,12 @@ function parseVersion(value: unknown): Version[] {
   if (typeof at !== 'number' || typeof text !== 'string') return [];
   return [{ at, kind: kind && kind in words ? kind : 'autosaved', text }];
 }
-const words = { opened: 'Opened', saved: 'Saved', autosaved: 'Autosaved' };
+const words: Record<Version['kind'], string> = {
+  opened: 'Opened',
+  saved: 'Saved',
+  autosaved: 'Autosaved',
+  replaced: 'Replaced',
+};
 /** Saved at 15:28, or Saved on 28 December at 15:28. */
 export function versionName({ at, kind }: Version, now = Date.now()): string {
   if (!at) return 'Earlier version';
