@@ -15,6 +15,8 @@ export interface LibraryItem {
   /** What the licence says besides its name. */
   licenceNote?: string | undefined;
   /** Its picture or model is a file that came with Home. */
+  file: boolean;
+  /** It works without a connection: as a file, or because Home draws it itself. */
   offline: boolean;
   /** It has a footprint, so it can stand in a plan. */
   placeable: boolean;
@@ -34,6 +36,8 @@ const SKY = 'ENV-001';
 /** Vehicles are Home's own drawings of real models. */
 export const TRADEMARKS =
   "No third-party vehicle model is included. Brand marks remain their owners' trademarks.";
+const hasFile = ({ id, texture, model }: AssetRecord): boolean =>
+  [texture, model].some(Boolean) || id === SKY;
 export const libraryItems: LibraryItem[] = assetCatalog.map((asset) => ({
   id: asset.id,
   name: shortAssetName(asset.name),
@@ -41,7 +45,8 @@ export const libraryItems: LibraryItem[] = assetCatalog.map((asset) => ({
   source: sourceName(asset),
   licence: licenceName(asset.license),
   licenceNote: asset.license.includes('trademarks') ? TRADEMARKS : undefined,
-  offline: [asset.texture, asset.model].some(Boolean) || asset.id === SKY,
+  file: hasFile(asset),
+  offline: hasFile(asset) || isPlaceable(asset),
   placeable: isPlaceable(asset),
   asset,
 }));

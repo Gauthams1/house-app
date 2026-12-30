@@ -1,5 +1,10 @@
 import { expect, it } from 'vitest';
-import { findItems, libraryItems, licenceCounts } from '@house/asset-library';
+import {
+  findItems,
+  libraryItems,
+  licenceCounts,
+  searchLibrary,
+} from '@house/asset-library';
 import { assetCatalog, createEditorStore } from '@house/editor-state';
 import type { Element } from '@house/editor-state';
 import { itemUses, scheduleRows } from './element-text';
@@ -16,6 +21,12 @@ it('says who made each item, and under which licence, without file names', () =>
   const counted = licenceCounts.reduce((sum, [, items]) => sum + items, 0);
   expect(counted).toBe(assetCatalog.length);
   expect(licenceCounts.map(([licence]) => licence)).toEqual(['Made by Home', 'CC0 1.0']);
+});
+it('counts what works offline as the Library does', () => {
+  const offline = findItems({ ...everything, offline: true });
+  const inLibrary = searchLibrary({ typed: '', category: '', offline: true }).items;
+  expect(offline).toEqual(inLibrary);
+  expect(offline.some((item) => !item.file)).toBe(true);
 });
 it('keeps the note on brand marks with the vehicles it is about', () => {
   const noted = libraryItems.filter((item) => item.licenceNote);

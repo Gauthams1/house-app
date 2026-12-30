@@ -14,7 +14,6 @@ import { AssetFavorite } from '../favorites/AssetFavorite';
 import type { LibraryItem } from '../inventory/library-items';
 import { itemPiece } from './ItemTile';
 import { itemUse } from './item-use';
-import { worksOffline } from './search';
 interface Actions {
   /** Shows only what can be used without a connection. */
   showOffline: () => void;
@@ -56,7 +55,7 @@ function Facts({ item }: { item: LibraryItem }): ReactElement {
   return (
     <p className="library-facts">
       {what}
-      {worksOffline(item) && ' · Available offline'}
+      {item.offline && ' · Available offline'}
       <br />
       {[...new Set([source, licence])].join(' · ')}
     </p>

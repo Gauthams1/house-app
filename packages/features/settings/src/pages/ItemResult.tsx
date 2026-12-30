@@ -49,8 +49,8 @@ export function ItemResult({ item }: { item: LibraryItem }): ReactElement {
     </Result>
   );
 }
-function availability({ offline, placeable, asset }: LibraryItem): string {
-  if (offline) return 'Available offline';
+function availability({ file, placeable, asset }: LibraryItem): string {
+  if (file) return 'Available offline';
   if (asset.kind === 'environment') return 'Not included';
   return placeable ? 'Drawn by Home' : 'Built by Home as you design';
 }

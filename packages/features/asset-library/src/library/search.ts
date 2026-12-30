@@ -24,13 +24,9 @@ export function searchLibrary({ typed, category, offline }: LibraryFilter): Foun
   const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
   const all = libraryItems.filter(
     (item): boolean =>
-      (!offline || worksOffline(item)) &&
+      (!offline || item.offline) &&
       words.every((word): boolean => texts.get(item)?.includes(word) ?? false),
   );
   const items = category ? all.filter((item) => item.category === category) : all;
   return { items, elsewhere: all.length - items.length };
-}
-/** Its file came with Home, or Home draws it itself. */
-export function worksOffline({ offline, placeable }: LibraryItem): boolean {
-  return offline || placeable;
 }
