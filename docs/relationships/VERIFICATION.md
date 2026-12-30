@@ -82,10 +82,10 @@ slab penetrations/assemblies, roofs/terrain, layered construction and service co
 remain REL02–REL05. The component-wide 8–9/10 target has not been achieved.
 
 Development-build caveat: rebuilding deletes old hashed renderer chunks. A window
-opened before that build can fail when later loading 3D. Force Reload from View
-recovered the window; the current build and native 3D were then verified. Do not
-rebuild underneath a native acceptance session and mistake old chunk failures for
-model behavior. App-level lazy-load recovery remains a separate shell improvement.
+opened before that build can fail when later loading 3D. Reload from View (⌥⌘R, only in
+development builds) recovers the window; the current build and native 3D were then
+verified. Do not rebuild underneath a native acceptance session and mistake old chunk
+failures for model behavior. App-level lazy-load recovery remains a separate shell improvement.
 
 Earlier REL01 gate: 287 tests / 78 files passed, including authenticated HTTP attachment
 writes and blocked host deletion; types/lint/build pass. Large-bundle build warning

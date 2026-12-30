@@ -1,4 +1,35 @@
-# Desktop files and distribution — 18 October 2026
+# Desktop files and distribution
+
+## The redesigned app, 30 December 2026
+
+Tried on macOS 27.3 (Apple silicon) with Electron 44.7.0 and the production build: first
+unpackaged, then in a packaged Home.app with the page in `app.asar`, signed ad hoc and
+with an app ID of its own for the test. Every start used a temporary profile. The nine
+acceptance scenarios can be repeated (../acceptance/NATIVE.md). The other trials were
+scripts outside the repository: they clicked, chose menu items and pressed keys in the
+running app, and read the files on the disk afterwards.
+
+| Area              | What was tried, and the result                                                                                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Acceptance        | All nine scenarios, 92 checks, unpackaged and packaged                                                                                                                                                                                                  |
+| Window            | The title names the project in Design. Title bar, frame and page have one theme from the first picture. A double click makes the window large and small again. Nothing is cut at 800 × 600, 1024 × 700 and 1440 × 900                                   |
+| Menu              | Every item on Projects, Design and Settings. Save is grey in view only, all three ways to save without a project. A key chosen in Settings wins over the menu                                                                                           |
+| Files             | Save, autosave to the same file, Save as, a copy, open, import, a file given at the start or while Home runs. A file that was changed elsewhere, is read only, gone, damaged or in a locked folder: nothing is lost or replaced, and the reason is said |
+| Closing, quitting | The last change is written first, within 0.3 s. One question when something would be lost. A page that hangs or has crashed is closed after 3 s                                                                                                         |
+| Crash             | SIGKILL right after the bar said Saved: everything is there, in Home and in the file                                                                                                                                                                    |
+| Coming back       | Project, floor, view and trays. An earlier version can be restored, and one Undo takes that back                                                                                                                                                        |
+| 3D                | A house of 139 elements: first picture after 3.5 s, at rest after 5.8 s (packaged 4.6 and 7.4 s). 33 surface pictures read from the app itself, none failed. Eight views, moving, Render settings                                                       |
+| Exports           | Drawing (20 m are 200 mm at 1:100), schedule, project file, wall quantities, drawing standards, diagnostics and the 3D image are on the disk before Home says so. Nothing is said after Cancel; a locked folder is said                                 |
+| Settings          | Connections: start, port in use, test (49 tools), refusal without the token, stop. Files & recovery, About. Light and dark                                                                                                                              |
+
+Not tried: full screen; moving the window by hand; the open and save panels of macOS
+(stand-ins answered for them); a double click on a file in the Finder; a real log out or
+restart (only `terminate:`, which macOS calls then); Developer ID signing, notarization
+and Gatekeeper on a downloaded copy; the DMG and the ZIP; VoiceOver; a second Mac; the
+check for updates.
+
+The sections below are from 18 October 2026. They describe the app of that day, which was
+still called House.
 
 ## Design gate
 
@@ -82,9 +113,9 @@ a .house destination and preserves original JSON.
 ## Explicit remaining manual coverage
 
 Native OS Save As/Open picker interaction was mocked in tests, not physically
-completed in an OS sheet. Native menu accelerators are registered, but global macOS
-shortcut delivery, Finder double-click association, VoiceOver and fresh downloaded
-Gatekeeper acceptance have not been certified. Test those on recipient Mac.
+completed in an OS sheet. Finder double-click association, VoiceOver and fresh
+downloaded Gatekeeper acceptance have not been certified. Test those on recipient Mac.
+Menu keys were tried in the app on 30 December 2026.
 
 No Developer ID identity installed: current app/DMG/ZIP are ad-hoc signed test builds,
 not notarized public releases. Signed release command is ready but cannot produce

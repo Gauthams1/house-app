@@ -42,17 +42,16 @@ Source `../assets/` remains untouched. No dependencies are installed on recipien
 
 ## Project files
 
-Project files menu works throughout the native app; native macOS File menu also
-provides Open (Cmd O), Save (Cmd S), Save as (Shift Cmd S), Import and Export copy.
-Settings → Files exposes the same actions and a selectable current file path.
+The menu at the project's name and the File menu of the Mac offer the same actions: Open
+project (Cmd O), Save (Cmd S), Save as (Shift Cmd S), Import project and Save a copy.
+Settings → Files & recovery has them too, with the full path of the file.
 
-- Save: first save opens native folder/name picker; later saves reuse that location.
-- Save as: choose a new file and make it this project's save destination.
-- Open: validate document, open it, and remember chosen file. Reopening a registered
-  project reuses its library identity.
-- Import: create an independent project; original file remains a source, not a save
-  destination.
-- Export copy: choose an independent snapshot without changing current destination.
+- Save: the first save asks for a folder and a name; later saves go to that file.
+- Save as: choose a new file. From then on the project is saved there.
+- Open project: check the document, open it and remember its file. A file that already
+  belongs to a project in Home opens that project.
+- Import project: makes an independent project. The original file is only read.
+- Save a copy: writes a separate file. The project stays with its own one.
 
 `.house` is gzip-compressed binary containing the complete validated versioned
 document. Legacy JSON remains readable; saving a .json source prompts for a .house
@@ -61,12 +60,25 @@ whole document: plot, levels, rooms, objects, finishes and relationships. App-bu
 catalog assets travel with the application; custom external source files are not
 embedded automatically. Location registration persists across app restarts.
 
-Save is independent of local recovery. Local recovery is a separate device cache;
-manual file save provides portable backup. Header shows saved/unsaved state, filename,
-busy/error messages. Read-only project cannot Save over its binding; Save as and
-Export copy remain available. Unsaved Open/Import asks Save first, Continue without
-saving or Cancel. Canceled/invalid files preserve current drawing. Newer edits made
-while a save dialog is open remain unsaved after the captured snapshot is written.
+With Autosave on, every change also goes to the project's file, about a second after the
+last one. With Autosave off, Save writes the file and the copy in Home. That copy and the
+earlier versions are kept apart from the file, so Projects shows the house even when the
+file is away.
+
+The bar says Saved, or offers Save. A save that failed stays over the drawing with its
+reason, Try again and Save a copy, until one works; on Settings it is said in the bar.
+Reviewers can't save over the file, but Save as and Save a copy stay available. Before
+another project is opened, Home asks "Save changes first?" only when there are changes that
+it did not save: with Autosave off, or after a save that failed. A canceled dialog or a
+file that can't be read leaves the drawing as it is.
+
+A file that another program changed is not replaced at once: the first Save says so, and
+only a second one replaces it. At the start, a file that is newer than the copy in Home is
+opened from the file. A file that is marked as read only is left alone. A save keeps who
+may open the file; a new one can be opened by its owner only.
+
+Exports (drawing, schedule, project file, wall quantities, diagnostics, 3D image) ask for
+a place, and are called exported when they are on the disk.
 
 Renderer cannot send arbitrary write paths. Native picker issues one-use binding
 tickets; main validates schemas, serializes file operations, bounds document sizes,
@@ -77,7 +89,8 @@ corrupt existing metadata file is retained as an `.invalid-*` backup.
 
 See VERIFICATION.md. Native picker automation and downloaded Gatekeeper acceptance
 require separate manual verification. File format is a document snapshot, not a
-multi-user file-locking system: avoid editing the same file in two apps at once.
+multi-user file-locking system: Home notices that a file was changed elsewhere, but it
+does not merge. Avoid editing the same file in two apps at once.
 
 Closing the window and quitting go one way: Command-W, Command-Q, the Dock, a log out
 and a restart of the Mac. Home first writes the last change to the project's file. It asks
@@ -87,8 +100,10 @@ stops the quit. A page that does not answer for 3 seconds is closed; what it had
 on the disk by then, and the next start writes it to the file.
 
 Packaging uses electron-builder 26.15.3 and bundled Electron. Root tslib pins a
-missing runtime helper in the builder's dependency tree under strict pnpm. Native icons use PNG/ICNS; the header and favicon use the original Home SVG tile.
-Sources and identity notes live in build/ICON-LICENSE.md. Sources: electron.build/mac and electron.build/dmg.
+missing runtime helper in the builder's dependency tree under strict pnpm. The Dock and
+the Finder use PNG and ICNS, the favicon an SVG; the app bar draws the mark itself.
+Sources and identity notes live in build/ICON-LICENSE.md. Sources: electron.build/mac and
+electron.build/dmg.
 
 Home retains the installed House profile directory and com.house.architecture app
 ID. Existing .house files, @house package names, house_* MCP tools and client
