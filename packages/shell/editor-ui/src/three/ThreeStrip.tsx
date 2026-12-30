@@ -5,10 +5,10 @@ import type { BuildingView } from '@house/scene';
 import { ChoiceGroup } from '@house/ui';
 import { DrawingStrip, StripButton } from '@house/workspace-shell';
 import { useImageExport } from '../render-studio/useImageExport';
-import { viewName } from './named-views';
-import { threeHint } from './three-hint';
+import { threeHint } from './scene-news';
+import type { SceneNews } from './scene-news';
 import type { ThreeScene } from './useThreeScene';
-import type { SceneNews } from './useSceneNews';
+import { viewName } from './views';
 type Mode = 'orbit' | 'move';
 interface Props {
   /** Holds the picture. */

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { usePreferences } from '@house/editor-react';
 import type { RenderSettings } from '@house/project-model';
@@ -9,10 +9,8 @@ import type {
   SceneStart,
   SpatialViewState,
 } from '@house/scene';
-import { pictureCanvas } from './picture-canvas';
 import type { Fault } from './ThreeMessage';
-import { lastVisit, rememberVisit } from './three-session';
-import { useFaults } from './useFaults';
+import { lastVisit, rememberVisit } from './views';
 export interface ThreeScene {
   /** There is a picture to frame and to save. */
   running: boolean;
@@ -101,4 +99,74 @@ function useControls(
       scene.current?.capture() ?? Promise.reject(new Error('3D is not ready.')),
   }));
   return controls;
+}
+type Step = Parameters<MountedScene['step']>[0];
+const TURN = Math.PI / 24;
+const steps: Record<string, Step> = {
+  ArrowLeft: { right: -TURN },
+  ArrowRight: { right: TURN },
+  ArrowUp: { up: TURN },
+  ArrowDown: { up: -TURN },
+};
+/** A canvas for the 3D picture. With the focus on it, the arrow keys turn the house. */
+function pictureCanvas(step: (by: Step) => void): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'application');
+  canvas.setAttribute(
+    'aria-label',
+    '3D picture of the house. Arrow keys turn it, plus and minus zoom.',
+  );
+  canvas.addEventListener('keydown', (event) => {
+    const by = steps[event.key];
+    if (!by || event.metaKey || event.ctrlKey || event.altKey) return;
+    event.preventDefault();
+    step(by);
+  });
+  return canvas;
+}
+/** As many lost contexts within a minute mean that there is no memory for this view. */
+const LOSSES = 3;
+const MINUTE = 60_000;
+interface Faults {
+  fault: Fault | undefined;
+  /** Counts the starts. Another number means another start. */
+  attempt: number;
+  retry: () => void;
+  /** The graphics card took the picture away. */
+  lost: () => void;
+  /** The picture couldn't start. */
+  fail: () => void;
+}
+/** Starts the picture again after a loss, and says why when that doesn't help. */
+function useFaults(): Faults {
+  const [attempt, setAttempt] = useState(0);
+  const [fault, setFault] = useState<Fault>();
+  const losses = useRef<number[]>([]);
+  const actions = useMemo(() => {
+    const retry = (): void => {
+      setFault(undefined);
+      setAttempt((count) => count + 1);
+    };
+    return {
+      retry,
+      lost: (): void => {
+        const now = Date.now();
+        const recent = [...losses.current.filter((at) => now - at < MINUTE), now];
+        const again = recent.length < LOSSES;
+        losses.current = again ? recent : [];
+        if (again) retry();
+        else setFault('memory');
+      },
+      fail: (): void => {
+        setFault(webglAvailable() ? 'other' : 'webgl');
+      },
+    };
+  }, []);
+  return { attempt, fault, ...actions };
+}
+function webglAvailable(): boolean {
+  const context = document.createElement('canvas').getContext('webgl2');
+  context?.getExtension('WEBGL_lose_context')?.loseContext();
+  return context !== null;
 }

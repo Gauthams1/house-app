@@ -7,8 +7,7 @@ import { siteLook } from '@house/scene';
 import type { BuildingView } from '@house/scene';
 import { RenderRange } from './RenderRange';
 import type { RangeKey, RangeProps } from './RenderRange';
-import { useRenderSettings } from './useRenderSettings';
-import { useImageSize } from './useImageSize';
+import { useImageSize, useRenderSettings } from './render-panel-hooks';
 import './render-studio.css';
 interface Props {
   view: BuildingView;

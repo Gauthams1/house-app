@@ -2,14 +2,13 @@ import { useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { StripButton } from '@house/workspace-shell';
 import { RenderPanel } from './render-studio/RenderPanel';
+import { useOverlayPanel } from './render-studio/render-panel-hooks';
 import { ThreeStage } from './three/ThreeStage';
 import { ThreeStrip } from './three/ThreeStrip';
-import { useOverlayPanel } from './three/useOverlayPanel';
-import { useSceneNews } from './three/useSceneNews';
+import { useSceneNews } from './three/scene-news';
 import { useThreeScene } from './three/useThreeScene';
 import { useThreeState } from './three/useThreeState';
-import { useViewChoice } from './three/useViewChoice';
-import { useZoomKeys } from './three/useViewKeys';
+import { useViewChoice, useZoomKeys } from './three/views';
 import { ViewRow } from './three/ViewRow';
 import './three/three.css';
 interface Props {

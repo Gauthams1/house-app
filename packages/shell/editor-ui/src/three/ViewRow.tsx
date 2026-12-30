@@ -1,9 +1,8 @@
 import type { KeyboardEvent, ReactElement } from 'react';
 import { usePanelController } from '@house/panel-system';
 import type { BuildingView } from '@house/scene';
-import { namedViews } from './named-views';
-import type { NamedView } from './named-views';
-import { useViewKeys } from './useViewKeys';
+import { namedViews, useViewKeys } from './views';
+import type { NamedView } from './views';
 import { ViewPicture } from './ViewPicture';
 interface Props {
   value: BuildingView;
