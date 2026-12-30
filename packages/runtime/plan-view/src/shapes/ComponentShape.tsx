@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import type { Element } from '@house/editor-state';
+import { isExplicitWall } from '@house/project-model';
 import { floorFinish } from './floor-finish';
 import { hatchId } from './FloorPatterns';
 import { cutState, isSurface } from './plan-layer';
@@ -24,7 +25,9 @@ export function ComponentShape({
         {...size}
       />
     );
-  return <rect className={type === 'gate' ? 'gate' : cutState(e)} {...size} />;
+  // A wall runs along its centre line; everything else starts at its corner.
+  const y = isExplicitWall(e) ? -size.height / 2 : 0;
+  return <rect className={type === 'gate' ? 'gate' : cutState(e)} y={y} {...size} />;
 }
 function surfaceFinish(e: Element): ReturnType<typeof floorFinish> {
   return e.architecture?.type === 'lawn' ? 'grass' : floorFinish(e.material);

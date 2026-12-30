@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import type { ReactElement } from 'react';
 import { useLevelName, useVisibleWorkspace } from '@house/editor-react';
 import {
+  PlacingOverlay,
   PlanDrawing,
   PlanFigures,
   PlanMarks,
@@ -41,6 +42,7 @@ export function Canvas({ selected, select }: Props): ReactElement {
           <PlanDrawing {...shown} figures={figures.boxes} avoid={editor.avoid} />
           <SuggestionGhost camera={camera} />
           <PlanMarks view={camera} {...{ marked, held }} selected={editor.selected} />
+          <PlacingOverlay camera={camera} select={select} />
           <PlanFigures
             figures={figures}
             leave={(): void => {

@@ -84,7 +84,8 @@ export const spatialReducers = {
       ]);
   },
 };
-function uniqueId(elements: Element[], prefix: string): string {
+/** Files without a building number their elements with two digits: R01, D01. */
+export function uniqueId(elements: Element[], prefix: string): string {
   let number = 1;
   while (
     elements.some((e): boolean => e.id === `${prefix}${String(number).padStart(2, '0')}`)

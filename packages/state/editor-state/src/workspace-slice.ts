@@ -4,6 +4,7 @@ import { changedElements, deletedElements, nextElementId } from '@house/project-
 import { record, restore } from './workspace-types';
 import type { WorkspaceState } from './workspace-types';
 import { spatialReducers, acceptElements } from './spatial-reducers';
+import { pieceReducers } from './placing/piece-reducer';
 import { projectFileOpened } from './project-actions';
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
@@ -40,6 +41,7 @@ const workspaceSlice = createSlice({
     ...spatialReducers,
     ...buildingReducers,
     ...historyReducers,
+    ...pieceReducers,
     workspaceLoaded(state, action: PayloadAction<Element[]>): void {
       const result = projectFileSchema.safeParse({
         version: 1,
@@ -115,6 +117,7 @@ const workspaceSlice = createSlice({
 export const workspaceReducer = workspaceSlice.reducer;
 export const {
   buildingCommandIssued,
+  pieceSetDown,
   commandErrorCleared,
   activeLevelChanged,
   spatialGestureCommitted,

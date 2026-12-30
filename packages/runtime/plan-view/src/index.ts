@@ -21,3 +21,4 @@ export { useViewKey } from './useViewKey';
 export { planBounds } from './plan-bounds';
 export { loadSheets } from './sheet/load-sheets';
 export type { DrawnSheet, SheetRequest } from './sheet/draw-sheet';
+export { PlacingOverlay } from './placing/PlacingOverlay';

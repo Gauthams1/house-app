@@ -55,3 +55,14 @@ export { newProject } from '@house/project-model';
 export { projectFileOpened } from './project-actions';
 export { historySteps } from './history/history-steps';
 export type { HistoryStep } from './history/history-steps';
+
+export { previewPiece, noPlaceReason } from './placing/piece-problem';
+export {
+  linkSize,
+  openingWidth,
+  partDefaults,
+  roomSide,
+  voidSize,
+} from './placing/part-defaults';
+export type { PartDefaults } from './placing/part-defaults';
+export type { Piece, PieceOf, Place } from './placing/piece';

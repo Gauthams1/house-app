@@ -26,3 +26,5 @@ export * from './observable';
 export * from './hand/hand';
 export { dismissNotice, notify, useNotice } from './notices/notices';
 export type { Notice } from './notices/notices';
+export { handHint, reportHand, useHandHint } from './hand/hand-hint';
+export type { HandPlace } from './hand/hand-hint';

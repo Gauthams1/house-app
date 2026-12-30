@@ -1,0 +1,84 @@
+/* The piece in hand lies over the plan and takes the pointer. The plan below stays as it is. */
+.placing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+.placing-plan {
+  pointer-events: none;
+}
+/* Rooms and building parts are sheets of foam you can see through. */
+.placing-plan :is(.placing-room, .placing-sheet) {
+  fill: var(--plan-live);
+  fill-opacity: 0.55;
+  stroke: var(--plan-live-line);
+  stroke-width: 1.5px;
+}
+.placing-plan .placing-room {
+  /* Walls at their true thickness, drawn half outside and half inside like the real ones. */
+  stroke-width: max(8px, calc(3px * var(--px)));
+  stroke-opacity: 0.75;
+  vector-effect: none;
+}
+.placing-plan :is(.stair, .ramp, .component) {
+  opacity: 0.7;
+}
+/* A library item looks as it will look, held a little above the floor. */
+.placing-plan .furniture {
+  filter: drop-shadow(calc(4px * var(--px)) calc(4px * var(--px)) 0 var(--plan-shade));
+}
+.placing-plan .placing-guide {
+  fill: none;
+  stroke: var(--plan-live-line);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+}
+/* It cannot be set down here. */
+.placing-plan[data-refused] {
+  --plan-live: color-mix(in srgb, var(--bad) 55%, var(--bad-wash));
+  --plan-live-line: var(--bad);
+  --plan-on-live: var(--ink);
+}
+.placing-label text {
+  fill: var(--plan-on-live);
+  text-anchor: middle;
+  font: 400 11px / 1 var(--f-ui);
+  font-variant-numeric: tabular-nums;
+}
+.placing-label .name {
+  font: 600 13px / 1 var(--f-name);
+}
+.placing-label.beside text {
+  fill: var(--plan-text);
+  stroke: var(--plan-tile);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+/* Names of rooms that lie under the piece. */
+.plan-labels [data-covered] {
+  visibility: hidden;
+}
+.placing-note {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 11px 14px;
+  transform: translateX(-50%);
+  border-radius: var(--r);
+  background: var(--ink);
+  color: var(--tray);
+  box-shadow: 4px 4px 0 var(--cast);
+  pointer-events: none;
+}
