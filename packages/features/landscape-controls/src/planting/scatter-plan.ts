@@ -43,6 +43,9 @@ export function takenGround(building: Building, elements: ModelElement[]): Rect[
   ];
 }
 
+/** An element stands at most this far from the corner of the plot, in metres. */
+const FARTHEST = 100;
+
 /** Where the plants go. Fewer come back when there is no free ground for all of them. */
 export function planScatter(
   building: Building,
@@ -50,7 +53,8 @@ export function planScatter(
   asset: AssetRecord,
   { count, gap, area }: ScatterSettings,
 ): Point[] {
-  const { width, depth } = building.plot;
+  const width = Math.min(building.plot.width, FARTHEST);
+  const depth = Math.min(building.plot.depth, FARTHEST);
   return scatterPoints({
     area: area ?? { x: 0, y: 0, width, depth },
     plot: { width, depth },

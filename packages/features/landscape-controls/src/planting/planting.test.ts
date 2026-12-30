@@ -3,6 +3,7 @@ import {
   buildingCommandIssued,
   createEditorStore,
   editUndone,
+  projectFileOpened,
 } from '@house/editor-state';
 import { defaultBuilding, objectBox } from '@house/project-model';
 import type { Building, BuildingCommand, ModelElement } from '@house/project-model';
@@ -84,4 +85,21 @@ it('finds another arrangement the next time, clear of the first plants', (): voi
 it('stops at the most that fit in one step', (): void => {
   const points = Array.from({ length: 80 }, (_, i) => ({ x: 1 + i * 0.1, y: 1 }));
   expect(placeCommands([], plant, 'G', points)).toHaveLength(MAX_BATCH_PLANTS * 2);
+});
+
+it('plants on a wide plot where the model can hold a plant', (): void => {
+  const store = createEditorStore();
+  const wide = { ...building, plot: { ...building.plot, width: 160, depth: 120 } };
+  store.dispatch(
+    projectFileOpened({ version: 1, name: 'Wide', elements: [], building: wide }),
+  );
+  const points = planScatter(wide, [], plant, defaultScatter);
+  const command: BuildingCommand = {
+    type: 'batch',
+    commands: placeCommands([], plant, 'G', points),
+  };
+  const { revision } = store.getState().workspace;
+  store.dispatch(buildingCommandIssued({ revision, command }));
+  const { commandError, elements } = store.getState().workspace;
+  expect([commandError, elements.length]).toEqual(['', 8]);
 });
