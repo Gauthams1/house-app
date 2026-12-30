@@ -15,6 +15,10 @@
   touch-action: none;
 }
 .placing-plan {
+  --placing-edge: light-dark(
+    color-mix(in srgb, var(--plan-live) 62%, var(--plan-tile)),
+    var(--plan-live)
+  );
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -52,9 +56,15 @@
   --plan-live: color-mix(in srgb, var(--bad) 55%, var(--bad-wash));
   --plan-live-line: var(--bad);
   --plan-on-live: var(--ink);
+  --placing-edge: var(--bad-wash);
 }
 .placing-label text {
+  /* What lies below shows through the piece. The edge keeps the words clear of it. */
   fill: var(--plan-on-live);
+  stroke: var(--placing-edge);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
   text-anchor: middle;
   font: 400 11px / 1 var(--f-ui);
   font-variant-numeric: tabular-nums;
@@ -65,9 +75,6 @@
 .placing-label.beside text {
   fill: var(--plan-text);
   stroke: var(--plan-tile);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-  paint-order: stroke;
 }
 /* Names of rooms that lie under the piece. */
 .plan-labels [data-covered] {
