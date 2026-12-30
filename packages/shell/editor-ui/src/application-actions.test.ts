@@ -1,5 +1,10 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
-import { preferencesChanged, buildingCommandIssued } from '@house/editor-state';
+import {
+  buildingCommandIssued,
+  editUndone,
+  preferencesChanged,
+  roomAdded,
+} from '@house/editor-state';
 import { changeAppSession, appSession } from '@house/editor-react';
 import { appCommandSchema, appSnapshotSchema } from '@house/project-model';
 import { createRendererStore } from './rendererStore';
@@ -28,6 +33,16 @@ it('creates, switches, renames, saves, trashes and restores ordinary projects', 
   applyApplicationCommand(store, { type: 'project-open', projectId: id });
   expect(currentProject(store).name).toBe('Revised');
   expect(currentProject(createRendererStore()).name).toBe('Revised');
+});
+it('gives the open project another name and keeps its steps to undo', () => {
+  const store = createRendererStore();
+  const projectId = activeProjectId();
+  const { elements } = currentProject(store);
+  store.dispatch(roomAdded());
+  applyApplicationCommand(store, { type: 'project-rename', projectId, name: 'Revised' });
+  expect(libraryProjects().find((p) => p.id === projectId)?.file.name).toBe('Revised');
+  store.dispatch(editUndone());
+  expect(currentProject(store)).toMatchObject({ name: 'Revised', elements });
 });
 it('navigates settings and views and rejects unknown tab, floor and selection', () => {
   const store = createRendererStore();
