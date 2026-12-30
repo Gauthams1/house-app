@@ -53,3 +53,8 @@ it('names a version by its time, with the day when that is not today', () => {
   );
   expect(versionName(version('', 0, 'autosaved'), now)).toBe('Earlier version');
 });
+it('goes on when the clock was ahead and is set right', () => {
+  const ahead = version('ahead', 60 * minutes, 'autosaved');
+  const now = version('now', 0, 'autosaved');
+  expect(withVersion([ahead], now, 5)).toEqual([now, ahead]);
+});

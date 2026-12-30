@@ -12,7 +12,9 @@ export function withVersion(versions: Version[], next: Version, most: number): V
   const [newest, ...older] = versions;
   if (newest?.text === next.text)
     return next.kind === 'saved' ? [next, ...older] : versions;
-  if (next.kind === 'autosaved' && newest && next.at - newest.at < PAUSE) return versions;
+  // A clock that was ahead must not keep Home from making versions.
+  const isSoon = !!newest && Math.abs(next.at - newest.at) < PAUSE;
+  if (next.kind === 'autosaved' && isSoon) return versions;
   return [next, ...versions].slice(0, most);
 }
 /** Reads what is stored. Older copies of Home stored only the texts. */
