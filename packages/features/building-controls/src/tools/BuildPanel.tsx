@@ -14,8 +14,8 @@ import { FloorVoid } from './FloorVoid';
 import { PartGrid } from './PartGrid';
 import { ToolOptions } from './ToolOptions';
 import { ToolTiles } from './ToolTiles';
-import type { ToolId } from './tools';
 import { useBuildTools } from './useBuildTools';
+import type { BuildTools } from './useBuildTools';
 interface Props {
   selected: Element | undefined;
   /** Opens the values of the selected element. */
@@ -32,7 +32,7 @@ export const BuildPanel = memo(function BuildPanel({
   const { building, readOnly } = useWorkspace();
   const build = useBuildTools();
   const root = useRef<HTMLDivElement>(null);
-  useToolFocus(root, build.chosen);
+  useToolFocus(root, build);
   useToolEscape(root);
   return (
     <div ref={root} className="build-panel" data-keeps-hand>
@@ -88,18 +88,21 @@ function useToolEscape(root: RefObject<HTMLElement | null>): void {
     };
   }, [root]);
 }
-/** A tool that closes gives the focus back to its picture, if its own button had it. */
+/**
+ * A tool that closes gives the focus back to its picture, if its own button had it. After a
+ * piece in hand, the drawing gives the focus back to where that was picked up.
+ */
 function useToolFocus(
   root: RefObject<HTMLElement | null>,
-  chosen: ToolId | undefined,
+  { chosen, hand }: BuildTools,
 ): void {
-  const before = useRef(chosen);
+  const before = useRef({ chosen, hand });
   useEffect((): void => {
-    const closed = before.current;
-    before.current = chosen;
-    if (chosen || !closed || document.activeElement !== document.body) return;
+    const { chosen: closed, hand: held } = before.current;
+    before.current = { chosen, hand };
+    if (chosen || !closed || held || document.activeElement !== document.body) return;
     root.current
       ?.querySelector<HTMLElement>(`[data-tool="${closed}"]`)
       ?.focus({ preventScroll: true });
-  }, [root, chosen]);
+  }, [root, chosen, hand]);
 }

@@ -31,32 +31,50 @@ export function handKeys({
     event.stopPropagation();
   };
 }
+/** The panels that a piece comes from, and controls about it. */
+const KEEPS_HAND = '[data-keeps-hand]';
+const isIn = (target: EventTarget | null, selector: string): boolean =>
+  target instanceof Element && target.closest(selector) !== null;
 /**
- * Escape takes back a size that is being drawn, or a piece that is still being pulled out
- * of its panel. In all other cases the workspace knows whether the piece goes away first.
- * A press outside the drawing and the panels it comes from empties the hand.
+ * Where Escape is not for the workspace, which puts the piece away in all other cases. With
+ * the button down it takes back the size that is being drawn, or the piece that is being
+ * pulled out of its panel. In a field with nothing to take back it is for the piece too.
  */
+function escapeKeys(
+  cancelDrawing: () => boolean,
+): Record<'first' | 'last', (event: KeyboardEvent) => void> {
+  return {
+    first: (event): void => {
+      if (event.key !== 'Escape') return;
+      const pulled = !!pieceInHand()?.dragged;
+      if (pulled) putAway();
+      if (cancelDrawing() || pulled) event.preventDefault();
+    },
+    last: (event): void => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (isIn(event.target, KEEPS_HAND) && putAway()) event.preventDefault();
+    },
+  };
+}
+/** Escape puts the piece away. So does a press outside the drawing and its panels. */
 export function usePutAway(
   root: RefObject<HTMLElement | null>,
   cancelDrawing: () => boolean,
 ): void {
   useEffect((): (() => void) => {
     const drawing = root.current?.closest('main') ?? root.current?.parentElement;
-    const escape = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape') return;
-      const pulled = !!pieceInHand()?.dragged;
-      if (pulled) putAway();
-      if (cancelDrawing() || pulled) event.preventDefault();
-    };
     const press = ({ target }: Event): void => {
-      if (!(target instanceof Element) || drawing?.contains(target)) return;
-      if (!target.closest('[data-keeps-hand]')) letGo();
+      const isInside = target instanceof Node && drawing?.contains(target);
+      if (!isInside && !isIn(target, KEEPS_HAND)) letGo();
     };
-    window.addEventListener('keydown', escape, true);
-    window.addEventListener('pointerdown', press, true);
+    const escape = escapeKeys(cancelDrawing);
+    const over = new AbortController();
+    const { signal } = over;
+    window.addEventListener('keydown', escape.first, { capture: true, signal });
+    window.addEventListener('keydown', escape.last, { signal });
+    window.addEventListener('pointerdown', press, { capture: true, signal });
     return (): void => {
-      window.removeEventListener('keydown', escape, true);
-      window.removeEventListener('pointerdown', press, true);
+      over.abort();
     };
   }, [root, cancelDrawing]);
 }
