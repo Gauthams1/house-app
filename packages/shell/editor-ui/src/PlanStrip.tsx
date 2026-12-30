@@ -19,11 +19,12 @@ export function PlanStrip({ camera, situation }: Props): ReactElement {
   const room = width - all + (camera.hasPlot ? 0 : plot);
   const isNamed = useSelectionShown();
   const now = { ...situation, hand: undefined, isNamed, ...useHandHint() };
-  // A narrow strip has no room for both. What is wrong matters more than the zoom.
-  const isBlocked = !!now.problem && planHint(now, room) === '';
+  // A narrow strip has no room for both. The piece in hand and what is wrong come first.
+  const matters = !!now.hand || !!now.problem;
+  const isAlone = matters && planHint(now, room) === '';
   return (
-    <DrawingStrip hint={planHint(now, isBlocked ? width - 90 : room)}>
-      {!isBlocked && <PlanControls camera={camera} />}
+    <DrawingStrip hint={planHint(now, isAlone ? width - 90 : room)}>
+      {!isAlone && <PlanControls camera={camera} />}
     </DrawingStrip>
   );
 }

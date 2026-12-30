@@ -47,7 +47,7 @@ function useControls(
   { root, scene, hold, shown, setHold }: Held,
 ): Pick<PieceInHandState, 'pointer' | 'keys'> {
   const focusNext = useHandFocus(root);
-  const add = useSetDown({ select, tell });
+  const add = useSetDown({ problem: shown.problem, select, tell });
   const setDown = (piece: Shown): void => {
     focusNext(add(piece));
   };

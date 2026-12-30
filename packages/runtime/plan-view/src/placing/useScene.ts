@@ -45,14 +45,20 @@ function addedMessage(e: Element, all: Element[]): string {
   return `${e.kind === 'door' ? 'Door' : 'Window'} added to ${room.name}.`;
 }
 interface Options {
+  /** Why the piece cannot be set down where it is now. */
+  problem: string;
   select: (id: string) => void;
   /** Says something without showing it. */
   tell: (text: string) => void;
 }
 /** Adds the piece to the document, selects it and empties the hand; or says why not. */
-export function useSetDown({ select, tell }: Options): (shown: Shown) => string {
+export function useSetDown({
+  problem: now,
+  select,
+  tell,
+}: Options): (shown: Shown) => string {
   const store = useEditorStore();
-  const refuse = useRefusal();
+  const refuse = useRefusal(now);
   return ({ piece, element, problem }): string => {
     const reason = problem || (piece ? issue(store, piece) : noPlaceReason(''));
     if (reason || !element) {
@@ -65,14 +71,15 @@ export function useSetDown({ select, tell }: Options): (shown: Shown) => string 
     return element.id;
   };
 }
-/** Shows why the piece was refused. The message goes away together with the piece. */
-function useRefusal(): (reason: string) => void {
+/** Shows why the piece was refused, until it is moved out of there or is gone. */
+function useRefusal(problem: string): (reason: string) => void {
   const refused = useRef(false);
   useEffect(
     () => (): void => {
       if (refused.current) dismissNotice();
+      refused.current = false;
     },
-    [],
+    [problem],
   );
   return (reason): void => {
     refused.current = true;
