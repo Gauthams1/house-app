@@ -3,7 +3,8 @@ import type { ReactElement } from 'react';
 import type { ProjectFile } from '@house/project-model';
 import { useVisibleWorkspace } from '@house/editor-react';
 import { usePreferences } from '@house/editor-react';
-import { planBounds, planTransform } from './plan-bounds';
+import { planBounds, planScale, planTransform } from './plan-bounds';
+import { planOrder } from './plan-order';
 import { MaterialPatterns } from './MaterialPatterns';
 import { ElementShape, ElementLabel } from './ElementShape';
 import { PlanDimensions } from './PlanDimensions';
@@ -12,6 +13,7 @@ export function PlanSnapshot({ file }: { file?: ProjectFile } = {}): ReactElemen
   const elements = file
     ? file.elements.filter((e): boolean => !file.building || (e.levelId ?? 'G') === 'G')
     : state.elements;
+  const bounds = planBounds(elements);
   const prefix = useId();
   const p = usePreferences();
   return (
@@ -22,8 +24,8 @@ export function PlanSnapshot({ file }: { file?: ProjectFile } = {}): ReactElemen
       aria-label={`${file?.name ?? p.projectName} ground floor preview`}
     >
       <MaterialPatterns prefix={prefix} />
-      <g transform={planTransform(planBounds(elements), 1)}>
-        {elements.map((e): ReactElement => (
+      <g transform={planTransform(bounds, 1)}>
+        {planOrder(elements).map((e): ReactElement => (
           <g
             className={`plan-element ${e.kind}`}
             key={e.id}
@@ -33,7 +35,7 @@ export function PlanSnapshot({ file }: { file?: ProjectFile } = {}): ReactElemen
             {p.showLabels && e.kind === 'room' && <ElementLabel element={e} />}
           </g>
         ))}
-        <PlanDimensions bounds={planBounds(elements)} />
+        <PlanDimensions bounds={bounds} scale={planScale(bounds, 1)} />
       </g>
     </svg>
   );

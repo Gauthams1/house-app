@@ -7,7 +7,7 @@ import { PlotDrawing } from './PlotDrawing';
 import type { Pan, PlanBounds } from './plan-bounds';
 import type { usePlanDrag } from './usePlanDrag';
 import { PlanDimensions } from './PlanDimensions';
-import { planBounds, planTransform } from './plan-bounds';
+import { planBounds, planScale, planTransform } from './plan-bounds';
 import type { ReactElement } from 'react';
 import type { Element } from '@house/editor-state';
 import { MaterialPatterns } from './MaterialPatterns';
@@ -33,6 +33,7 @@ export function PlanDrawing({
   frame,
 }: Props): ReactElement {
   const bounds = planBounds(elements);
+  const scale = planScale(frame ?? bounds, zoom);
   return (
     <svg className="plan" viewBox="0 0 800 580" aria-label={`${useLevelName()} plan`}>
       <MaterialPatterns />
@@ -50,15 +51,9 @@ export function PlanDrawing({
             drag={drag}
           />
         ))}
-        <PlanRoomLabels
-          elements={elements}
-          selected={selected}
-          scale={
-            zoom * Math.min(1, 12 / (frame ?? bounds).width, 8 / (frame ?? bounds).depth)
-          }
-        />
+        <PlanRoomLabels elements={elements} selected={selected} scale={scale} />
         {elements.some((e): boolean => e.kind === 'room') && (
-          <PlanDimensions bounds={bounds} />
+          <PlanDimensions bounds={bounds} scale={scale} />
         )}
       </g>
       <NorthArrow />

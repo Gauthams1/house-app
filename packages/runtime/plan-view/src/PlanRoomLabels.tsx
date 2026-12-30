@@ -43,21 +43,19 @@ function RoomLabel({
   const width =
     (Math.max(...lines.map((l): number => l.length), area.length) * 0.55 + 1) * font;
   const height = (lines.length + 1.5) * font;
+  // Text sits on its baseline, so the block needs a shift to look centred on the plate.
+  const baseline = font * 0.36;
   return (
-    <g transform={`translate(${String(center.x * 50)} ${String(center.y * 50)})`}>
-      <rect
-        x={-width / 2}
-        y={-height / 2}
-        width={width}
-        height={height}
-        rx={font * 0.12}
-        style={{ fill: 'var(--surface)', stroke: 'none', opacity: 0.94 }}
-      />
+    <g
+      transform={`translate(${String(center.x * 50)} ${String(center.y * 50)})`}
+      style={{ fill: 'var(--fg)' }}
+    >
+      <LabelPlate width={width} height={height} font={font} />
       {lines.map((line, i): ReactElement => (
         <text
           key={line}
           x={0}
-          y={(i - lines.length / 2) * font}
+          y={(i - lines.length / 2) * font + baseline}
           textAnchor="middle"
           style={{ fontSize: font }}
         >
@@ -66,13 +64,29 @@ function RoomLabel({
       ))}
       <text
         x={0}
-        y={(lines.length / 2) * font}
+        y={(lines.length / 2) * font + baseline}
         textAnchor="middle"
         style={{ fontSize: font * 0.8 }}
       >
         {area}
       </text>
     </g>
+  );
+}
+function LabelPlate({
+  width,
+  height,
+  font,
+}: Record<'width' | 'height' | 'font', number>): ReactElement {
+  return (
+    <rect
+      x={-width / 2}
+      y={-height / 2}
+      width={width}
+      height={height}
+      rx={font * 0.12}
+      style={{ fill: 'var(--surface)', stroke: 'none', opacity: 0.94 }}
+    />
   );
 }
 function labelLines(name: string, max: number): string[] {

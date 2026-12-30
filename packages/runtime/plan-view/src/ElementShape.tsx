@@ -35,12 +35,34 @@ const shapeByKind: Record<ElementKind, ShapeRenderer> = {
   component: withCirculation(boxShape),
   void: (e): ReactElement => <VoidShape element={e} />,
   window: withCirculation((e): ReactElement => (
-    <rect x={-3} y={0} width={6} height={e.width * 50} />
+    <>
+      <HitArea path={`M0 0V${String(e.width * 50)}`} />
+      <rect x={-3} y={0} width={6} height={e.width * 50} />
+    </>
   )),
   door: withCirculation((e): ReactElement => (
-    <path d={planDoorPath(e.width, e.opening)} />
+    <>
+      <HitArea path={planDoorPath(e.width, e.opening)} />
+      <path d={planDoorPath(e.width, e.opening)} />
+    </>
   )),
 };
+
+/** Thin linework needs an invisible target; its width stays constant on screen. */
+function HitArea({ path }: { path: string }): ReactElement {
+  return (
+    <path
+      d={path}
+      vectorEffect="non-scaling-stroke"
+      style={{
+        fill: 'transparent',
+        stroke: 'transparent',
+        strokeWidth: 16,
+        pointerEvents: 'all',
+      }}
+    />
+  );
+}
 
 export function ElementShape({
   element: e,

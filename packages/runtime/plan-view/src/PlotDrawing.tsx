@@ -7,6 +7,7 @@ export function PlotDrawing(): ReactElement | null {
   return (
     <g
       className="plot-drawing"
+      role="group"
       aria-label="Plot, setbacks and house footprint"
       pointerEvents="none"
     >

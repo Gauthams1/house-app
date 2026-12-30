@@ -6,6 +6,7 @@ export function ArrivalDrawing(): ReactElement {
   return (
     <g
       className="arrival-drawing"
+      role="group"
       pointerEvents="none"
       aria-label="Circulation arrivals on active floor"
     >
