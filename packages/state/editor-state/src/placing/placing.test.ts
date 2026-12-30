@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { componentTypes } from '@house/project-model';
+import { componentTypes, defaultBuilding } from '@house/project-model';
 import {
   createEditorStore,
   editRedone,
@@ -9,8 +9,16 @@ import {
   workspacePolicyChanged,
 } from '../index';
 import type { Piece } from './piece';
-import { blankStore, setDown, villaStore } from './placing.test-support';
+import { blankStore, setDown, storeWith, villaStore } from './placing.test-support';
 const room = { kind: 'room', x: 4, y: 4, width: 5, depth: 4, material: 'stone' } as const;
+const around = (
+  setback: number,
+): Record<'front' | 'rear' | 'left' | 'right', number> => ({
+  front: setback,
+  rear: setback,
+  left: setback,
+  right: setback,
+});
 const pieces: [string, Piece, object][] = [
   [
     'room',
@@ -106,6 +114,19 @@ it('grows the house with a room beside it, and gives that back with undo', () =>
   });
   store.dispatch(editUndone());
   expect(store.getState().workspace.building).toEqual(building);
+});
+it.each([
+  ['tenths of a metre', 1.9, 2.7],
+  ['tenths of a foot', 1.00584, 3.01752],
+])('sets rooms down against setbacks in %s', (_, setback, side) => {
+  const building = defaultBuilding();
+  building.plot = { width: 10, depth: 10, north: 0, ...around(setback) };
+  building.footprint = { x: 3, y: 3, width: 3, depth: 3, rotation: 0 };
+  const store = storeWith({ version: 1, name: 'Edge', elements: [], building });
+  for (const at of [setback, 10 - setback - side]) {
+    const corner = { ...room, x: at, y: at, width: side, depth: side };
+    expect(setDown(store, corner)).toMatchObject({ kind: 'room' });
+  }
 });
 it('numbers rooms and elements of a house without a plot like the file does', () => {
   const store = createEditorStore();

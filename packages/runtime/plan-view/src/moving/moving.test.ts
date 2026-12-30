@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { referenceVilla } from '@house/project-model';
+import { defaultBuilding, referenceVilla } from '@house/project-model';
 import type { Element } from '@house/editor-state';
 import { wallRuns } from '../geometry/wall-runs';
 import type { Floor } from '../figures/element-figures';
@@ -42,6 +42,21 @@ it('shows a guide where the bed stands in the middle of its room', () => {
     guides: [{ from: { x: 5.2, y: 11 }, to: { x: 5.2, y: 15.8 } }],
   });
   expect(move('I5', 0.4, 0.27).guides).toEqual([]);
+});
+it('moves a room to the edge of a house that was measured in feet', () => {
+  const [x, y] = [3.3 * 0.3048, 6.6 * 0.3048];
+  const room: Element = { ...get('G2'), x: x + 1, y: y + 1, width: 3, depth: 3 };
+  const building = defaultBuilding();
+  building.plot = { ...building.plot, left: x, front: y };
+  building.footprint = { x, y, width: 9, depth: 9, rotation: 0 };
+  const house: Floor = { elements: [room], runs: [], building };
+  const { next } = moveBy(
+    room,
+    { x: -0.95, y: -0.95 },
+    { floor: house, scale: 44, free: false },
+  );
+  expect(next.x).toBeCloseTo(x, 3);
+  expect(fits(next, [room], building)).toBe(true);
 });
 it('slides a door along its wall and stops at the end', () => {
   expect(move('D4', 0.4, 0.98).next).toMatchObject({ x: 7.4, opening: { offset: 1.1 } });

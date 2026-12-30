@@ -3,13 +3,15 @@ import { validArchitecture } from '../architecture-validation';
 import { roomsFit } from './building-spaces';
 import type { Building } from './building-schema';
 import type { ModelElement } from '../element-schema';
+/** A house may stand on the line of a setback, also where binary fractions miss it. */
+const EPSILON = 1e-6;
 export function footprintFits(building: Building): boolean {
   const { plot: p, footprint: f } = building;
   return (
-    f.x >= p.left &&
-    f.y >= p.front &&
-    f.x + f.width <= p.width - p.right &&
-    f.y + f.depth <= p.depth - p.rear
+    f.x >= p.left - EPSILON &&
+    f.y >= p.front - EPSILON &&
+    f.x + f.width <= p.width - p.right + EPSILON &&
+    f.y + f.depth <= p.depth - p.rear + EPSILON
   );
 }
 export function validBuilding(

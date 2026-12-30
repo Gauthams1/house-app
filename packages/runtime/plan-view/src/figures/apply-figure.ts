@@ -154,9 +154,9 @@ function resized(e: Element, key: Size, value: number, floor: Floor): Element {
   const step = (touches(low) === touches(high) ? eastOrSouth : touches(low)) ? 1 : -1;
   return { ...next, x: tidy(e.x + out.x * step), y: tidy(e.y + out.y * step) };
 }
-/** Coordinates to a tenth of a millimetre. */
+/** Takes away what binary fractions add. The model lets things touch to this digit. */
 export function tidy(value: number): number {
-  return Math.round(value * 1e4) / 1e4;
+  return Math.round(value * 1e6) / 1e6;
 }
 /** True when the house accepts this element in place of the one it has now. */
 export function fits(

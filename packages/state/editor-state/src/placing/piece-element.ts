@@ -29,8 +29,8 @@ const onFloor = ({ building, activeLevel }: Place): Pick<Element, 'levelId'> =>
 function levelName({ building }: Place, id: string): string {
   return building?.levels.find((l) => l.id === id)?.name ?? id;
 }
-/** To a tenth of a millimetre: no dust from the arithmetic gets into the file. */
-const tidy = (metres: number): number => Math.round(metres * 1e4) / 1e4;
+/** No dust from the arithmetic gets into the file, and what touches goes on touching. */
+const tidy = (metres: number): number => Math.round(metres * 1e6) / 1e6;
 /** Exactly what setting the piece down would add, or undefined when it has no host. */
 export function pieceElement(place: Place, piece: Piece): Element | undefined {
   const e = elementFor(place, piece);
