@@ -85,7 +85,7 @@ Checked in the running app in both themes, plus format, lint, types, 1012 tests 
 | W17, W23, S11      | Checkbox rows align; plain buttons no longer use browser grey; disabled text reads                                  |
 | H01, H03, H05      | Button text matches its name; search reports matches; previews show rooms                                           |
 | S01, S12, S13, S14 | Readable option names; keyboard-scrollable preview; contrast; padded loading text (its footer still jumps, see S08) |
-| W22 (part)         | Plot and arrival drawings have a role. Page heading and landmarks move with the workspace bar                       |
+| W22 (part)         | Plot and arrival drawings have a role. Page heading and landmarks came with the workspace bar                       |
 
 Repeat sweep of 140 captures: serious axe findings 60 → 4. The remaining 4 are one cause: the
 project menu's "Move to Trash" is announced as "Delete project". It moves with the Home slice
@@ -123,6 +123,8 @@ Evidence for each slice is in [the design](DESIGN.md).
 | S07           | The preview is the exported sheet itself: true scale, dimensions, room list and a title block that can be read  |
 | S02 to S06    | 28 px navigation, developer mode in About, one main action per page, every library item has its own plan symbol |
 | S08 to S10    | No footer, one title per page, and only what deletes or resets is red                                           |
+| W04, W05, W13 | One 48 px bar instead of 208 px of headers; each control exists once; no line of product words                  |
+| W20, W22      | Commands panel gone, history has its own list; page heading, main and labelled trays                            |
 
 ## Sound already
 

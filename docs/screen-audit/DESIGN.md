@@ -51,7 +51,7 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 | Plan in real materials with one sun and blue selection       | done  |
 | Isometric model of a house, from the same data as the plan   | done  |
 | Foundation: tokens, fonts, icons, buttons and fields         | done  |
-| Workspace frame: bar, trays, strip                           | open  |
+| Workspace frame: bar, trays, strip                           | done  |
 | Panels: Model, Build, Library, Selection, Issues, Assistant  | open  |
 | Editing and placing on the drawing, history with named steps | open  |
 | Projects page and dialogs                                    | done  |
@@ -135,3 +135,18 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 - 136 captures (17 pages, four sizes, both themes) and 46 of the desktop states on a stand-in bridge: no axe finding.
   By keyboard: every page, the dialogs, the reviewer role. Library scroll stays under 18 ms a frame.
 - Not run: the desktop app itself, VoiceOver.
+
+## Seventh slice: evidence (workspace frame)
+
+- Seven rows of controls became one bar, two trays and a strip. The bar: project menu, Plan or 3D, Find, Undo, Redo,
+  History and one save state. The left tray shows the stacked floors above Model, Build and Library; the right one
+  Selection, Issues and Assistant. Trays can be widened, moved, floated and hidden, and the device remembers it. Below
+  1180 px both are rails with one open. The drawing never gets less than 336 px.
+- History names each step by what it changed ("D4 width 0.90 → 1.10") and goes straight to any of them. Earlier versions
+  carry their time, and restoring one is a step that Undo takes back, here and in Settings.
+- Autosave writes to the project's own file on the Mac, and only while that file is as Home left it.
+- Find (`/`) looks through every floor and the library and brings what you choose into view. `?` lists every key.
+- A new floor stands above the rooms below it and continues the names of the house.
+- By script in Chrome: undo, history, find, floors, views, full canvas, trays by mouse and keyboard, reload, full
+  storage. Both trays open on the 175-element villa: pan, drag and tray edge have a median frame of 16.7 ms.
+- Not run: the desktop app, VoiceOver.

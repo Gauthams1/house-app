@@ -40,12 +40,12 @@ Imports nothing; project-model re-exports its API.
 
 Redux document state and commands. building-reducers, project-slice/actions,
 preferences-slice, asset-commands. One gesture = one undo entry. Gotcha:
-feature packages must not mutate state directly — only via commands defined here.
+feature packages must not mutate state directly — only via commands defined here. history/ names undo steps by comparing states.
 
 ## editor-react (`packages/state/editor-react`)
 
 State ↔ React binding. app-session, store, commands, levels, selection,
-preferences, hand/ (the piece being placed). Gotcha: prefer selectors for visible elements; don't subscribe
+preferences, hand/ (the piece being placed), commands/gestures (the one list of keys and gestures). Gotcha: prefer selectors for visible elements; don't subscribe
 top-of-tree in hot components.
 
 ## scene (`packages/runtime/scene`)
@@ -68,11 +68,10 @@ shapes it reads stay free of hooks, and a class without a rule in `sheet/pens.ts
 
 ## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 
-Panel contracts/frames/layout/state/accessibility above ui; below it the shell
-(toolbar, bottom bars, composition). Both leaf-ward; feature packages mount here.
-Compact visibility is derived separately from configured docks; shell toolbar
-slot stays outside window region. Resize widths protect canvas budget. strip/ `DrawingStrip`
-is the row of controls under a drawing.
+Two trays with tabs around the drawing: contracts/, frames/ (Tray, TrayTabs, TrayMenu, TrayEdge, TrayRail),
+layout/ (tray-metrics, never less than 336 px of drawing), state/, accessibility/. workspace-shell places them;
+strip/ `DrawingStrip` is the row of controls under a drawing. Both leaf-ward above ui; feature packages mount
+in editor-ui's workspace/composition/PanelContents.
 
 ## Feature packages (`packages/{building-controls,asset-library,project-browser,settings,properties-panel}`)
 
@@ -97,7 +96,9 @@ exports and isolated local state. MCP tab visibility uses the same registry gate
 Root composes screens/canvases; public/brand owns Home SVG identity/Dock assets. projects/ owns project library, recovery, portable
 file services/UI; drawings/ exports (`drawingSvg()`, async) and
 previews (`useDrawnSheet()`, needs a Suspense) the sheet; home/ owns the
-Projects page and its dialogs; bar/ the app bar, whose slot a page fills with `<BarSlot>`. Native file coordination stays in files/. Public capability packages
+Projects page and its dialogs; bar/ the app bar, whose slot a page fills with `<BarSlot>` (DesignBar: project menu,
+views, history); find/ search over floors and library; floors/ the stacked floors; messages/ notices on the drawing;
+workspace/composition/ keys, Escape order, what each tab holds. Native file coordination stays in files/. Public capability packages
 stay independent; BIM mutations use commands and no renderer filesystem APIs.
 
 ## desktop-bridge + apps/desktop (`packages/foundation/desktop-bridge`, `apps/desktop/src`)
