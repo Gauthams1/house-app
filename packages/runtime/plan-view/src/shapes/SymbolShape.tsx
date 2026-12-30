@@ -3,11 +3,12 @@ import type { Element } from '@house/editor-state';
 import { planSymbol } from '../symbols/symbol-kind';
 /** Furniture is placed by its centre; everything else by its corner. */
 export function SymbolShape({ element: e }: { element: Element }): ReactElement {
-  const { body, detail } = planSymbol(e);
+  const { body, detail, top, material } = planSymbol(e);
   const centred = e.kind === 'furniture';
   const shape = (
     <>
-      {body && <path className="body" d={body} />}
+      {body && <path className={material ? `body ${material}` : 'body'} d={body} />}
+      {top && <path className="body wood" d={top} />}
       {detail && <path className="detail" d={detail} />}
     </>
   );

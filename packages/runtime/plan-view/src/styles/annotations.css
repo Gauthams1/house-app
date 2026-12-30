@@ -1,6 +1,26 @@
 /* Names, dimensions, scale and north: always in screen pixels. */
 .plan-annotations {
+  /* The edge around letters takes the colour of what lies behind them. */
+  --plan-halo: var(--plan-plot);
   pointer-events: none;
+}
+.plan-labels > g {
+  --plan-halo: var(--plan-tile);
+}
+.plan-labels > .on-timber {
+  --plan-halo: var(--plan-timber);
+}
+.plan-labels > :is(.on-paving, .on-gravel) {
+  --plan-halo: var(--plan-paving);
+}
+.plan-labels > :is(.on-plain, .on-concrete) {
+  --plan-halo: var(--plan-floor);
+}
+.plan-labels > .on-live {
+  --plan-halo: color-mix(in srgb, var(--plan-live) 62%, var(--plan-tile));
+}
+.plan-labels > .key {
+  --plan-halo: var(--plan-plot);
 }
 .plan-annotations text {
   fill: var(--plan-text);
@@ -29,7 +49,7 @@
   text-anchor: end;
 }
 .plan-annotations .selection-tag {
-  fill: var(--plan-live);
+  fill: var(--plan-live-line);
 }
 .plan-dimensions .halo {
   fill: none;

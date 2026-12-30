@@ -3,6 +3,10 @@ import { UNITS } from '../plan-camera';
 export interface PlanSymbol {
   body: string;
   detail: string;
+  /** A wooden table top standing among the chairs of a set. */
+  top?: string;
+  /** What the body is made of, when that is not cloth or white ceramic. */
+  material?: 'wood' | 'stone' | 'metal';
 }
 /** Draws in metres around the centre of a footprint. The back of an object faces -y. */
 export type DrawSymbol = (width: number, depth: number) => PlanSymbol;

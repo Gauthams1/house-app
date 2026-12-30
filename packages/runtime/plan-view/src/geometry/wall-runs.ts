@@ -13,6 +13,8 @@ export interface WallRun {
   thickness: number;
   /** Cut through, so drawn solid. Otherwise a low wall or a sill seen from above. */
   solid: boolean;
+  /** Height above the floor of what is left below the cut, in metres. */
+  top: number;
 }
 /** Uses the same wall ownership and thickness as the 3D model, so both views agree. */
 export function wallRuns(elements: Element[]): WallRun[] {
@@ -42,7 +44,8 @@ function cut(parts: WallPart[]): WallPart[] {
   return parts.filter((p): boolean => p.bottom < CUT_HEIGHT);
 }
 function run(part: WallPart, thickness: number, [from, to]: Ends): WallRun {
-  return { from, to, thickness, solid: part.bottom + part.height > CUT_HEIGHT };
+  const top = part.bottom + part.height;
+  return { from, to, thickness, solid: top > CUT_HEIGHT, top: Math.min(top, CUT_HEIGHT) };
 }
 export function runLength({ from, to }: WallRun): number {
   return Math.hypot(to.x - from.x, to.y - from.y);

@@ -54,7 +54,7 @@ Imports editor-state/project-model only. Dispose owned resources; retain shared 
 
 ## plan-view (`packages/runtime/plan-view`)
 
-2D plan. plan-camera holds zoom/pan maths in metres; geometry/ walls and clear floor;
+2D plan. plan-camera holds zoom/pan maths in metres; geometry/ walls, shadows, clear floor;
 symbols/ object drawings; shapes/ layers and hatches; annotations/ names, dimensions, aids
 (screen pixels). Styles export: `@house/plan-view/styles.css`. Gotcha: pan/zoom must not
 re-render PlanLayers; keep element identity. The back of every object faces north (-y), as in 3D.

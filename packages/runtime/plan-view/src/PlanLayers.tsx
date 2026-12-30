@@ -6,7 +6,8 @@ import type { Building } from '@house/project-model';
 import { thicknessAt, wallRuns } from './geometry/wall-runs';
 import { PlanElement } from './PlanElement';
 import { PlanWalls } from './PlanWalls';
-import { planStack } from './shapes/plan-layer';
+import { planLayers } from './shapes/plan-layer';
+import { GroundShadows, HouseShadows } from './shapes/PlanShadows';
 interface Props {
   elements: Element[];
   building: Building | undefined;
@@ -23,7 +24,7 @@ export const PlanLayers = memo(function PlanLayers({
   prefix = '',
 }: Props): ReactElement {
   const runs = useMemo(() => wallRuns(elements), [elements]);
-  const { belowWalls, aboveWalls } = useMemo(() => planStack(elements), [elements]);
+  const layers = useMemo(() => planLayers(elements), [elements]);
   const draw = (e: Element): ReactElement => (
     <PlanElement
       key={e.id}
@@ -41,9 +42,13 @@ export const PlanLayers = memo(function PlanLayers({
   );
   return (
     <>
-      {belowWalls.map(draw)}
+      {layers.ground.map(draw)}
+      <GroundShadows plants={layers.planting} />
+      {[layers.planting, layers.floor, layers.circulation].flat().map(draw)}
+      <HouseShadows runs={runs} objects={layers.object} structure={layers.structure} />
+      {[layers.object, layers.overhead].flat().map(draw)}
       <PlanWalls runs={runs} />
-      {aboveWalls.map(draw)}
+      {[layers.opening, layers.structure].flat().map(draw)}
       <SelectedOutline element={elements.find((e) => e.id === selected)} />
     </>
   );

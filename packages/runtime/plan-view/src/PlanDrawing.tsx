@@ -52,7 +52,7 @@ export function PlanDrawing({
       </g>
       <g className="plan-annotations">
         <PlanDimensions elements={elements} view={view} />
-        <PlanRoomLabels elements={elements} view={view} />
+        <PlanRoomLabels elements={elements} view={view} selected={selected} />
         {showLabels && chosen && chosen.kind !== 'room' && (
           <SelectionTag
             element={chosen}

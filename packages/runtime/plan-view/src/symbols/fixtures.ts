@@ -16,6 +16,7 @@ export const sink: DrawSymbol = (w, d) => {
   const bowl = w * 0.36;
   const y = -d * 0.28;
   return {
+    material: 'stone',
     body: rect([-w / 2, -d / 2, w, d]),
     detail: [-w * 0.23, w * 0.23]
       .map(
@@ -50,6 +51,7 @@ export const appliances: DrawSymbol = (w, d) => {
   const split = -w * 0.02;
   const range = { x: w * 0.24, rx: w * 0.12, ry: d * 0.22 };
   return {
+    material: 'stone',
     body:
       rect([-w / 2, -d / 2, w / 2 + split, d]) + rect([split, -d / 2, w / 2 - split, d]),
     detail: [-1, 1]
@@ -69,6 +71,7 @@ export const washer: DrawSymbol = (w, d) => ({
 });
 /** Mechanical equipment: a box with one diagonal. */
 export const equipment: DrawSymbol = (w, d) => ({
+  material: 'metal',
   body: rect([-w / 2, -d / 2, w, d]),
   detail: line([-w / 2, d / 2], [w / 2, -d / 2]),
 });

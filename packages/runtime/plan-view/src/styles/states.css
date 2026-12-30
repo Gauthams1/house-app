@@ -1,33 +1,37 @@
-/* Hover and selection: redline, the colour used to mark up a drawing. */
+/* Hover shows an outline. The selected piece turns into blue foam: the one still in your hand. */
 .plan-element:hover :is(.body, .frame, .leaf, .above, .below, .opening) {
-  stroke: var(--plan-live);
+  stroke: var(--plan-live-line);
 }
 .plan-element:focus-visible
   :is(.body, .frame, .leaf, .above, .below, .opening, .surface, .floor) {
   stroke: var(--focus);
   stroke-width: 2.5px;
 }
-.plan-element.selected
-  :is(.body, .frame, .leaf, .swing, .above, .below, .opening, .gate, .surface) {
-  stroke: var(--plan-live);
+.plan-element.selected :is(.body, .frame, .below, .opening, .gate, .surface, .cut) {
+  fill: var(--plan-live);
+  stroke: var(--plan-live-line);
+  stroke-width: 1.5px;
+}
+.plan-element.selected :is(.swing, .above, .detail, .pane, .cross, .direction) {
+  stroke: var(--plan-live-line);
+}
+.plan-element.selected .above {
   stroke-width: 1.8px;
 }
-.plan-element.selected :is(.detail, .pane, .cross, .direction) {
-  stroke: var(--plan-live);
-}
 .plan-element.selected .leaf {
+  stroke: var(--plan-live-line);
   stroke-width: 3.5px;
 }
 .plan-element.selected .sweep {
-  fill: var(--plan-live-wash);
-}
-.plan-element.selected .cut {
   fill: var(--plan-live);
-  stroke: var(--plan-live);
+  fill-opacity: 0.6;
+}
+.plan-element.selected .floor {
+  fill: color-mix(in srgb, var(--plan-live) 62%, var(--plan-tile));
 }
 .plan .selected-outline {
-  fill: var(--plan-live-wash);
-  stroke: var(--plan-live);
+  fill: none;
+  stroke: var(--plan-live-line);
   stroke-width: 2px;
   pointer-events: none;
 }

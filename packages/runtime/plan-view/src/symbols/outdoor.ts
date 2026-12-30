@@ -43,6 +43,7 @@ export const canes: DrawSymbol = (w, d) => ({
 export const rock: DrawSymbol = (w, d) => {
   const [x, y] = [w / 2, d / 2];
   return {
+    material: 'stone',
     body: shape(
       [-x * 0.5, -y],
       [x * 0.45, -y * 0.9],
@@ -62,6 +63,7 @@ export const pot: DrawSymbol = (w, d) => ({
 });
 /** Panel of cells on a grid. */
 export const solarPanel: DrawSymbol = (w, d) => ({
+  material: 'metal',
   body: rect([-w / 2, -d / 2, w, d]),
   detail:
     cuts(w, 0.3, 6)
@@ -77,6 +79,7 @@ export const car: DrawSymbol = (w, d) => {
     `M${units(-w * 0.4)} ${units(y)}Q0 ${units(y + bow)} ${units(w * 0.4)} ${units(y)}`;
   const side = (x: number): string => line([x, -d * 0.28], [x * 0.92, d * 0.06]);
   return {
+    material: 'metal',
     body: rect([-w / 2, -d / 2, w, d], w * 0.26),
     detail: [
       glass(d * 0.17, d * 0.05),
@@ -89,6 +92,7 @@ export const car: DrawSymbol = (w, d) => {
   };
 };
 export const motorcycle: DrawSymbol = (w, d) => ({
+  material: 'metal',
   body: rect([-w * 0.14, -d / 2, w * 0.28, d], w * 0.14),
   detail:
     line([-w / 2, d * 0.2], [w / 2, d * 0.2]) +

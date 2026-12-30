@@ -15,11 +15,24 @@ it('draws every element of a real house once, with no broken numbers', () => {
   for (const e of ground) expect(markup.split(`data-id="${e.id}"`)).toHaveLength(2);
   expect(markup).not.toMatch(/NaN|undefined|Infinity/);
 });
-it('draws walls over furniture and doors over walls', () => {
+it('draws floors, then shadows, furniture, walls and doors on top of each other', () => {
   const markup = draw({});
-  const walls = markup.indexOf('plan-walls');
-  expect(markup.indexOf('plan-element furniture')).toBeLessThan(walls);
-  expect(markup.indexOf('plan-element door')).toBeGreaterThan(walls);
+  const at = (text: string): number => markup.indexOf(text);
+  const order = [
+    'plan-element component layer-ground',
+    'plan-element component layer-planting',
+    'plan-element room',
+    'plan-element furniture',
+    'plan-walls',
+    'plan-element door',
+  ].map(at);
+  expect(order).not.toContain(-1);
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+  const shades = [...markup.matchAll(/class="shade"/g)].map((m) => m.index);
+  expect(shades).toHaveLength(2);
+  expect(shades[0]).toBeLessThan(at('plan-element component layer-planting'));
+  expect(shades[1]).toBeGreaterThan(markup.lastIndexOf('plan-element room'));
+  expect(shades[1]).toBeLessThan(at('plan-element furniture layer-object'));
 });
 it('offers elements as buttons only in the interactive drawing', () => {
   expect(draw({})).not.toContain('role="button"');

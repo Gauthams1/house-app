@@ -4,14 +4,16 @@ import { areaLabel, usePreferences } from '@house/editor-react';
 import { planBounds } from '../plan-bounds';
 import { toScreen } from '../plan-camera';
 import type { PlanView } from '../plan-camera';
+import { floorFinish } from '../shapes/floor-finish';
 import { LINE, roomLabel } from './room-label';
 import type { RoomLabel } from './room-label';
 interface Props {
   elements: Element[];
   view: PlanView;
+  selected?: string;
 }
 /** Room names stand on clear floor. A room too full for its name shows a mark and a key. */
-export function PlanRoomLabels({ elements, view }: Props): ReactElement | null {
+export function PlanRoomLabels({ elements, view, selected }: Props): ReactElement | null {
   const preferences = usePreferences();
   if (!preferences.showLabels) return null;
   const area = (e: Element): string => areaLabel(e.width * e.depth, preferences);
@@ -21,7 +23,17 @@ export function PlanRoomLabels({ elements, view }: Props): ReactElement | null {
   const marked = labels.filter((l) => l.label?.mark).map((l) => l.room);
   return (
     <g className="plan-labels">
-      {labels.map(({ room, label }) => label && <RoomName key={room.id} label={label} />)}
+      {labels.map(
+        ({ room, label }) =>
+          label && (
+            <g
+              key={room.id}
+              className={`on-${room.id === selected ? 'live' : floorFinish(room.material)}`}
+            >
+              <RoomName label={label} />
+            </g>
+          ),
+      )}
       <RoomKey
         entries={marked.map((e) => ({ id: e.id, text: `${e.name}  ${area(e)}` }))}
         elements={elements}

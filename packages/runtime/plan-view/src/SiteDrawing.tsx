@@ -1,10 +1,12 @@
 import type { ReactElement } from 'react';
 import type { Building } from '@house/project-model';
-/** Property line and the setback line the house must stay inside. */
+import { PlotShadow } from './shapes/PlanShadows';
+/** The plot, its property line and the setback line the house must stay inside. */
 export function SiteDrawing({ building }: { building: Building }): ReactElement {
   const p = building.plot;
   return (
     <g className="plan-site">
+      <PlotShadow building={building} />
       <rect className="property" width={p.width * 50} height={p.depth * 50} />
       <rect
         className="setback"

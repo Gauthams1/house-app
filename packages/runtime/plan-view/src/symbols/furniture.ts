@@ -64,6 +64,7 @@ export const cornerSofa: DrawSymbol = (w, d) => {
 export const table: DrawSymbol = (w, d) => {
   const edge = Math.min(0.06, w / 8, d / 8);
   return {
+    material: 'wood',
     body: rect(whole(w, d), 0.04),
     detail: rect([-w / 2 + edge, -d / 2 + edge, w - edge * 2, d - edge * 2], 0.02),
   };
@@ -86,6 +87,7 @@ function merge(...parts: PathPair[]): PathPair {
   return {
     body: parts.map((p) => p.body).join(''),
     detail: parts.map((p) => p.detail).join(''),
+    top: parts.map((p) => p.top ?? '').join(''),
   };
 }
 /** Table with chairs along both long sides. The chairs are inside the footprint. */
@@ -97,7 +99,7 @@ export const diningSet: DrawSymbol = (w, d) => {
   const top = d - size * 1.3;
   return merge(
     ...centres.flatMap((x) => [seat([x, -row], size, 1), seat([x, row], size, -1)]),
-    { body: rect([-w / 2, -top / 2, w, top], 0.04), detail: '' },
+    { body: '', detail: '', top: rect([-w / 2, -top / 2, w, top], 0.04) },
   );
 };
 /** Small table with one chair at each end. */
@@ -106,8 +108,9 @@ export const bistroSet: DrawSymbol = (w, d) => {
   const end = d / 2 - size / 2;
   const top = d * 0.36;
   return merge(seat([0, -end], size, 1), seat([0, end], size, -1), {
-    body: rect([-w / 2, -top / 2, w, top], 0.03),
+    body: '',
     detail: '',
+    top: rect([-w / 2, -top / 2, w, top], 0.03),
   });
 };
 /** Four easy chairs around a low table. */
@@ -119,7 +122,11 @@ export const loungeSet: DrawSymbol = (w, d) => {
     seat([x, -y], size, 1),
     seat([-x, y], size, -1),
     seat([x, y], size, -1),
-    { body: rect([-w * 0.16, -d * 0.16, w * 0.32, d * 0.32], 0.04), detail: '' },
+    {
+      body: '',
+      detail: '',
+      top: rect([-w * 0.16, -d * 0.16, w * 0.32, d * 0.32], 0.04),
+    },
   );
 };
 export const stools: DrawSymbol = (w, d) => {
@@ -137,6 +144,7 @@ export const cabinet: DrawSymbol = (w, d) => {
   const front = turned ? w / 2 - 0.05 : d / 2 - 0.05;
   const joints = cuts(turned ? d : w, 0.6, 6);
   return {
+    material: 'wood',
     body: rect(whole(w, d)),
     detail: turned
       ? line([front, -d / 2], [front, d / 2]) +
@@ -147,6 +155,7 @@ export const cabinet: DrawSymbol = (w, d) => {
 };
 /** Stone top over a run of drawers: only the front edge and the unit joints show. */
 export const worktop: DrawSymbol = (w, d) => ({
+  material: 'stone',
   body: rect(whole(w, d)),
   detail:
     line([-w / 2, d / 2 - 0.06], [w / 2, d / 2 - 0.06]) +

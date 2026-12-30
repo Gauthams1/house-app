@@ -45,17 +45,12 @@ const layerByKind: Record<ElementKind, (e: Element) => PlanLayer> = {
 export function layerOf(e: Element): PlanLayer {
   return layerByKind[e.kind](e);
 }
-export interface PlanStack {
-  belowWalls: Element[];
-  aboveWalls: Element[];
-}
-/** Drawing order: ground, rooms, objects and roof lines under the walls; openings over them. */
-export function planStack(elements: Element[]): PlanStack {
-  const ranked = elements.map((e) => ({ e, rank: layers.indexOf(layerOf(e)) }));
-  ranked.sort((a, b): number => a.rank - b.rank);
-  const walls = layers.indexOf('opening');
-  return {
-    belowWalls: ranked.filter((r) => r.rank < walls).map((r) => r.e),
-    aboveWalls: ranked.filter((r) => r.rank >= walls).map((r) => r.e),
-  };
+/** Sorts elements into layers and keeps their order inside each. */
+export function planLayers(elements: Element[]): Record<PlanLayer, Element[]> {
+  const sorted = Object.fromEntries(layers.map((l) => [l, [] as Element[]])) as Record<
+    PlanLayer,
+    Element[]
+  >;
+  for (const e of elements) sorted[layerOf(e)].push(e);
+  return sorted;
 }

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Element, ElementKind } from '@house/editor-state';
-import { cutState, layerOf, planStack } from './plan-layer';
+import { cutState, layerOf, planLayers } from './plan-layer';
 import { floorFinish } from './floor-finish';
 const el = (id: string, kind: ElementKind, over: Partial<Element> = {}): Element => ({
   id,
@@ -22,8 +22,8 @@ const component = (
   el(type, 'component', { height, architecture: { type, offset, anchor: 'building' } });
 const ids = (elements: Element[]): string[] => elements.map((e) => e.id);
 
-it('draws ground, rooms, objects and roof lines under the walls and openings over them', () => {
-  const stack = planStack([
+it('sorts elements into the layers they are drawn in', () => {
+  const layers = planLayers([
     el('window', 'window'),
     el('void', 'void'),
     el('sofa', 'furniture'),
@@ -34,19 +34,20 @@ it('draws ground, rooms, objects and roof lines under the walls and openings ove
     component('lawn', -0.15, 0.08),
     component('planting', 0, 3),
   ]);
-  expect(ids(stack.belowWalls)).toEqual([
-    'lawn',
-    'planting',
-    'room',
-    'void',
-    'sofa',
-    'canopy',
+  expect(Object.entries(layers).map(([layer, e]) => [layer, ...ids(e)])).toEqual([
+    ['ground', 'lawn'],
+    ['planting', 'planting'],
+    ['floor', 'room'],
+    ['circulation', 'void'],
+    ['object', 'sofa'],
+    ['overhead', 'canopy'],
+    ['opening', 'window', 'door'],
+    ['structure', 'column'],
   ]);
-  expect(ids(stack.aboveWalls)).toEqual(['window', 'door', 'column']);
 });
 it('keeps the given order inside a layer and leaves the input alone', () => {
   const input = [el('b', 'furniture'), el('a', 'furniture'), el('r', 'room')];
-  expect(ids(planStack(input).belowWalls)).toEqual(['r', 'b', 'a']);
+  expect(ids(planLayers(input).object)).toEqual(['b', 'a']);
   expect(ids(input)).toEqual(['b', 'a', 'r']);
 });
 it.each([

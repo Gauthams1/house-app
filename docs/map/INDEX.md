@@ -14,7 +14,7 @@ the repo tree. Search inside map files with grep, not by re-reading.
 | editor-state    | Redux document state, commands, undo/redo, preferences, selection             | project-model                                                |
 | editor-react    | React/session layer: hooks, store, levels, selection, preferences             | editor-state, project-model                                  |
 | scene           | 3D view runtime: three meshes, gestures, fit/capture/render settings, pan     | editor-state, project-model                                  |
-| plan-view       | 2D plan: camera, walls, object symbols, names, dimensions, project previews   | editor-react, editor-state, project-model, scene, ui         |
+| plan-view       | 2D plan: camera, walls, symbols, shadows, names, dimensions, project previews | editor-react, editor-state, project-model, scene, ui         |
 | workspace-shell | app shell: toolbar, bottom bar, layout composition                            | panel-system, ui                                             |
 | features (each) | building-controls, asset-library, project-browser, settings, properties-panel | editor-react, editor-state, ui (+ project-model where noted) |
 | editor-ui       | screens/composition; projects/ library/recovery, drawings/ exports, home/ UI  | everything (root composition)                                |

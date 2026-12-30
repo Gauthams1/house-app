@@ -6,6 +6,11 @@
 .plan .floor {
   stroke: none;
 }
+.plan .shade {
+  fill: var(--plan-shade);
+  stroke: none;
+  pointer-events: none;
+}
 .plan :is(.surface, .below) {
   stroke: var(--plan-faint);
   stroke-width: 0.8px;
@@ -24,7 +29,7 @@
   stroke-width: 1px;
 }
 .plan-walls .low {
-  fill: var(--plan-object);
+  fill: var(--plan-tile);
   stroke: var(--plan-ink);
   stroke-width: 1px;
 }
@@ -33,6 +38,15 @@
   stroke: var(--plan-fine);
   stroke-width: 1px;
   stroke-linejoin: round;
+}
+.plan .wood {
+  fill: var(--plan-wood);
+}
+.plan .stone {
+  fill: var(--plan-stone);
+}
+.plan .metal {
+  fill: var(--plan-metal);
 }
 .plan .detail {
   fill: none;
@@ -77,8 +91,8 @@
 }
 .plan .pane {
   fill: none;
-  stroke: var(--plan-pane);
-  stroke-width: 1.4px;
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
 }
 .plan .leaf {
   fill: none;
@@ -90,8 +104,17 @@
   stroke: var(--plan-fine);
   stroke-width: 0.8px;
 }
+.plan .ramp .body {
+  fill: var(--plan-paving);
+}
+/* The garden wall is cut too, but the house stays the darkest thing on the plan. */
+.plan :is(.type-boundary, .type-retaining) .cut {
+  fill: var(--plan-faint);
+  stroke: var(--plan-fine);
+}
 .plan .sweep {
-  fill: transparent;
+  fill: var(--plan-object);
+  fill-opacity: 0.42;
   stroke: none;
 }
 .plan .hit {
@@ -122,7 +145,7 @@
   display: none;
 }
 .plan .opening {
-  fill: var(--plan-halo);
+  fill: var(--plan-plot);
   stroke: var(--plan-ink);
   stroke-width: 1px;
   stroke-dasharray: 6 4;
@@ -138,6 +161,7 @@
   stroke-width: 1px;
 }
 .plan-site .property {
+  fill: var(--plan-plot);
   stroke-dasharray: 18 4 3 4;
 }
 .plan-site .setback {

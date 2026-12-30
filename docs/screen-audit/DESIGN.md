@@ -1,0 +1,71 @@
+# Redesign: the model table
+
+The user released the current look and asked for the best of several designers. Source of the design:
+OpenDesign projects "Home final: projects and dialogs", "Home final: settings" and the workspace pages.
+
+## How it was chosen
+
+| Direction            | Designer      | Idea                                                           |
+| -------------------- | ------------- | -------------------------------------------------------------- |
+| A "Open leaf"        | Astra         | White sheet; each door swing links the plan to a room schedule |
+| B "Model table"      | Claude Opus   | The house is a model on a table under one sun                  |
+| C "Dimension string" | Claude Sonnet | Every size is a dimension on the drawing you can type into     |
+
+Two blind reviews without designer names: Astra ranked C first, Claude Sonnet ranked B first, and a look at
+every rendered page in both themes confirmed B. **B is the base**, with these parts of the others:
+
+- From C: a dimension for every room; door offset, width and remaining wall written and edited on the
+  drawing; Find in the top bar, opened with `/`; keys on the 3D views; projects in an aligned grid.
+- From A: the mark (an H whose crossbar is a wall with an open door); names that wrap instead of being cut;
+  fields in named groups; delete kept away from Open; a plain list of rooms with areas.
+- Left out: the red accent of A and C; C's idea of having no properties panel, because people look for one;
+  A's room names outside the plan on leader lines.
+- Changed in B after the reviews: fields and buttons looked like wireframes, trays changed width with each tab,
+  New project was a blue slab, and the 3D view buttons were rendered pictures.
+
+## The rules
+
+1. **The drawing is the only ornament.** No bordered cards, icon badges, pills, uppercase labels or gradients.
+2. **What is decided is card, timber and stone.** Floors and objects have the colour of what they are made of.
+3. **Blue foam is the piece in your hand**: the selection, the thing being placed, the one next step on a
+   page. Nothing else is blue.
+4. **Black is the cut**: walls in section, and the chosen option in a control.
+5. **One sun.** Hard shadows fall right and down, 0.22 m for each metre of height. Indoors everything is cut at
+   1.2 m, the height of the plan.
+6. Both themes for everything. Text 4.5:1, control parts 3:1, no text under 11 px, no target under 28 px.
+7. Type: Archivo for the interface, National Park for names. Both are OFL-1.1 and will ship with the app.
+
+## Frame
+
+- **Bar, 48 px**: mark, Projects, Design, Settings, then what the page needs.
+- **Workspace**: left tray (floor plates, then Model, Build, Library), the drawing edge to edge, a 36 px strip under it,
+  right tray (Selection, Issues, Assistant). Trays are 288 px for every tab, so the drawing never moves when a tab
+  changes. Below 1180 px both become rails and one opens at a time.
+- **Projects**: isometric models of the real houses, the open project largest.
+- **Wording**: Assets → Library, checkpoint and snapshot → earlier version, review items → issues.
+
+## Build order
+
+| Slice                                                        | State |
+| ------------------------------------------------------------ | ----- |
+| Plan in real materials with one sun and blue selection       | done  |
+| Isometric model of a house, from the same data as the plan   | next  |
+| Foundation: tokens, fonts, icons, buttons and fields         | open  |
+| Workspace frame: bar, trays, strip                           | open  |
+| Panels: Model, Build, Library, Selection, Issues, Assistant  | open  |
+| Editing and placing on the drawing, history with named steps | open  |
+| Projects page and dialogs                                    | open  |
+| Settings pages                                               | open  |
+| Exported sheet drawn by the plan renderer (S07)              | open  |
+
+## First slice: evidence
+
+- Every floor has its material colour; tables, counters and cars no longer look like white boxes. Walls, posts,
+  furniture and trees throw shadows that follow their real outline (an L-shaped sofa throws an L).
+- Shadows of one layer are one path, so they never add up to a darker patch, and each object keeps its own: a drag
+  works out one again.
+- The plot is a slab on the table; the garden wall is lighter than the house walls.
+- Room names take their edge colour from the floor behind them.
+- Measured at 1440×900 on the 175-element villa, development build: pan, zoom and drag hold 60 frames a second (median
+  16.0 to 16.7 ms, 95% under 19 ms, first frame of a pan or drag 94 to 132 ms).
+- 13 browser interaction checks and 1127 tests pass. Not run: native acceptance, VoiceOver.

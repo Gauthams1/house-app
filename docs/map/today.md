@@ -3,7 +3,7 @@
 ## 2026-12-30 — Screen audit and redesign (in progress)
 
 - Audit, fixes, evidence and limits: [screen audit](../screen-audit/AUDIT.md). Branch screen-audit-2026-12.
-- Done: defect slice; plan drawing (packages/runtime/plan-view). Next: choose a direction from Astra + Claude, then build by slice.
+- Done: defect slice; plan drawing; direction chosen from Astra + Claude, now built by slice: [design](../screen-audit/DESIGN.md).
 
 ## 2026-12-15 — Realistic residential assets
 
