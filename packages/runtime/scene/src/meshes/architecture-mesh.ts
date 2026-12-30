@@ -24,9 +24,13 @@ function fins(e: Element, group: Group): Group {
   return group;
 }
 
+/** The plot lies this far below the ground floor. Garden walls reach down to it. */
+const FOOT = 0.23;
 function componentBox(e: Element): Mesh {
-  const h = e.height ?? 0.2;
-  const mesh = box([e.width, h, e.depth], [e.width / 2, h / 2, e.depth / 2], 0xffffff);
+  const foot = e.architecture?.type === 'boundary' ? FOOT : 0;
+  const h = (e.height ?? 0.2) + foot;
+  const middle: [number, number, number] = [e.width / 2, h / 2 - foot, e.depth / 2];
+  const mesh = box([e.width, h, e.depth], middle, 0xffffff);
   if (Array.isArray(mesh.material))
     mesh.material.forEach((m): void => {
       m.dispose();

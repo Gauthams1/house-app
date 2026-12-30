@@ -1,6 +1,15 @@
 import { expect, it } from 'vitest';
-import { Group, Mesh, MeshBasicMaterial, Raycaster, Vector3, DoubleSide } from 'three';
+import {
+  Box3,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  Raycaster,
+  Vector3,
+  DoubleSide,
+} from 'three';
 import { villaState } from './meshes/large-building-fixture';
+import { architectureMesh } from './meshes/architecture-mesh';
 import { updateSiteGround } from './meshes/site-ground';
 import { pitGeometry } from './meshes/site-ground-geometry';
 import type { SpatialViewState } from './scene-types';
@@ -46,6 +55,15 @@ it('hides what lies in the earth without a colour of its own', () => {
       true,
     ),
   ).toEqual([]);
+});
+it('stands garden walls on the plot, which lies below the ground floor', () => {
+  const state = villaState('exterior');
+  const wall = state.elements.find((e) => e.architecture?.type === 'boundary');
+  if (!wall) throw new Error('No garden wall');
+  const { min, max } = new Box3().setFromObject(architectureMesh(wall));
+  const plot = ground(state).getObjectByName('grade-base') as Mesh;
+  expect(min.y).toBeLessThan(new Box3().setFromObject(plot).max.y);
+  expect(max.y).toBeCloseTo(wall.height ?? 0);
 });
 it('shows the plot in Exterior and Site only, without building it again', () => {
   const state = villaState('exterior');
