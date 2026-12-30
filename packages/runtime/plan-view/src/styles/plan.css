@@ -21,6 +21,7 @@
   --plan-paving: light-dark(#dddad2, #45443f);
   --plan-leaf: light-dark(#8fa66f, #5e7743);
   --plan-leaf-line: light-dark(#48592f, #b5ca92);
+  --plan-grid: light-dark(rgb(28 34 33 / 10%), rgb(244 240 230 / 8%));
   /* floors */
   --plan-floor: light-dark(#f1f1ee, #4d4c48);
   --plan-tile: light-dark(#f4f1e9, #565249);
@@ -60,4 +61,10 @@
   fill: none;
   stroke: var(--edge);
   stroke-width: 1px;
+}
+.plan .plan-grid {
+  fill: none;
+  stroke: var(--plan-grid);
+  stroke-width: 1px;
+  pointer-events: none;
 }

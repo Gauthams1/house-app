@@ -110,6 +110,3 @@ fieldset.fields {
     animation-iteration-count: 1 !important;
   }
 }
-.canvas[data-grid='false'] {
-  background-image: none;
-}

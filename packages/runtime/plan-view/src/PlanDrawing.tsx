@@ -14,6 +14,8 @@ import { PlanRoomLabels } from './annotations/PlanRoomLabels';
 import { ArrivalDrawing } from './ArrivalDrawing';
 import { isDetailed, pixelsPerMetre, UNITS, viewTransform } from './plan-camera';
 import type { PlanView } from './plan-camera';
+import { PlanGrid } from './grid/PlanGrid';
+import { gridPatch } from './grid/grid-patch';
 import { PlanLayers } from './PlanLayers';
 import { FloorPatterns } from './shapes/FloorPatterns';
 import { SiteDrawing } from './SiteDrawing';
@@ -33,7 +35,7 @@ export function PlanDrawing({
   avoid,
 }: Props): ReactElement {
   const { width, height } = view.size;
-  const { names, dimensions } = usePlanParts();
+  const { names, dimensions, grid } = usePlanParts();
   const { building, elements: all, activeLevel } = useWorkspace();
   const prefix = useId();
   return (
@@ -46,6 +48,7 @@ export function PlanDrawing({
       <FloorPatterns prefix={prefix} />
       <g data-model-space transform={viewTransform(view)}>
         {building && <SiteDrawing building={building} />}
+        {grid && <PlanGrid {...gridPatch(view)} />}
         <ArrivalDrawing elements={all} level={activeLevel} building={building} />
         <PlanLayers
           elements={elements}
