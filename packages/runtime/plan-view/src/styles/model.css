@@ -1,3 +1,19 @@
+/* Nothing stands here yet: the edge of the land, drawn with the dashes of a hidden line. */
+.empty-plot {
+  flex: none;
+  overflow: visible;
+  color: var(--muted);
+  pointer-events: none;
+}
+.empty-plot path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+.empty-plot .plot-edge {
+  stroke-dasharray: 6 4;
+}
 /* The house as a card model. Floors keep the colours of the plan; blocks get three tones. */
 .plan.house-model {
   --model-card: light-dark(#f6f6f2, #bdb7a9);

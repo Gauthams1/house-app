@@ -1,8 +1,10 @@
 import type { ReactElement, ReactNode, RefObject } from 'react';
+import { cn } from '../lib/cn';
 import { Dialog, DialogContent, DialogTitle } from '../primitives/dialog';
 import { IconButton } from '../controls/IconButton';
 interface Props {
   initialFocus?: RefObject<HTMLElement | null>;
+  className?: string;
   title: string;
   children: ReactNode;
   close: () => void;
@@ -12,6 +14,7 @@ export function ConfirmationDialog({
   children,
   close,
   initialFocus,
+  className,
 }: Props): ReactElement {
   return (
     <Dialog
@@ -22,7 +25,7 @@ export function ConfirmationDialog({
     >
       <DialogContent
         initialFocus={initialFocus}
-        className="project-dialog"
+        className={cn('project-dialog', className)}
         showCloseButton={false}
       >
         <header>

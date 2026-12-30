@@ -6,8 +6,10 @@ import type { EditorStore, ProjectFile } from '@house/editor-state';
 import {
   activeProjectId,
   createLibraryProject,
+  LibraryError,
   openLibraryProject,
   saveActiveProject,
+  setProjectTrashed,
 } from './project-library';
 import { readViews, resolveView, writeViews } from './project-library-storage';
 import type { Views } from './project-library-storage';
@@ -26,10 +28,10 @@ export function loadProject(
   mode: 'import' | 'restore' = 'import',
 ): void {
   if (mode === 'restore' && store.getState().workspace.readOnly)
-    throw new Error('Reviewer cannot restore a checkpoint.');
+    throw new Error('Reviewers cannot restore an earlier version.');
   const file = parseProject(text);
   if (!preserveUnreadableRecovery())
-    throw new Error('Could not preserve unreadable recovery.');
+    throw new LibraryError('There is no room to keep the unreadable data.');
   if (mode === 'import')
     createLibraryProject(
       file,
@@ -48,6 +50,24 @@ export function openSavedProject(store: EditorStore, id: string): void {
   );
   store.dispatch(projectFileOpened(file));
   changeAppSession({ selected: '' });
+}
+/** Moves a project to Trash or back. Trashing the open project closes it. */
+export function changeProjectTrash(
+  store: EditorStore,
+  id: string,
+  trashed: boolean,
+): void {
+  const closes = trashed && id === activeProjectId();
+  setProjectTrashed(
+    id,
+    trashed,
+    currentProject(store),
+    store.getState().preferences.localRecovery,
+  );
+  if (!closes) return;
+  store.dispatch(
+    projectFileOpened({ version: 1, name: 'No project open', elements: [] }),
+  );
 }
 export function downloadFile(name: string, content: BlobPart, type: string): void {
   const url = URL.createObjectURL(new Blob([content], { type }));

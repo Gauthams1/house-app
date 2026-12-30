@@ -11,11 +11,12 @@ export async function runFileOperation(
 ): Promise<void> {
   const bridge = window.houseDesktop?.files;
   if (!bridge || fileSession().busy || fileSession().prompt) return;
-  changeFileSession({ busy: true, message: '' });
+  changeFileSession({ busy: true, message: '', failed: false });
   try {
     await checkOrPerform(store, action);
   } catch (error) {
     changeFileSession({
+      failed: true,
       message: error instanceof Error ? error.message : 'File operation failed',
     });
   } finally {
@@ -45,11 +46,12 @@ export async function resolveFilePrompt(
   const prompt = fileSession().prompt,
     bridge = window.houseDesktop?.files;
   if (!prompt || !bridge || fileSession().busy) return;
-  changeFileSession({ busy: true, message: '' });
+  changeFileSession({ busy: true, message: '', failed: false });
   try {
     await finishPrompt(store, save);
   } catch (error) {
     changeFileSession({
+      failed: true,
       message: error instanceof Error ? error.message : 'File operation failed',
     });
   } finally {

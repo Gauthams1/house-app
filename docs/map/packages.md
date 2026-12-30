@@ -45,7 +45,7 @@ feature packages must not mutate state directly — only via commands defined he
 ## editor-react (`packages/state/editor-react`)
 
 State ↔ React binding. app-session, store, commands, levels, selection,
-preferences. Gotcha: prefer selectors for visible elements; don't subscribe
+preferences, hand/ (the piece being placed). Gotcha: prefer selectors for visible elements; don't subscribe
 top-of-tree in hot components.
 
 ## scene (`packages/runtime/scene`)
@@ -61,14 +61,16 @@ symbols/ object drawings; shapes/ layers and hatches; annotations/ names, dimens
 (screen pixels). Styles export: `@house/plan-view/styles.css`. Gotcha: pan/zoom must not
 re-render PlanLayers; keep element identity. The back of every object faces north (-y), as in 3D.
 model/ builds `HouseModel`, the isometric card model, from the same symbols, walls and shadows:
-storeys → pieces (blocks) → paint order (viewer south-west) → faces merged by colour.
+storeys → pieces (blocks) → paint order (viewer south-west) → faces merged by colour. Sized in em:
+one em is a metre; `modelSize` gives the size without drawing; `EmptyPlot` outlines a plot.
 
 ## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 
 Panel contracts/frames/layout/state/accessibility above ui; below it the shell
 (toolbar, bottom bars, composition). Both leaf-ward; feature packages mount here.
 Compact visibility is derived separately from configured docks; shell toolbar
-slot stays outside window region. Resize widths protect canvas budget.
+slot stays outside window region. Resize widths protect canvas budget. strip/ `DrawingStrip`
+is the row of controls under a drawing.
 
 ## Feature packages (`packages/{building-controls,asset-library,project-browser,settings,properties-panel}`)
 
@@ -86,8 +88,8 @@ exports and isolated local state. MCP tab visibility uses the same registry gate
 ## editor-ui (`packages/shell/editor-ui`)
 
 Root composes screens/canvases; public/brand owns Home SVG identity/Dock assets. projects/ owns project library, recovery, portable
-file services/UI; drawings/ owns model-derived export/preview adapters; home/ owns
-presentation. Native file coordination stays in files/. Public capability packages
+file services/UI; drawings/ owns model-derived export/preview adapters; home/ owns the
+Projects page and its dialogs; bar/ the app bar, whose slot a page fills with `<BarSlot>`. Native file coordination stays in files/. Public capability packages
 stay independent; BIM mutations use commands and no renderer filesystem APIs.
 
 ## desktop-bridge + apps/desktop (`packages/foundation/desktop-bridge`, `apps/desktop/src`)

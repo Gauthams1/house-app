@@ -54,7 +54,7 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 | Workspace frame: bar, trays, strip                           | open  |
 | Panels: Model, Build, Library, Selection, Issues, Assistant  | open  |
 | Editing and placing on the drawing, history with named steps | open  |
-| Projects page and dialogs                                    | open  |
+| Projects page and dialogs                                    | done  |
 | Settings pages                                               | open  |
 | Exported sheet drawn by the plan renderer (S07)              | open  |
 
@@ -91,3 +91,21 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 - All 32 examples in Settings, UI Components captured in both themes; axe finds no contrast error on 21 pages in
   both themes. One known finding is left: "Move to Trash" is announced as "Delete project", fixed with Projects.
 - Not run: Electron and VoiceOver.
+
+## Fourth slice: evidence (app bar, Projects and its dialogs)
+
+- Every page shares one 48 px bar: mark, page names, then a slot that the page on screen fills. The office name and
+  the author's initials left the bar; both stay in Settings.
+- Projects shows the open project as a detailed model on its plot, and the others at one common scale with a scale
+  bar, so a pavilion looks small beside a villa. Pointing at a house lifts its floors apart. The first visit offers
+  the eight starting houses as models; New project offers the same ones, and nothing is typed twice.
+- `/` jumps to Find, Escape empties it, Shift+F10 or a right click opens a project's menu. Restoring from Trash acts
+  at once and offers Open. "Move to Trash" is now announced as what it says (audit H01, axe).
+- An unreadable project library no longer locks saving for good: the text is copied to its own key first, a strip
+  offers it as a file, and saving goes on with the next project. Without room for the copy Home still refuses. Tried in
+  Chrome: small and 3 MB broken libraries, a restart afterwards, and a 101st project.
+- Seen in both themes at 1440×900, 1920×1200, 1024×700 and 800×600 with 0, 1, 2, 8, 15 and 40 projects, and in 22
+  states at 1440×900; axe finds nothing on the page or in its dialogs. With 40 projects (development build): page 245 ms, dialog 110 ms, a typed letter 20 ms,
+  lift 60 frames a second with one frame of 33 ms.
+- Four acceptance scenarios (keyboard, plot, field errors, view memory) pass against the web build in Chrome with real
+  key and mouse events. Not run: native acceptance, the Mac's own open dialog, VoiceOver.

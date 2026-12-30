@@ -42,7 +42,8 @@ export class RecoveryStorage {
       this.persist(text, history);
       this.error = '';
     } catch {
-      this.error = 'Device storage is full or unavailable. Export a project backup.';
+      this.error =
+        'Storage on this device is full or unavailable. Save a copy of your project.';
     }
   }
   recovered(): ProjectFile | undefined {
@@ -54,7 +55,7 @@ export class RecoveryStorage {
     } catch {
       this.unreadable.block();
       this.error =
-        'Stored project is invalid; its original contents are preserved. Import a known-good backup.';
+        'Saved data can’t be read. Home has kept the unreadable data. Open a project file or start a new project to save again.';
       return undefined;
     }
   }
@@ -67,7 +68,7 @@ export class RecoveryStorage {
   }
   reportUnavailable(): void {
     this.error =
-      'Device storage unavailable. Export a backup; preferences may not persist.';
+      'Storage on this device is unavailable. Save a copy of your project; settings may be lost too.';
   }
   clearError(): void {
     if (!this.unreadable.isBlocked()) this.error = '';

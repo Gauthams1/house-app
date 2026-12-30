@@ -1,25 +1,18 @@
-import { insertText, click, press, sleep } from '../input.mjs';
+import { press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
 import {
   activeProject,
-  clickText,
   clickUndo,
+  createProject,
   fieldState,
   goTo,
   openPlotFields,
-  point,
   typeInField,
   undoSnapshots,
 } from '../ui.mjs';
 const BUILD = '#house-panel-build';
-async function createProject({ client, rec, memo }) {
-  await goTo(client, 'Projects');
-  await clickText(client, 'button', 'New project', true);
-  await click(client, await point(client, '[role=dialog] input'));
-  await client.evaluate('document.activeElement.select()');
-  await insertText(client, 'HB04 plot QA');
-  await clickText(client, '[role=dialog] button', 'Create and open', true);
-  await sleep(1500);
+async function createPlotProject({ client, rec, memo }) {
+  await createProject(client, 'HB04 plot QA');
   memo.created = await activeProject(client);
   rec.check('creates and opens the new project', memo.created.name, 'HB04 plot QA');
 }
@@ -69,7 +62,7 @@ async function reopenKeepsPlot(context) {
   rec.check('the field shows the saved width', width.value, '24');
 }
 export const plotBoundary = scenario('plot-boundary', [
-  createProject,
+  createPlotProject,
   editPlotTo24By30,
   zeroAndNegativeAreRefused,
   undoRestoresDepth,

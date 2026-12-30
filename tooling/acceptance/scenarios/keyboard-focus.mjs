@@ -1,6 +1,13 @@
 import { META, press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
-import { clickText, focusedLabel, goTo, openProject, viewState } from '../ui.mjs';
+import {
+  clickText,
+  focusedLabel,
+  goTo,
+  hasProject,
+  openProject,
+  viewState,
+} from '../ui.mjs';
 const trigger = 'button[aria-label="Project actions for test mcp"]';
 const dialog = '[role=alertdialog],[role=dialog]';
 const exists = (client, selector) =>
@@ -15,11 +22,7 @@ async function menuOpensWithKeyboard({ client, rec }) {
     await exists(client, '[role=menu]'),
     true,
   );
-  rec.check(
-    'focus moves to the destructive item',
-    await focusedLabel(client),
-    'Delete project test mcp',
-  );
+  rec.check('focus moves to its first item', await focusedLabel(client), 'Move to Trash');
 }
 async function confirmationStartsOnCancel({ client, rec }) {
   await press(client, 'Enter');
@@ -34,14 +37,7 @@ async function escapeReturnsFocus({ client, rec }) {
     await focusedLabel(client),
     'Project actions for test mcp',
   );
-  rec.check(
-    'the project was not deleted',
-    await exists(
-      client,
-      'button[aria-label="Continue test mcp"], button[aria-label="Open test mcp"]',
-    ),
-    true,
-  );
+  rec.check('the project was not deleted', await hasProject(client, 'test mcp'), true);
 }
 async function floorShortcutsChangeFloor({ client, rec }) {
   await openProject(client, 'test mcp');

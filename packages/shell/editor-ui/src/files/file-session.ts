@@ -9,6 +9,8 @@ export interface FilePrompt {
 interface FileSession {
   busy: boolean;
   message: string;
+  /** The message says what went wrong, not what was done. */
+  failed: boolean;
   files: Readonly<Record<string, ProjectFileInfo | null>>;
   prompt: FilePrompt | null;
 }
@@ -17,7 +19,7 @@ const never = (): boolean => false;
 /** Native file-flow state; every change publishes a fresh snapshot, as before. */
 export class FileSessionStore {
   private readonly state = new Observable<FileSession>(
-    { busy: false, message: '', files: {}, prompt: null },
+    { busy: false, message: '', failed: false, files: {}, prompt: null },
     never,
   );
   readonly get = this.state.get;

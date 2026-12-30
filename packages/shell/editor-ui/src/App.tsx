@@ -9,7 +9,7 @@ import { useSelector } from 'react-redux';
 import type { RootState } from '@house/editor-state';
 import { SettingsPage } from '@house/settings';
 import { settingsServices } from './settings-adapters/SettingsAdapters';
-import { HomePage } from './HomePage';
+import { HomePage } from './home/HomePage';
 import { WorkspaceRoute } from './WorkspaceRoute';
 import { activeProjectId, subscribeProjects } from './projects/project-library';
 export function App(): ReactElement {
@@ -36,9 +36,6 @@ export function App(): ReactElement {
       <BarSlotContext value={slot}>
         {page === 'home' && (
           <HomePage
-            openSettings={(): void => {
-              setPage('settings');
-            }}
             openProject={(): void => {
               setPage('design');
             }}

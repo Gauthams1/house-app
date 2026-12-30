@@ -47,12 +47,30 @@ export async function goTo(client, page) {
   await clickText(client, 'nav[aria-label="Main"] button', page, true);
   await sleep(900);
 }
+const projectButton = '.home button';
+/** Whether the Projects page offers the project, as the open one or on the shelf. */
+export async function hasProject(client, name) {
+  const found = [`Continue ${name}`, `Open ${name}`].map((text) =>
+    textPoint(client, projectButton, text),
+  );
+  return (await Promise.all(found)).some(Boolean);
+}
 export async function openProject(client, name) {
   await goTo(client, 'Projects');
-  const label = (verb) => `button[aria-label="${verb} ${name}"]`;
-  await clickSelector(client, `${label('Open')}, ${label('Continue')}`);
+  const open = await textPoint(client, projectButton, `Continue ${name}`);
+  await clickText(client, projectButton, `${open ? 'Continue' : 'Open'} ${name}`);
   await sleep(900);
   await goTo(client, 'Design');
+}
+/** Goes through the New project dialog with its suggested model. */
+export async function createProject(client, name) {
+  await goTo(client, 'Projects');
+  await clickText(client, 'button', 'New project', true);
+  await sleep(500);
+  await client.evaluate('document.activeElement.select()');
+  await insertText(client, name);
+  await clickText(client, '[role=dialog] button', 'Create project', true);
+  await sleep(1500);
 }
 /** The active project as persisted by the app, reduced to what checks need. */
 export function activeProject(client) {

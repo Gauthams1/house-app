@@ -4,10 +4,11 @@ import { elementChanged, preferencesChanged } from '@house/editor-state';
 import { createRendererStore } from '../rendererStore';
 import { currentProject, loadProject, openSavedProject } from './project-transfer';
 import { activeProjectId, libraryProjects } from './project-library';
-import { libraryKey } from './project-library-storage';
+import { libraryKey, parseLibrary } from './project-library-storage';
 import { MemoryStorage } from './storage-fixture';
 import { exampleProjects } from './example-projects';
 import { checkpoints } from './recovery-storage';
+import { unreadableData, unreadableRecovery } from './unreadable-recovery';
 beforeEach((): void => {
   vi.stubGlobal('localStorage', new MemoryStorage());
   vi.stubGlobal('window', {});
@@ -97,13 +98,26 @@ it('preserves same-name projects as separate identities', (): void => {
   openSavedProject(store, id);
   expect(currentProject(store)).toEqual(before);
 });
-it('keeps corrupt library bytes and refuses destructive replacement', (): void => {
+it('sets corrupt library bytes aside before a new project replaces them', (): void => {
   localStorage.setItem(libraryKey, '{unreadable');
   const store = createRendererStore();
   const before = currentProject(store);
+  expect(unreadableData()).toBe('{unreadable');
+  expect(localStorage.getItem(libraryKey)).toBe('{unreadable');
+  loadProject(store, JSON.stringify({ ...before, name: 'New house' }));
+  expect([unreadableData(), unreadableRecovery()]).toEqual([null, '{unreadable']);
+  expect(parseLibrary(localStorage.getItem(libraryKey) ?? '').projects).toHaveLength(2);
+});
+it('refuses to replace corrupt library bytes that it cannot copy', (): void => {
+  localStorage.setItem(libraryKey, '{unreadable');
+  const store = createRendererStore();
+  const before = currentProject(store);
+  vi.spyOn(localStorage, 'setItem').mockImplementation((): never => {
+    throw new Error('Full');
+  });
   expect((): void => {
     loadProject(store, JSON.stringify({ ...before, name: 'New house' }));
-  }).toThrow('preserved');
+  }).toThrow('no room');
   expect(currentProject(store)).toEqual(before);
   expect(localStorage.getItem(libraryKey)).toBe('{unreadable');
 });

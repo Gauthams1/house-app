@@ -34,7 +34,7 @@ it('retains invalid raw recovery across automatic saves', (): void => {
   clearStorageError();
   writeRecovery(project, 5);
   expect(storage.getItem('house-project')).toBe('{broken');
-  expect(storageError()).toContain('preserved');
+  expect(storageError()).toContain('has kept');
   expect(unreadableRecovery()).toBe('{broken');
 });
 it('keeps unreadable contents separately when a valid project replaces recovery', (): void => {

@@ -1,12 +1,12 @@
 import { memo, useId, useMemo } from 'react';
-import type { CSSProperties, ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import type { Element } from '@house/editor-state';
 import type { Building } from '@house/project-model';
 import { castShadow } from '../geometry/shadow';
 import { FloorPatterns } from '../shapes/FloorPatterns';
 import { FacePaths } from './FacePaths';
 import { houseScene, plateCorners, TABLE_SHADOW } from './house-scene';
-import type { HouseScene } from './house-scene';
+import { sizeInMetres } from './model-size';
 import { flatAt, GROUND } from './projection';
 import { SiteModel } from './SiteModel';
 import { PLATE } from './storeys';
@@ -71,11 +71,3 @@ export const HouseModel = memo(function HouseModel({
     </svg>
   );
 });
-function sizeInMetres([, , width, height]: HouseScene['viewBox']): CSSProperties {
-  const [wide, high] = [width.toFixed(2), height.toFixed(2)];
-  return {
-    ...{ '--model-width': wide, '--model-height': high },
-    width: `${wide}em`,
-    height: `${high}em`,
-  };
-}

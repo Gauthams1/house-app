@@ -1,26 +1,27 @@
 import {
   Button,
-  Icon,
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
+  Icon,
 } from '@house/ui';
 import type { ReactElement } from 'react';
-export function ProjectMenu({
-  name,
-  remove,
-}: {
+import type { ProjectMenuState } from './useProjectMenu';
+interface Props {
   name: string;
+  menu: ProjectMenuState['menu'];
   remove: () => void;
-}): ReactElement {
+}
+export function ProjectMenu({ name, menu, remove }: Props): ReactElement {
   return (
-    <DropdownMenu>
+    <DropdownMenu open={menu.open} onOpenChange={menu.change}>
       <DropdownMenuTrigger
         render={
           <Button
             variant="ghost"
             size="icon"
+            className="home-more"
             aria-label={`Project actions for ${name}`}
           />
         }
@@ -28,11 +29,8 @@ export function ProjectMenu({
         <Icon name="more" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem
-          variant="destructive"
-          aria-label={`Delete project ${name}`}
-          onClick={remove}
-        >
+        <DropdownMenuItem variant="destructive" onClick={remove}>
+          <Icon name="delete" />
           Move to Trash
         </DropdownMenuItem>
       </DropdownMenuContent>

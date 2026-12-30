@@ -1,0 +1,159 @@
+/* The page is the table: only the shelf scrolls, and the bar above throws a shadow. */
+.home {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--bar));
+  padding: 0 3vw 2vh;
+  box-shadow: inset 0 5px 0 var(--shade);
+}
+.home-find {
+  position: relative;
+  width: clamp(210px, 23vw, 340px);
+  margin-left: auto;
+}
+.home-find > .house-icon {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  pointer-events: none;
+}
+.home-find input {
+  padding: 0 34px 0 31px;
+}
+.home-find input::-webkit-search-cancel-button {
+  display: none;
+}
+.home-find :is(kbd, button) {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+}
+.home-find button {
+  top: 0;
+  right: 0;
+}
+.home-notices {
+  display: grid;
+  gap: 8px;
+}
+.home-notices:not(:empty) {
+  margin-top: 16px;
+}
+.home-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  background: var(--bad-wash);
+}
+.home-notice button {
+  margin-left: auto;
+}
+.home-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 0 14px;
+}
+.home-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.home-head h1 {
+  margin: 0;
+  font: 600 16px/20px var(--f-name);
+}
+.home-head p {
+  margin: 4px 0 0;
+}
+.home :is(.home-head p, .home-label small) {
+  color: color-mix(in srgb, var(--muted) 78%, var(--ink));
+  font-size: 12px;
+  line-height: 16px;
+}
+.home-first-head h1 {
+  margin-right: 10px;
+  font: 700 22px/26px var(--f-name);
+}
+.home-first-head #home-trash {
+  margin-left: auto;
+}
+/* A model as large as its frame allows. */
+.home-fit {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.home-fit > svg {
+  font-size: min(calc(100cqw / var(--model-width)), calc(100cqh / var(--model-height)));
+}
+.home-table {
+  display: grid;
+  flex: 1;
+  gap: 3vw;
+  min-height: 0;
+}
+.home-table[data-open='true'] {
+  grid-template-columns: 52vw minmax(0, 1fr);
+}
+.home-open {
+  position: relative;
+  align-self: center;
+  min-width: 0;
+}
+.home-open > .home-fit {
+  width: 100%;
+  aspect-ratio: 1.65;
+  max-height: calc(100vh - 300px);
+}
+.home-title {
+  position: relative;
+  margin-top: 10px;
+}
+/* A short name lies in the empty corner in front of the plot. */
+.home-title[data-nested='true'] {
+  margin-top: -1.8vw;
+}
+.home-title h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font: 700 clamp(40px, 2.85vw, 68px) / 1.06 var(--f-name);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.home-title p {
+  margin: 10px 0 18px;
+}
+.home-title > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 1150px) {
+  .home-head {
+    padding: 13px 0;
+  }
+  .home-table[data-open='true'] {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 12px;
+  }
+  .home-open {
+    display: grid;
+    grid-template-columns: 54% minmax(0, 1fr);
+    align-items: center;
+    gap: 15px;
+  }
+  .home-open > .home-fit {
+    aspect-ratio: auto;
+    height: 30vw;
+    max-height: 42vh;
+  }
+  .home-title[data-nested] {
+    margin: 0;
+  }
+}

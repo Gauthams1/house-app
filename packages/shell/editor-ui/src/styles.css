@@ -8,12 +8,10 @@
 @import '@house/settings/styles.css';
 @import '@house/asset-library/styles.css';
 @import '@house/ui/styles.css';
-@import './projects/project-library.css';
-@import './home/project-preview.css';
-@import './home/project-support.css';
+@import './home/home.css';
+@import './home/shelf.css';
+@import './home/dialogs.css';
 @import './building.css';
-
-@import './home.css';
 
 @import './workspace.css';
 @import '@house/plan-view/styles.css';
@@ -37,32 +35,35 @@ body {
 * {
   box-sizing: border-box;
 }
-small {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
-}
-h1,
-h2,
-h3 {
-  font-family: var(--f-name);
-  font-weight: 600;
-}
-h1 {
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 30px;
-  margin: 0 0 10px;
-}
-h2 {
-  font-size: 16px;
-  line-height: 20px;
-  margin: 0 0 8px;
-}
-h3 {
-  font-size: 14px;
-  line-height: 18px;
-  margin: 0 0 8px;
+/* Below the utilities, so that a component can set its own size and weight. */
+@layer base {
+  small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--f-name);
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 30px;
+    margin: 0 0 10px;
+  }
+  h2 {
+    font-size: 16px;
+    line-height: 20px;
+    margin: 0 0 8px;
+  }
+  h3 {
+    font-size: 14px;
+    line-height: 18px;
+    margin: 0 0 8px;
+  }
 }
 .eyebrow {
   color: var(--muted);

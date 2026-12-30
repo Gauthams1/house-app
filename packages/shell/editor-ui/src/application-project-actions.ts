@@ -6,10 +6,10 @@ import {
   activeProjectId,
   libraryProjects,
   saveActiveProject,
-  setProjectTrashed,
   renameLibraryProject,
 } from './projects/project-library';
 import {
+  changeProjectTrash,
   currentProject,
   loadProject,
   openSavedProject,
@@ -48,10 +48,10 @@ export const projectHandlers: { [T in ProjectCommandType]: CommandHandler<T> } =
     renameProject(store, command.projectId, command.name);
   },
   'project-trash': (store, command) => {
-    changeTrash(store, command.projectId, true);
+    trashProject(store, command.projectId, true);
   },
   'project-restore': (store, command) => {
-    changeTrash(store, command.projectId, false);
+    trashProject(store, command.projectId, false);
   },
 };
 function saveLocal(store: EditorStore): void {
@@ -72,18 +72,9 @@ function renameProject(store: EditorStore, id: string, name: string): void {
   store.dispatch(projectFileOpened({ ...currentProject(store), name }));
   store.dispatch(activeLevelChanged(floor));
 }
-function changeTrash(store: EditorStore, id: string, trashed: boolean): void {
+function trashProject(store: EditorStore, id: string, trashed: boolean): void {
   if (!libraryProjects().some((p) => p.id === id)) throw new Error('Unknown project.');
-  const active = id === activeProjectId();
-  setProjectTrashed(
-    id,
-    trashed,
-    currentProject(store),
-    store.getState().preferences.localRecovery,
-  );
-  if (!active || !trashed) return;
-  store.dispatch(
-    projectFileOpened({ version: 1, name: 'No project open', elements: [] }),
-  );
-  changeAppSession({ page: 'home', selected: '' });
+  const closes = trashed && id === activeProjectId();
+  changeProjectTrash(store, id, trashed);
+  if (closes) changeAppSession({ page: 'home', selected: '' });
 }

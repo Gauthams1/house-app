@@ -3,9 +3,13 @@ import { projectFileSchema } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
 import { readLibrary, savedProject, writeLibrary } from './project-library-storage';
 import type { ProjectLibrary, SavedProject } from './project-library-storage';
+import { libraryTracker, unreadableLibrary } from './unreadable-recovery';
+import type { UnreadableRecovery } from './unreadable-recovery';
 const sameLibrary = (a: ProjectLibrary, b: ProjectLibrary): boolean =>
   a.activeId === b.activeId && a.projects === b.projects;
 const missing = (): Error => new Error('Project no longer exists.');
+/** A project that is fine but cannot be added, with a message for the person. */
+export class LibraryError extends Error {}
 const sameFile = (a: unknown, b: unknown): boolean =>
   JSON.stringify(a) === JSON.stringify(b);
 
@@ -16,14 +20,15 @@ export class ProjectLibraryService {
     sameLibrary,
   );
   private readonly now: () => number;
-  private blocked = false;
+  private readonly unreadable: UnreadableRecovery;
   private dirty = true;
   private lastDocument: ProjectFile | undefined;
   private lastId = '';
   readonly subscribe = this.state.subscribe;
 
-  constructor(now: () => number = Date.now) {
+  constructor(now: () => number = Date.now, unreadable = libraryTracker()) {
     this.now = now;
+    this.unreadable = unreadable;
   }
   projects(): SavedProject[] {
     return this.state.get().projects;
@@ -32,7 +37,7 @@ export class ProjectLibraryService {
     return this.state.get().activeId;
   }
   initialize(file: ProjectFile, persistent: boolean): ProjectFile {
-    this.blocked = false;
+    this.unreadable.release();
     this.dirty = true;
     this.lastDocument = undefined;
     this.lastId = '';
@@ -46,7 +51,7 @@ export class ProjectLibraryService {
     try {
       this.state.reset(readLibrary(file));
     } catch (error) {
-      this.blocked = true;
+      this.unreadable.block();
       const active = savedProject(file);
       this.state.reset({ version: 2, activeId: active.id, projects: [active] });
       throw error;
@@ -72,7 +77,9 @@ export class ProjectLibraryService {
   }
   create(file: ProjectFile, current: ProjectFile, persistent: boolean): ProjectFile {
     if (this.projects().length >= 100)
-      throw new Error('Export projects before adding more.');
+      throw new LibraryError(
+        'Home keeps up to 100 projects on this device, with those in Trash.',
+      );
     const project = savedProject(file);
     const projects = [...this.withCurrent(current), project];
     this.commit({ ...this.state.get(), activeId: project.id, projects }, persistent);
@@ -128,7 +135,7 @@ export class ProjectLibraryService {
   }
   private commit(next: ProjectLibrary, persistent: boolean): void {
     const changed = !sameLibrary(this.state.get(), next);
-    if (persistent && this.blocked)
+    if (persistent && this.unreadable.isBlocked())
       throw new Error('Saved project storage is invalid; original data is preserved.');
     if (persistent && (changed || this.dirty)) writeLibrary(next);
     this.dirty = !persistent && (changed || this.dirty);
@@ -154,7 +161,7 @@ export class ProjectLibraryService {
     );
   }
 }
-const library = new ProjectLibraryService();
+const library = new ProjectLibraryService(Date.now, unreadableLibrary);
 export const subscribeProjects = library.subscribe;
 export const libraryProjects = library.projects.bind(library);
 export const activeProjectId = library.activeId.bind(library);

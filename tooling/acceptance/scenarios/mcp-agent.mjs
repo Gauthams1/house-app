@@ -1,4 +1,4 @@
-import { click, insertText, sleep } from '../input.mjs';
+import { sleep } from '../input.mjs';
 import {
   callTool,
   freePort,
@@ -11,26 +11,19 @@ import {
 import { scenario } from '../scenario.mjs';
 import {
   activeProject,
-  clickText,
   clickUndo,
+  createProject,
   goTo,
   openPanel,
   pageText,
-  point,
   undoSnapshots,
 } from '../ui.mjs';
 
 const ROOM = { levelId: 'G' };
 const elementsOf = async (client) => (await activeProject(client)).elements;
 
-async function createProject({ client, rec }) {
-  await goTo(client, 'Projects');
-  await clickText(client, 'button', 'New project', true);
-  await click(client, await point(client, '[role=dialog] input'));
-  await client.evaluate('document.activeElement.select()');
-  await insertText(client, 'MCP agent QA');
-  await clickText(client, '[role=dialog] button', 'Create and open', true);
-  await sleep(1500);
+async function createAgentProject({ client, rec }) {
+  await createProject(client, 'MCP agent QA');
   await goTo(client, 'Design');
   rec.check('opens a fresh project', (await activeProject(client)).name, 'MCP agent QA');
 }
@@ -146,7 +139,7 @@ async function revokedGrantBlocksWrites({ client, rec, memo }) {
   rec.check('stopping the server leaves it off', (await stopMcp(client)).running, false);
 }
 export const mcpAgent = scenario('mcp-agent', [
-  createProject,
+  createAgentProject,
   startAndGrant,
   agentWritesARoom,
   oneUndoReverts,

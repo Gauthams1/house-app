@@ -1,0 +1,122 @@
+/* One scale for all models: --metre is how many pixels a metre takes. */
+.home-shelf {
+  --columns: 2;
+  --stand: clamp(120px, calc(28vh - 94px), 240px);
+  --cell: calc((100cqw - (var(--columns) - 1) * 2vw) / var(--columns));
+  --metre: min(calc(var(--cell) / var(--widest)), calc(var(--stand) / var(--tallest)));
+  min-height: 0;
+  /* Room above for the lifted floors of the first row, under the head. */
+  margin-top: -36px;
+  padding: 41px 9px 18px;
+  overflow: hidden auto;
+  container-type: inline-size;
+}
+.home-scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+.home-scale i {
+  width: calc(var(--metre) * var(--metres));
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 0 1px 2px;
+}
+/* Two grid rows for each row of houses: they share a ground line, and so do their names. */
+.home-shelf > ul {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  align-content: start;
+  gap: clamp(20px, 4vh, 36px) 2vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-shelf li,
+.home-tile {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 10px;
+}
+.home-shelf li {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.home-tile {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+}
+.home-stand {
+  display: flex;
+  align-items: flex-end;
+  font-size: var(--metre);
+}
+.home-label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-right: 38px;
+}
+.home-label b {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 600 16px/20px var(--f-name);
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.home-tile:hover b {
+  text-decoration: underline;
+}
+.home-shelf .home-more {
+  position: absolute;
+  right: 0;
+  grid-row: 2;
+  margin-top: -6px;
+}
+/* Pointing at a house lifts its floors off each other. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-shelf .storey {
+    transition: translate var(--move);
+  }
+  .home-tile:is(:hover, :focus-visible) .storey {
+    translate: 0 calc(var(--storey) * var(--lift) * -1px);
+  }
+}
+.home-nothing {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 6vh 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.home-nothing :is(h2, p) {
+  margin: 0;
+}
+.home-nothing button {
+  margin-top: 8px;
+}
+@media (min-width: 1700px) {
+  .home-shelf {
+    --columns: 3;
+    --stand: 15vw;
+  }
+}
+@media (max-width: 1150px) {
+  .home-shelf {
+    --columns: 3;
+    --stand: clamp(112px, 19vh, 180px);
+  }
+}
+/* With no project open the shelf has the whole table. */
+.home-table[data-open='false'] .home-shelf {
+  --columns: 3;
+  --stand: clamp(140px, 30vh, 360px);
+}

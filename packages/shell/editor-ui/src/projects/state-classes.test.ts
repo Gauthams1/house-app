@@ -66,7 +66,10 @@ it('keeps recovery blocking and storage errors per instance', (): void => {
   const [open, second] = makeRecovery(storage);
   expect(first.recovered()).toBeUndefined();
   expect([blocked.isBlocked(), open.isBlocked()]).toEqual([true, false]);
-  expect([first.lastError().includes('invalid'), second.lastError()]).toEqual([true, '']);
+  expect([first.lastError().includes('can’t be read'), second.lastError()]).toEqual([
+    true,
+    '',
+  ]);
 });
 
 it('preserves unreadable text before the block is released', (): void => {
