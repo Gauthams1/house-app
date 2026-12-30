@@ -5,7 +5,6 @@ import {
   parseConnectionStatus,
   parseConnectionCheck,
   parseUpdateInfo,
-  parseFileResult,
   parseModelData,
 } from '@house/desktop-bridge';
 import type {
@@ -80,14 +79,6 @@ const bridge: DesktopBridge = Object.freeze({
   modelData: async (id: string): Promise<Uint8Array> => {
     const value: unknown = await ipcRenderer.invoke('house:model-data', id);
     return parseModelData(value);
-  },
-  openProject: async (): Promise<string | null> => {
-    const value: unknown = await ipcRenderer.invoke('house:project-open');
-    return parseFileResult(value);
-  },
-  saveProject: async (text: string): Promise<string | null> => {
-    const value: unknown = await ipcRenderer.invoke('house:project-save', text);
-    return parseFileResult(value);
   },
   checkUpdates: async (url: string): Promise<UpdateInfo> => {
     const value: unknown = await ipcRenderer.invoke('house:updates-check', url);

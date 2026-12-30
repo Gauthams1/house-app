@@ -11,7 +11,6 @@ import {
 } from './document-command-channel';
 import { environmentData } from './environment-assets';
 import { modelData } from './model-assets';
-import { openProjectDialog, saveProjectDialog } from './project-dialogs';
 import { checkUpdates, openRelease } from './update-service';
 import { ipcMain } from 'electron';
 import type { IpcMainInvokeEvent } from 'electron';
@@ -38,7 +37,7 @@ function register(channel: string, handler: (value: unknown) => unknown): void {
 }
 export function installConnectionIpc(): void {
   installExternalIpc();
-  installFileIpc();
+  installProjectFileIpc(register);
   register('house:connection-status', connectionStatus);
   register('house:connection-check', checkConnection);
   register('house:connection-start', startConnection);
@@ -81,10 +80,4 @@ function installApplicationIpc(): void {
       event.sender.send('house:app-command', text);
     });
   });
-}
-
-function installFileIpc(): void {
-  installProjectFileIpc(register);
-  register('house:project-open', openProjectDialog);
-  register('house:project-save', saveProjectDialog);
 }

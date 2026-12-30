@@ -4,7 +4,6 @@ import {
   parseConnectionCheck,
   parseObservedClients,
   parseUpdateInfo,
-  parseFileResult,
   parseModelData,
   parseProjectFileInfo,
   parseProjectFileChoice,
@@ -58,12 +57,10 @@ it('validates public file metadata and selected content', () => {
     parseProjectFileChoice({ ...file, text: 'x'.repeat(10_000_001), ticket: 'fixture' }),
   ).toThrow();
 });
-it('rejects malformed native model, dialog and release responses', () => {
+it('rejects malformed native model and release responses', () => {
   expect(parseModelData(new Uint8Array(12))).toHaveLength(12);
   expect(() => parseModelData(new Uint8Array(11))).toThrow();
   expect(() => parseModelData(new ArrayBuffer(12))).toThrow();
-  expect(parseFileResult(null)).toBeNull();
-  expect(() => parseFileResult({ path: 'fixture' })).toThrow();
   expect(
     parseUpdateInfo({ version: '1.2.3', releaseURL: 'https://example.com/release' })
       .version,

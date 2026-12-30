@@ -43,8 +43,6 @@ export interface DesktopBridge {
   onBuildingCommand: (callback: (text: string) => void) => () => void;
   modelData: (id: string) => Promise<Uint8Array>;
   environmentData?: (id: string) => Promise<Uint8Array>;
-  openProject: () => Promise<string | null>;
-  saveProject: (text: string) => Promise<string | null>;
   checkUpdates: (url: string) => Promise<UpdateInfo>;
   openRelease: (url: string) => Promise<void>;
   readonly platform: 'darwin' | 'win32' | 'linux' | 'other';
@@ -101,11 +99,6 @@ export function parseUpdateInfo(value: unknown): UpdateInfo {
   )
     throw new Error('Invalid release manifest');
   return { version: v.version, releaseURL: v.releaseURL };
-}
-
-export function parseFileResult(value: unknown): string | null {
-  if (value !== null && typeof value !== 'string') throw new Error('Invalid file result');
-  return value;
 }
 
 export function parseModelData(value: unknown): Uint8Array {
