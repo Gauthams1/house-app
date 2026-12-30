@@ -58,10 +58,11 @@ export function findItems(text: string, house: House): Found {
   };
 }
 const levelOf = (e: Element): string => e.levelId ?? 'G';
-/** An exact id first, then names that start with the text, rooms, and the current floor. */
+/** An exact id first, an exact name, names that start so, rooms, and the current floor. */
 function ranking(text: string, current: string | undefined): (e: Element) => number {
   return (e) =>
     (plain(e.id) === text ? -9 : 0) +
+    (plain(e.name) === text ? -4 : 0) +
     (plain(e.name).startsWith(text) ? 0 : 3) +
     (e.kind === 'room' ? 0 : 2) +
     (current === undefined || levelOf(e) === current ? 0 : 1);

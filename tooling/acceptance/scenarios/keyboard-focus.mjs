@@ -1,4 +1,4 @@
-import { META, press } from '../input.mjs';
+import { insertText, META, press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
 import {
   focusedLabel,
@@ -47,9 +47,23 @@ async function floorShortcutsChangeFloor({ client, rec }) {
   await press(client, '[', META);
   rec.check('Command+[ goes back down', (await viewState(client)).floor, 'Ground floor');
 }
+/** Presses / and says, before the next frame, whether letters would go into the field. */
+const slash = `(async () => {
+  const init = { key: '/', bubbles: true, cancelable: true };
+  document.activeElement.dispatchEvent(new KeyboardEvent('keydown', init));
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+  return document.activeElement.getAttribute('role') === 'combobox';
+})()`;
+async function findTakesEveryLetter({ client, rec }) {
+  rec.check('/ puts the cursor into Find at once', await client.evaluate(slash), true);
+  await insertText(client, 'ground floor');
+  await press(client, 'Escape');
+  rec.check('Escape closes Find', await exists(client, '.find-sheet'), false);
+}
 export const keyboardFocus = scenario('keyboard-focus', [
   menuOpensWithKeyboard,
   confirmationStartsOnCancel,
   escapeReturnsFocus,
   floorShortcutsChangeFloor,
+  findTakesEveryLetter,
 ]);

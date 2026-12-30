@@ -17,6 +17,10 @@ it('puts rooms before what stands in them, and the current floor before the othe
   expect([ground?.element.kind, ground?.floor?.id]).toEqual(['room', 'G']);
   expect([upstairs?.element.kind, upstairs?.floor?.id]).toEqual(['room', 'L1']);
 });
+it('puts the exact name before rooms that only start with it', () => {
+  expect(names('parents bed')[0]).toBe('Parents bed');
+  expect(names('parents bed', 'L1')[0]).toBe('Parents bed');
+});
 it('needs every word, in any order and any case', () => {
   expect(names('BED bedroom 2')).toContain('Bedroom 2 bed');
   expect(names('bed zebra')).toEqual([]);

@@ -8,6 +8,10 @@ interface Props {
   /** Something was chosen. */
   done: () => void;
 }
+/** The popover would do this a frame later, and letters typed until then would be lost. */
+const focusAtOnce = (field: HTMLInputElement | null): void => {
+  field?.focus({ preventScroll: true });
+};
 /** The arrow keys go through the list while the cursor stays in the field. */
 export function FindSheet({ done }: Props): ReactElement {
   const [text, setText] = useState('');
@@ -30,6 +34,7 @@ export function FindSheet({ done }: Props): ReactElement {
       <label className="find-field">
         <Icon name="find" />
         <input
+          ref={focusAtOnce}
           type="search"
           role="combobox"
           aria-label="Find an element or object"
