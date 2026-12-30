@@ -1,6 +1,10 @@
 import { installApplicationCommands } from './native-application-commands';
 import { installBuildingCommands } from './native-building-commands';
-import { currentProject, trackProjectViews } from './projects/project-transfer';
+import {
+  currentProject,
+  noProject,
+  trackProjectViews,
+} from './projects/project-transfer';
 
 import {
   activeProjectId,
@@ -43,7 +47,8 @@ function hydrateProjects(store: EditorStore): void {
   const fallback = recoveredProject() ?? currentProject(store);
   const { localRecovery } = store.getState().preferences;
   try {
-    store.dispatch(projectFileOpened(initializeProjectLibrary(fallback, localRecovery)));
+    const file = initializeProjectLibrary(fallback, localRecovery);
+    store.dispatch(projectFileOpened(activeProjectId() ? file : noProject));
   } catch {
     // The list of projects cannot be read or written: the project that is open in it goes on.
     const open = libraryProjects().find(({ id }) => id === activeProjectId());

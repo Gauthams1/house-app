@@ -49,6 +49,12 @@ export function openSavedProject(store: EditorStore, id: string): void {
   store.dispatch(projectFileOpened(file));
   changeAppSession({ selected: '' });
 }
+/** What the editor holds while no project is open. */
+export const noProject: ProjectFile = {
+  version: 1,
+  name: 'No project open',
+  elements: [],
+};
 /** Moves a project to Trash or back. Trashing the open project closes it. */
 export function changeProjectTrash(
   store: EditorStore,
@@ -62,10 +68,7 @@ export function changeProjectTrash(
     currentProject(store),
     store.getState().preferences.localRecovery,
   );
-  if (!closes) return;
-  store.dispatch(
-    projectFileOpened({ version: 1, name: 'No project open', elements: [] }),
-  );
+  if (closes) store.dispatch(projectFileOpened(noProject));
 }
 export function downloadFile(name: string, content: BlobPart, type: string): void {
   const url = URL.createObjectURL(new Blob([content], { type }));

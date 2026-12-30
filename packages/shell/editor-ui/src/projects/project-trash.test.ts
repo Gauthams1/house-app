@@ -90,3 +90,9 @@ it('saves nothing while no project is open, and says so', (): void => {
   expect(saveProjectOnDevice(store)).toBe('Open a project first.');
   expect(localStorage.getItem('house-project')).toBe(copy);
 });
+it('starts with no project when the open one was moved to Trash', (): void => {
+  const { store, id } = authored();
+  changeProjectTrash(store, id, true);
+  const closed = currentProject(store);
+  expect(currentProject(createRendererStore())).toEqual(closed);
+});
