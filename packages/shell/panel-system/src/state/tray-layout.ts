@@ -42,7 +42,7 @@ export function layoutAfter(
     case 'resize':
       return changed(layout, action.side, { width: clampWidth(action.width) });
     case 'follow':
-      return followed(layout, action, narrow);
+      return followed(layout, action);
     case 'open':
     case 'toggle':
     case 'leave':
@@ -67,16 +67,17 @@ function placed(
   if (!narrow) return changed(layout, side, { mode });
   return { ...layout, open: mode === 'hidden' ? null : side };
 }
+/**
+ * The panel comes to the front of its tray, but no tray opens or closes for it: the drawing
+ * would jump below the pointer, and a list or tool that is in use would go away.
+ */
 function followed(
   layout: TrayLayout,
   { id, unless }: Extract<LayoutAction, { type: 'follow' }>,
-  narrow: boolean,
 ): TrayLayout {
   const side = sideOf(layout, id);
-  if (!side) return layout;
-  const stays = layout[side].active === unless;
-  const front = stays ? layout : changed(layout, side, { active: id });
-  return narrow && layout.open ? { ...front, open: side } : front;
+  if (!side || layout[side].active === unless) return layout;
+  return changed(layout, side, { active: id });
 }
 function turned(
   layout: TrayLayout,

@@ -38,9 +38,8 @@ describe('trays beside a wide drawing', () => {
     const follow: LayoutAction = { type: 'follow', id: 'properties', unless: 'issues' };
     const active = (id: string): string => after([open(id), follow]).right.active;
     expect([active('issues'), active('assistant')]).toEqual(['issues', 'properties']);
-    // In a narrow window that list still comes back on screen.
     const narrow = after([open('issues'), open('model'), follow], true);
-    expect(panelShown(narrow, 'issues', true)).toBe(true);
+    expect([narrow.open, narrow.right.active]).toEqual(['left', 'issues']);
   });
   it('go back to another panel when one is left', () => {
     const library = after([open('assets')]);
@@ -95,9 +94,11 @@ describe('trays in a narrow window', () => {
     expect(after([toggle, toggle], true).open).toBe('right');
     expect(after([{ type: 'toggle', id: 'issues' }], true).open).toBe('right');
   });
-  it('follow the selection to its side, unless both are closed', () => {
+  it('stay as they are for a selection, which only turns to its panel', () => {
     const follow: LayoutAction = { type: 'follow', id: 'properties' };
-    expect(after([open('model'), follow], true).open).toBe('right');
+    const listed = after([open('assistant'), open('model'), follow], true);
+    expect([listed.open, listed.right.active]).toEqual(['left', 'properties']);
+    expect(after([open('assistant'), follow], true).open).toBe('right');
     expect(after([{ type: 'hide', side: 'right' }, follow], true).open).toBeNull();
   });
   it('turn to the other tray when a panel is left', () => {
