@@ -7,23 +7,23 @@ import {
   changeAppSession,
   useEditorSelection,
 } from '@house/editor-react';
+import type { AppSession } from '@house/editor-react';
 import { DesignViewBar } from './DesignViewBar';
 import { WorkspaceFooter } from './WorkspaceFooter';
 import { Header } from './Header';
 import { featurePanels } from './workspace/composition/WorkspaceFeatures';
 import { WorkspaceBody } from './workspace/composition/WorkspaceBody';
-import type { WorkspaceView } from './workspace/views/ViewPanel';
 interface Props {
   hidden: boolean;
   openSettings: () => void;
 }
 export function DesignWorkspace({ hidden, openSettings }: Props): ReactElement {
   const { view } = useSyncExternalStore(subscribeAppSession, appSession);
-  const setView = (next: WorkspaceView): void => {
+  const setView = (next: AppSession['view']): void => {
     changeAppSession({ view: next });
   };
   const selection = useEditorSelection();
-  const panels = featurePanels({ selection, view, setView });
+  const panels = featurePanels(selection);
   return (
     <div className="design-page" hidden={hidden}>
       <Header />

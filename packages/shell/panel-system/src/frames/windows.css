@@ -64,7 +64,7 @@
   max-width: 100%;
   min-width: 0;
 }
-.house-panel-body :is(label, .house-view-panel) {
+.house-panel-body label {
   display: grid;
   gap: 8px;
 }
@@ -123,12 +123,6 @@
   margin-bottom: 18px;
 }
 .house-build-tools button,
-.house-view-panel button {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 12px;
-}
 .house-panel-body dl {
   grid-template-columns: auto minmax(0, 1fr);
   overflow-wrap: anywhere;

@@ -1,17 +1,16 @@
 import type { ReactElement } from 'react';
 import { useEditorShortcuts } from '@house/editor-react';
+import type { AppSession } from '@house/editor-react';
 import { usePanelController } from '@house/panel-system';
 import { BottomPanels } from '@house/workspace-shell';
 import { WorkspaceCanvas } from '../../WorkspaceCanvas';
 import { CommandsPanel } from '../commands/CommandsPanel';
 import { ChangesPanel } from '../history/ChangesPanel';
-import { InspectionPanel } from '../inspection/InspectionPanel';
 import type { WorkspaceSelection } from './WorkspaceFeatures';
-import type { WorkspaceView } from '../views/ViewPanel';
 interface Props {
   selection: WorkspaceSelection;
   hidden: boolean;
-  view: WorkspaceView;
+  view: AppSession['view'];
   openSettings: () => void;
 }
 export function WorkspaceBody({
@@ -34,14 +33,6 @@ export function WorkspaceBody({
       />
       <BottomPanels
         panels={[
-          {
-            id: 'issues',
-            title: 'Issues',
-            icon: 'issues',
-            content: (
-              <InspectionPanel element={selection.element} select={selection.select} />
-            ),
-          },
           { id: 'changes', title: 'Changes', icon: 'history', content: <ChangesPanel /> },
           {
             id: 'commands',
