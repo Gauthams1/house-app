@@ -9,6 +9,7 @@ never read whole docs/ or this index unless the task spans documentation.
 
 - `developer/VERIFICATION.md` — Developer mode, JSON migration, component catalog and browser/native evidence
 
+- `screen-audit/` — 30 Dec 2026 audit of every screen, fix evidence and redesign briefs
 - `ticket-audit-2026-10-24.md` — all 107 tickets reconciled with source/tests, remaining scope and retirement recommendations
 - adaptive-bim-plan/verification — adaptive BIM approach and its proof
 - building-acceptance-matrix — per-feature acceptance checklist
