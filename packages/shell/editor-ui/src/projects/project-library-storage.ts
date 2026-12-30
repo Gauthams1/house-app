@@ -13,6 +13,8 @@ export interface ProjectLibrary {
   projects: SavedProject[];
 }
 export const libraryKey = 'house-project-library-v2';
+/** Only read, and only until there is a list under the new key. */
+export const oldLibraryKey = 'house-project-library-v1';
 export function savedProject(file: ProjectFile): SavedProject {
   return {
     id: crypto.randomUUID(),
@@ -54,7 +56,7 @@ export function parseLibrary(text: string): ProjectLibrary {
 export function readLibrary(current: ProjectFile): ProjectLibrary {
   const raw = localStorage.getItem(libraryKey);
   if (raw) return parseLibrary(raw);
-  const legacy = localStorage.getItem('house-project-library-v1');
+  const legacy = localStorage.getItem(oldLibraryKey);
   const files = legacy ? projectFileSchema.array().max(20).parse(JSON.parse(legacy)) : [];
   const projects = files.map(savedProject);
   includeRequestedHouse(projects);

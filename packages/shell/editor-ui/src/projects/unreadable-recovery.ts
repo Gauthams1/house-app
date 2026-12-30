@@ -1,20 +1,21 @@
-import { libraryKey } from './project-library-storage';
+import { libraryKey, oldLibraryKey } from './project-library-storage';
 type StorageSource = () => Storage;
 
 /** Tracks whether saved text is unreadable, and keeps a copy before it is overwritten. */
 export class UnreadableRecovery {
   private blocked = false;
   private readonly storage: StorageSource;
-  private readonly key: string;
+  private readonly keys: string[];
   private readonly kept: string;
 
+  /** Of the keys, the first one with a text is the one that Home reads. */
   constructor(
     storage: StorageSource,
-    key = 'house-project',
+    keys = ['house-project'],
     kept = 'house-unreadable-recovery',
   ) {
     this.storage = storage;
-    this.key = key;
+    this.keys = keys;
     this.kept = kept;
   }
   isBlocked(): boolean {
@@ -24,14 +25,13 @@ export class UnreadableRecovery {
     this.blocked = true;
   }
   text(): string | null {
-    return this.storage().getItem(this.blocked ? this.key : this.kept);
+    return this.blocked ? this.saved() : this.storage().getItem(this.kept);
   }
   preserve(): boolean {
     if (!this.blocked) return true;
     try {
-      const storage = this.storage();
-      const text = storage.getItem(this.key);
-      if (text) storage.setItem(this.kept, text);
+      const text = this.saved();
+      if (text) this.storage().setItem(this.kept, text);
       this.blocked = false;
       return true;
     } catch {
@@ -41,11 +41,15 @@ export class UnreadableRecovery {
   release(): void {
     this.blocked = false;
   }
+  private saved(): string | null {
+    const storage = this.storage();
+    return this.keys.map((key) => storage.getItem(key)).find(Boolean) ?? null;
+  }
 }
 export const libraryTracker = (): UnreadableRecovery =>
   new UnreadableRecovery(
     (): Storage => localStorage,
-    libraryKey,
+    [libraryKey, oldLibraryKey],
     'house-unreadable-library',
   );
 export const unreadable = new UnreadableRecovery((): Storage => localStorage);
