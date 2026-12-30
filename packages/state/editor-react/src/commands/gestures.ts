@@ -88,7 +88,7 @@ export function gestureGroups(keys: ShortcutKeys): GestureGroup[] {
       ['Save', '⌘S'],
       ['Save as', '⇧⌘S'],
       ['Open project', '⌘O'],
-      ['This sheet', '?'],
+      ['Show this list', '?'],
     ],
   };
   return [view, elements, add, figures, floors, three, trays, project];
