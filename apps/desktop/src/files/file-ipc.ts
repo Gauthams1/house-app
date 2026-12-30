@@ -2,6 +2,7 @@ import { hasOpenedFile, clearOpenedFiles } from './pending-files';
 import {
   bindProjectFile,
   chooseProjectFile,
+  newerProjectText,
   projectFileLocation,
   saveBoundProject,
 } from './file-service';
@@ -13,5 +14,6 @@ export function installProjectFileIpc(
   register('house:file-choose', chooseProjectFile);
   register('house:file-bind', bindProjectFile);
   register('house:file-info', projectFileLocation);
+  register('house:file-newer', newerProjectText);
   register('house:file-save', saveBoundProject);
 }

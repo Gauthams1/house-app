@@ -9,7 +9,7 @@ import { useFileAutosave, useFileChanges, useFileLocation } from './useProjectFi
 export function ProjectFileController(): ReactElement | null {
   const store = useStore<RootState>();
   const files = useNativeFiles();
-  useFileLocation(files.id);
+  useFileLocation(store, files.id);
   useFileChanges(files);
   useFileAutosave(store, files);
   useFileMenuEvents(store);

@@ -33,6 +33,12 @@ export const projectFiles: ProjectFileBridge = Object.freeze<ProjectFileBridge>(
     const result: unknown = await ipcRenderer.invoke('house:file-info', id);
     return result === null ? null : parseProjectFileInfo(result);
   },
+  newer: async (request) => {
+    const result: unknown = await ipcRenderer.invoke('house:file-newer', request);
+    if (result !== null && typeof result !== 'string')
+      throw new Error('Invalid file text');
+    return result;
+  },
   save: async (request) => {
     const result: unknown = await ipcRenderer.invoke('house:file-save', request);
     return result === null ? null : parseProjectFileInfo(result);

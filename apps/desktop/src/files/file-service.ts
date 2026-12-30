@@ -1,4 +1,5 @@
 import { houseFilePath } from './file-path';
+import { stat } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { takeOpenedFile } from './pending-files';
 import { dialog, BrowserWindow } from 'electron';
@@ -21,6 +22,9 @@ const saveSchema = z
   })
   .strict();
 const bindSchema = z.object({ projectId: projectIdSchema, ticket: z.uuid() }).strict();
+const ageSchema = z.object({ projectId: projectIdSchema, keptAt: z.number() }).strict();
+/** Autosave writes a file at least this long after the change that it holds, in milliseconds. */
+const REST = 900;
 export function chooseProjectFile(): Promise<ProjectFileChoice | null> {
   return queueFileTask(chooseFile);
 }
@@ -57,6 +61,16 @@ export function bindProjectFile(value: unknown): Promise<ProjectFileInfo> {
 }
 export function projectFileLocation(value: unknown): ProjectFileInfo | null {
   return boundFile(projectIdSchema.parse(value));
+}
+/** What Home wrote to the project's file when it could not keep the project itself. */
+export function newerProjectText(value: unknown): Promise<string | null> {
+  const { projectId, keptAt } = ageSchema.parse(value);
+  return queueFileTask(async (): Promise<string | null> => {
+    const file = houseFileOf(projectId);
+    if (!file || (await stat(file.path)).mtimeMs - keptAt < REST) return null;
+    const text = await readProjectFile(file.path);
+    return fileInfo(file.path, text).digest === file.digest ? text : null;
+  });
 }
 export function saveBoundProject(value: unknown): Promise<ProjectFileInfo | null> {
   const request = saveSchema.parse(value);

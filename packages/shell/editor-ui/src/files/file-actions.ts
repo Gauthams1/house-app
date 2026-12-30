@@ -126,9 +126,22 @@ function acceptFile(
     loadProject(store, choice.text);
     return;
   }
-  const { localRecovery } = store.getState().preferences;
+  takeFile(store, linked, file);
+}
+/** Puts what is in a project's file over the project here, and opens it. */
+export function takeFile(
+  store: EditorStore,
+  linked: SavedProject,
+  file: ProjectFile,
+): void {
+  const current = currentProject(store);
   keepBefore(store, linked, file);
-  openLibraryFile(linked.id, file, currentProject(store), localRecovery);
+  try {
+    openLibraryFile(linked.id, file, current, store.getState().preferences.localRecovery);
+  } catch {
+    // No room on this device. The project is in memory and in its file.
+    openLibraryFile(linked.id, file, current, false);
+  }
   store.dispatch(projectFileOpened(file));
   changeAppSession({ selected: '' });
 }

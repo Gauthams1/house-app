@@ -16,6 +16,11 @@ export interface ProjectFileSave {
 }
 /** Ends the message of an autosave that would write over someone else's work. */
 export const CHANGED_OUTSIDE = 'was changed outside Home.';
+export interface ProjectFileAge {
+  projectId: string;
+  /** When the copy in Home was last changed, in milliseconds. */
+  keptAt: number;
+}
 export type ProjectFileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
 export interface ProjectFileBridge {
   hasPending?: () => Promise<boolean>;
@@ -24,6 +29,8 @@ export interface ProjectFileBridge {
   choose: () => Promise<ProjectFileChoice | null>;
   bind: (request: { projectId: string; ticket: string }) => Promise<ProjectFileInfo>;
   info: (projectId: string) => Promise<ProjectFileInfo | null>;
+  /** The text of the project's file, when Home wrote that after it last kept the project. */
+  newer?: (request: ProjectFileAge) => Promise<string | null>;
   save: (request: ProjectFileSave) => Promise<ProjectFileInfo | null>;
 }
 export function parseProjectFileInfo(value: unknown): ProjectFileInfo {

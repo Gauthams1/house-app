@@ -1,30 +1,17 @@
 import { useEffect } from 'react';
 import { usePreferences, useWorkspace } from '@house/editor-react';
 import type { EditorStore } from '@house/editor-state';
+import { locateFile } from './file-location';
 import { autosaveFile } from './file-operations';
-import { changeFileSession, fileSession, rememberFileInfo } from './file-session';
+import { changeFileSession, fileSession } from './file-session';
 import { fileDigest } from './file-snapshot';
 import { fileSaving } from './saving';
 import { useFileSnapshot } from './useFileSnapshot';
 import type { NativeFilesState } from './useNativeFiles';
-/** Finds out which file the project belongs to. */
-export function useFileLocation(id: string): void {
+export function useFileLocation(store: EditorStore, id: string): void {
   useEffect(() => {
-    const bridge = window.houseDesktop?.files;
-    if (!bridge || !id) return;
-    let live = true;
-    void bridge
-      .info(id)
-      .then((info) => {
-        if (live && fileSession().files[id] === undefined) rememberFileInfo(id, info);
-      })
-      .catch(() => {
-        if (live) changeFileSession({ message: 'File location unavailable' });
-      });
-    return (): void => {
-      live = false;
-    };
-  }, [id]);
+    if (id) void locateFile(store, id);
+  }, [store, id]);
 }
 /** Compares the project with its file after every change. */
 export function useFileChanges({ info }: NativeFilesState): void {

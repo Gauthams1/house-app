@@ -4,7 +4,12 @@ import { readProjectFile } from '../project-storage';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { initializeProjectFiles, boundFile } from './file-bindings';
-import { saveBoundProject, chooseProjectFile, bindProjectFile } from './file-service';
+import {
+  bindProjectFile,
+  chooseProjectFile,
+  newerProjectText,
+  saveBoundProject,
+} from './file-service';
 const dialogs = vi.hoisted(() => ({ save: vi.fn(), open: vi.fn() }));
 vi.mock('electron', () => ({
   dialog: { showSaveDialog: dialogs.save, showOpenDialog: dialogs.open },
@@ -119,4 +124,16 @@ it('autosave does not bring back a file that was moved away', async () => {
     saveBoundProject({ projectId: 'p1', text: second, mode: 'autosave' }),
   ).rejects.toThrow('ENOENT');
   await expect(readProjectFile(path)).rejects.toThrow('ENOENT');
+});
+it('gives a file back that is newer than the copy in Home, as Home left it', async () => {
+  const path = join(directory, 'House.house');
+  dialogs.save.mockResolvedValue({ canceled: false, filePath: path });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'saveAs' });
+  const newer = (keptAt: number): Promise<string | null> =>
+    newerProjectText({ projectId: 'p1', keptAt });
+  expect(await newer(Date.now() - 2000)).toBe(first);
+  expect(await newer(Date.now())).toBeNull();
+  await writeFile(path, second);
+  expect(await newer(Date.now() - 2000)).toBeNull();
+  expect(await newerProjectText({ projectId: 'p2', keptAt: 0 })).toBeNull();
 });
