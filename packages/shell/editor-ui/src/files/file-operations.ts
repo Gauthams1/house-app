@@ -1,9 +1,9 @@
-import { notify } from '@house/editor-react';
+import { appSession } from '@house/editor-react';
 import type { EditorStore } from '@house/editor-state';
 import type { ProjectFileBridge } from '@house/desktop-bridge';
 import { activeProjectId, projectsUnsaved } from '../projects/project-library';
 import { storageError } from '../projects/recovery-storage';
-import { performFileAction, writeNativeFile, readNativeFile } from './file-actions';
+import { performFileAction, readNativeFile, say, writeNativeFile } from './file-actions';
 import { fileSession, changeFileSession } from './file-session';
 import type { FileAction, FilePrompt } from './file-session';
 import { fileDigest, fileSnapshot } from './file-snapshot';
@@ -103,9 +103,10 @@ async function attempt(action: FileAction, task: Task): Promise<boolean> {
 function sayFailed(action: FileAction, projectId: string, error: unknown): void {
   const message = failureText(action, error);
   changeFileSession({ failed: true, message });
-  if (action === 'save' && !isRefused(error))
-    changeFileSession({ problem: { projectId, kind: problemOf(error) } });
-  else notify(message);
+  const stays = action === 'save' && !isRefused(error);
+  if (stays) changeFileSession({ problem: { projectId, kind: problemOf(error) } });
+  // Over the drawing there is an alert for a file that is behind. Settings has none.
+  if (!stays || appSession().page === 'settings') say(message, true);
 }
 /** Nothing is lost when another project is opened now, or the window closes. */
 async function isKept(store: EditorStore): Promise<boolean> {

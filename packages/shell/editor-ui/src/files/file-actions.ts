@@ -6,7 +6,8 @@ import type {
   ProjectFileInfo,
   ProjectFileSave,
 } from '@house/desktop-bridge';
-import { changeAppSession, notify } from '@house/editor-react';
+import { appSession, changeAppSession, notify } from '@house/editor-react';
+import { notice } from '@house/settings';
 import { loadProject } from '../projects/project-transfer';
 import {
   activeProjectId,
@@ -84,9 +85,11 @@ function sayWritten({ info, mode, unchanged }: Written): void {
   }[mode];
   say(unchanged ? done : `${done} Newer edits still need saving.`);
 }
-function say(message: string): void {
+/** Says it where someone looks now: in the bar of Settings, or over the drawing. */
+export function say(message: string, lasting = false): void {
   changeFileSession({ message });
-  notify(message);
+  if (appSession().page === 'settings') notice.say(message, lasting);
+  else notify(message);
 }
 
 export async function readNativeFile(
@@ -99,10 +102,10 @@ export async function readNativeFile(
   const before = activeProjectId() && currentProject(store).name;
   acceptFile(store, choice, action);
   const { name } = currentProject(store);
-  say(
-    action === 'open' ? await linked(bridge, choice, name) : importedText(name, before),
-  );
+  const done =
+    action === 'open' ? await linked(bridge, choice, name) : importedText(name, before);
   changeAppSession({ page: 'design' });
+  say(done);
 }
 /** The project is open. Links it to the file that it came from, and says how that went. */
 async function linked(

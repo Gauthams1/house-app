@@ -2,6 +2,8 @@ import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { elementDeleted, preferencesChanged, roomAdded } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
 import type { ProjectFileBridge, ProjectFileInfo } from '@house/desktop-bridge';
+import { changeAppSession } from '@house/editor-react';
+import { notice } from '@house/settings';
 import { createRendererStore } from '../rendererStore';
 import { activeProjectId } from '../projects/project-library';
 import { currentProject } from '../projects/project-transfer';
@@ -95,4 +97,15 @@ it('does not call a file unreadable that is open but cannot be linked', async ()
   expect(currentProject(store).name).toBe('Other house');
   expect(fileSession().message).toMatch(/^Other house opened, but .* Use Save as\.$/);
   expect(fileSession().files[activeProjectId()]).toBeUndefined();
+});
+it('says in the bar of Settings what the menu could not do there', async (): Promise<void> => {
+  const { store, files } = desktop('architect');
+  vi.mocked(files.save).mockRejectedValue(new Error('EACCES'));
+  changeAppSession({ page: 'settings' });
+  await runFileOperation(store, 'save');
+  expect(notice.get()).toBe("Home can't write to the project file.");
+  vi.mocked(files.save).mockResolvedValue(info);
+  await runFileOperation(store, 'save');
+  expect(notice.get()).toBe('Saved.');
+  changeAppSession({ page: 'design' });
 });
