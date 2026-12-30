@@ -5,7 +5,7 @@ import type { Element } from '@house/editor-state';
 import { referenceVilla } from '@house/project-model';
 import { HouseModel } from './HouseModel';
 import type { HouseModelProps } from './HouseModel';
-import { houseScene } from './house-scene';
+import { houseScene, modelSize } from './house-scene';
 import { paintOrder } from './paint-order';
 import type { Footprint } from './paint-order';
 import { project } from './projection';
@@ -126,6 +126,21 @@ it('marks the current floor and the selected element in blue', () => {
 it('is sized in em, so equal font sizes compare', () => {
   const wide = (html: string): number => Number(/width:([\d.]+)em/.exec(html)?.[1]);
   expect(wide(render({ site: true }))).toBeGreaterThan(wide(render()));
+});
+it('knows its size without being drawn, to choose one scale for several models', () => {
+  for (const site of [false, true]) {
+    const [, , width, height] = houseScene(elements, building, { site }).viewBox;
+    expect(modelSize(elements, building, { site })).toEqual({ width, height });
+  }
+  const lifted = modelSize(elements, building, { gap: 2 });
+  expect(lifted.height - modelSize(elements, building).height).toBeCloseTo(4);
+});
+it('numbers its floors from the lowest, so a stylesheet can lift them', () => {
+  expect(render().match(/--storey:\d/g)).toEqual([
+    '--storey:0',
+    '--storey:1',
+    '--storey:2',
+  ]);
 });
 it('draws a project without a building or anything in it', () => {
   const room: Element = {

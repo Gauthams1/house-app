@@ -33,23 +33,33 @@ export interface Storey {
   /** Everything that stands up, back to front. */
   pieces: Piece[];
 }
-const levelOf = (e: Element): string => e.levelId ?? 'G';
+export const levelOf = (e: Element): string => e.levelId ?? 'G';
 export const onPlot = (e: Element): boolean =>
   e.architecture?.anchor === 'site' || e.kind === 'ramp';
+/** Ids of the floors a model shows, lowest first. */
+export function shownFloors(
+  building: Building | undefined,
+  { floors, site = false }: ModelOptions,
+): string[] {
+  return [...(building?.levels ?? [{ id: 'G', elevation: 0 }])]
+    .sort((a, b) => a.elevation - b.elevation)
+    .filter((l) => (!floors || floors.includes(l.id)) && !(site && l.elevation < 0))
+    .map((l) => l.id);
+}
+/** Height of a floor in the model, counted from the lowest one shown. */
+export const baseOf = (index: number, gap = 0): number =>
+  Math.max(0, index) * (CUT_HEIGHT + PLATE + gap);
 /** Splits a house into floors, lowest first, ready to be painted one after the other. */
 export function storeys(
   elements: Element[],
   building: Building | undefined,
-  { floors, gap = 0, site = false }: ModelOptions,
+  options: ModelOptions,
 ): Storey[] {
-  return [...(building?.levels ?? [{ id: 'G', elevation: 0 }])]
-    .sort((a, b) => a.elevation - b.elevation)
-    .filter((l) => (!floors || floors.includes(l.id)) && !(site && l.elevation < 0))
-    .map((level, i) => {
-      const own = elements.filter((e) => levelOf(e) === level.id);
-      const shown = site ? own : withoutPlot(own);
-      return storey(shown, building, level.id, i * (CUT_HEIGHT + PLATE + gap));
-    });
+  return shownFloors(building, options).map((id, i) => {
+    const own = elements.filter((e) => levelOf(e) === id);
+    const shown = options.site ? own : withoutPlot(own);
+    return storey(shown, building, id, baseOf(i, options.gap));
+  });
 }
 function storey(
   elements: Element[],
