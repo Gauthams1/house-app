@@ -1,2 +1,109 @@
-@import './styles/base.css';
-@import './styles/precision.css';
+/* The list of the house. Rows are 28 px, so a whole floor fits; long names take more lines. */
+.model-find {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 10px 10px 8px;
+  background: var(--tray);
+}
+.model-find .house-icon {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 19px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.model-find input {
+  padding-left: 30px;
+}
+.model-tree {
+  padding-bottom: 8px;
+}
+.model-tree:focus {
+  outline: 0;
+}
+.model-row {
+  display: flex;
+  align-items: stretch;
+  scroll-margin: 58px 0 8px;
+  cursor: pointer;
+}
+.model-row:focus-visible {
+  outline-offset: -2px;
+}
+.model-twist {
+  display: grid;
+  flex: none;
+  place-content: start center;
+  width: 28px;
+  min-height: 28px;
+  padding-top: 8px;
+  color: var(--muted);
+}
+.model-twist .house-icon {
+  width: 12px;
+  height: 12px;
+  transition: rotate var(--quick);
+}
+[aria-expanded='true'] > .model-twist .house-icon {
+  rotate: 90deg;
+}
+.model-twist[data-twist='true']:hover {
+  color: var(--ink);
+}
+.model-face {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 10px 5px 2px;
+}
+[aria-level='2'] > .model-face {
+  padding-left: 32px;
+}
+.model-row:hover > .model-face {
+  background: var(--well);
+}
+.model-face .house-icon {
+  margin-top: 1px;
+  color: var(--muted);
+}
+.model-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[aria-level='1'] > .model-face .model-name {
+  font: 600 14px/18px var(--f-name);
+}
+.model-meta {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* Foam blue: the thing you work on, here as on the drawing. */
+.model-row[aria-selected='true'] > .model-face {
+  background: var(--foam);
+  color: var(--on-foam);
+}
+.model-row[aria-selected='true'] :is(.model-meta, .model-face > .house-icon) {
+  color: inherit;
+}
+.model-message {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 14px;
+}
+.model-message p {
+  margin: 0;
+}
+.model-hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}

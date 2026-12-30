@@ -1,1 +1,1 @@
-export * from './tree/ProjectTree';
+export { ModelPanel } from './panel/ModelPanel';
