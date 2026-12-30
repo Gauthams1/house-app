@@ -1,3 +1,5 @@
+export { HouseModel } from './model/HouseModel';
+export type { HouseModelProps } from './model/HouseModel';
 export { PlanCanvasControls } from './PlanCanvasControls';
 export { PlanDrawing } from './PlanDrawing';
 export { PlanSnapshot } from './PlanSnapshot';

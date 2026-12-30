@@ -1,4 +1,5 @@
 import type { Element, ElementKind } from '@house/editor-state';
+import { objectHeight } from '../geometry/object-height';
 import { CUT_HEIGHT } from '../geometry/wall-runs';
 import { isPlant } from '../symbols/symbol-kind';
 /** Back to front. Walls are drawn between `overhead` and `opening`. */
@@ -26,7 +27,7 @@ export function isSurface(e: Element): boolean {
 }
 /** A crown spreads over the roof, so it goes under the floors. Pot plants stand on them. */
 function isTree(e: Element): boolean {
-  return (e.height ?? 0) > 2.5 && isPlant(e);
+  return isPlant(e) && objectHeight(e) > 2.5;
 }
 const layerByKind: Record<ElementKind, (e: Element) => PlanLayer> = {
   room: () => 'floor',

@@ -32,7 +32,8 @@ elevations and negative basements; validate at mutation and file boundaries.
 ## asset-catalog (`packages/foundation/asset-catalog`)
 
 Asset catalog data: types, built-in/landscape/vehicle records, 14 generated shards
-(untouched), sha256 file list. Imports nothing; project-model re-exports its API.
+(untouched), sha256 file list, model-heights (measured, tested against the GLBs).
+Imports nothing; project-model re-exports its API.
 
 ## editor-state (`packages/state/editor-state`)
 
@@ -58,6 +59,8 @@ Imports editor-state/project-model only. Dispose owned resources; retain shared 
 symbols/ object drawings; shapes/ layers and hatches; annotations/ names, dimensions, aids
 (screen pixels). Styles export: `@house/plan-view/styles.css`. Gotcha: pan/zoom must not
 re-render PlanLayers; keep element identity. The back of every object faces north (-y), as in 3D.
+model/ builds `HouseModel`, the isometric card model, from the same symbols, walls and shadows:
+storeys → pieces (blocks) → paint order (viewer south-west) → faces merged by colour.
 
 ## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 

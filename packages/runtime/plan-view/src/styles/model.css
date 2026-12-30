@@ -1,0 +1,103 @@
+/* The house as a card model. Floors keep the colours of the plan; blocks get three tones. */
+.plan.house-model {
+  --model-card: light-dark(#f6f6f2, #bdb7a9);
+  --model-slab: light-dark(#d9d8d1, #6a665c);
+  --model-glass: light-dark(#cfd6d3, #5b6764);
+  --model-garden: light-dark(#c9cbc4, #5d615c);
+  --model-dark: light-dark(#59625f, #1a1d1c);
+  flex: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.of-card {
+  --stuff: var(--model-card);
+}
+.of-slab {
+  --stuff: var(--model-slab);
+}
+.of-glass {
+  --stuff: var(--model-glass);
+}
+.of-garden {
+  --stuff: var(--model-garden);
+}
+.of-plot {
+  --stuff: var(--plan-plot);
+}
+.of-soft {
+  --stuff: var(--plan-object);
+}
+.of-wood {
+  --stuff: var(--plan-wood);
+}
+.of-stone {
+  --stuff: var(--plan-stone);
+}
+.of-metal {
+  --stuff: var(--plan-metal);
+}
+.of-leaf {
+  --stuff: var(--plan-leaf);
+}
+.of-foam {
+  --stuff: var(--plan-live);
+}
+/* The sun stands top left: tops are brightest, sides that look south lie in shade. */
+.house-model :is(.lit, .dim, .lid) {
+  fill: var(--face);
+  stroke: var(--face);
+  stroke-width: 0.5px;
+  stroke-linejoin: round;
+}
+.house-model .lid {
+  --face: var(--stuff);
+}
+.house-model .lit {
+  --face: color-mix(in srgb, var(--stuff) 93%, var(--model-dark));
+}
+.house-model .dim {
+  --face: color-mix(in srgb, var(--stuff) 66%, var(--model-dark));
+}
+/* Limbs and canes have a real thickness: a share of the plant's girth, and metres. */
+.house-model :is(.limb, .cane) {
+  vector-effect: none;
+}
+.house-model .limb {
+  fill: none;
+  stroke-width: 0.2;
+  stroke-linecap: round;
+}
+.house-model .limb.lit {
+  stroke-width: 0.13;
+}
+.house-model .cane {
+  fill: none;
+  stroke: var(--stuff);
+  stroke-width: 0.07;
+  stroke-linecap: round;
+}
+.house-model .of-glass {
+  opacity: 0.6;
+}
+.house-model .model-cut {
+  fill: var(--plan-ink);
+  stroke: none;
+}
+.house-model .model-line {
+  fill: none;
+  stroke: var(--plan-fine);
+  stroke-width: 0.7px;
+}
+.house-model[data-detail='low'] .model-line {
+  display: none;
+}
+.house-model .opening {
+  fill: var(--model-dark);
+  stroke: none;
+}
+.house-model :is(.cross, .direction) {
+  display: none;
+}
+.house-model .ramp .body {
+  stroke: none;
+}

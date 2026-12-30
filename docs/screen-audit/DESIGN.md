@@ -49,8 +49,8 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 | Slice                                                        | State |
 | ------------------------------------------------------------ | ----- |
 | Plan in real materials with one sun and blue selection       | done  |
-| Isometric model of a house, from the same data as the plan   | next  |
-| Foundation: tokens, fonts, icons, buttons and fields         | open  |
+| Isometric model of a house, from the same data as the plan   | done  |
+| Foundation: tokens, fonts, icons, buttons and fields         | next  |
 | Workspace frame: bar, trays, strip                           | open  |
 | Panels: Model, Build, Library, Selection, Issues, Assistant  | open  |
 | Editing and placing on the drawing, history with named steps | open  |
@@ -69,3 +69,14 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 - Measured at 1440×900 on the 175-element villa, development build: pan, zoom and drag hold 60 frames a second (median
   16.0 to 16.7 ms, 95% under 19 ms, first frame of a pan or drag 94 to 132 ms).
 - 13 browser interaction checks and 1127 tests pass. Not run: native acceptance, VoiceOver.
+
+## Second slice: evidence
+
+- `HouseModel` in `@house/plan-view` lays the plan's own floors, hatches and shadows flat in space and pulls the plan's
+  own outlines up to their height, so plan and model cannot disagree. It shows a house closed or with a gap between
+  floors, single floors, or the house on its plot with its garden. No screen uses it yet; Projects will.
+- Beds, seats, saguaros, ocotillos and trees have a shape of their own; everything else is its plan outline as a block.
+- Models without a height in the document now use the measured height of their GLB (71 models, each checked against its
+  file), in the model and for the shadows in the plan. Until now a 5.5 m cactus threw the shadow of a 0.8 m box.
+- 40 mixed models build in 62 ms and appear 50 ms later in Chrome. The large villa on its plot takes 6 ms.
+- 1215 tests pass. Seen in light and dark for all six example projects. Stairs fill the cut height, not their real rise.

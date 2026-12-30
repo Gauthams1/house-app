@@ -13,7 +13,12 @@ export function roomArea(room: Room): number {
   return room.width * room.depth;
 }
 
-export { assetCatalog, isPlaceable } from '@house/asset-catalog';
+export {
+  assetCatalog,
+  isPlaceable,
+  modelHeight,
+  modelHeights,
+} from '@house/asset-catalog';
 export type { AssetRecord } from '@house/asset-catalog';
 
 export * from './preferences';

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 import type { Element } from '@house/editor-state';
 import { useLevelName, usePreferences, useWorkspace } from '@house/editor-react';
@@ -28,6 +29,7 @@ export function PlanDrawing({
   const { showLabels } = usePreferences();
   const { building, elements: all, activeLevel } = useWorkspace();
   const chosen = elements.find((e): boolean => e.id === selected);
+  const prefix = useId();
   return (
     <svg
       className="plan"
@@ -35,7 +37,7 @@ export function PlanDrawing({
       aria-label={`${useLevelName()} plan`}
       {...drawingScale(view)}
     >
-      <FloorPatterns prefix="" />
+      <FloorPatterns prefix={prefix} />
       <g
         data-model-space
         transform={viewTransform(view)}
@@ -47,6 +49,7 @@ export function PlanDrawing({
           elements={elements}
           building={building}
           selected={selected}
+          prefix={prefix}
           interactive
         />
       </g>
