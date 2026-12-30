@@ -51,7 +51,9 @@ top-of-tree in hot components.
 ## scene (`packages/runtime/scene`)
 
 Public 2D/3D runtime contracts, gesture model, picking, model loading, render settings
-and capture. meshes/ owns geometric objects; surfaces/ owns material/texture state.
+and capture. meshes/ owns geometric objects; surfaces/ owns material/texture state. camera-shot and
+camera-frame frame a view and keep it when trays change; view-rules says what each view shows; redraw
+draws on demand. Gotcha: no two finishes in one plane (shared-planes.test).
 Imports editor-state/project-model only. Dispose owned resources; retain shared maps.
 
 ## plan-view (`packages/runtime/plan-view`)
@@ -67,6 +69,7 @@ sheet/ draws the exported sheet in mm from the plan's own shapes (`loadSheets()`
 shapes it reads stay free of hooks, and a class without a rule in `sheet/pens.ts` is not drawn.
 Editing: `usePlanEditor` joins figures/ (measures you type into), moving/ (snap, guides, sliding openings),
 keyboard/, marks/ and strip/ (the hint). A held element lives in local state until the release commits one step.
+Placing: `PlacingOverlay` carries the piece in hand; placing/snap-* decide where it stands; `pieceSetDown` adds it.
 
 ## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 
@@ -78,8 +81,7 @@ in editor-ui's workspace/composition/PanelContents.
 ## Feature packages (`packages/{building-controls,asset-library,project-browser,settings,properties-panel}`)
 
 Per-domain editors and panels, all above editor-react. project-browser lists a floor by room
-(`roomOf` in project-model decides). properties-panel: a set of fields per kind of element; also
-imports building-controls. Gotcha: keep domain concepts separate — plot ≠
+(`roomOf` in project-model decides). properties-panel: a set of fields per kind of element. Gotcha: keep domain concepts separate — plot ≠
 building ≠ level ≠ space ≠ opening; interior ≠ exterior finishes.
 
 ## Settings and developer tools (`packages/features/settings`)
@@ -101,7 +103,8 @@ file services/UI; drawings/ exports (`drawingSvg()`, async) and
 previews (`useDrawnSheet()`, needs a Suspense) the sheet; home/ owns the
 Projects page and its dialogs; bar/ the app bar, whose slot a page fills with `<BarSlot>` (DesignBar: project menu,
 views, history); find/ search over floors and library; floors/ the stacked floors; messages/ notices on the drawing;
-workspace/composition/ keys, Escape order, what each tab holds. Native file coordination stays in files/. Public capability packages
+workspace/composition/ keys, Escape order, what each tab holds; three/ the 3D view, render-studio/ its panel and export.
+Native file coordination stays in files/. Public capability packages
 stay independent; BIM mutations use commands and no renderer filesystem APIs.
 
 ## desktop-bridge + apps/desktop (`packages/foundation/desktop-bridge`, `apps/desktop/src`)

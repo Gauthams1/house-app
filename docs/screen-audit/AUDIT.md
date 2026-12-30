@@ -115,7 +115,7 @@ house without its garden.
 
 ## Fixed by the redesign
 
-Evidence for each slice is in [the design](DESIGN.md).
+Evidence for each slice is in [EVIDENCE.md](EVIDENCE.md).
 
 | IDs           | Result                                                                                                          |
 | ------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -127,6 +127,7 @@ Evidence for each slice is in [the design](DESIGN.md).
 | W20, W22      | Commands panel gone, history has its own list; page heading, main and labelled trays                            |
 | W03, W21      | The 3D picture has 737 of 900 px, 537 of 700 on a small window; no internals in captions or a status bar        |
 | W11           | The strip under the drawing holds the hint, never text over the drawing                                         |
+| W15, W16      | Build is six tools, a grid of parts and folds; Library shows three columns, each item as its own plan drawing   |
 | W14, W18, W19 | 28 px rows by room; facts of the floor when nothing is selected; the Assistant says what it does, no demo words |
 
 ## Sound already
