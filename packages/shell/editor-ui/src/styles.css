@@ -21,6 +21,7 @@
 @import './files/project-files.css';
 @import './earlier-parts.css';
 @import './workspace/inspection/issues.css';
+@import './workspace/assistant/assistant.css';
 @import '@house/panel-system/styles.css';
 @import '@house/workspace-shell/styles.css';
 body {

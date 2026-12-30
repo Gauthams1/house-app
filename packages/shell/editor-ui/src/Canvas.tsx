@@ -11,6 +11,7 @@ import {
 } from '@house/plan-view';
 import { CanvasFrame } from './CanvasFrame';
 import { PlanStrip } from './PlanStrip';
+import { SuggestionGhost } from './workspace/assistant/SuggestionGhost';
 interface Props {
   selected: string;
   select: (id: string) => void;
@@ -38,6 +39,7 @@ export function Canvas({ selected, select }: Props): ReactElement {
       >
         <div className="plan-surface" ref={surface} {...drawing} {...editor.events}>
           <PlanDrawing {...shown} figures={figures.boxes} avoid={editor.avoid} />
+          <SuggestionGhost camera={camera} />
           <PlanMarks view={camera} {...{ marked, held }} selected={editor.selected} />
           <PlanFigures
             figures={figures}

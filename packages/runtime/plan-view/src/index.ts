@@ -6,6 +6,7 @@ export type { HouseModelProps } from './model/HouseModel';
 export { ItemSymbol } from './symbols/ItemSymbol';
 export { PlanDrawing } from './PlanDrawing';
 export { PlanFigures } from './figures/PlanFigures';
+export { PlanGhost } from './PlanGhost';
 export { PlanMarks } from './marks/PlanMarks';
 export { PlanSnapshot } from './PlanSnapshot';
 export { usePlanCamera } from './usePlanCamera';
