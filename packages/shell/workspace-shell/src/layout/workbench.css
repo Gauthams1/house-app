@@ -28,3 +28,10 @@
   box-shadow: inset 5px 5px 0 var(--shade);
   pointer-events: none;
 }
+.workbench[data-full='true'] > .drawing-stage::after {
+  display: none;
+}
+/* In 3D the row of views stands above the strip. */
+.workbench:has(.view-row) > .tray[data-float='true'] {
+  bottom: 127px;
+}

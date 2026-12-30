@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import type { ReactElement } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import type { ReactElement, RefCallback } from 'react';
 import { changeAppSession, notify, useWorkspace } from '@house/editor-react';
-import { usePanelController } from '@house/panel-system';
+import { focusCanvas, usePanelController } from '@house/panel-system';
 import { Button, IconButton } from '@house/ui';
 import { useSaving } from '../files/useSaving';
 import type { Saving, SavingFailure } from '../files/useSaving';
@@ -31,40 +31,53 @@ interface FailedProps {
 }
 function SavingFailed({ saving, failure }: FailedProps): ReactElement {
   return (
-    <div className="drawing-alert" role="alert" data-bad="true">
+    <div className="drawing-alert" role="alert" data-bad="true" ref={useFocusAfter()}>
       <p>
         <b>{failure.title}</b> {failure.text}
       </p>
-      <Button variant="default" onClick={saving.save}>
-        {failure.retry}
-      </Button>
-      <Button onClick={saving.saveCopy}>Save a copy…</Button>
+      <div className="alert-actions">
+        <Button variant="default" onClick={saving.save}>
+          {failure.retry}
+        </Button>
+        <Button onClick={saving.saveCopy}>Save a copy…</Button>
+      </div>
     </div>
   );
 }
 /** Once for every project that a Reviewer opens. The bar goes on saying it. */
 function ViewOnly(): ReactElement | null {
   const [closed, setClosed] = useState(false);
+  const part = useFocusAfter();
   if (closed) return null;
   return (
-    <div className="drawing-alert" role="alert">
+    <div className="drawing-alert" role="alert" ref={part}>
       <p>
         <b>View only.</b> Your role is Reviewer. Reviewers can&apos;t change the model.
       </p>
-      <Button
-        onClick={(): void => {
-          changeAppSession({ page: 'settings', tab: 'collaboration' });
-        }}
-      >
-        Change role
-      </Button>
-      <IconButton
-        icon="close"
-        label="Close"
-        onClick={(): void => {
-          setClosed(true);
-        }}
-      />
+      <div className="alert-actions">
+        <Button
+          onClick={(): void => {
+            changeAppSession({ page: 'settings', tab: 'collaboration' });
+          }}
+        >
+          Change role
+        </Button>
+        <IconButton
+          icon="close"
+          label="Close"
+          onClick={(): void => {
+            setClosed(true);
+          }}
+        />
+      </div>
     </div>
   );
+}
+/** When a message goes away with the focus in it, the focus goes on in the drawing. */
+function useFocusAfter(): RefCallback<HTMLElement> {
+  return useCallback((element: HTMLElement | null) => {
+    return (): void => {
+      if (element?.contains(document.activeElement)) focusCanvas();
+    };
+  }, []);
 }

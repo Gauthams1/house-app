@@ -13,7 +13,7 @@ export * from './preferences/useIsDark';
 export * from './preferences/usePreferences';
 export * from './store/useWorkspace';
 export { useEditorSelection } from './selection/useEditorSelection';
-export { useShowElement } from './selection/useShowElement';
+export { useShowElement, useTimesShown } from './selection/useShowElement';
 
 export { useEditorStore } from './store/useWorkspace';
 export * from './app-session';

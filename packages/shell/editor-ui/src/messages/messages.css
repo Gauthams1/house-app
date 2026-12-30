@@ -39,8 +39,13 @@
 }
 .drawing-alert > p {
   margin: 0;
-  flex: 1 1 230px;
+  flex: 1 1 200px;
   overflow-wrap: anywhere;
+}
+.alert-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
 }
 .drawing-notice {
   display: flex;

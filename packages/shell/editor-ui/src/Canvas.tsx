@@ -12,6 +12,7 @@ import {
   usePlanCamera,
   usePlanDrag,
   usePlanPanWheel,
+  useReveal,
 } from '@house/plan-view';
 import { DrawingStrip } from '@house/workspace-shell';
 interface Props {
@@ -25,6 +26,7 @@ export function Canvas({ selected, select }: Props): ReactElement {
   const [menu, setMenu] = useState(false);
   const surface = useRef<HTMLDivElement>(null);
   const camera = usePlanCamera(surface, state);
+  useReveal(camera);
   const panWheel = usePlanPanWheel(surface, camera);
   function openMenu(id: string): void {
     select(id);

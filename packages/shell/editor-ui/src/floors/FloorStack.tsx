@@ -31,6 +31,8 @@ export function FloorStack(): ReactElement {
     '--floor-step': `${step.toFixed(3)}px`,
     '--floor-names': px(model.size.width * scale + 12),
     '--floor-strip': px(strip),
+    // Lines of a long name, above the height of the floor.
+    '--floor-lines': Math.max(1, Math.floor((strip - 19) / 16)),
   };
   return (
     <div className="floor-stack" role="group" aria-label="Floors">
@@ -102,6 +104,7 @@ function FloorButton({ floor, current, bottom, show }: ButtonProps): ReactElemen
       className="floor-plate"
       aria-pressed={current}
       data-floor={floor.name}
+      title={floor.name.length > 12 ? floor.name : undefined}
       style={{ bottom: px(bottom) }}
       onClick={(): void => {
         show(floor.id);

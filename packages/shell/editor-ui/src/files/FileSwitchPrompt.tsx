@@ -22,12 +22,13 @@ export function FileSwitchPrompt({ files }: { files: NativeFilesState }): ReactE
         changeFileSession({ message: 'Pending file request canceled locally.' });
       });
   };
+  const said = files.busy ? 'Working…' : files.message;
   return (
     <ConfirmationDialog title="Save changes first?" close={close} initialFocus={cancel}>
       <p>This project has unsaved changes.</p>
-      <p role="status">{files.busy ? 'Working…' : files.message}</p>
+      {said && <p role="alert">{said}</p>}
       <div className="dialog-actions">
-        <Button ref={cancel} disabled={files.busy} onClick={close}>
+        <Button variant="ghost" ref={cancel} disabled={files.busy} onClick={close}>
           Cancel
         </Button>
         <Button

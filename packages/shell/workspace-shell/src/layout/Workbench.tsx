@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import { Tray, usePanelController } from '@house/panel-system';
 import type { PanelDefinition, TrayTop } from '@house/panel-system';
 interface Props {
@@ -13,8 +13,9 @@ interface Props {
 /** Two trays with the drawing between them. In full canvas only the drawing is left. */
 export function Workbench({ panels, top, hidden, children }: Props): ReactElement {
   const { focused } = usePanelController();
+  const style = { '--float-right': `${String(useFloatingWidth())}px` };
   return (
-    <div className="workbench" data-full={focused}>
+    <div className="workbench" data-full={focused} style={style as CSSProperties}>
       <Tray side="left" panels={panels} top={top} />
       <main
         className="drawing-stage"
@@ -28,4 +29,10 @@ export function Workbench({ panels, top, hidden, children }: Props): ReactElemen
       <Tray side="right" panels={panels} />
     </div>
   );
+}
+/** What a floating right tray covers of the drawing. Whatever lies there keeps left of it. */
+function useFloatingWidth(): number {
+  const { focused, layout, narrow, widest } = usePanelController();
+  const { mode, width } = layout.right;
+  return mode === 'float' && !narrow && !focused ? Math.min(width, widest) + 12 : 0;
 }

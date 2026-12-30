@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import {
   changeAppSession,
@@ -9,6 +9,7 @@ import {
 } from '@house/editor-react';
 import type { AppSession } from '@house/editor-react';
 import { editRedone, editUndone } from '@house/editor-state';
+import { focusSoon } from '@house/panel-system';
 import { Button, ChoiceGroup, Icon, IconButton } from '@house/ui';
 import { FindButton } from '../find/FindButton';
 import { useFileKeys } from '../files/useFileEvents';
@@ -80,6 +81,7 @@ function Steps(): ReactElement {
         label="Undo"
         title={`Undo (⌘${undoKey.toUpperCase()})`}
         disabled={!past.length}
+        focusableWhenDisabled
         onClick={(): void => {
           dispatch(editUndone());
         }}
@@ -89,6 +91,7 @@ function Steps(): ReactElement {
         label="Redo"
         title={`Redo (⌘${redoKey.toUpperCase()})`}
         disabled={!future.length}
+        focusableWhenDisabled
         onClick={(): void => {
           dispatch(editRedone());
         }}
@@ -111,16 +114,26 @@ function SaveState({
         Save a copy…
       </Button>
     );
-  if (state === 'unsaved')
-    return (
-      <Button title="Save (⌘S)" onClick={save}>
-        Save
-      </Button>
-    );
+  if (state === 'unsaved') return <SaveButton save={save} />;
   return (
-    <span className="save-state" role="status">
+    <span className="save-state" id="save-state" role="status" tabIndex={-1}>
       {state === 'saving' ? 'Saving…' : 'Saved'}
     </span>
+  );
+}
+/** When it goes away because all is saved, the focus goes to the word in its place. */
+function SaveButton({ save }: { save: () => void }): ReactElement {
+  const button = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const element = button.current;
+    return (): void => {
+      if (document.activeElement === element) focusSoon('save-state');
+    };
+  }, []);
+  return (
+    <Button ref={button} title="Save (⌘S)" onClick={save}>
+      Save
+    </Button>
   );
 }
 /** The window is named after the project while it is open. */

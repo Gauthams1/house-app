@@ -4,7 +4,7 @@ import type { RootState } from '@house/editor-state';
 import { usePreferences } from '@house/editor-react';
 import { planBounds } from './plan-bounds';
 import type { Pan, PlanBounds } from './plan-bounds';
-import { zoomAt } from './plan-camera';
+import { toScreen, zoomAt } from './plan-camera';
 import type { PlanPosition, PlanView } from './plan-camera';
 import { useElementSize } from './useElementSize';
 import { useViewKey } from './useViewKey';
@@ -14,8 +14,12 @@ export interface PlanCamera extends PlanView {
   fitPlot: () => void;
   panBy: (dx: number, dy: number) => void;
   zoomBy: (factor: number, at?: Pan) => void;
+  /** Brings a place, in metres, into the middle when it lies outside the view. */
+  reveal: (at: Pan) => void;
 }
 const centred: Pan = { x: 0, y: 0 };
+/** Room kept around a place that is brought into view, in pixels. */
+const MARGIN = 40;
 export function usePlanCamera(
   surface: RefObject<HTMLElement | null>,
   state: RootState['workspace'],
@@ -48,10 +52,19 @@ export function usePlanCamera(
     zoomBy: (factor, at): void => {
       setPosition((p): PlanPosition => zoomAt(p, factor, size, at));
     },
+    reveal: (place): void => {
+      const { x, y } = toScreen({ ...position, size, frame }, place);
+      if (isIn(x, size.width) && isIn(y, size.height)) return;
+      setPosition(({ zoom, pan }): PlanPosition => ({
+        zoom,
+        pan: { x: pan.x + size.width / 2 - x, y: pan.y + size.height / 2 - y },
+      }));
+    },
   };
   useViewKey('f', camera.fit);
   return camera;
 }
+const isIn = (at: number, end: number): boolean => at >= MARGIN && at <= end - MARGIN;
 type Change = PlanPosition | ((position: PlanPosition) => PlanPosition);
 /** Starts at the preferred zoom and returns to it when that preference changes. */
 function usePosition(): [PlanPosition, (change: Change) => void] {

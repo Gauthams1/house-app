@@ -17,7 +17,7 @@ export function PanelContents({ panels }: Props): ReactElement {
   );
 }
 function PanelContent({
-  panel: { id, side: usual, content },
+  panel: { id, title, side: usual, content },
 }: {
   panel: PanelRegistration;
 }): ReactPortal {
@@ -37,6 +37,7 @@ function PanelContent({
       aria-labelledby={tabId(id)}
       hidden={layout[side].active !== id}
     >
+      <h2 className="sr-only">{title}</h2>
       {content}
     </div>,
     host,

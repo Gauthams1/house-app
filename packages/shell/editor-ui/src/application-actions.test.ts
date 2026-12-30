@@ -1,9 +1,10 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { preferencesChanged, buildingCommandIssued } from '@house/editor-state';
 import { changeAppSession, appSession } from '@house/editor-react';
-import { appCommandSchema } from '@house/project-model';
+import { appCommandSchema, appSnapshotSchema } from '@house/project-model';
 import { createRendererStore } from './rendererStore';
 import { applyApplicationCommand } from './application-actions';
+import { applicationSnapshot } from './application-snapshot';
 import { activeProjectId, libraryProjects } from './projects/project-library';
 import { currentProject } from './projects/project-transfer';
 import { libraryKey } from './projects/project-library-storage';
@@ -52,6 +53,11 @@ it('navigates settings and views and rejects unknown tab, floor and selection', 
   expect(() => {
     applyApplicationCommand(store, { type: 'select', elementId: 'fake' });
   }).toThrow('Unknown');
+});
+it('tells the main process exactly what it reads, with nothing more in it', () => {
+  const store = createRendererStore();
+  const told: unknown = JSON.parse(JSON.stringify(applicationSnapshot(store)));
+  expect(appSnapshotSchema.parse(told)).toEqual(told);
 });
 it('updates only allowed display preferences without resetting project or access state', () => {
   const store = createRendererStore();

@@ -3,7 +3,7 @@ export const laidSheet =
   'rounded-sm border border-input bg-popover text-sm text-popover-foreground shadow-laid outline-none';
 export const menuSheet = `z-50 max-h-(--available-height) w-max max-w-80 min-w-50 overflow-x-hidden overflow-y-auto p-[5px] ${laidSheet}`;
 export const menuRow =
-  'relative flex min-h-[30px] cursor-default items-center gap-[9px] rounded-sm px-[9px] text-sm outline-none select-none focus:bg-accent data-disabled:pointer-events-none data-disabled:opacity-45 data-inset:pl-[34px] data-open:bg-accent data-popup-open:bg-accent';
+  'relative flex min-h-[30px] cursor-default items-center gap-[9px] rounded-sm px-[9px] text-sm outline-none select-none focus:bg-accent data-disabled:pointer-events-none data-disabled:text-muted-foreground data-inset:pl-[34px] data-open:bg-accent data-popup-open:bg-accent';
 export const menuNote =
   'px-[9px] py-[5px] text-xs text-muted-foreground data-inset:pl-[34px]';
 /** Dialogs sit on whole pixels: centred by margins, not by a half-pixel translate. */

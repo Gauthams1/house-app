@@ -125,7 +125,7 @@ it('names what was added and deleted', () => {
 });
 it.each<[string, Partial<Element>, string]>([
   ['I5', { x: 5.5, y: 13.1 }, 'Bedroom 2 bed moved'],
-  ['I5', { x: 5.5 }, 'I5 X position 5.20 → 5.50'],
+  ['I5', { x: 5.5 }, 'Bedroom 2 bed moved'],
   ['I5', { width: 1.6, depth: 1.9 }, 'I5 size 1.80 × 2.10 → 1.60 × 1.90'],
   ['I5', { rotation: 30 }, 'I5 rotation 0° → 30°'],
   ['I5', { name: 'Guest bed' }, 'I5 renamed Guest bed'],

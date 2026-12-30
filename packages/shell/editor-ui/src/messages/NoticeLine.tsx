@@ -8,15 +8,16 @@ import {
 } from '@house/editor-react';
 import type { Notice } from '@house/editor-react';
 import { editUndone } from '@house/editor-state';
+import { focusCanvas } from '@house/panel-system';
 import { Button } from '@house/ui';
 /** How long a sentence stays, in milliseconds. */
 const STAYS = 6000;
 /** What was just done. The line is always there, so that it is read out when it changes. */
 export function NoticeLine(): ReactElement {
   const notice = useNotice();
-  const [held, hold] = useState(false);
+  const [held, hold] = useState<Notice | null>(null);
   useEffect(() => {
-    if (!notice || held) return;
+    if (!notice || held === notice) return;
     const timer = setTimeout(dismissNotice, STAYS);
     return (): void => {
       clearTimeout(timer);
@@ -28,16 +29,16 @@ export function NoticeLine(): ReactElement {
       role="status"
       data-shown={notice !== null}
       onPointerEnter={(): void => {
-        hold(true);
+        hold(notice);
       }}
       onPointerLeave={(): void => {
-        hold(false);
+        hold(null);
       }}
       onFocus={(): void => {
-        hold(true);
+        hold(notice);
       }}
       onBlur={(): void => {
-        hold(false);
+        hold(null);
       }}
     >
       {notice?.text}
@@ -57,6 +58,7 @@ function UndoLast({ notice }: { notice: Notice }): ReactElement | null {
       onClick={(): void => {
         dispatch(editUndone());
         dismissNotice();
+        focusCanvas();
       }}
     >
       Undo

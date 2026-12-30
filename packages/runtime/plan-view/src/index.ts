@@ -10,6 +10,7 @@ export { PlanSnapshot } from './PlanSnapshot';
 export { usePlanDrag } from './usePlanDrag';
 export { usePlanCamera } from './usePlanCamera';
 export { usePlanPanWheel } from './usePlanPanWheel';
+export { useReveal } from './useReveal';
 export { useViewKey } from './useViewKey';
 export { planBounds } from './plan-bounds';
 export { loadSheets } from './sheet/load-sheets';

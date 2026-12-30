@@ -46,7 +46,7 @@ function RailButton({
       <IconButton
         id={railId(id)}
         icon={icon}
-        label={count ? `${title}, ${String(count)}` : title}
+        label={count ? `${title} ${String(count)}` : title}
         aria-pressed={panelShown(layout, id, narrow)}
         aria-controls={panelId(id)}
         onClick={(): void => {

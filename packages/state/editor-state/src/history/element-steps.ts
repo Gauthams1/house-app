@@ -106,7 +106,8 @@ function newPlace(change: Change, fields: ElementField[], nameOf: NameOf): strin
   const word = fields[0]?.word;
   if (word === 'room') return `${who(after)} moved to ${nameOf(roomOf(after))}`;
   if (word === 'rotation' && quarterTurn(change)) return `${after.name} rotated 90°`;
-  const moved = fields.length > 1 && fields.every((field) => field.place);
+  // A door keeps its number: the drawing and its panel show the same one.
+  const moved = !after.opening && fields.every((field) => field.place);
   return moved ? `${after.name} moved` : '';
 }
 const roomOf = (e: Element): string => e.opening?.roomId ?? '';

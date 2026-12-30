@@ -50,16 +50,18 @@ function TrayTab({
   panel: PanelDefinition;
   named: boolean;
 }): ReactElement {
+  // What the tab says when its name is not there to read.
+  const spoken = count ? `${title} ${String(count)}` : title;
   return (
     <TabsTrigger
       value={id}
       id={tabId(id)}
       aria-controls={panelId(id)}
-      aria-label={count ? `${title}, ${String(count)}` : undefined}
+      aria-label={named ? undefined : spoken}
       title={named ? undefined : title}
     >
       <Icon name={icon} />
-      <span className="tab-name">{title}</span>
+      <span className="tab-name">{title}</span>{' '}
       {count ? <span className="tray-count">{count}</span> : null}
     </TabsTrigger>
   );

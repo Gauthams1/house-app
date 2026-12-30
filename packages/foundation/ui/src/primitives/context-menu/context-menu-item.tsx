@@ -19,7 +19,7 @@ function ContextMenuItem({
       data-variant={variant}
       className={cn(
         menuRow,
-        'data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-bad-wash',
+        'not-data-disabled:data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-bad-wash',
         className,
       )}
       {...props}

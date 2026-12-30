@@ -6,14 +6,14 @@ const off =
   'disabled:bg-transparent disabled:text-muted-foreground disabled:shadow-[inset_0_0_0_1px_var(--rule)]';
 const card = `bg-secondary hover:bg-hover aria-expanded:bg-hover ${cut} ${off}`;
 const buttonVariants = cva(
-  'group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-[7px] rounded-sm text-sm font-medium whitespace-nowrap transition-[background-color,box-shadow,translate] duration-100 select-none active:translate-px disabled:pointer-events-none',
+  'group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-[7px] rounded-sm text-sm font-medium whitespace-nowrap transition-[background-color,box-shadow,translate] duration-100 select-none active:translate-px disabled:pointer-events-none data-disabled:pointer-events-none',
   {
     variants: {
       variant: {
         default: `bg-primary font-semibold text-primary-foreground shadow-piece hover:bg-[color-mix(in_srgb,var(--foam)_86%,white)] active:translate-0.5 active:shadow-none ${off}`,
         outline: card,
         secondary: card,
-        ghost: `bg-transparent hover:bg-secondary aria-expanded:bg-secondary ${cut} disabled:opacity-45`,
+        ghost: `bg-transparent hover:bg-secondary aria-expanded:bg-secondary ${cut} disabled:opacity-45 data-disabled:opacity-45`,
         destructive: `bg-secondary text-destructive hover:bg-bad-wash ${off}`,
         link: 'text-foam-line underline decoration-1 underline-offset-3 disabled:text-muted-foreground',
       },
