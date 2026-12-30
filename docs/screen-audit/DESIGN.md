@@ -173,3 +173,23 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 - All 556 elements of seven projects at three tray widths, both themes, three units and view only: no axe finding and no
   cut text. Looking for issues takes 0.8 ms with 175 elements, never during a drag.
 - Not run for both: the desktop app, VoiceOver, a running assistant.
+
+## Tenth slice: evidence (3D)
+
+- One row holds eight framed views with a picture each (keys 1 to 8), one strip holds Orbit, Move, Fit view, Render
+  settings and Export image. View and camera come back after the plan and for each project.
+- The picture gets 864 × 737 px of a 1440 × 900 window and 624 × 537 px of 1024 × 700; before it was as low as 98 px.
+- When 3D cannot start, the page says why and offers the plan, another try and Fast quality.
+- Sills, linings, landings and canopies lay in the plane of a wall or floor and flickered; they stand 1 to 4 mm clear.
+- Eight views of the villa and Henderson in both themes at two sizes looked at; axe clean in 11 states; full check with
+  1666 tests. Production build, villa, Balanced, headless Chrome:
+
+| Measure                        | Before     | Now        |
+| ------------------------------ | ---------- | ---------- |
+| First picture                  | 700 ms     | 501 ms     |
+| Settled                        | 2260 ms    | 1530 ms    |
+| Frames per second, eight views | 58.7 to 60 | 58.8 to 60 |
+| Memory after leaving 3D        | 167 MB     | 101 MB     |
+
+- Known: the first Section view stalls once for 194 ms; cut walls are hollow; an exported picture includes the part under
+  a floating tray. Not measured: Retina frame rates, a device that runs out of memory.

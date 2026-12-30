@@ -125,6 +125,7 @@ Evidence for each slice is in [the design](DESIGN.md).
 | S08 to S10    | No footer, one title per page, and only what deletes or resets is red                                           |
 | W04, W05, W13 | One 48 px bar instead of 208 px of headers; each control exists once; no line of product words                  |
 | W20, W22      | Commands panel gone, history has its own list; page heading, main and labelled trays                            |
+| W03, W21      | The 3D picture has 737 of 900 px, 537 of 700 on a small window; no internals in captions or a status bar        |
 | W11           | The strip under the drawing holds the hint, never text over the drawing                                         |
 | W14, W18, W19 | 28 px rows by room; facts of the floor when nothing is selected; the Assistant says what it does, no demo words |
 
