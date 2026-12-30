@@ -34,11 +34,37 @@ export async function resolveFilePrompt(
       return writeNativeFile(store, bridge, 'save');
     });
   if (save && !(await write())) return;
-  await attempt(prompt.action, async (bridge) => {
+  const { action } = prompt;
+  if (action === 'close') {
+    changeFileSession({ prompt: null });
+    await window.houseDesktop?.files?.answerClosing?.('close');
+    return;
+  }
+  await attempt(action, async (bridge) => {
     assertSame(store, prompt);
     changeFileSession({ prompt: null });
-    await readNativeFile(store, bridge, prompt.action);
+    await readNativeFile(store, bridge, action);
   });
+}
+/**
+ * The window waits for an answer before it closes. The last change is written at once, and
+ * only when that is not possible someone has to say what happens to it.
+ */
+export async function prepareToClose(store: EditorStore): Promise<void> {
+  const answer = window.houseDesktop?.files?.answerClosing;
+  if (!answer) return;
+  // A drive that was away may be back: what could not be written gets one more try.
+  if (store.getState().preferences.autosave) changeFileSession({ problem: null });
+  changeFileSession({ message: '' });
+  if (await isKept(store)) {
+    await answer('close');
+    return;
+  }
+  const projectId = activeProjectId();
+  changeFileSession({
+    prompt: { action: 'close', projectId, text: fileSnapshot(store) },
+  });
+  await answer('ask');
 }
 function assertSame(store: EditorStore, { projectId, text }: FilePrompt): void {
   if (projectId !== activeProjectId() || text !== fileSnapshot(store))
@@ -52,7 +78,8 @@ export async function autosaveFile(store: EditorStore): Promise<void> {
   try {
     await writeNativeFile(store, bridge, 'autosave');
   } catch (error) {
-    changeFileSession({ problem: { projectId, kind: problemOf(error) } });
+    const message = failureText('save', error);
+    changeFileSession({ message, problem: { projectId, kind: problemOf(error) } });
   }
 }
 /**
@@ -80,7 +107,7 @@ function sayFailed(action: FileAction, projectId: string, error: unknown): void 
     changeFileSession({ problem: { projectId, kind: problemOf(error) } });
   else notify(message);
 }
-/** Nothing is lost when another project is opened now. */
+/** Nothing is lost when another project is opened now, or the window closes. */
 async function isKept(store: EditorStore): Promise<boolean> {
   const { autosave, localRecovery } = store.getState().preferences;
   const file = fileSession().files[activeProjectId()];

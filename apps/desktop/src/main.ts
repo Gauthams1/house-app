@@ -4,6 +4,7 @@ import { configureAppProfile } from './app-profile';
 import { initializeProjectFiles } from './files/file-bindings';
 import { setCommandAccess } from './document-command-channel';
 import { initializeMcpPolicy } from './mcp-policy-service';
+import { guardClosing } from './window-closing';
 import { initializeWindowTheme, windowColour } from './window-theme';
 import { join } from 'node:path';
 import { installConnectionIpc } from './connection-ipc';
@@ -32,6 +33,7 @@ function createWindow(): void {
   window.on('closed', (): void => {
     updateMenu();
   });
+  guardClosing(window);
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event): void => {
     event.preventDefault();
@@ -74,6 +76,7 @@ app.on('window-all-closed', (): void => {
   if (process.platform !== 'darwin') app.quit();
 });
 
-app.on('before-quit', (): void => {
+// Not before that: someone can still say no to quitting.
+app.on('will-quit', (): void => {
   void stopConnection();
 });

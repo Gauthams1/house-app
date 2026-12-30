@@ -1,4 +1,3 @@
-import { houseFilePath } from './file-path';
 import { stat } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { takeOpenedFile } from './pending-files';
@@ -10,7 +9,7 @@ import type { ProjectFileChoice, ProjectFileInfo } from '@house/desktop-bridge';
 import { parseProject } from '@house/project-model';
 import { readProjectFile, saveProjectFile } from '../project-storage';
 import { boundFile, boundProject, rememberFile } from './file-bindings';
-import { fileInfo, projectIdSchema } from './file-info';
+import { fileInfo, houseFilePath, projectIdSchema } from './file-info';
 import { queueFileTask } from './file-queue';
 const filters = [{ name: 'Home project', extensions: ['house', 'json'] }];
 const tickets = new Map<string, ProjectFileInfo>();

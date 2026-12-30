@@ -1,11 +1,4 @@
-import {
-  assertBuilt,
-  crashApp,
-  launchApp,
-  quitApp,
-  removeProfile,
-  restartApp,
-} from './app.mjs';
+import { assertBuilt, killApp, launchApp, quitApp, removeProfile } from './app.mjs';
 import { parseArgs, selectScenarios } from './cli.mjs';
 import { createRecorder, summary, writeReport } from './report.mjs';
 import { scenarios } from './scenarios/index.mjs';
@@ -20,11 +13,16 @@ function context(app, rec) {
     get client() {
       return state.app.client;
     },
-    async restart(files) {
-      state.app = await restartApp(state.app, files);
+    quit: () => quitApp(state.app),
+    crash: () => killApp(state.app),
+    /** Starts the app again on the same profile, with files to open if any. */
+    async start(files) {
+      const { profile, port } = state.app;
+      state.app = await launchApp({ profile, port, files });
     },
-    async crash() {
-      state.app = await crashApp(state.app);
+    async restart(files) {
+      await state.quit();
+      await state.start(files);
     },
   };
   return state;

@@ -13,6 +13,7 @@ it('registers uniquely named scenarios that can run', () => {
     'view-memory',
     'plot-boundary',
     'mcp-agent',
+    'quit',
     'crash',
   ]);
   expect(scenarios.every((s) => typeof s.run === 'function')).toBe(true);

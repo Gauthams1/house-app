@@ -63,7 +63,7 @@ export async function launchApp({ profile, port, files = [] } = {}) {
   await sleep(800);
   return { client, child, profile: dir, port: debugPort };
 }
-/** Closes the app the way a user quits it, so local storage is flushed to the profile. */
+/** Quits the app the way a user does. False when it did not end by itself. */
 export async function quitApp(app) {
   const exited = new Promise((done) => {
     app.child.once('exit', done);
@@ -75,22 +75,19 @@ export async function quitApp(app) {
   app.client.close();
   browser.send('Browser.close').catch(() => undefined);
   await Promise.race([exited, sleep(10_000)]);
-  if (app.child.exitCode === null) app.child.kill('SIGKILL');
+  const ended = app.child.exitCode !== null;
+  if (!ended) app.child.kill('SIGKILL');
   browser.close();
+  return ended;
 }
-export async function restartApp(app, files) {
-  await quitApp(app);
-  return launchApp({ profile: app.profile, port: app.port, files });
-}
-/** Ends the app without a warning, as a crash does, and starts it again. */
-export async function crashApp(app) {
+/** Ends the app without a warning, as a crash does. */
+export async function killApp(app) {
   const exited = new Promise((done) => {
     app.child.once('exit', done);
   });
   app.client.close();
   app.child.kill('SIGKILL');
   await exited;
-  return launchApp({ profile: app.profile, port: app.port });
 }
 export function removeProfile(profile) {
   rmSync(profile, { recursive: true, force: true });

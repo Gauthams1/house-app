@@ -1,8 +1,9 @@
 import { Observable } from '@house/editor-react';
 import type { ProjectFileInfo } from '@house/desktop-bridge';
 export type FileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
+/** What waits until someone has said whether the open project is saved first. */
 export interface FilePrompt {
-  action: 'open' | 'import';
+  action: 'open' | 'import' | 'close';
   projectId: string;
   text: string;
 }

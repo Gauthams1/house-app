@@ -2,7 +2,7 @@ import { ipcRenderer } from 'electron';
 import { parseProjectFileChoice, parseProjectFileInfo } from '@house/desktop-bridge';
 import type { MenuAction, ProjectFileBridge } from '@house/desktop-bridge';
 const actions = new Set<unknown>([
-  ...['open', 'import', 'save', 'saveAs', 'export', 'undo', 'redo'],
+  ...['open', 'import', 'save', 'saveAs', 'export', 'undo', 'redo', 'close'],
 ]);
 export const projectFiles: ProjectFileBridge = Object.freeze<ProjectFileBridge>({
   hasPending: async () => {
@@ -21,6 +21,9 @@ export const projectFiles: ProjectFileBridge = Object.freeze<ProjectFileBridge>(
     return (): void => {
       ipcRenderer.removeListener('house:file-action', listener);
     };
+  },
+  answerClosing: async (answer) => {
+    await ipcRenderer.invoke('house:window-closing', answer);
   },
   choose: async () => {
     const result: unknown = await ipcRenderer.invoke('house:file-choose');

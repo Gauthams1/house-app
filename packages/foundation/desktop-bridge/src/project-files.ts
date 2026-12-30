@@ -24,12 +24,16 @@ export interface ProjectFileAge {
   keptAt: number;
 }
 export type ProjectFileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
-/** What the menu of the desktop app asks the page for. */
-export type MenuAction = ProjectFileAction | 'undo' | 'redo';
+/** What the menu of the desktop app asks the page for. Close comes from every way to quit. */
+export type MenuAction = ProjectFileAction | 'undo' | 'redo' | 'close';
+/** Nothing is lost when the window closes, a person is being asked, or the person said no. */
+export type ClosingAnswer = 'close' | 'ask' | 'stay';
 export interface ProjectFileBridge {
   hasPending?: () => Promise<boolean>;
   cancelPending?: () => Promise<void>;
   onAction?: (callback: (action: MenuAction) => void) => () => void;
+  /** The window waits for this after the action `close`. */
+  answerClosing?: (answer: ClosingAnswer) => Promise<void>;
   choose: () => Promise<ProjectFileChoice | null>;
   bind: (request: { projectId: string; ticket: string }) => Promise<ProjectFileInfo>;
   info: (projectId: string) => Promise<ProjectFileInfo | null>;

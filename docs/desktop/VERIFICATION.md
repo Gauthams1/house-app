@@ -90,7 +90,7 @@ No Developer ID identity installed: current app/DMG/ZIP are ad-hoc signed test b
 not notarized public releases. Signed release command is ready but cannot produce
 Apple notarization without owner's credentials. No Gatekeeper bypass performed.
 
-No new close-time unsaved prompt; manual Save remains necessary when recovery off.
+Closing with unsaved changes asks since 30 December 2026; see Limits in DISTRIBUTION.md.
 No concurrent external-file merge/locking; source-only custom assets aren't embedded
 into project snapshots. These are documented limits, not claimed implemented flows.
 

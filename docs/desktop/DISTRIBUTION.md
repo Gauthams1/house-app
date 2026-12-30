@@ -78,8 +78,13 @@ corrupt existing metadata file is retained as an `.invalid-*` backup.
 See VERIFICATION.md. Native picker automation and downloaded Gatekeeper acceptance
 require separate manual verification. File format is a document snapshot, not a
 multi-user file-locking system: avoid editing the same file in two apps at once.
-Closing the app does not add a new native unsaved-close prompt; use Save before
-closing, especially with local recovery disabled.
+
+Closing the window and quitting go one way: Command-W, Command-Q, the Dock, a log out
+and a restart of the Mac. Home first writes the last change to the project's file. It asks
+"Save changes first?" only when something would be lost: autosave is off and there are
+changes, the file was changed outside Home, or the file can't be written. Cancel also
+stops the quit. A page that does not answer for 3 seconds is closed; what it had stored is
+on the disk by then, and the next start writes it to the file.
 
 Packaging uses electron-builder 26.15.3 and bundled Electron. Root tslib pins a
 missing runtime helper in the builder's dependency tree under strict pnpm. Native icons use PNG/ICNS; the header and favicon use the original Home SVG tile.

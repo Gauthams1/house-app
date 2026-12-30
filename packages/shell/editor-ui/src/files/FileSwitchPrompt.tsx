@@ -3,12 +3,14 @@ import type { ReactElement } from 'react';
 import { useStore } from 'react-redux';
 import type { RootState } from '@house/editor-state';
 import { Button, ConfirmationDialog } from '@house/ui';
-import { changeFileSession } from './file-session';
+import { changeFileSession, fileSession } from './file-session';
 import { resolveFilePrompt } from './file-operations';
 import type { NativeFilesState } from './useNativeFiles';
 async function cancelPrompt(): Promise<void> {
+  const files = window.houseDesktop?.files;
   try {
-    await window.houseDesktop?.files?.cancelPending?.();
+    if (fileSession().prompt?.action === 'close') await files?.answerClosing?.('stay');
+    else await files?.cancelPending?.();
   } finally {
     changeFileSession({ prompt: null });
   }
@@ -23,6 +25,7 @@ export function FileSwitchPrompt({ files }: { files: NativeFilesState }): ReactE
       });
   };
   const said = files.busy ? 'Working…' : files.message;
+  const verb = files.prompt?.action === 'close' ? 'close' : 'open';
   return (
     <ConfirmationDialog title="Save changes first?" close={close} initialFocus={cancel}>
       <p>This project has unsaved changes.</p>
@@ -37,7 +40,7 @@ export function FileSwitchPrompt({ files }: { files: NativeFilesState }): ReactE
             void resolveFilePrompt(store, false);
           }}
         >
-          Open without saving
+          {verb === 'close' ? 'Close' : 'Open'} without saving
         </Button>
         <Button
           variant="default"
@@ -46,7 +49,7 @@ export function FileSwitchPrompt({ files }: { files: NativeFilesState }): ReactE
             void resolveFilePrompt(store, true);
           }}
         >
-          Save and open
+          Save and {verb}
         </Button>
       </div>
     </ConfirmationDialog>

@@ -5,6 +5,7 @@ import { keyboardFocus } from './keyboard-focus.mjs';
 import { mcpAgent } from './mcp-agent.mjs';
 import { planGestures } from './plan-gestures.mjs';
 import { plotBoundary } from './plot-boundary.mjs';
+import { quit } from './quit.mjs';
 import { viewMemory } from './view-memory.mjs';
 /** Order matters: restarting scenarios come last so earlier ones share one process. */
 export const scenarios = [
@@ -15,5 +16,6 @@ export const scenarios = [
   viewMemory,
   plotBoundary,
   mcpAgent,
+  quit,
   crash,
 ];

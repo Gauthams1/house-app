@@ -1,14 +1,19 @@
 import { useEffect, useEffectEvent } from 'react';
 import { shortcutOf } from '@house/editor-react';
 import type { EditorStore } from '@house/editor-state';
-import { runFileOperation } from './file-operations';
+import type { MenuAction } from '@house/desktop-bridge';
+import { prepareToClose, runFileOperation } from './file-operations';
 import type { NativeFilesState } from './useNativeFiles';
 import { changeFileSession } from './file-session';
 const ON_TOP = '[role=dialog][data-open],[role=alertdialog][data-open]';
-/** Takes the value that someone is typing. Not while a dialog waits for an answer. */
+/** Takes the value that someone is typing. */
+function takeTyped(): void {
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+}
+/** Not while a dialog waits for an answer. */
 function isReady(): boolean {
   if (document.querySelector(ON_TOP)) return false;
-  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  takeTyped();
   return true;
 }
 /** Undo in the menu does what its key does at this place: in the project, or in a text. */
@@ -22,13 +27,19 @@ function pressUndo(store: EditorStore, action: 'undo' | 'redo'): void {
   const text: { execCommand: (command: string) => boolean } = document;
   text.execCommand(action);
 }
-/** What the menu of the desktop app asks for, by mouse or by key. */
+function follow(store: EditorStore, action: MenuAction): void {
+  if (action === 'undo' || action === 'redo') pressUndo(store, action);
+  else if (action === 'close') {
+    takeTyped();
+    void prepareToClose(store);
+  } else if (isReady()) void runFileOperation(store, action);
+}
+/** What the desktop app asks for: its menu, by mouse or by key, or a window that closes. */
 export function useFileMenuEvents(store: EditorStore): void {
   useEffect(
     () =>
       window.houseDesktop?.files?.onAction?.((action): void => {
-        if (action === 'undo' || action === 'redo') pressUndo(store, action);
-        else if (isReady()) void runFileOperation(store, action);
+        follow(store, action);
       }),
     [store],
   );
