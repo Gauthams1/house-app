@@ -21,10 +21,11 @@ const standing = new Set<BuildingView>(['exterior', 'cutaway', 'interior']);
 /** The earth hides everything below, in metres. */
 const GROUND = -0.25;
 type Host = Pick<SceneContext, 'camera' | 'controls' | 'model' | 'renderer' | 'shot'>;
-/** Frames what the view shows, as large as the canvas allows. */
+/** Frames what the view shows, as large as the part of the canvas allows that is in sight. */
 export function fitScene(ctx: Host, view: BuildingView, floor = 0): void {
   const place = canvasPlace(ctx);
-  const { width, height } = place.canvas;
+  const { height } = place.canvas;
+  const width = place.canvas.width - coveredWidth(ctx.renderer.domElement);
   const frame = framePoints(
     subjectPoints(ctx.model),
     new Vector3(...directions[view]),
@@ -123,6 +124,10 @@ function canvasPlace(ctx: Host): Pick<CameraShot, 'canvas' | 'window'> {
     canvas: { left, top, width, height },
     window: [window.innerWidth, window.innerHeight],
   };
+}
+/** A tray may float over the right side of the canvas. The style of the canvas says how far. */
+function coveredWidth(canvas: HTMLElement): number {
+  return parseFloat(getComputedStyle(canvas).scrollPaddingRight) || 0;
 }
 function near(a: number[], b: number[]): boolean {
   return a.every((value, i) => Math.abs(value - (b[i] ?? 0)) < 1e-3);

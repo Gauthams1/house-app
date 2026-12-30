@@ -27,6 +27,8 @@
   background: var(--table);
   color: var(--foam-line);
   touch-action: none;
+  /* A tray that floats over the picture covers this much. Views are framed beside it. */
+  scroll-padding-right: var(--float-right, 0px);
 }
 .three-host > canvas:focus-visible {
   outline-offset: -2px;
@@ -37,10 +39,10 @@
 .three-message {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: calc(50% - var(--float-right, 0px) / 2);
   display: grid;
   gap: 8px;
-  width: min(380px, calc(100% - 32px));
+  width: min(380px, calc(100% - 32px - var(--float-right, 0px)));
   translate: -50% -50%;
 }
 .three-message h3 {

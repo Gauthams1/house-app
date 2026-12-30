@@ -20,10 +20,15 @@ vi.mock('./load-model', () => ({
 }));
 beforeEach(() => {
   vi.stubGlobal('window', { innerWidth: 1440, innerHeight: 900 });
+  coverRight('auto');
 });
 afterEach(() => {
   vi.unstubAllGlobals();
 });
+/** How much of the right side a floating tray covers, as the browser says it. */
+function coverRight(scrollPaddingRight: string): void {
+  vi.stubGlobal('getComputedStyle', () => ({ scrollPaddingRight }));
+}
 interface Stage {
   ctx: SceneContext;
   canvas: { left: number; top: number; width: number; height: number };
@@ -105,6 +110,17 @@ it.each(views)('frames all of the house with a small margin: %s', (view) => {
     ).toBeLessThan(2);
   }
 });
+it.each(views)(
+  'frames the house beside a tray that floats over the picture: %s',
+  (view) => {
+    coverRight('302px');
+    const at = stage(view);
+    const free = edges(at);
+    const margin = marginOf({ width: lens.width - 302, height: lens.height, open: 1 });
+    expect(free.right).toBeGreaterThan(302 + margin - 1);
+    expect(Math.min(...Object.values(free))).toBeGreaterThan(margin - 1);
+  },
+);
 it('stands the views from outside on the lower edge of the picture', () => {
   for (const view of ['exterior', 'cutaway', 'interior'] as const)
     expect(edges(stage(view)).bottom).toBeCloseTo(marginOf({ ...lens, open: 1 }), 0);
