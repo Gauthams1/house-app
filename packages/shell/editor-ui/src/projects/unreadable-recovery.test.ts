@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createRendererStore } from '../rendererStore';
+import { storedVersions } from '../settings-adapters/stored-versions';
 import { libraryKey } from './project-library-storage';
 import { loadProject } from './project-transfer';
+import { checkpoints, earlierVersions } from './recovery-storage';
 import { MemoryStorage } from './storage-fixture';
 import { unreadableData, unreadableRecovery } from './unreadable-recovery';
 const newHouse = JSON.stringify({ version: 1, name: 'New house', elements: [] });
@@ -33,4 +35,17 @@ it('offers the list and the last project when neither can be read', (): void => 
   expect(unreadableData()).toBe('{list\n\n{project');
   loadProject(store, newHouse);
   expect(unreadableRecovery()).toBe('{list\n\n{project');
+});
+it('goes on without versions when the storage no longer answers', (): void => {
+  createRendererStore();
+  vi.spyOn(localStorage, 'getItem').mockImplementation((): never => {
+    throw new Error('Denied');
+  });
+  // The History menu and Settings read these while they are drawn.
+  expect([earlierVersions(), checkpoints(), unreadableRecovery()]).toEqual([
+    [],
+    [],
+    null,
+  ]);
+  expect(storedVersions()).toEqual({ versions: 0, projects: 0 });
 });

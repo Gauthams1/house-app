@@ -27,7 +27,11 @@ export class UnreadableRecovery {
     this.blocked = true;
   }
   text(): string | null {
-    return this.blocked ? this.saved() : this.storage().getItem(this.kept);
+    try {
+      return this.blocked ? this.saved() : this.storage().getItem(this.kept);
+    } catch {
+      return null;
+    }
   }
   preserve(): boolean {
     if (!this.blocked) return true;

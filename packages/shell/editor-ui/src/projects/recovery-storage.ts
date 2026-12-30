@@ -33,10 +33,13 @@ export class RecoveryStorage {
   checkpoints(): string[] {
     return this.versions().map((version) => version.text);
   }
+  /** Menus read this while they are drawn, so storage that refuses means no versions. */
   versions(): Version[] {
-    const text = this.storage().getItem(this.key('house-checkpoints'));
-    if (this.stored.text !== text) this.stored = { text, versions: parseVersions(text) };
-    return this.stored.versions;
+    try {
+      return this.storedVersions();
+    } catch {
+      return [];
+    }
   }
   /** Keeps a project as it was opened, before anything changes in it. */
   opened(file: ProjectFile, count: number): void {
@@ -49,7 +52,7 @@ export class RecoveryStorage {
     if (this.unreadable.isBlocked()) return;
     try {
       const text = JSON.stringify(file);
-      const known = this.versions();
+      const known = this.storedVersions();
       const versions = withVersion(known, { at: Date.now(), kind, text }, count);
       this.persist(text, versions === known ? undefined : versions);
       this.error.set('');
@@ -101,6 +104,11 @@ export class RecoveryStorage {
   }
   clearError(): void {
     if (!this.unreadable.isBlocked()) this.error.set('');
+  }
+  private storedVersions(): Version[] {
+    const text = this.storage().getItem(this.key('house-checkpoints'));
+    if (this.stored.text !== text) this.stored = { text, versions: parseVersions(text) };
+    return this.stored.versions;
   }
   private key(base: string): string {
     const id = this.scope();
