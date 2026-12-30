@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { mkdtemp, readFile, writeFile, readdir, rm } from 'node:fs/promises';
+import { chmod, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { readProjectFile, saveProjectFile } from './project-storage';
@@ -37,6 +37,22 @@ it('keeps the original file and cleans temporary data if replacement fails', asy
   await expect(saveProjectFile(path, project)).rejects.toThrow('Interrupted rename');
   expect(await readFile(path, 'utf8')).toBe(project);
   expect(await readdir(directory)).toEqual(['house.json']);
+});
+it('leaves a file alone that is marked as read only', async (): Promise<void> => {
+  const path = join(directory, 'house.json');
+  await writeFile(path, project, { mode: 0o444 });
+  await expect(saveProjectFile(path, project)).rejects.toThrow('EACCES');
+  expect(await readFile(path, 'utf8')).toBe(project);
+  expect(await readdir(directory)).toEqual(['house.json']);
+});
+it('keeps who may open a file, and makes a new one for its owner only', async (): Promise<void> => {
+  const path = join(directory, 'house.json');
+  const mode = async (): Promise<number> => (await stat(path)).mode & 0o777;
+  await saveProjectFile(path, project);
+  expect(await mode()).toBe(0o600);
+  await chmod(path, 0o664);
+  await saveProjectFile(path, project);
+  expect(await mode()).toBe(0o664);
 });
 it('rejects corrupt files and unsupported versions', async (): Promise<void> => {
   const path = join(directory, 'house.json');
