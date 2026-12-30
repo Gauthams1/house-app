@@ -5,6 +5,7 @@ import { BuildPanel } from '@house/building-controls';
 import { PlantingPanel } from '@house/landscape-controls';
 import { usePanelController } from '@house/panel-system';
 import { useFirstRoom } from './useFirstRoom';
+import { usePanelLinks } from './usePanelLinks';
 interface Props {
   selected: Element | undefined;
 }
@@ -19,9 +20,7 @@ export const BuildFeature = memo(function BuildFeature({
     dispatch({ type: 'open', id: 'properties' });
     requestAnimationFrame(focusName);
   }, [dispatch]);
-  useFirstRoom((): void => {
-    dispatch({ type: 'open', id: 'build' });
-  });
+  useFirstRoom(usePanelLinks().addRoom);
   return (
     <BuildPanel selected={selected} inspect={inspect}>
       {planting}

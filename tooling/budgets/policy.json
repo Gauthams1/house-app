@@ -27,8 +27,8 @@
       "reason": "Reviewed 84 sources and 4025 lines. Joinery, wall UVs and basin geometry belong with mesh construction. Geometry retention pairs with cache eviction and scene disposal. No new public API or dependency edge."
     },
     "packages/runtime/plan-view": {
-      "maxFiles": 103,
-      "reason": "Reviewed the plan at 103 sources and 7800 lines. 79 draw it for the canvas, thumbnails, sheets, previews and the model picture; 24 let you edit it in place: figures, moving, keyboard, marks and grid. All share one camera and one floor geometry, in folders of at most 16 files. No new dependency edge."
+      "maxFiles": 124,
+      "reason": "Reviewed the plan at 124 sources and 9400 lines. 79 draw it for the canvas, thumbnails, sheets, previews and the model picture; 24 let you edit it in place: figures, moving, keyboard, marks and grid; 21 carry a piece over it and snap it until it is set down. All share one camera and one floor geometry, in folders of at most 26 files. No new dependency edge."
     },
     "apps/desktop": {
       "maxFiles": 81,

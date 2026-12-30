@@ -5,7 +5,7 @@ import type { PlanView } from '../plan-camera';
 import { toPlan } from './hand-view';
 import { firstHold, showPiece, stepped } from './hold';
 import type { Hold, Scene, Shown } from './hold';
-import { openingSpot, spokenPlace } from './place-words';
+import { openingSpots, spokenPlace } from './place-words';
 import { inHand, villaFloor } from './placing.test-support';
 const view: PlanView = {
   size: { width: 900, height: 700 },
@@ -82,13 +82,17 @@ it('says when no wall can hold a door', () => {
   expect(element).toBeUndefined();
   expect(problem).toBe('No wall here is long enough for a door.');
 });
-it('names the wall of a door, and leaves out the room when the sentence is too long', () => {
-  const spot = (hold: Hold): string | undefined => {
+it('names the wall of a door, in ever fewer words and never in too many', () => {
+  const spots = (hold: Hold): string[] | undefined => {
     const { element } = showPiece(door, hold, scene);
-    return element && openingSpot(element, villaFloor, scene.length);
+    return element && openingSpots(element, villaFloor, scene.length);
   };
-  expect(spot(at(7.2, 13.95))).toBe('Bedroom 2, east wall, 2.50 m from the corner.');
-  expect(spot(at(10, 11.2))).toMatch(/^North wall, \d\.\d\d m from the corner\.$/);
+  expect(spots(at(7.2, 13.95))).toEqual([
+    'Bedroom 2, east wall, 2.50 m from the corner.',
+    'East wall, 2.50 m from the corner.',
+    'East wall, 2.50 m',
+  ]);
+  expect(spots(at(10, 11.2))?.[0]).toMatch(/^North wall, \d\.\d\d m from the corner\.$/);
 });
 it('tells where a piece stands: in its room, or on the plot', () => {
   const place = (hand: Hand, hold: Hold): string | undefined => {

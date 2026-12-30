@@ -10,7 +10,7 @@ const get = (id: string): Element => {
   return e;
 };
 const calm: PlanSituation = {
-  ...{ readOnly: false, hand: false, isNamed: true },
+  ...{ readOnly: false, hand: undefined, isNamed: true },
   ...{ problem: undefined, moving: undefined, marked: undefined, selected: undefined },
 };
 const say = (over: Partial<PlanSituation>): string | undefined =>
@@ -19,8 +19,9 @@ const say = (over: Partial<PlanSituation>): string | undefined =>
 it('says what is happening now before what could be done', () => {
   const all = { selected: get('D4'), marked: get('G2'), moving: 'drag' as const };
   const problem = 'A room has to stay inside the house.';
-  expect(say({ ...all, hand: true, problem })).toBe(problem);
-  expect(say({ ...all, hand: true })).toBe('Click to set it down. Escape cancels.');
+  const hand = ['Click to set it down. Escape cancels.', 'Click to set it down.'];
+  expect(say({ ...all, hand, problem })).toBe(problem);
+  expect(say({ ...all, hand })).toBe(hand[0]);
   expect(say(all)).toBe('Release to set it down. Escape puts it back.');
   expect(say({ ...all, moving: { at: 'Moved by 0.30 m.' } })).toBe(
     'Moved by 0.30 m. Escape puts it back.',

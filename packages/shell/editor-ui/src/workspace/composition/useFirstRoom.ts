@@ -1,15 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useSyncExternalStore } from 'react';
-import {
-  appSession,
-  pickUp,
-  subscribeAppSession,
-  usePreferences,
-  useWorkspace,
-} from '@house/editor-react';
+import { appSession, subscribeAppSession, useWorkspace } from '@house/editor-react';
 /** A new project without any rooms opens with the first one in hand, once. */
-export function useFirstRoom(openBuild: () => void): void {
+export function useFirstRoom(addRoom: () => void): void {
   const { elements, past, future, revision, readOnly } = useWorkspace();
-  const { defaultWidth, defaultDepth } = usePreferences();
   const { page, view } = useSyncExternalStore(subscribeAppSession, appSession);
   const offered = useRef(-1);
   const untouched = elements.length + past.length + future.length === 0;
@@ -17,8 +10,7 @@ export function useFirstRoom(openBuild: () => void): void {
   const offer = useEffectEvent((): void => {
     if (offered.current === revision) return;
     offered.current = revision;
-    openBuild();
-    pickUp({ tool: 'room', width: defaultWidth, depth: defaultDepth });
+    addRoom();
   });
   useEffect((): (() => void) | undefined => {
     if (!waiting) return undefined;

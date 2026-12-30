@@ -80,8 +80,12 @@ export function gestureGroups(keys: ShortcutKeys): GestureGroup[] {
     gestures: [
       ['Set down', 'Click'],
       ['Draw the size of a room', 'Drag'],
+      ['Set down freely', '⌥-click'],
       ['Move the piece in hand', 'Arrow keys'],
+      ['Move it by 1 m', '⇧ + arrow keys'],
+      ['Rotate it by 90°', 'R'],
       ['Set it down', 'Enter'],
+      ['Put it away', 'Escape'],
       ['Open library', command(keys.assetKey)],
     ],
   };

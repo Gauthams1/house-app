@@ -52,7 +52,7 @@ function Steps({ draw }: { draw: () => void }): ReactElement {
         <li>Add floors, then stairs between them.</li>
         <li>Place furniture from the library.</li>
       </ol>
-      <div className="sel-actions">
+      <div className="sel-actions" data-keeps-hand>
         <Button
           variant={drawing ? 'outline' : 'default'}
           onClick={drawing ? putAway : draw}

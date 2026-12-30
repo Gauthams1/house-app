@@ -13,6 +13,7 @@ import {
 import { CanvasFrame } from './CanvasFrame';
 import { PlanStrip } from './PlanStrip';
 import { SuggestionGhost } from './workspace/assistant/SuggestionGhost';
+import { usePanelLinks } from './workspace/composition/usePanelLinks';
 interface Props {
   selected: string;
   select: (id: string) => void;
@@ -28,6 +29,7 @@ export function Canvas({ selected, select }: Props): ReactElement {
   const surface = useRef<HTMLDivElement>(null);
   const camera = usePlanCamera(surface, useVisibleWorkspace());
   useReveal(camera);
+  const { addRoom } = usePanelLinks();
   const editor = usePlanEditor({ surface, camera, selected, select });
   const { elements, figures, marked, held } = editor;
   const shown = { elements, selected: editor.selected?.id ?? '', view: camera };
@@ -42,7 +44,7 @@ export function Canvas({ selected, select }: Props): ReactElement {
           <PlanDrawing {...shown} figures={figures.boxes} avoid={editor.avoid} />
           <SuggestionGhost camera={camera} />
           <PlanMarks view={camera} {...{ marked, held }} selected={editor.selected} />
-          <PlacingOverlay camera={camera} select={select} />
+          <PlacingOverlay {...{ camera, select, addRoom }} />
           <PlanFigures
             figures={figures}
             leave={(): void => {

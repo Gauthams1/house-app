@@ -3,8 +3,8 @@ import { kindOf } from '../keyboard/element-label';
 /** What is going on at the drawing, as far as the sentence below it needs it. */
 export interface PlanSituation {
   readOnly: boolean;
-  /** A piece is in hand: it follows the pointer until it is set down. */
-  hand: boolean;
+  /** What there is to say about the piece in hand, best first. */
+  hand: string[] | undefined;
   /** Why something is not possible. */
   problem: string | undefined;
   /** An element is on its way. With the arrow keys, this says where it is now. */
@@ -18,7 +18,7 @@ export interface PlanSituation {
 /** Sentences for the strip, at most 60 characters long, the best one first. */
 export function planHints(s: PlanSituation): string[] {
   if (s.problem) return shortened(s.problem);
-  if (s.hand) return ['Click to set it down. Escape cancels.', 'Click to set it down.'];
+  if (s.hand) return s.hand;
   if (s.moving === 'drag')
     return ['Release to set it down. Escape puts it back.', 'Release to set it down.'];
   if (s.moving) return [`${s.moving.at} Escape puts it back.`, s.moving.at];

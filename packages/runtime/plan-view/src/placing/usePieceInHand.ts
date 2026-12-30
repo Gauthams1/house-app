@@ -15,7 +15,7 @@ export interface PlacingProps {
   hand: Hand;
   camera: PlanView;
   select: (id: string) => void;
-  warn: (text: string) => void;
+  /** Says something without showing it. */
   tell: (text: string) => void;
 }
 interface PieceInHandState {
@@ -43,11 +43,11 @@ interface Held extends Pick<PieceInHandState, 'root' | 'scene' | 'hold' | 'shown
   setHold: (change: Hold | ((hold: Hold) => Hold)) => void;
 }
 function useControls(
-  { hand, camera, select, warn, tell }: PlacingProps,
+  { hand, camera, select, tell }: PlacingProps,
   { root, scene, hold, shown, setHold }: Held,
 ): Pick<PieceInHandState, 'pointer' | 'keys'> {
   const focusNext = useHandFocus(root);
-  const add = useSetDown({ select, warn, tell });
+  const add = useSetDown({ select, tell });
   const setDown = (piece: Shown): void => {
     focusNext(add(piece));
   };

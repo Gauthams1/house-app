@@ -1,8 +1,11 @@
-/* The piece in hand lies over the plan and takes the pointer. The plan below stays as it is. */
+/*
+ * The piece in hand lies over the plan and takes the pointer. The plan below stays as it is.
+ * It is above its own drawing too: thin lines there have a wide edge that can be clicked.
+ */
 .placing {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   padding: 0;
   border: 0;
   background: none;
@@ -91,20 +94,4 @@
 }
 .placing-empty button {
   pointer-events: auto;
-}
-.placing-note {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  z-index: 3;
-  width: max-content;
-  max-width: calc(100% - 24px);
-  margin: 0;
-  padding: 11px 14px;
-  transform: translateX(-50%);
-  border-radius: var(--r);
-  background: var(--ink);
-  color: var(--tray);
-  box-shadow: 4px 4px 0 var(--cast);
-  pointer-events: none;
 }

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, RefObject } from 'react';
-import { letGo, putAway } from '@house/editor-react';
+import { letGo, pieceInHand, putAway } from '@house/editor-react';
 import type { Point } from '@house/scene';
 const arrows: Record<string, Point> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -31,24 +31,22 @@ export function handKeys({
     event.stopPropagation();
   };
 }
-const isField = (target: EventTarget | null): boolean =>
-  target instanceof HTMLElement && target.matches('input, select, textarea');
 /**
- * Escape puts the piece away wherever the focus is, before it closes anything else. In a
- * field it belongs to the field. A press outside the drawing and its panels empties the
- * hand as well.
+ * Escape takes back a size that is being drawn, or a piece that is still being pulled out
+ * of its panel. In all other cases the workspace knows whether the piece goes away first.
+ * A press outside the drawing and the panels it comes from empties the hand.
  */
 export function usePutAway(
   root: RefObject<HTMLElement | null>,
   cancelDrawing: () => boolean,
 ): void {
   useEffect((): (() => void) => {
-    const drawing = root.current?.closest('.plan-surface')?.parentElement;
+    const drawing = root.current?.closest('main') ?? root.current?.parentElement;
     const escape = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape' || isField(event.target)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      if (!cancelDrawing()) putAway();
+      if (event.key !== 'Escape') return;
+      const pulled = !!pieceInHand()?.dragged;
+      if (pulled) putAway();
+      if (cancelDrawing() || pulled) event.preventDefault();
     };
     const press = ({ target }: Event): void => {
       if (!(target instanceof Element) || drawing?.contains(target)) return;

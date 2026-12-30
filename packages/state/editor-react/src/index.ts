@@ -29,5 +29,5 @@ export { dismissNotice, notify, useNotice } from './notices/notices';
 export type { Notice } from './notices/notices';
 export { handSource } from './hand/hand-source';
 export type { HandSource } from './hand/hand-source';
-export { handHint, reportHand, useHandHint } from './hand/hand-hint';
+export { reportHand, useHandHint } from './hand/hand-hint';
 export type { HandPlace } from './hand/hand-hint';

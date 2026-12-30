@@ -2,7 +2,7 @@ import { afterEach, expect, it } from 'vitest';
 import { appSession, changeAppSession } from '../app-session';
 import { changeHand, isDrawn, letGo, pickUp, pieceInHand, putAway } from './hand';
 import type { Hand } from './hand';
-import { handHint } from './hand-hint';
+import { handHints } from './hand-hint';
 const room: Hand = { tool: 'room', width: 5, depth: 4 };
 const item = (id: string): Hand => ({ tool: 'asset', item: id, width: 1, depth: 1 });
 const part = (type: string): Hand => ({ ...room, tool: 'component', item: type });
@@ -50,20 +50,22 @@ it('draws the size of rooms, voids, lines and areas, but not of a column or a do
   expect(isDrawn({ ...room, tool: 'door' })).toBe(false);
   expect(isDrawn(item('FUR-001'))).toBe(false);
 });
-it('says what is wrong first, then where it is, then what to do', () => {
-  const problem = 'A door is already here. Move along the wall.';
-  const spot = 'Dining, west wall, 0.40 m from the corner.';
+it('says where the piece is, then what to do, each in ever shorter sentences', () => {
+  const spot = 'Dining, west wall, 0.40 m from the corner.\nWest wall, 0.40 m';
   const door: Hand = { tool: 'door', width: 0.9, depth: 0.1 };
-  expect(handHint(door, problem, spot)).toBe(problem);
-  expect(handHint(door, '', spot)).toBe(spot);
-  expect(handHint(door)).toBe('Click to set it down. Escape cancels.');
-  expect(handHint(room)).toBe(
+  expect(handHints(door, spot)).toEqual([
+    'Dining, west wall, 0.40 m from the corner.',
+    'West wall, 0.40 m',
+    'Click to set it down. Escape cancels.',
+    'Click to set it down.',
+  ]);
+  expect(handHints(room)[0]).toBe(
     'Click to set it down, or drag to draw it. Escape cancels.',
   );
 });
 it('names a library item unless its name is too long for the strip', () => {
-  expect(handHint(item('FUR-001'))).toBe(
+  expect(handHints(item('FUR-001'))[0]).toBe(
     'Click to set down Main modular sofa. Escape cancels.',
   );
-  expect(handHint(item('BIKE-int650'))).toBe('Click to set it down. Escape cancels.');
+  expect(handHints(item('BIKE-int650'))[0]).toBe('Click to set it down. Escape cancels.');
 });

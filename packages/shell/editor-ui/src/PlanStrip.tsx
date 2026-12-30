@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { useHandHint } from '@house/editor-react';
 import { panelShown, usePanelController } from '@house/panel-system';
 import { planHint } from '@house/plan-view';
 import type { PlanCamera, PlanEditor } from '@house/plan-view';
@@ -16,9 +17,10 @@ export function PlanStrip({ camera, situation }: Props): ReactElement {
   const { width } = camera.size;
   const { all, plot } = isWide(width) ? WITH_WORDS : WITH_ICONS;
   const room = width - all + (camera.hasPlot ? 0 : plot);
-  const now = { ...situation, isNamed: useSelectionShown() };
+  const isNamed = useSelectionShown();
+  const now = { ...situation, hand: undefined, isNamed, ...useHandHint() };
   // A narrow strip has no room for both. What is wrong matters more than the zoom.
-  const isBlocked = !!situation.problem && planHint(now, room) === '';
+  const isBlocked = !!now.problem && planHint(now, room) === '';
   return (
     <DrawingStrip hint={planHint(now, isBlocked ? width - 90 : room)}>
       {!isBlocked && <PlanControls camera={camera} />}

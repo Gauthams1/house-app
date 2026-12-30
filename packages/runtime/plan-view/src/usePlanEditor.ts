@@ -43,8 +43,8 @@ export interface PlanEditor {
   avoid: Box[];
   /** Handlers of the element that holds the drawing. */
   events: PlanKeys['events'] & SurfacePointer['events'];
-  /** What the strip can say, except whether the name is shown elsewhere. */
-  situation: Omit<PlanSituation, 'isNamed'>;
+  /** What the strip can say, except about the piece in hand and about other panels. */
+  situation: Omit<PlanSituation, 'hand' | 'isNamed'>;
   /** Turns an element by 90°, if this kind of element can turn. */
   turn: (e: Element) => void;
 }
@@ -65,7 +65,7 @@ export function usePlanEditor(options: Options): PlanEditor {
   return {
     ...{ elements: seen, selected, marked, held: move.held, figures, ...acts },
     avoid: useCovered(selected, figures.boxes, camera),
-    situation: { ...useSaying(move, figures), hand, marked, selected },
+    situation: { ...useSaying(move, figures), marked, selected },
   };
 }
 function found(elements: Element[], id: string): Element | undefined {

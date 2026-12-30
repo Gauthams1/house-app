@@ -2,20 +2,26 @@ import { objectBox, elementCentre } from '@house/project-model';
 import type { Element, LengthFormat } from '@house/editor-state';
 import { roomUnder } from './piece-at';
 import type { SnapFloor } from './snap-lines';
-const sides = { north: 'north', east: 'east', south: 'south', west: 'west' } as const;
-/** A door is somewhere along a wall: `Dining, west wall, 0.40 m from the corner.` */
-export function openingSpot(
+/** Longest sentence that the strip under the drawing has room for. */
+const MOST = 60;
+/**
+ * A door is somewhere along a wall: `Dining, west wall, 0.40 m from the corner.` After that
+ * the same in fewer words, for a narrow strip.
+ */
+export function openingSpots(
   { opening }: Element,
   { rooms }: SnapFloor,
   length: LengthFormat,
-): string {
-  if (!opening) return '';
+): string[] {
+  if (!opening) return [];
   const room = rooms.find((r): boolean => r.id === opening.roomId);
-  const where = `${sides[opening.wall]} wall, ${length(opening.offset)} from the corner.`;
-  const sentence = `${room?.name ?? 'House'}, ${where}`;
-  return sentence.length <= 60
-    ? sentence
-    : where.charAt(0).toUpperCase() + where.slice(1);
+  const [wall, from] = [`${opening.wall} wall`, length(opening.offset)];
+  const start = wall.charAt(0).toUpperCase() + wall.slice(1);
+  return [
+    `${room?.name ?? 'House'}, ${wall}, ${from} from the corner.`,
+    `${start}, ${from} from the corner.`,
+    `${start}, ${from}`,
+  ].filter((sentence): boolean => sentence.length <= MOST);
 }
 /** Where a piece is, for someone who cannot see the drawing. */
 export function spokenPlace(

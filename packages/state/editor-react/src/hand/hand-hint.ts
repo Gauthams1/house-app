@@ -7,7 +7,7 @@ import type { Hand } from './hand';
 export interface HandPlace {
   /** Why it cannot be set down here; empty when it can. */
   problem: string;
-  /** A sentence about the place itself, such as the wall a door is on. */
+  /** About the place itself, such as the wall a door is on: a sentence a line, best first. */
   spot: string;
 }
 const nowhere: HandPlace = { problem: '', spot: '' };
@@ -21,20 +21,35 @@ export function reportHand(next: Partial<HandPlace>): void {
 }
 /** Longest sentence that the strip under the drawing has room for. */
 const MOST = 60;
-/** One sentence about the piece in hand: what is wrong here, where it is, or what to do. */
-export function handHint(hand: Hand, problem = '', spot = ''): string {
-  if (problem) return problem;
-  if (spot) return spot;
-  if (isDrawn(hand)) return 'Click to set it down, or drag to draw it. Escape cancels.';
-  const asset = assetCatalog.find((a): boolean => a.id === hand.item);
-  const named = asset
-    ? `Click to set down ${shortAssetName(asset.name)}. Escape cancels.`
-    : '';
-  return named && named.length <= MOST ? named : 'Click to set it down. Escape cancels.';
+const setDown = ['Click to set it down. Escape cancels.', 'Click to set it down.'];
+const draw = [
+  'Click to set it down, or drag to draw it. Escape cancels.',
+  'Click to set it down, or drag to draw it.',
+  'Click to set it down.',
+];
+/** Sentences about the piece in hand, best first: where it is, then what to do with it. */
+export function handHints(hand: Hand, spot = ''): string[] {
+  const where = spot.split('\n').filter(Boolean);
+  return [...where, ...(isDrawn(hand) ? draw : [...byName(hand), ...setDown])];
 }
-/** The sentence for the strip under the plan, or undefined with empty hands. */
-export function useHandHint(): string | undefined {
+/** Names a library item, unless its name is too long for the strip. */
+function byName({ item }: Hand): string[] {
+  const asset = assetCatalog.find((a): boolean => a.id === item);
+  if (!asset) return [];
+  const sentence = `Click to set down ${shortAssetName(asset.name)}. Escape cancels.`;
+  return sentence.length > MOST ? [] : [sentence];
+}
+export interface HandHint {
+  /** Why the piece cannot be set down here. */
+  problem: string | undefined;
+  /** Sentences for the strip under the plan, best first. It shows the first that fits. */
+  hand: string[];
+}
+/** What the strip under the plan has to say, or undefined with empty hands. */
+export function useHandHint(): HandHint | undefined {
   const hand = useHand();
   const { problem, spot } = useSyncExternalStore(place.subscribe, place.get, place.get);
-  return hand ? handHint(hand, problem, spot) : undefined;
+  return hand
+    ? { problem: problem || undefined, hand: handHints(hand, spot) }
+    : undefined;
 }

@@ -19,7 +19,9 @@ const camera = {
   pan: { x: 0, y: 0 },
 };
 function render(store: EditorStore): string {
-  const overlay = createElement(PlacingOverlay, { camera, select: vi.fn() });
+  const overlay = createElement(PlacingOverlay, {
+    ...{ camera, select: vi.fn(), addRoom: vi.fn() },
+  });
   return renderToStaticMarkup(createElement(Provider, { store, children: overlay }));
 }
 function plotStore(): EditorStore {

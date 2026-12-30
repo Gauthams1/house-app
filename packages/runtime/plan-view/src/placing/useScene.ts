@@ -1,7 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
+  dismissNotice,
   lengthLabel,
   letGo,
+  notify,
   useEditorStore,
   usePreferences,
   useWorkspace,
@@ -44,23 +46,36 @@ function addedMessage(e: Element, all: Element[]): string {
 }
 interface Options {
   select: (id: string) => void;
-  /** Shows a short message over the drawing. */
-  warn: (text: string) => void;
   /** Says something without showing it. */
   tell: (text: string) => void;
 }
 /** Adds the piece to the document, selects it and empties the hand; or says why not. */
-export function useSetDown({ select, warn, tell }: Options): (shown: Shown) => string {
+export function useSetDown({ select, tell }: Options): (shown: Shown) => string {
   const store = useEditorStore();
+  const refuse = useRefusal();
   return ({ piece, element, problem }): string => {
     const reason = problem || (piece ? issue(store, piece) : noPlaceReason(''));
     if (reason || !element) {
-      warn(reason);
+      refuse(reason);
       return '';
     }
     letGo();
     select(element.id);
     tell(addedMessage(element, store.getState().workspace.elements));
     return element.id;
+  };
+}
+/** Shows why the piece was refused. The message goes away together with the piece. */
+function useRefusal(): (reason: string) => void {
+  const refused = useRef(false);
+  useEffect(
+    () => (): void => {
+      if (refused.current) dismissNotice();
+    },
+    [],
+  );
+  return (reason): void => {
+    refused.current = true;
+    notify(reason);
   };
 }
