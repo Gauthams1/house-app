@@ -1,5 +1,6 @@
 import { installProjectFileIpc } from './files/file-ipc';
 import { syncApplication, acknowledgeApplication } from './application-channel';
+import { updateMenu } from './app-menu';
 import { followTheme } from './window-theme';
 import { setCommandGrant } from './document-command-channel';
 import { getMcpPolicy, updateMcpPolicy } from './mcp-policy-service';
@@ -77,9 +78,10 @@ function installExternalIpc(): void {
 function installApplicationIpc(): void {
   ipcMain.handle('house:app-sync', (event, value: unknown): void => {
     trusted(event);
-    const { theme } = syncApplication(value, (text): void => {
+    const state = syncApplication(value, (text): void => {
       event.sender.send('house:app-command', text);
     });
-    followTheme(theme);
+    followTheme(state.theme);
+    updateMenu(state);
   });
 }

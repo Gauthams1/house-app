@@ -1,6 +1,9 @@
 import { ipcRenderer } from 'electron';
 import { parseProjectFileChoice, parseProjectFileInfo } from '@house/desktop-bridge';
-import type { ProjectFileBridge, ProjectFileAction } from '@house/desktop-bridge';
+import type { MenuAction, ProjectFileBridge } from '@house/desktop-bridge';
+const actions = new Set<unknown>([
+  ...['open', 'import', 'save', 'saveAs', 'export', 'undo', 'redo'],
+]);
 export const projectFiles: ProjectFileBridge = Object.freeze<ProjectFileBridge>({
   hasPending: async () => {
     const result: unknown = await ipcRenderer.invoke('house:file-pending');
@@ -12,11 +15,7 @@ export const projectFiles: ProjectFileBridge = Object.freeze<ProjectFileBridge>(
   },
   onAction: (callback) => {
     const listener = (_event: unknown, action: unknown): void => {
-      if (
-        typeof action === 'string' &&
-        ['open', 'import', 'save', 'saveAs', 'export'].includes(action)
-      )
-        callback(action as ProjectFileAction);
+      if (actions.has(action)) callback(action as MenuAction);
     };
     ipcRenderer.on('house:file-action', listener);
     return (): void => {

@@ -24,10 +24,12 @@ export interface ProjectFileAge {
   keptAt: number;
 }
 export type ProjectFileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
+/** What the menu of the desktop app asks the page for. */
+export type MenuAction = ProjectFileAction | 'undo' | 'redo';
 export interface ProjectFileBridge {
   hasPending?: () => Promise<boolean>;
   cancelPending?: () => Promise<void>;
-  onAction?: (callback: (action: ProjectFileAction) => void) => () => void;
+  onAction?: (callback: (action: MenuAction) => void) => () => void;
   choose: () => Promise<ProjectFileChoice | null>;
   bind: (request: { projectId: string; ticket: string }) => Promise<ProjectFileInfo>;
   info: (projectId: string) => Promise<ProjectFileInfo | null>;

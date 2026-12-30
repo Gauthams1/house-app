@@ -11,12 +11,24 @@ function isReady(): boolean {
   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   return true;
 }
+/** Undo in the menu does what its key does at this place: in the project, or in a text. */
+function pressUndo(store: EditorStore, action: 'undo' | 'redo'): void {
+  const { undoKey: key } = store.getState().preferences;
+  const shiftKey = action === 'redo';
+  const init = { key, shiftKey, metaKey: true, bubbles: true, cancelable: true };
+  const place = document.activeElement ?? document.body;
+  if (!place.dispatchEvent(new KeyboardEvent('keydown', init))) return;
+  // The undo of a field itself. A page has no newer way to ask for it.
+  const text: { execCommand: (command: string) => boolean } = document;
+  text.execCommand(action);
+}
 /** What the menu of the desktop app asks for, by mouse or by key. */
 export function useFileMenuEvents(store: EditorStore): void {
   useEffect(
     () =>
       window.houseDesktop?.files?.onAction?.((action): void => {
-        if (isReady()) void runFileOperation(store, action);
+        if (action === 'undo' || action === 'redo') pressUndo(store, action);
+        else if (isReady()) void runFileOperation(store, action);
       }),
     [store],
   );

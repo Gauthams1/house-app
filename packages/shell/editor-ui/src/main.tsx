@@ -7,6 +7,10 @@ import { App } from './App';
 import { keepUnsaved } from './projects/useProjectFiles';
 import './styles.css';
 
+// Select all outside a field would mark every word of the interface.
+document.addEventListener('selectstart', (event): void => {
+  if (event.target === document.body) event.preventDefault();
+});
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing application root');
 const store = createRendererStore();

@@ -1,4 +1,4 @@
-import { projectFileMenu } from './files/file-menu';
+import { installMenu, updateMenu } from './app-menu';
 import { installFileOpenEvents } from './files/file-open-events';
 import { configureAppProfile } from './app-profile';
 import { initializeProjectFiles } from './files/file-bindings';
@@ -8,7 +8,7 @@ import { initializeWindowTheme, windowColour } from './window-theme';
 import { join } from 'node:path';
 import { installConnectionIpc } from './connection-ipc';
 import { stopConnection } from './connections';
-import { app, BrowserWindow, Menu } from 'electron';
+import { app, BrowserWindow } from 'electron';
 import { fileURLToPath } from 'node:url';
 
 function createWindow(): void {
@@ -29,6 +29,9 @@ function createWindow(): void {
   window.webContents.on('did-start-loading', (): void => {
     setCommandAccess(false);
   });
+  window.on('closed', (): void => {
+    updateMenu();
+  });
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event): void => {
     event.preventDefault();
@@ -40,25 +43,6 @@ function createWindow(): void {
       ),
     )
     .catch(console.error);
-}
-function installMenu(): void {
-  Menu.setApplicationMenu(
-    Menu.buildFromTemplate([
-      { role: 'appMenu' },
-      projectFileMenu(),
-      {
-        label: 'Edit',
-        submenu: [
-          { role: 'cut' },
-          { role: 'copy' },
-          { role: 'paste' },
-          { role: 'selectAll' },
-        ],
-      },
-      { role: 'viewMenu' },
-      { role: 'windowMenu' },
-    ]),
-  );
 }
 configureAppProfile();
 installFileOpenEvents();
