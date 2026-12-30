@@ -58,9 +58,13 @@ function hydrateProjects(store: EditorStore): void {
 function persist(store: EditorStore): void {
   syncNative(store);
   try {
-    persistPreferences(store);
-    clearStorageError();
-    keepProject(store);
+    try {
+      persistPreferences(store);
+    } finally {
+      // Settings that cannot be kept are no reason to lose the project.
+      clearStorageError();
+      keepProject(store);
+    }
   } catch {
     reportStorageError();
   }

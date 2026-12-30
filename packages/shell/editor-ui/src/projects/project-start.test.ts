@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { parseProject } from '@house/editor-state';
+import { parseProject, roomAdded } from '@house/editor-state';
 import { createRendererStore } from '../rendererStore';
 import { libraryProjects } from './project-library';
 import { libraryKey, parseLibrary } from './project-library-storage';
 import { currentProject, loadProject } from './project-transfer';
+import { storageError } from './recovery-storage';
 import { MemoryStorage } from './storage-fixture';
 const project = (name: string): string =>
   JSON.stringify({ version: 1, name, elements: [] });
@@ -46,4 +47,15 @@ it('opens the open project when the list cannot be written at the start', (): vo
   expect(libraryProjects().map(({ file }) => file)).toContainEqual(
     JSON.parse(project('My house')),
   );
+});
+it('keeps the project when there is no room for the settings', (): void => {
+  const store = createRendererStore();
+  const write = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = (key, value): void => {
+    if (key === 'house-preferences') throw new Error('Full');
+    write(key, value);
+  };
+  store.dispatch(roomAdded());
+  expect(storageError()).toContain('settings may be lost');
+  expect(currentProject(createRendererStore())).toEqual(currentProject(store));
 });
