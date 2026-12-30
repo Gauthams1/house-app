@@ -166,3 +166,11 @@ it('writes a file again that was moved away, when someone saves', async () => {
   await saveBoundProject({ projectId: 'p1', text: second, mode: 'save' });
   expect(await readProjectFile(path)).toBe(second);
 });
+it('still knows its file after a copy was saved over it', async () => {
+  const path = join(directory, 'House.house');
+  dialogs.save.mockResolvedValue({ canceled: false, filePath: path });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'saveAs' });
+  await saveBoundProject({ projectId: 'p1', text: second, mode: 'export' });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'autosave' });
+  expect(await readProjectFile(path)).toBe(first);
+});

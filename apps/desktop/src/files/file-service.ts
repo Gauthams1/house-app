@@ -85,7 +85,8 @@ async function performSave(
   if (!path) return null;
   await saveProjectFile(path, request.text);
   const info = fileInfo(path, request.text);
-  if (request.mode !== 'export') await retainLocation(request.projectId, info);
+  const isOwn = boundFile(request.projectId)?.path === path;
+  if (request.mode !== 'export' || isOwn) await retainLocation(request.projectId, info);
   return info;
 }
 async function destinationOf(
