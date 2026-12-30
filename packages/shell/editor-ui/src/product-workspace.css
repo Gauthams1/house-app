@@ -16,26 +16,8 @@
   min-height: 0;
   padding: 20px 12px 58px;
 }
-.canvas > .plan {
-  height: 100%;
-  max-height: 650px;
-}
 .canvas-caption {
   display: none;
-}
-.plan-element rect {
-  stroke-width: 3px;
-}
-.plan-element text,
-.dimension-label {
-  font-family: var(--mono);
-}
-.plan-element text {
-  font-size: 12px;
-}
-.furniture rect {
-  fill: #d4cbb8;
-  stroke: #665e52;
 }
 .selection-tools {
   top: auto;

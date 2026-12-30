@@ -8,3 +8,4 @@ export { applyRenderSettings } from './render-settings';
 export { captureRender } from './render-capture';
 export { moveGesture, validGesture } from './gesture-model';
 export type { DragGesture, Point } from './gesture-model';
+export { ownedWallParts } from './meshes/owned-wall-parts';

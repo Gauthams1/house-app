@@ -1,28 +1,36 @@
+import { memo } from 'react';
 import type { ReactElement } from 'react';
-import { useWorkspace } from '@house/editor-react';
-export function ArrivalDrawing(): ReactElement {
-  const { elements, activeLevel } = useWorkspace();
-  const arrivals = elements.filter((e): boolean => e.circulation?.to === activeLevel);
+import type { Element } from '@house/editor-state';
+import type { Building } from '@house/project-model';
+import { CirculationShape } from './shapes/CirculationShape';
+interface Props {
+  elements: Element[];
+  level: string;
+  building: Building | undefined;
+}
+/** Stairs and ramps from the next floor, where they arrive, with their landing. */
+export const ArrivalDrawing = memo(function ArrivalDrawing({
+  elements,
+  level,
+  building,
+}: Props): ReactElement {
+  const arrivals = elements.filter((e): boolean => e.circulation?.to === level);
   return (
-    <g
-      className="arrival-drawing"
-      role="group"
-      pointerEvents="none"
-      aria-label="Circulation arrivals on active floor"
-    >
-      {arrivals.map((e): ReactElement => (
+    <g className="plan-arrivals">
+      {arrivals.map((e) => (
         <g
           key={e.id}
           transform={`translate(${String(e.x * 50)} ${String(e.y * 50)}) rotate(${String(e.rotation)})`}
         >
+          <CirculationShape element={e} building={building} />
           <rect
+            className="landing"
             y={e.depth * 50}
             width={e.width * 50}
             height={(e.circulation?.landing ?? 0) * 50}
           />
-          <text y={e.depth * 50 - 8}>{e.id} arrival</text>
         </g>
       ))}
     </g>
   );
-}
+});

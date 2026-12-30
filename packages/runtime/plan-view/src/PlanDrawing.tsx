@@ -1,62 +1,78 @@
-import { PlanRoomLabels } from './PlanRoomLabels';
-import { planOrder } from './plan-order';
-import { ArrivalDrawing } from './ArrivalDrawing';
-import { NorthArrow } from './NorthArrow';
-import { useLevelName } from '@house/editor-react';
-import { PlotDrawing } from './PlotDrawing';
-import type { Pan, PlanBounds } from './plan-bounds';
-import type { usePlanDrag } from './usePlanDrag';
-import { PlanDimensions } from './PlanDimensions';
-import { planBounds, planScale, planTransform } from './plan-bounds';
-import type { ReactElement } from 'react';
+import type { CSSProperties, ReactElement } from 'react';
 import type { Element } from '@house/editor-state';
-import { MaterialPatterns } from './MaterialPatterns';
-import { PlanElement } from './PlanElement';
-interface Props {
+import { useLevelName, usePreferences, useWorkspace } from '@house/editor-react';
+import { NorthArrow, ScaleBar, SelectionTag } from './annotations/DrawingAids';
+import { PlanDimensions } from './annotations/PlanDimensions';
+import { PlanRoomLabels } from './annotations/PlanRoomLabels';
+import { ArrivalDrawing } from './ArrivalDrawing';
+import { planBounds } from './plan-bounds';
+import { isDetailed, pixelsPerMetre, UNITS, viewTransform } from './plan-camera';
+import type { PlanView } from './plan-camera';
+import { planEvents } from './plan-events';
+import type { PlanActions } from './plan-events';
+import { PlanLayers } from './PlanLayers';
+import { FloorPatterns } from './shapes/FloorPatterns';
+import { SiteDrawing } from './SiteDrawing';
+interface Props extends PlanActions {
   elements: Element[];
   selected: string;
-  select: (id: string) => void;
-  menu: (id: string) => void;
-  zoom: number;
-  pan?: Pan;
-  frame?: PlanBounds;
-  drag?: ReturnType<typeof usePlanDrag>;
+  view: PlanView;
 }
 export function PlanDrawing({
   elements,
   selected,
-  select,
-  menu,
-  zoom,
-  pan,
-  drag,
-  frame,
+  view,
+  ...actions
 }: Props): ReactElement {
-  const bounds = planBounds(elements);
-  const scale = planScale(frame ?? bounds, zoom);
+  const { width, height } = view.size;
+  const { showLabels } = usePreferences();
+  const { building, elements: all, activeLevel } = useWorkspace();
+  const chosen = elements.find((e): boolean => e.id === selected);
   return (
-    <svg className="plan" viewBox="0 0 800 580" aria-label={`${useLevelName()} plan`}>
-      <MaterialPatterns />
-      <g data-model-space transform={planTransform(frame ?? bounds, zoom, pan)}>
-        <PlotDrawing />
-        <ArrivalDrawing />
-        {planOrder(elements).map((item): ReactElement => (
-          <PlanElement
-            key={item.id}
-            element={item}
-            selected={item.id === selected}
-            select={select}
-            menu={menu}
-            elements={elements}
-            drag={drag}
-          />
-        ))}
-        <PlanRoomLabels elements={elements} selected={selected} scale={scale} />
-        {elements.some((e): boolean => e.kind === 'room') && (
-          <PlanDimensions bounds={bounds} scale={scale} />
-        )}
+    <svg
+      className="plan"
+      viewBox={`0 0 ${String(width)} ${String(height)}`}
+      aria-label={`${useLevelName()} plan`}
+      {...drawingScale(view)}
+    >
+      <FloorPatterns prefix="" />
+      <g
+        data-model-space
+        transform={viewTransform(view)}
+        {...planEvents(elements, actions)}
+      >
+        {building && <SiteDrawing building={building} />}
+        <ArrivalDrawing elements={all} level={activeLevel} building={building} />
+        <PlanLayers
+          elements={elements}
+          building={building}
+          selected={selected}
+          interactive
+        />
       </g>
-      <NorthArrow />
+      <g className="plan-annotations">
+        <PlanDimensions elements={elements} view={view} />
+        <PlanRoomLabels elements={elements} view={view} />
+        {showLabels && chosen && chosen.kind !== 'room' && (
+          <SelectionTag
+            element={chosen}
+            view={view}
+            houseTop={planBounds(elements).minY}
+          />
+        )}
+        <NorthArrow x={width - 30} y={42} />
+        <ScaleBar view={view} />
+      </g>
     </svg>
   );
+}
+/** Styles read these: one screen pixel in drawing units, and how much detail to show. */
+export function drawingScale(view: PlanView): {
+  style: CSSProperties;
+  'data-detail': 'low' | 'full';
+} {
+  return {
+    style: { '--px': UNITS / pixelsPerMetre(view) } as CSSProperties,
+    'data-detail': isDetailed(view) ? 'full' : 'low',
+  };
 }

@@ -50,14 +50,6 @@
   border-radius: 50%;
   background: var(--accent);
 }
-.project-preview > svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.project-preview svg text {
-  display: none;
-}
 .project-preview-empty {
   display: grid;
   place-content: center;

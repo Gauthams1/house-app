@@ -1,0 +1,41 @@
+@import './finishes.css';
+@import './house.css';
+@import './states.css';
+@import './annotations.css';
+/* Colours of the drawing. Everything on paper takes its colour from here. */
+.plan {
+  --plan-ink: light-dark(#1b1e20, #ece9df);
+  --plan-fine: light-dark(#6b7277, #98a1a7);
+  --plan-faint: light-dark(#a9afb2, #5b6469);
+  --plan-text: light-dark(#1b1e20, #f1f0ea);
+  --plan-halo: light-dark(#ffffff, #1f2326);
+  --plan-object: light-dark(#ffffff, #2b3135);
+  --plan-floor: light-dark(#ffffff, #23282b);
+  --plan-joint: light-dark(#eaecec, #2c3235);
+  --plan-timber: light-dark(#f5efe4, #2f2922);
+  --plan-timber-joint: light-dark(#e3d7c1, #40372c);
+  --plan-stone: light-dark(#f1f2f0, #24292b);
+  --plan-stone-joint: light-dark(#dddfdc, #30373a);
+  --plan-paving: light-dark(#eceeeb, #1f2426);
+  --plan-paving-joint: light-dark(#d6d9d4, #2f3639);
+  --plan-grass: light-dark(#e6edde, #1a261d);
+  --plan-grass-joint: light-dark(#a9bb99, #3b5341);
+  --plan-glass: light-dark(#d5e8ee, #24444e);
+  --plan-pane: light-dark(#4d8797, #7fb9c9);
+  --plan-leaf: light-dark(#d3dfc8, #22372a);
+  --plan-leaf-line: light-dark(#5e7a53, #7fa277);
+  --plan-live: light-dark(#c0340f, #ff8159);
+  --plan-live-wash: light-dark(#c0340f1f, #ff815933);
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--drawing, inherit);
+}
+.plan-snapshot {
+  height: 100%;
+  min-height: 0;
+}
+/* Line widths are screen pixels at every zoom. */
+.plan :is(path, rect) {
+  vector-effect: non-scaling-stroke;
+}

@@ -1,0 +1,55 @@
+/* Names, dimensions, scale and north: always in screen pixels. */
+.plan-annotations {
+  pointer-events: none;
+}
+.plan-annotations text {
+  fill: var(--plan-text);
+  stroke: var(--plan-halo);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.plan-labels .name,
+.plan-labels .mark,
+.plan-annotations .selection-tag {
+  font-size: 12px;
+  font-weight: 600;
+}
+.plan-labels .key rect {
+  fill: var(--plan-halo);
+  opacity: 0.9;
+}
+.plan-labels .key text {
+  text-anchor: start;
+}
+.scale-bar text {
+  text-anchor: end;
+}
+.plan-annotations .selection-tag {
+  fill: var(--plan-live);
+}
+.plan-dimensions .halo {
+  fill: none;
+  stroke: var(--plan-halo);
+  stroke-width: 5px;
+  stroke-opacity: 0.8;
+}
+.plan-dimensions .string {
+  fill: none;
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
+}
+.plan-dimensions .overall {
+  font-weight: 600;
+}
+.north path {
+  fill: var(--plan-ink);
+}
+.scale-bar path {
+  fill: none;
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
+}

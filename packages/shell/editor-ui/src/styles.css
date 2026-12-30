@@ -15,6 +15,7 @@
 @import './home.css';
 
 @import './workspace.css';
+@import '@house/plan-view/styles.css';
 @import '@house/project-browser/styles.css';
 @import '@house/properties-panel/styles.css';
 @import './product-shell.css';

@@ -20,15 +20,3 @@ export function planBounds(elements: Element[]): PlanBounds {
   const depth = Math.max(...corners.map((b): number => b.bottom)) - minY;
   return { minX, minY, width, depth };
 }
-/** Drawing units per model unit after the plan is fitted to its frame. */
-export function planScale(bounds: PlanBounds, zoom: number): number {
-  return zoom * Math.min(1, 12 / bounds.width, 8 / bounds.depth);
-}
-export function planTransform(
-  bounds: PlanBounds,
-  zoom: number,
-  pan: Pan = { x: 0, y: 0 },
-): string {
-  const scale = planScale(bounds, zoom);
-  return `translate(${String(400 - (bounds.minX + bounds.width / 2) * 50 * scale + pan.x)} ${String(290 - (bounds.minY + bounds.depth / 2) * 50 * scale + pan.y)}) scale(${String(scale)})`;
-}

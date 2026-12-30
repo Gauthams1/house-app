@@ -1,19 +1,20 @@
 import { Button } from '@house/ui';
 import type { ReactElement } from 'react';
+import { ZOOM } from './plan-camera';
 interface Props {
   zoom: number;
-  setZoom: (zoom: number) => void;
-  fit?: () => void;
+  zoomBy: (factor: number) => void;
+  fit: () => void;
 }
-export function ZoomControl({ zoom, setZoom, fit }: Props): ReactElement {
+export function ZoomControl({ zoom, zoomBy, fit }: Props): ReactElement {
   return (
     <div className="zoom">
       <Button
         type="button"
         aria-label="Zoom out"
-        disabled={zoom <= 0.6}
+        disabled={zoom <= ZOOM.min}
         onClick={(): void => {
-          setZoom(Math.max(0.6, zoom - 0.1));
+          zoomBy(1 / ZOOM.step);
         }}
       >
         −
@@ -22,20 +23,14 @@ export function ZoomControl({ zoom, setZoom, fit }: Props): ReactElement {
       <Button
         type="button"
         aria-label="Zoom in"
-        disabled={zoom >= 1.2}
+        disabled={zoom >= ZOOM.max}
         onClick={(): void => {
-          setZoom(Math.min(1.2, zoom + 0.1));
+          zoomBy(ZOOM.step);
         }}
       >
         +
       </Button>
-      <Button
-        type="button"
-        onClick={(): void => {
-          setZoom(1);
-          fit?.();
-        }}
-      >
+      <Button type="button" onClick={fit}>
         Fit
       </Button>
     </div>

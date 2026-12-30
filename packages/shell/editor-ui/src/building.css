@@ -1,49 +1,9 @@
-.plot-boundary {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 3;
-}
-.plot-setbacks {
-  fill: none;
-  stroke: var(--accent);
-  stroke-dasharray: 12 8;
-  stroke-width: 2;
-}
-.house-footprint {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-dasharray: 5 5;
-}
-.plot-drawing text {
-  fill: var(--muted);
-  font-size: 15px;
-}
-.plan-element.window rect {
-  fill: #c9e5ef;
-  stroke: #397888;
-}
-.plan-element.stair rect,
-.plan-element.ramp rect {
-  fill: #d2c7b7;
-  stroke: #655b4e;
-}
 .dialog label {
   display: grid;
   gap: 8px;
   margin: 12px 0;
 }
 
-.arrival-drawing rect {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-dasharray: 6 4;
-}
-.arrival-drawing text {
-  fill: var(--ink);
-  font-size: 13px;
-}
 .building-view-control {
   padding: 0 14px 8px;
   display: flex;
@@ -59,10 +19,4 @@
   top: 14px;
   right: 14px;
   font-size: 11px;
-}
-.plan-element.stair path,
-.plan-element.ramp path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5;
 }

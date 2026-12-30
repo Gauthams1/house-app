@@ -1,0 +1,41 @@
+/* Floor hatches. Joints stay one hairline wide at every zoom. */
+.plan .hatch rect {
+  fill: var(--plan-floor);
+  stroke: none;
+}
+.plan .hatch path {
+  fill: none;
+  stroke: var(--plan-joint);
+  stroke-width: calc(var(--px) * 0.8px);
+  vector-effect: none;
+}
+.plan[data-detail='low'] .hatch path {
+  display: none;
+}
+.plan .hatch-timber rect {
+  fill: var(--plan-timber);
+}
+.plan .hatch-timber path {
+  stroke: var(--plan-timber-joint);
+}
+.plan :is(.hatch-stone, .hatch-concrete) rect {
+  fill: var(--plan-stone);
+}
+.plan .hatch-stone path {
+  stroke: var(--plan-stone-joint);
+}
+.plan :is(.hatch-paving, .hatch-gravel) rect {
+  fill: var(--plan-paving);
+}
+.plan :is(.hatch-paving, .hatch-gravel) path {
+  stroke: var(--plan-paving-joint);
+}
+.plan .hatch-grass rect {
+  fill: var(--plan-grass);
+}
+.plan .hatch-grass path {
+  stroke: var(--plan-grass-joint);
+}
+.plan .hatch-glass rect {
+  fill: var(--plan-glass);
+}

@@ -9,9 +9,8 @@ import { useVisibleWorkspace } from '@house/editor-react';
 import {
   PlanCanvasControls,
   PlanDrawing,
-  useCanvasZoom,
+  usePlanCamera,
   usePlanDrag,
-  usePlanFrame,
   usePlanPanWheel,
 } from '@house/plan-view';
 interface Props {
@@ -23,10 +22,9 @@ export function Canvas({ selected, select }: Props): ReactElement {
   const grid = useSelector((state: RootState): boolean => state.ui.showGrid);
   const state = useVisibleWorkspace();
   const [menu, setMenu] = useState(false);
-  const [zoom, setZoom] = useCanvasZoom();
-  const camera = usePlanFrame(state);
   const surface = useRef<HTMLDivElement>(null);
-  const panWheel = usePlanPanWheel(surface, zoom, setZoom, camera.panBy);
+  const camera = usePlanCamera(surface, state);
+  const panWheel = usePlanPanWheel(surface, camera);
   function openMenu(id: string): void {
     select(id);
     setMenu(true);
@@ -51,10 +49,8 @@ export function Canvas({ selected, select }: Props): ReactElement {
           selected={selected}
           select={select}
           menu={openMenu}
-          zoom={zoom}
-          pan={camera.pan}
+          view={camera}
           drag={drag}
-          frame={camera.frame}
         />
         <small className="drag-status" role="status">
           {drag.message}
@@ -62,7 +58,7 @@ export function Canvas({ selected, select }: Props): ReactElement {
       </div>
       <div className="plan-control-band" aria-label="Drawing actions">
         <CanvasOverlay selected={selected} menu={menu} setMenu={setMenu} />
-        <PlanCanvasControls camera={camera} zoom={zoom} setZoom={setZoom} />
+        <PlanCanvasControls camera={camera} />
       </div>
     </CanvasFrame>
   );

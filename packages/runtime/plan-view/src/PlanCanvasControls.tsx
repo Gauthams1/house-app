@@ -1,16 +1,8 @@
 import { Button } from '@house/ui';
 import type { ReactElement } from 'react';
-import type { PlanCamera } from './usePlanFrame';
+import type { PlanCamera } from './usePlanCamera';
 import { ZoomControl } from './ZoomControl';
-export function PlanCanvasControls({
-  camera,
-  zoom,
-  setZoom,
-}: {
-  camera: PlanCamera;
-  zoom: number;
-  setZoom: (zoom: number) => void;
-}): ReactElement {
+export function PlanCanvasControls({ camera }: { camera: PlanCamera }): ReactElement {
   return (
     <>
       {camera.hasPlot && (
@@ -18,7 +10,7 @@ export function PlanCanvasControls({
           Fit plot
         </Button>
       )}
-      <ZoomControl zoom={zoom} setZoom={setZoom} fit={camera.fit} />
+      <ZoomControl zoom={camera.zoom} zoomBy={camera.zoomBy} fit={camera.fit} />
     </>
   );
 }

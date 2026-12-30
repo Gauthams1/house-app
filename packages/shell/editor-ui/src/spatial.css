@@ -2,21 +2,6 @@
   display: flex;
   gap: 4px;
 }
-.plan-element {
-  touch-action: none;
-}
-.canvas .room > rect {
-  stroke: none;
-}
-.room-wall {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3px;
-}
-.selected .room-wall {
-  stroke: var(--accent);
-  stroke-width: 5px;
-}
 .drag-status {
   position: absolute;
   bottom: 4px;

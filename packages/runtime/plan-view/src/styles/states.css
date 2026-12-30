@@ -1,0 +1,33 @@
+/* Hover and selection: redline, the colour used to mark up a drawing. */
+.plan-element:hover :is(.body, .frame, .leaf, .above, .below, .opening) {
+  stroke: var(--plan-live);
+}
+.plan-element:focus-visible
+  :is(.body, .frame, .leaf, .above, .below, .opening, .surface, .floor) {
+  stroke: var(--focus);
+  stroke-width: 2.5px;
+}
+.plan-element.selected
+  :is(.body, .frame, .leaf, .swing, .above, .below, .opening, .gate, .surface) {
+  stroke: var(--plan-live);
+  stroke-width: 1.8px;
+}
+.plan-element.selected :is(.detail, .pane, .cross, .direction) {
+  stroke: var(--plan-live);
+}
+.plan-element.selected .leaf {
+  stroke-width: 3.5px;
+}
+.plan-element.selected .sweep {
+  fill: var(--plan-live-wash);
+}
+.plan-element.selected .cut {
+  fill: var(--plan-live);
+  stroke: var(--plan-live);
+}
+.plan .selected-outline {
+  fill: var(--plan-live-wash);
+  stroke: var(--plan-live);
+  stroke-width: 2px;
+  pointer-events: none;
+}

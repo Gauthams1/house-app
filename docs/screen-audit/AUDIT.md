@@ -42,6 +42,7 @@ Route: **fix** = defect in current UI, no design needed. **design** = OpenDesign
 | W24 | P1  | On a real house (Henderson Residence, 139 elements) room labels overlap and hide each other                                       | Every label sits at the room centre at full size; narrow rooms are 1.6 to 3.5 m wide                          | design |
 | W25 | P2  | Trees, cacti and shrubs draw as rotated beige boxes over the drawing                                                              | `boxShape` is used for every furniture asset                                                                  | design |
 | W26 | P2  | Site paving, canopy and slab outlines read as strongly as walls                                                                   | One stroke weight for every element kind                                                                      | design |
+| W27 | P1  | Plan zoom stops at 120%, so a bathroom cannot be read or edited up close                                                          | `useCanvasZoom` clamped 60 to 120% and scaled a fixed frame                                                   | fix    |
 
 ## Home
 
@@ -76,19 +77,41 @@ Route: **fix** = defect in current UI, no design needed. **design** = OpenDesign
 
 Checked in the running app in both themes, plus format, lint, types, 1012 tests and build.
 
-| IDs                | Result                                                                                           |
-| ------------------ | ------------------------------------------------------------------------------------------------ |
-| W01, W08, W09, W10 | Dark label contrast 14.61:1 (was 1.22:1); dimensions hold 12 units at any plot size; depth shown |
-| W02                | 3D opens framed for Courtyard House at 1440×900 and the four-level house at 1024×700             |
-| W06                | 5 of 5 doors select from a click inside the swing, both themes                                   |
-| W17, W23, S11      | Checkbox rows align; plain buttons no longer use browser grey; disabled text reads               |
-| H01, H03, H05      | Button text matches its name; search reports matches; previews show rooms                        |
-| S01, S12, S13, S14 | Readable option names; keyboard-scrollable preview; contrast and loading padding                 |
-| W22 (part)         | Plot and arrival drawings have a role. Page heading and landmarks move with the workspace bar    |
+| IDs                | Result                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| W01, W08, W09, W10 | Dark label contrast 14.61:1 (was 1.22:1); dimensions hold 12 units at any plot size; depth shown                    |
+| W02                | 3D opens framed for Courtyard House at 1440×900 and the four-level house at 1024×700                                |
+| W06                | 5 of 5 doors select from a click inside the swing, both themes                                                      |
+| W17, W23, S11      | Checkbox rows align; plain buttons no longer use browser grey; disabled text reads                                  |
+| H01, H03, H05      | Button text matches its name; search reports matches; previews show rooms                                           |
+| S01, S12, S13, S14 | Readable option names; keyboard-scrollable preview; contrast; padded loading text (its footer still jumps, see S08) |
+| W22 (part)         | Plot and arrival drawings have a role. Page heading and landmarks move with the workspace bar                       |
 
 Repeat sweep of 140 captures: serious axe findings 60 → 4. The remaining 4 are one cause: the
 project menu's "Move to Trash" is announced as "Delete project". It moves with the Home slice
 because native acceptance selects that name. Moderate findings (landmarks, heading) stay at 100.
+
+## Second slice: plan drawing
+
+The plan is now drawn from the model the way an architect draws it, and every redesign direction uses it.
+
+| IDs      | Result                                                                                                                                                     |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W24      | Names stand on clear floor and split into lines; a room too tight shows its mark and a key. Reference villa, Henderson and Courtyard read with no overlaps |
+| W25      | 33 symbol rules cover the catalogue (4 flat items stay boxes), inside each real footprint and facing the same way as the 3D models. Plants are green       |
+| W26      | Solid walls at true thickness, thin fixtures, dashed roof lines, faint site. Floors carry true-size timber, tile, paving, stone and lawn hatches           |
+| W07, W12 | One red "live" colour for selection, plus weight and a name tag; north arrow and scale bar are drawn in screen pixels                                      |
+| W27      | Zoom 25 to 1600% about the pointer, drawing fills the canvas at every size, F and Fit plot work                                                            |
+| New      | Room-by-room dimensions on the north and west faces, then the overall size                                                                                 |
+
+Measured in a development build at 1440×900 on the 175-element villa: pan, zoom and drag hold 60 frames
+a second (median 16.7 ms, 95% under 18.6 ms; the first frame of a pan or drag takes 91 to 134 ms).
+Browser checks: 44 doors, windows, stairs and objects select by click; plain drag never edits;
+⌘-drag moves, Escape cancels, one undo restores; Enter and Shift+F10 work; both themes also in the
+production build. Not run: native acceptance, VoiceOver.
+
+Changed on purpose: floors show drawn hatches instead of photo textures, and Home previews show the
+house without its garden. The exported SVG sheet still uses the old outline renderer (with S07).
 
 ## Sound already
 

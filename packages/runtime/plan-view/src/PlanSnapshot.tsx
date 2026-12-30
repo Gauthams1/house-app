@@ -1,42 +1,60 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import type { ReactElement } from 'react';
 import type { ProjectFile } from '@house/project-model';
-import { useVisibleWorkspace } from '@house/editor-react';
-import { usePreferences } from '@house/editor-react';
-import { planBounds, planScale, planTransform } from './plan-bounds';
-import { planOrder } from './plan-order';
-import { MaterialPatterns } from './MaterialPatterns';
-import { ElementShape, ElementLabel } from './ElementShape';
-import { PlanDimensions } from './PlanDimensions';
-export function PlanSnapshot({ file }: { file?: ProjectFile } = {}): ReactElement {
+import { usePreferences, useVisibleWorkspace } from '@house/editor-react';
+import { PlanDimensions } from './annotations/PlanDimensions';
+import { PlanRoomLabels } from './annotations/PlanRoomLabels';
+import { planBounds } from './plan-bounds';
+import { viewTransform } from './plan-camera';
+import type { PlanView } from './plan-camera';
+import { drawingScale } from './PlanDrawing';
+import { PlanLayers } from './PlanLayers';
+import { savedFloor } from './saved-floor';
+import { FloorPatterns } from './shapes/FloorPatterns';
+import { useElementSize } from './useElementSize';
+interface Props {
+  /** A saved project, drawn as its ground floor. Without it, the open floor is drawn. */
+  file?: ProjectFile;
+}
+/** The same drawing without interaction. Saved projects leave out names and sizes. */
+export function PlanSnapshot({ file }: Props): ReactElement {
   const state = useVisibleWorkspace();
-  const elements = file
-    ? file.elements.filter((e): boolean => !file.building || (e.levelId ?? 'G') === 'G')
-    : state.elements;
-  const bounds = planBounds(elements);
+  const { projectName } = usePreferences();
+  const host = useRef<HTMLDivElement>(null);
+  const size = useElementSize(host, { width: 400, height: 280 });
+  const elements = file ? savedFloor(file) : state.elements;
+  const view: PlanView = {
+    size,
+    frame: planBounds(elements),
+    zoom: 1,
+    pan: { x: 0, y: 0 },
+    inset: file ? 14 : undefined,
+  };
   const prefix = useId();
-  const p = usePreferences();
   return (
-    <svg
-      className="plan plan-snapshot"
-      viewBox="0 0 800 580"
-      role="img"
-      aria-label={`${file?.name ?? p.projectName} ground floor preview`}
-    >
-      <MaterialPatterns prefix={prefix} />
-      <g transform={planTransform(bounds, 1)}>
-        {planOrder(elements).map((e): ReactElement => (
-          <g
-            className={`plan-element ${e.kind}`}
-            key={e.id}
-            transform={`translate(${String(e.x * 50)} ${String(e.y * 50)}) rotate(${String(e.rotation)})`}
-          >
-            <ElementShape element={e} prefix={prefix} />
-            {p.showLabels && e.kind === 'room' && <ElementLabel element={e} />}
+    <div className="plan-snapshot" ref={host}>
+      <svg
+        className="plan"
+        viewBox={`0 0 ${String(size.width)} ${String(size.height)}`}
+        role="img"
+        aria-label={`${file?.name ?? projectName} ground floor preview`}
+        {...drawingScale(view)}
+      >
+        <FloorPatterns prefix={prefix} />
+        <g transform={viewTransform(view)}>
+          <PlanLayers
+            elements={elements}
+            building={(file ?? state).building}
+            prefix={prefix}
+          />
+        </g>
+        {!file && (
+          <g className="plan-annotations">
+            <PlanDimensions elements={elements} view={view} />
+            <PlanRoomLabels elements={elements} view={view} />
           </g>
-        ))}
-        <PlanDimensions bounds={bounds} scale={planScale(bounds, 1)} />
-      </g>
-    </svg>
+        )}
+      </svg>
+    </div>
   );
 }

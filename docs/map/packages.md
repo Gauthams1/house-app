@@ -52,6 +52,13 @@ Public 2D/3D runtime contracts, gesture model, picking, model loading, render se
 and capture. meshes/ owns geometric objects; surfaces/ owns material/texture state.
 Imports editor-state/project-model only. Dispose owned resources; retain shared maps.
 
+## plan-view (`packages/runtime/plan-view`)
+
+2D plan. plan-camera holds zoom/pan maths in metres; geometry/ walls and clear floor;
+symbols/ object drawings; shapes/ layers and hatches; annotations/ names, dimensions, aids
+(screen pixels). Styles export: `@house/plan-view/styles.css`. Gotcha: pan/zoom must not
+re-render PlanLayers; keep element identity. The back of every object faces north (-y), as in 3D.
+
 ## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 
 Panel contracts/frames/layout/state/accessibility above ui; below it the shell

@@ -1,21 +1,18 @@
 import { useEffect, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
-const MIN = 0.6;
-const MAX = 1.2;
+import type { PlanCamera } from './usePlanCamera';
 const WHEEL_FACTOR = 0.0015;
-function clamp(value: number): number {
-  return Math.min(MAX, Math.max(MIN, value));
-}
-function bindWheel(
-  surface: RefObject<HTMLDivElement | null>,
-  zoom: number,
-  setZoom: (zoom: number) => void,
-): (() => void) | undefined {
-  const el = surface.current;
-  if (!el) return undefined;
+/** One wheel event may not jump more than this many notches. */
+const MAX_DELTA = 240;
+function bindWheel(el: HTMLElement, zoomBy: PlanCamera['zoomBy']): () => void {
   const wheel = (event: WheelEvent): void => {
     event.preventDefault();
-    setZoom(clamp(zoom * Math.exp(-event.deltaY * WHEEL_FACTOR)));
+    const box = el.getBoundingClientRect();
+    const delta = Math.max(-MAX_DELTA, Math.min(MAX_DELTA, event.deltaY));
+    zoomBy(Math.exp(-delta * WHEEL_FACTOR), {
+      x: event.clientX - box.left,
+      y: event.clientY - box.top,
+    });
   };
   el.addEventListener('wheel', wheel, { passive: false });
   return (): void => {
@@ -24,9 +21,7 @@ function bindWheel(
 }
 export function usePlanPanWheel(
   surface: RefObject<HTMLDivElement | null>,
-  zoom: number,
-  setZoom: (zoom: number) => void,
-  panBy: (dx: number, dy: number) => void,
+  { zoomBy, panBy }: Pick<PlanCamera, 'zoomBy' | 'panBy'>,
 ): {
   down: (event: ReactPointerEvent<HTMLElement>) => void;
   move: (event: ReactPointerEvent<HTMLElement>) => void;
@@ -34,8 +29,9 @@ export function usePlanPanWheel(
 } {
   const gesture = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
   useEffect(
-    (): (() => void) | undefined => bindWheel(surface, zoom, setZoom),
-    [surface, zoom, setZoom],
+    (): (() => void) | undefined =>
+      surface.current ? bindWheel(surface.current, zoomBy) : undefined,
+    [surface, zoomBy],
   );
   return {
     down: (event): void => {

@@ -43,55 +43,6 @@
   font-size: 11px;
   letter-spacing: 0.12em;
 }
-.plan {
-  width: 100%;
-  max-height: 680px;
-}
-.plan-element {
-  cursor: pointer;
-}
-.plan-element rect {
-  fill: var(--floor);
-  stroke: var(--ink);
-  stroke-width: 4px;
-}
-.plan-element.selected rect {
-  stroke: var(--accent);
-  stroke-width: 5px;
-}
-.plan-element.selected:not(.room) {
-  filter: drop-shadow(0 0 3px var(--accent));
-}
-.plan-element text {
-  fill: var(--ink);
-  font-size: 14px;
-  paint-order: stroke;
-  stroke: var(--floor);
-  stroke-width: 5px;
-  stroke-linejoin: round;
-}
-.plan-element .plan-id {
-  font-size: 10px;
-}
-.furniture rect {
-  fill: var(--selected);
-  stroke-width: 2px;
-  rx: 4px;
-}
-.door path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2px;
-}
-.dimension {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1px;
-}
-.dimension-label {
-  fill: var(--muted);
-  font-size: 12px;
-}
 .selection-tools {
   position: absolute;
   top: 17px;

@@ -1,0 +1,146 @@
+.plan-element {
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.plan .floor {
+  stroke: none;
+}
+.plan :is(.surface, .below) {
+  stroke: var(--plan-faint);
+  stroke-width: 0.8px;
+}
+.plan .below {
+  fill: var(--plan-floor);
+  stroke: var(--plan-fine);
+}
+.plan .plan-walls path {
+  pointer-events: none;
+}
+.plan-walls .solid,
+.plan .cut {
+  fill: var(--plan-ink);
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
+}
+.plan-walls .low {
+  fill: var(--plan-object);
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
+}
+.plan .body {
+  fill: var(--plan-object);
+  stroke: var(--plan-fine);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+}
+.plan .detail {
+  fill: none;
+  stroke: var(--plan-fine);
+  stroke-width: 0.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan[data-detail='low'] .detail {
+  display: none;
+}
+.plan :is(.stair, .ramp, .plan-arrivals) .detail {
+  stroke: var(--plan-faint);
+}
+.plan .direction {
+  fill: none;
+  stroke: var(--plan-ink);
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+}
+.plan-arrivals {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.plan-arrivals .landing {
+  fill: none;
+  stroke: var(--plan-fine);
+  stroke-width: 0.8px;
+  stroke-dasharray: 4 3;
+}
+.plan .plant .body {
+  fill: var(--plan-leaf);
+  stroke: var(--plan-leaf-line);
+}
+.plan .plant .detail {
+  stroke: var(--plan-leaf-line);
+}
+.plan .frame {
+  fill: var(--plan-glass);
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
+}
+.plan .pane {
+  fill: none;
+  stroke: var(--plan-pane);
+  stroke-width: 1.4px;
+}
+.plan .leaf {
+  fill: none;
+  stroke: var(--plan-ink);
+  stroke-width: 2px;
+}
+.plan .swing {
+  fill: none;
+  stroke: var(--plan-fine);
+  stroke-width: 0.8px;
+}
+.plan .sweep {
+  fill: transparent;
+  stroke: none;
+}
+.plan .hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16px;
+  pointer-events: stroke;
+}
+.plan .gate {
+  fill: var(--plan-object);
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
+}
+/* Above the cut: outlined with dashes, and only the line itself can be clicked. */
+.plan .above,
+.plan .layer-overhead :is(.body, .detail) {
+  fill: none;
+  stroke: var(--plan-fine);
+  stroke-width: 0.8px;
+  stroke-dasharray: 6 4;
+  pointer-events: stroke;
+}
+.plan .layer-overhead.type-light :is(.body, .detail) {
+  stroke-dasharray: none;
+}
+/* Hidden behind the roof in a floor plan; selecting one still shows where it is. */
+.plan .layer-overhead:is(.type-solar, .type-parapet):not(.selected) {
+  display: none;
+}
+.plan .opening {
+  fill: var(--plan-halo);
+  stroke: var(--plan-ink);
+  stroke-width: 1px;
+  stroke-dasharray: 6 4;
+}
+.plan .cross {
+  fill: none;
+  stroke: var(--plan-faint);
+  stroke-width: 0.8px;
+}
+.plan-site rect {
+  fill: none;
+  stroke: var(--plan-fine);
+  stroke-width: 1px;
+}
+.plan-site .property {
+  stroke-dasharray: 18 4 3 4;
+}
+.plan-site .setback {
+  stroke: var(--plan-faint);
+  stroke-dasharray: 4 4;
+}
