@@ -106,6 +106,14 @@ it('opens projects atomically while keeping the previous project in the library'
   expect(currentProject(store)).toEqual(previous);
 });
 
+it('goes on with the open project while the saved library cannot be read', (): void => {
+  localStorage.setItem('house-project-library-v2', '{broken');
+  const store = createRendererStore();
+  const before = currentProject(store);
+  openSavedProject(store, activeProjectId());
+  expect(currentProject(store)).toEqual(before);
+});
+
 it('dimension bounds follow new or resized rooms rather than the seed envelope', (): void => {
   const file = currentProject(createRendererStore());
   expect(planBounds(file.elements)).toMatchObject({ width: 12, depth: 8 });
