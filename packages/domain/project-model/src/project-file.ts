@@ -38,5 +38,15 @@ export const projectFileSchema = z
 export type ProjectFile = z.infer<typeof projectFileSchema>;
 export function parseProject(text: string): ProjectFile {
   if (text.length > 10_000_000) throw new Error('Project exceeds 10 MB limit');
-  return projectFileSchema.parse(JSON.parse(text));
+  const value: unknown = JSON.parse(text);
+  if (isNewer(value))
+    throw new Error(
+      'This project was saved by a newer version of Home. Update Home to open it.',
+    );
+  return projectFileSchema.parse(value);
+}
+/** Not damaged: only this version of Home cannot read it. */
+function isNewer(value: unknown): boolean {
+  const { version } = (value ?? {}) as { version?: unknown };
+  return typeof version === 'number' && version > 1;
 }

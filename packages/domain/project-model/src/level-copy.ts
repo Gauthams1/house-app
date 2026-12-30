@@ -1,7 +1,7 @@
 import { resolveAttachments } from './relationships/evaluate';
 import type { ProjectFile } from './project-file';
 import type { ModelElement } from './element-schema';
-import { uniqueLevelId } from './level-commands';
+import { elevationAbove, uniqueLevelId } from './level-commands';
 import { nextElementId } from './building/building-initialize';
 export function copyLevel(file: ProjectFile, id: string): void {
   const building = file.building;
@@ -13,7 +13,7 @@ export function copyLevel(file: ProjectFile, id: string): void {
     id: target,
     name: `${source.name} copy`,
     kind: 'upper',
-    elevation: Math.max(...building.levels.map((l): number => l.elevation)) + 3,
+    elevation: elevationAbove(building.levels),
   });
   const originals = file.elements.filter(
     (e): boolean =>
