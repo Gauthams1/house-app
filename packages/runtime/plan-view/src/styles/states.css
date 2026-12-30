@@ -36,3 +36,7 @@
   inset: 0;
   pointer-events: none;
 }
+/* Doors and furniture that it would meet stay in sight. */
+.plan-ghost .plan-element.selected :is(.body, .frame, .surface) {
+  fill-opacity: 0.55;
+}

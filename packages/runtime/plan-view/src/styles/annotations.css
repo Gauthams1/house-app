@@ -37,7 +37,8 @@
   font-size: 12px;
   font-weight: 600;
 }
-.plan-labels .key rect {
+/* Words that may lie on the house bring their own ground. */
+:is(.key, .scale-bar) rect {
   fill: var(--plan-halo);
   opacity: 0.9;
 }

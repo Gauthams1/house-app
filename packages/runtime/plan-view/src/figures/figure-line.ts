@@ -119,10 +119,13 @@ export function startsOn(track: Track, lane: Lane, line: number, size: ViewSize)
       .map((at): Try => ({ at, cost: 0.3 })),
   ];
 }
-/** A figure alone on its line may leave the middle, or stand past the end of a short line. */
+/**
+ * A figure alone on its line may leave the middle. On a line too short for it, it may stand
+ * past the far end, but never on the element: there it would read as the element's own size.
+ */
 function elsewhere({ long }: Track, lane: Lane, [from, to]: Range): number[] {
   const length = to - from;
-  if (!lane.out && length < long + 6) return [from - long / 2 - 4, to + long / 2 + 4];
+  if (!lane.out && length < long + 6) return [to + long / 2 + 4];
   return length > long + 60 ? [from + length / 4, to - length / 4] : [];
 }
 export function visibleOn(track: Track, line: number, size: ViewSize): Range {

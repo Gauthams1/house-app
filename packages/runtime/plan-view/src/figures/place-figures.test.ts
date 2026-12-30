@@ -7,6 +7,7 @@ import { wallRuns } from '../geometry/wall-runs';
 import { planBounds } from '../plan-bounds';
 import { toScreen } from '../plan-camera';
 import type { PlanView } from '../plan-camera';
+import { isSide } from './clearance';
 import { elementFigures } from './element-figures';
 import type { FigureKey } from './element-figures';
 import { CHIP } from './figure-line';
@@ -103,6 +104,22 @@ it('draws the line of a room outside the room, along the side that it measures',
   if (!width) throw new Error('No width');
   expect(width.top + CHIP.height).toBeLessThan(room.y);
   expect(width.left + CHIP.width / 2).toBeCloseTo((room.x + room.right) / 2, -1);
+});
+it('never writes a free distance on the element, where it would read as its size', () => {
+  const bed = { ...get('I5'), x: get('I5').x + 0.3 };
+  for (const view of SIZES.map((size) => viewOf(size))) {
+    const { x, y, right, bottom } = boundsOf(
+      footprint(bed).map((p) => toScreen(view, p)),
+    );
+    const placed = place(bed, view).flatMap((s) => s.figures);
+    const free = placed.filter((f) => isSide(f.key));
+    expect(free.length).toBeGreaterThan(0);
+    const on = free.filter(({ left, top }) => {
+      const [cx, cy] = [left + CHIP.width / 2, top + CHIP.height / 2];
+      return cx > x && cx < right && cy > y && cy < bottom;
+    });
+    expect(on).toEqual([]);
+  }
 });
 it('leaves the element in sight', () => {
   const view = viewOf({ width: 864, height: 816 });
