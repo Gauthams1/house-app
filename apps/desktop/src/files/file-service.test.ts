@@ -95,3 +95,28 @@ it('saving a legacy JSON source chooses a .house destination and preserves the o
   expect(await readProjectFile(original)).toBe(first);
   expect(await readProjectFile(saved?.path ?? '')).toBe(second);
 });
+it('autosave needs a file, writes to it without asking and never over other work', async () => {
+  const path = join(directory, 'House.house');
+  const save = (text: string, mode: string): ReturnType<typeof saveBoundProject> =>
+    saveBoundProject({ projectId: 'p1', text, mode });
+  await expect(save(first, 'autosave')).rejects.toThrow('to a file first');
+  dialogs.save.mockResolvedValue({ canceled: false, filePath: path });
+  await save(first, 'saveAs');
+  await save(second, 'autosave');
+  await writeFile(path, first);
+  await expect(save(second, 'autosave')).rejects.toThrow(
+    'House.house was changed outside',
+  );
+  expect(await readProjectFile(path)).toBe(first);
+  expect(dialogs.save).toHaveBeenCalledTimes(1);
+});
+it('autosave does not bring back a file that was moved away', async () => {
+  const path = join(directory, 'House.house');
+  dialogs.save.mockResolvedValue({ canceled: false, filePath: path });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'saveAs' });
+  await rm(path);
+  await expect(
+    saveBoundProject({ projectId: 'p1', text: second, mode: 'autosave' }),
+  ).rejects.toThrow('ENOENT');
+  await expect(readProjectFile(path)).rejects.toThrow('ENOENT');
+});

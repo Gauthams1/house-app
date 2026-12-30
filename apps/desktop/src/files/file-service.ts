@@ -4,6 +4,7 @@ import { takeOpenedFile } from './pending-files';
 import { dialog, BrowserWindow } from 'electron';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { CHANGED_OUTSIDE } from '@house/desktop-bridge';
 import type { ProjectFileChoice, ProjectFileInfo } from '@house/desktop-bridge';
 import { parseProject } from '@house/project-model';
 import { readProjectFile, saveProjectFile } from '../project-storage';
@@ -16,7 +17,7 @@ const saveSchema = z
   .object({
     projectId: projectIdSchema,
     text: z.string().max(10_000_000),
-    mode: z.enum(['save', 'saveAs', 'export']),
+    mode: z.enum(['save', 'saveAs', 'export', 'autosave']),
   })
   .strict();
 const bindSchema = z.object({ projectId: projectIdSchema, ticket: z.uuid() }).strict();
@@ -65,18 +66,29 @@ export function saveBoundProject(value: unknown): Promise<ProjectFileInfo | null
 async function performSave(
   request: z.infer<typeof saveSchema>,
 ): Promise<ProjectFileInfo | null> {
-  const previous = boundFile(request.projectId);
-  const path =
-    request.mode === 'save' &&
-    previous &&
-    extname(previous.path).toLowerCase() === '.house'
-      ? previous.path
-      : await chooseSavePath(request);
+  const path = await destinationOf(request);
   if (!path) return null;
   await saveProjectFile(path, request.text);
   const info = fileInfo(path, request.text);
   if (request.mode !== 'export') await retainLocation(request.projectId, info);
   return info;
+}
+function destinationOf(request: z.infer<typeof saveSchema>): Promise<string | null> {
+  if (request.mode === 'autosave') return untouchedFile(request.projectId);
+  const file = request.mode === 'save' ? houseFileOf(request.projectId) : undefined;
+  return file ? Promise.resolve(file.path) : chooseSavePath(request);
+}
+/** The project's file, when it is one that Save writes to without asking. */
+function houseFileOf(projectId: string): ProjectFileInfo | undefined {
+  const file = boundFile(projectId);
+  return file && extname(file.path).toLowerCase() === '.house' ? file : undefined;
+}
+async function untouchedFile(projectId: string): Promise<string> {
+  const file = houseFileOf(projectId);
+  if (!file) throw new Error('Save this project to a file first.');
+  const { digest } = fileInfo(file.path, await readProjectFile(file.path));
+  if (digest !== file.digest) throw new Error(`${file.name} ${CHANGED_OUTSIDE}`);
+  return file.path;
 }
 async function retainLocation(id: string, info: ProjectFileInfo): Promise<void> {
   try {
@@ -93,7 +105,7 @@ async function chooseSavePath(
   const name = parseProject(request.text).name.replace(/[^a-zA-Z0-9 _-]/g, '_');
   const result = await dialog.showSaveDialog({
     title:
-      request.mode === 'export' ? 'Export Home project copy' : 'Save Home project as',
+      request.mode === 'export' ? 'Save a copy of the project' : 'Save Home project as',
     filters: [{ name: 'Home project', extensions: ['house'] }],
     defaultPath:
       boundFile(request.projectId)?.path.replace(/\.(json|house)$/i, '.house') ??

@@ -11,8 +11,11 @@ export interface ProjectFileChoice extends ProjectFileInfo {
 export interface ProjectFileSave {
   projectId: string;
   text: string;
-  mode: 'save' | 'saveAs' | 'export';
+  /** Autosave never asks: it writes only to the file Home knows, and only if that is untouched. */
+  mode: 'save' | 'saveAs' | 'export' | 'autosave';
 }
+/** Ends the message of an autosave that would write over someone else's work. */
+export const CHANGED_OUTSIDE = 'was changed outside Home.';
 export type ProjectFileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
 export interface ProjectFileBridge {
   hasPending?: () => Promise<boolean>;

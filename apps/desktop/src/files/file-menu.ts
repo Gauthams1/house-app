@@ -37,7 +37,7 @@ export function projectFileMenu(): MenuItemConstructorOptions {
         },
       },
       {
-        label: 'Export copy…',
+        label: 'Save a copy…',
         click: (): void => {
           send('export');
         },
