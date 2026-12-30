@@ -6,7 +6,7 @@ import type { RootState } from '@house/editor-state';
 import { Button, ConfirmationDialog, Input } from '@house/ui';
 import { activeProjectId } from '../projects/project-library';
 import { loadProject } from '../projects/project-transfer';
-import { startingProject } from '../projects/starting-project';
+import { longestName, startingProject } from '../projects/starting-project';
 import { StartingModelChoice } from './StartingModels';
 interface Props {
   model?: string | undefined;
@@ -40,7 +40,7 @@ export function NewProjectDialog({
           <Input
             ref={field}
             defaultValue="Untitled house"
-            maxLength={120}
+            maxLength={longestName}
             aria-invalid={message !== ''}
             aria-describedby="new-project-note"
             onFocus={(event): void => {

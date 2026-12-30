@@ -3,7 +3,7 @@ import { defaultPreferences } from '@house/editor-state';
 import { emptyPlotSize } from '@house/plan-view';
 import type { ProjectFile } from '@house/project-model';
 import { exampleProjects } from '../projects/example-projects';
-import { startingProject } from '../projects/starting-project';
+import { longestName, startingProject } from '../projects/starting-project';
 import { fitsCorner, floorLabel, plotLabel, sizeLabel } from './project-facts';
 import { shelfSize } from './shelf-scale';
 import { startingModels } from './starting-models';
@@ -25,6 +25,12 @@ it('describes a project by its floors and its plot', (): void => {
   ]);
   const old: ProjectFile = { version: 1, name: 'House', elements: [] };
   expect([floorLabel(old), plotLabel(old, 'm')]).toEqual(['1 floor', '']);
+});
+it('takes a name that is as long as the name of a project can be', (): void => {
+  const named = (name: string): ProjectFile =>
+    startingProject(name, 'blank', defaultPreferences);
+  expect(named('x'.repeat(longestName)).name).toHaveLength(80);
+  expect(() => named('x'.repeat(longestName + 1))).toThrow();
 });
 it('lets only a short name lie in the corner of the plot', (): void => {
   const villa = made('reference-villa');
