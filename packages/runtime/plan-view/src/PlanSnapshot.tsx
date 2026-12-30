@@ -1,7 +1,8 @@
 import { useId, useRef } from 'react';
 import type { ReactElement } from 'react';
+import type { Element } from '@house/editor-state';
 import type { ProjectFile } from '@house/project-model';
-import { usePreferences, useVisibleWorkspace } from '@house/editor-react';
+import { useLevelName, usePreferences, useVisibleWorkspace } from '@house/editor-react';
 import { PlanDimensions } from './annotations/PlanDimensions';
 import { PlanRoomLabels } from './annotations/PlanRoomLabels';
 import { planBounds } from './plan-bounds';
@@ -11,50 +12,66 @@ import { drawingScale } from './PlanDrawing';
 import { PlanLayers } from './PlanLayers';
 import { savedFloor } from './saved-floor';
 import { FloorPatterns } from './shapes/FloorPatterns';
+import { SiteDrawing } from './SiteDrawing';
 import { useElementSize } from './useElementSize';
 interface Props {
   /** A saved project, drawn as its ground floor. Without it, the open floor is drawn. */
   file?: ProjectFile;
+  /** Writes names and sizes on it. A saved project goes without them. */
+  marks?: boolean;
+  /** Shows the open floor as the canvas does: on its plot, at this zoom. */
+  zoom?: number;
 }
-/** The same drawing without interaction. Saved projects leave out names and sizes. */
-export function PlanSnapshot({ file }: Props): ReactElement {
-  const state = useVisibleWorkspace();
-  const { projectName } = usePreferences();
+/** The same drawing without interaction. */
+export function PlanSnapshot({ file, marks = !file, zoom }: Props): ReactElement {
+  const open = useVisibleWorkspace();
   const host = useRef<HTMLDivElement>(null);
   const size = useElementSize(host, { width: 400, height: 280 });
-  const elements = file ? savedFloor(file) : state.elements;
+  const elements = file ? savedFloor(file) : open.elements;
+  const { building } = file ?? open;
   const view: PlanView = {
     size,
     frame: planBounds(elements),
-    zoom: 1,
+    zoom: zoom ?? 1,
     pan: { x: 0, y: 0 },
-    inset: file ? 14 : undefined,
+    inset: marks ? undefined : 14,
   };
   const prefix = useId();
+  const label = useLabel(file);
   return (
     <div className="plan-snapshot" ref={host}>
       <svg
         className="plan"
         viewBox={`0 0 ${String(size.width)} ${String(size.height)}`}
         role="img"
-        aria-label={`${file?.name ?? projectName} ground floor preview`}
+        aria-label={label}
         {...drawingScale(view)}
       >
         <FloorPatterns prefix={prefix} />
         <g transform={viewTransform(view)}>
-          <PlanLayers
-            elements={elements}
-            building={(file ?? state).building}
-            prefix={prefix}
-          />
+          {zoom !== undefined && building && <SiteDrawing building={building} />}
+          <PlanLayers elements={elements} building={building} prefix={prefix} />
         </g>
-        {!file && (
-          <g className="plan-annotations">
-            <PlanDimensions elements={elements} view={view} />
-            <PlanRoomLabels elements={elements} view={view} />
-          </g>
-        )}
+        {marks && <Marks elements={elements} view={view} />}
       </svg>
     </div>
   );
+}
+interface MarksProps {
+  elements: Element[];
+  view: PlanView;
+}
+function Marks(props: MarksProps): ReactElement {
+  const { showLabels } = usePreferences();
+  return (
+    <g className="plan-annotations">
+      <PlanDimensions {...props} />
+      {showLabels && <PlanRoomLabels {...props} />}
+    </g>
+  );
+}
+function useLabel(file: ProjectFile | undefined): string {
+  const { projectName } = usePreferences();
+  const level = useLevelName();
+  return file ? `${file.name} ground floor preview` : `${projectName}, ${level}`;
 }

@@ -1,0 +1,154 @@
+/* Groups of a form: a heading, controls under their names, and short hints. */
+.settings-section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.settings-section > :is(button, .house-choice-group) {
+  justify-self: start;
+}
+.settings-section > p.settings-hint {
+  margin-top: -5px;
+}
+.settings-form > .settings-hint {
+  margin-top: -18px;
+}
+.settings-form > button {
+  align-self: flex-start;
+  width: auto;
+}
+.settings-hint,
+.settings-page small,
+.settings-page [role='status'] {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.settings-error {
+  color: var(--bad);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 16px;
+}
+.settings-error:empty {
+  display: none;
+}
+.settings-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+/* Fields of the shared kit bring their own label. */
+.settings-field > :is(label, span:first-child),
+.settings-section div > label:has(> [data-slot='input']),
+label.settings-field {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+.settings-section div > label:has(> [data-slot='input']) {
+  display: grid;
+  gap: 6px;
+}
+.settings-field .house-choice-group {
+  display: flex;
+}
+.settings-field .house-choice-group > button {
+  flex: 1 1 0;
+}
+.settings-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  align-items: start;
+}
+/* Two short fields that stand side by side only where the form is wide. */
+@media (min-width: 1180px) {
+  .settings-two[data-wide] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.settings-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  min-height: 28px;
+  cursor: pointer;
+}
+.settings-search {
+  position: relative;
+}
+.settings-search > .house-icon {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  color: var(--ink);
+  pointer-events: none;
+}
+.settings-search > input {
+  padding-left: 34px;
+}
+.settings-add {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.settings-add > .settings-field {
+  width: 100%;
+}
+.settings-warning {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 12px 14px;
+  border-left: 3px solid var(--bad);
+  background: var(--bad-wash);
+}
+/* A long list of things to look at, one stop for the keyboard. */
+.pick-list {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  min-height: 160px;
+  max-height: calc(100vh - 389px);
+  overflow-y: auto;
+}
+.pick-list > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: var(--r);
+  overflow-wrap: anywhere;
+}
+.pick-list > button:hover {
+  background: var(--well);
+}
+.pick-list > button[aria-selected='true'] {
+  background: var(--foam);
+  color: var(--on-foam);
+}
+.pick-list > button:focus-visible {
+  outline-offset: -2px;
+}
+.pick-list b {
+  flex: 1;
+  font: 600 13px/18px var(--f-name);
+}
+.pick-list small {
+  color: inherit;
+}
+@media (max-width: 1179px) {
+  .pick-list {
+    max-height: 230px;
+  }
+}

@@ -1,0 +1,119 @@
+/* Tool permissions: a row for each category, the tools of one of them on the table. */
+.permission-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.permission-table th {
+  font-weight: 400;
+  text-align: left;
+}
+.permission-table thead th {
+  padding-bottom: 6px;
+  font-weight: 600;
+}
+.permission-table :is(th, td):not(:first-child) {
+  width: 55px;
+  font-weight: 400;
+  text-align: center;
+}
+.permission-table [data-slot='checkbox'] {
+  margin: 0 auto;
+}
+.permission-table tbody button {
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 6px;
+  border-radius: var(--r);
+  text-align: left;
+}
+.permission-table tbody button:hover {
+  background: var(--well);
+}
+.permission-table tbody button[aria-current] {
+  background: var(--foam);
+  color: var(--on-foam);
+}
+/* The search stays where it is while the tools move under it. */
+.permission-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 740px);
+  height: 100%;
+  padding: 20px;
+}
+.permission-tools > h2 {
+  margin-bottom: 8px;
+}
+.permission-list {
+  flex: 1;
+  min-height: 0;
+  margin: 8px -20px -20px -5px;
+  overflow-y: auto;
+  padding: 2px 20px 20px 5px;
+}
+.permission-tool {
+  display: grid;
+  gap: 5px;
+}
+.permission-tool + .permission-tool {
+  margin-top: 18px;
+}
+.permission-tool .settings-check {
+  min-height: 20px;
+}
+.permission-tool b {
+  font-weight: 600;
+}
+.permission-tool > :is(code, .settings-hint) {
+  margin-left: 27px;
+}
+.permission-tool > code {
+  margin: -5px 0 3px 27px;
+  color: var(--muted);
+}
+/* What waits to be applied stands below both, whatever you scrolled to. */
+.permission-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  padding: 10px 32px;
+  border-top: 1px solid var(--rule);
+  background: var(--tray);
+}
+.permission-bar:focus-visible {
+  outline-offset: -3px;
+}
+.permission-bar > p:first-child {
+  flex: 1;
+  max-width: none;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
+}
+.permission-bar > p.settings-error {
+  color: var(--bad);
+}
+@media (min-width: 1180px) {
+  [data-page='connections'] {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .result-stage:has(> .permission-tools) {
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+@media (max-width: 1179px) {
+  .permission-tools {
+    height: 470px;
+  }
+  .permission-bar {
+    padding-inline: 28px;
+  }
+}

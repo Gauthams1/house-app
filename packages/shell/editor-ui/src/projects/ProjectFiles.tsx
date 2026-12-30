@@ -1,34 +1,37 @@
-import { ProjectBackupLink } from './ProjectBackupLink';
-import { UnreadableRecoveryPanel } from './UnreadableRecoveryPanel';
-import { ConfirmAction, Button } from '@house/ui';
-import { ProjectFileImport } from './ProjectFileImport';
-import { NativeProjectControls } from './NativeProjectControls';
-import { usePreferences } from '@house/editor-react';
 import type { ReactElement } from 'react';
+import { usePreferences } from '@house/editor-react';
+import { Button } from '@house/ui';
+import { NativeFileActions } from '../files/NativeFileActions';
+import { ProjectFileImport } from './ProjectFileImport';
+import { UnreadableRecoveryPanel } from './UnreadableRecoveryPanel';
 import { useProjectFiles } from './useProjectFiles';
+/** Everything that moves a project between Home and a file. */
 export function ProjectFiles({ onOpened }: { onOpened?: () => void } = {}): ReactElement {
-  const localRecovery = usePreferences().localRecovery;
+  const { localRecovery } = usePreferences();
   const files = useProjectFiles(onOpened);
+  // Home for macOS imports and saves copies with its own buttons.
+  const native = Boolean(window.houseDesktop?.files);
   return (
-    <div className="settings-control">
+    <div className="project-files">
       <UnreadableRecoveryPanel />
-      <NativeProjectControls />
-      <Button type="button" disabled={!localRecovery} onClick={files.save}>
-        Save on this device
-      </Button>
-      <ProjectBackupLink />
-      <ProjectFileImport open={files.open} />
-      <ConfirmAction
-        label="Restore previous checkpoint"
-        message="Restore this project's most recent recovery checkpoint? Save a backup before continuing."
-        accept={files.restore}
-      />
-      <p role="status">{files.message}</p>
-      <small>
-        {localRecovery
-          ? 'Importing adds a separate project and preserves your current drawing. Recovery checkpoints belong to each project.'
-          : 'Enable local recovery in Privacy to save on this device, or save a native file or portable backup.'}
-      </small>
+      {native && <NativeFileActions />}
+      <div className="project-files-line">
+        <Button type="button" disabled={!localRecovery} onClick={files.save}>
+          Save on this device
+        </Button>
+        {!native && (
+          <>
+            <Button type="button" onClick={files.backup}>
+              Save a copy
+            </Button>
+            <ProjectFileImport open={files.open} />
+          </>
+        )}
+      </div>
+      {files.message && <p role="status">{files.message}</p>}
+      {!native && (
+        <small>Importing adds a new project and leaves this one unchanged.</small>
+      )}
     </div>
   );
 }

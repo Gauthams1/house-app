@@ -1,0 +1,103 @@
+/* Appearance */
+.theme-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.theme-tiles > button {
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--well);
+  text-align: center;
+}
+.theme-tiles > button:hover {
+  outline: 1px solid var(--edge);
+}
+.theme-tiles > button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--tray);
+}
+.theme-tiles > button:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.theme-picture {
+  position: relative;
+  display: block;
+  height: 90px;
+  margin-bottom: 5px;
+  overflow: hidden;
+}
+.theme-picture > span {
+  position: absolute;
+  inset: 0;
+  background: var(--table);
+}
+/* System is cut in two: light on one side, dark on the other. */
+.theme-picture > span + span {
+  clip-path: inset(0 0 0 50%);
+}
+.settings-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100cqw, calc(282.8cqh + 12px));
+}
+.settings-pair > * {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 297;
+}
+/* Units */
+.sample-room {
+  width: min(100cqw, 120cqh);
+  max-height: 100cqh;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+}
+.sample-room .sample-shade {
+  fill: var(--cast);
+  stroke: none;
+}
+.sample-room rect {
+  fill: light-dark(#f4f1e9, #565249);
+  stroke-width: 12px;
+}
+.sample-room text {
+  fill: var(--ink);
+  stroke: none;
+  font: 17px var(--f-ui);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+.sample-room .sample-area {
+  font-size: 26px;
+  font-weight: 600;
+}
+/* A small picture keeps its writing readable. */
+@container (max-height: 220px) {
+  .sample-room text {
+    font-size: 27px;
+  }
+  .sample-room .sample-area {
+    font-size: 34px;
+  }
+}
+/* Project defaults: the model is as large as the stage allows. */
+.settings-model .house-model {
+  font-size: min(
+    calc(92cqw / var(--model-width)),
+    calc(92cqh / var(--model-height)),
+    110px
+  );
+}
+/* Canvas: the plan on the table, with the grid of the workspace. */
+[data-page='canvas'] .settings-picture {
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+[data-page='canvas'] .settings-picture .plan {
+  background: none;
+}
+[data-page='canvas'] .settings-picture[data-grid='true'] {
+  background: radial-gradient(var(--edge) 0.8px, transparent 0.8px) 0 0 / 20px 20px;
+}

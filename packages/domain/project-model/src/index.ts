@@ -15,9 +15,11 @@ export function roomArea(room: Room): number {
 
 export {
   assetCatalog,
+  assetCategoryName,
   isPlaceable,
   modelHeight,
   modelHeights,
+  shortAssetName,
 } from '@house/asset-catalog';
 export type { AssetRecord } from '@house/asset-catalog';
 

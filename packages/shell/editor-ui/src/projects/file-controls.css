@@ -1,0 +1,24 @@
+/* Moving a project between Home and a file, in Settings and in the Open project dialog. */
+.project-files,
+.project-files .settings-warning {
+  display: grid;
+  gap: 14px;
+}
+.project-files p {
+  margin: 0;
+}
+/* Takes no room before there is a message, and is still read out when one comes. */
+.project-files p:empty {
+  position: absolute;
+}
+.project-files-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.project-version {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}

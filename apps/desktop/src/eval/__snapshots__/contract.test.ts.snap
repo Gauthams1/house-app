@@ -31,7 +31,7 @@ exports[`matches the reviewed compact tools/list projection 1`] = `
   "house_get_metrics | Read derived plot, footprint, floor-area and glazing metrics with basis and limits | required: - | props: - | read-only",
   "house_get_openings | Read floor-scoped doors and windows | required: - | props: levelId:string kind:string query:string limit:integer cursor:string | read-only",
   "house_get_plot | Read measured plot, setbacks, north, area and coverage | required: - | props: - | read-only",
-  "house_get_preferences | Read display, units and rendering preferences; no credentials or access grants | required: - | props: - | read-only",
+  "house_get_preferences | Read display, units and rendering preferences; no passwords or permissions | required: - | props: - | read-only",
   "house_get_project | Read the entire project: requires every read category | required: - | props: - | read-only",
   "house_get_quantities | Read physical wall quantities and assumptions | required: - | props: levelId:string limit:integer cursor:string | read-only",
   "house_get_relationships | Read typed incoming and outgoing model relationships | required: - | props: id:string limit:integer cursor:string | read-only",

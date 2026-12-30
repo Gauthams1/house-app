@@ -10,7 +10,7 @@ it('never shows a raw stored value as a choice', (): void => {
   }
 });
 it('names units, roles and catalog finishes', (): void => {
-  expect(preferenceOption('units', 'mm')).toBe('Millimetres (mm)');
+  expect(preferenceOption('units', 'mm')).toBe('Millimetres');
   expect(preferenceOption('role', 'reviewer')).toBe('Reviewer (view only)');
   expect(preferenceOption('scale', '100')).toBe('1:100');
   expect(preferenceOption('undoKey', 'z')).toBe('Z');

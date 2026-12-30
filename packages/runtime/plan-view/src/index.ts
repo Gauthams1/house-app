@@ -2,6 +2,7 @@ export { EmptyPlot } from './model/EmptyPlot';
 export { HouseModel } from './model/HouseModel';
 export { modelSize } from './model/house-scene';
 export type { HouseModelProps } from './model/HouseModel';
+export { ItemSymbol } from './symbols/ItemSymbol';
 export { PlanCanvasControls } from './PlanCanvasControls';
 export { PlanDrawing } from './PlanDrawing';
 export { PlanSnapshot } from './PlanSnapshot';

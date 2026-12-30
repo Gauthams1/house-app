@@ -85,64 +85,19 @@
     flex-wrap: wrap;
   }
 }
-.settings-page {
-  height: calc(100vh - var(--bar));
-  min-height: 0;
-}
-.settings-layout {
-  min-height: 0;
-  height: 100%;
-}
-.settings-nav,
-.settings-main-column {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-padding-block: 16px;
-}
-.settings-nav button {
-  min-height: 44px;
-  white-space: normal;
-}
-.settings-main-column {
-  container-type: inline-size;
-}
-@container (max-width: 620px) {
-  .settings-control label {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-}
-.settings-control label:has([role='checkbox']),
-.mcp-category-head label,
-.mcp-tool-row label,
 .render-check {
   min-height: 44px;
   cursor: pointer;
-}
-.settings-control label:has([role='checkbox']) {
-  padding-block: 6px;
 }
 [data-slot='checkbox'] {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
 }
-.mcp-policy-actions {
-  position: static;
-}
-
 @media (max-height: 750px) {
   .house-bottom-content {
     height: min(78px, 12vh);
   }
-}
-.settings-page {
-  flex: 0 0 calc(100vh - var(--bar));
-  overflow: hidden;
-}
-.settings-nav,
-.settings-main-column {
-  min-height: 0;
 }
 .project-toolbar > strong {
   max-width: min(30vw, 420px);

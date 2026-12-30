@@ -11,6 +11,7 @@
 @import './home/home.css';
 @import './home/shelf.css';
 @import './home/dialogs.css';
+@import './projects/file-controls.css';
 @import './building.css';
 
 @import './workspace.css';
@@ -35,6 +36,12 @@ body {
 }
 * {
   box-sizing: border-box;
+}
+fieldset.fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 /* Below the utilities, so that a component can set its own size and weight. */
 @layer base {
@@ -110,4 +117,7 @@ footer {
     animation-duration: 0s !important;
     animation-iteration-count: 1 !important;
   }
+}
+.canvas[data-grid='false'] {
+  background-image: none;
 }

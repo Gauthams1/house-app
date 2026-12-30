@@ -41,7 +41,7 @@ export function App(): ReactElement {
             }}
           />
         )}
-        {page === 'settings' && <AppSettings navigate={setPage} />}
+        {page === 'settings' && <AppSettings />}
         {projectId && (
           <WorkspaceRoute
             key={projectId}
@@ -56,11 +56,7 @@ export function App(): ReactElement {
   );
 }
 
-function AppSettings({
-  navigate,
-}: {
-  navigate: (page: 'home' | 'design' | 'settings') => void;
-}): ReactElement {
+function AppSettings(): ReactElement {
   const { tab } = useSyncExternalStore(subscribeAppSession, appSession);
   return (
     <SettingsPage
@@ -68,12 +64,6 @@ function AppSettings({
       tab={tab}
       selectTab={(next): void => {
         changeAppSession({ tab: next });
-      }}
-      goHome={(): void => {
-        navigate('home');
-      }}
-      openProject={(): void => {
-        navigate('design');
       }}
     />
   );

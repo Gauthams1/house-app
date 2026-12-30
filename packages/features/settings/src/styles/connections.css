@@ -1,0 +1,87 @@
+/* Assistant setup: steps under each other, one of them open. */
+[data-page='connections'] [data-slot='tabs'] {
+  gap: 22px;
+}
+.connection-steps {
+  display: grid;
+  gap: 4px;
+}
+.connection-steps > li > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 10px;
+  border-radius: var(--r);
+  font-variant-numeric: tabular-nums;
+}
+.connection-steps > li > button:hover {
+  background: var(--well);
+}
+.connection-steps > li > button[aria-expanded='true'] {
+  background: var(--foam);
+  color: var(--on-foam);
+}
+.connection-steps b {
+  flex: 1;
+  font-weight: 550;
+}
+.connection-steps > li > div,
+.connection-more {
+  display: grid;
+  gap: 12px;
+  margin: 14px 10px 22px;
+}
+.connection-steps .settings-line,
+.connection-scopes {
+  gap: 8px;
+}
+.connection-steps > li > div > button {
+  justify-self: start;
+}
+.connection-steps h3,
+.connection-more h3 {
+  font: 550 13px/18px var(--f-ui);
+}
+.connection-scopes {
+  display: flex;
+  flex-wrap: wrap;
+}
+.connection-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.settings-plate .connection-line {
+  min-height: 32px;
+}
+.connection-line > .underline {
+  height: auto;
+  padding: 0;
+}
+.connection-line > [role='status']:not(.settings-hint) {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
+}
+.connection-code {
+  display: grid;
+  gap: 8px;
+}
+.connection-code > :is(.settings-code, textarea) {
+  max-height: 172px;
+}
+.connection-code > textarea {
+  min-height: 172px;
+  font: 12px/1.55 var(--f-code);
+}
+.connection-code > [role='status']:empty {
+  position: absolute;
+}
+[data-page='connections'] code {
+  font: 12px/16px var(--f-code);
+  overflow-wrap: anywhere;
+}

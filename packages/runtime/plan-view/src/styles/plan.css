@@ -49,3 +49,13 @@
 .plan :is(path, rect) {
   vector-effect: non-scaling-stroke;
 }
+/* One item on its own is not part of a drawing you can click in. */
+.item-symbol {
+  overflow: visible;
+  pointer-events: none;
+}
+.plan .metres {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1px;
+}

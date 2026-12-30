@@ -11,36 +11,6 @@
 .toolbar-spacer {
   flex: 1;
 }
-.theme-control {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.theme-control small {
-  flex-basis: 100%;
-  margin-top: 8px;
-}
-.theme-control button[aria-pressed='true'] {
-  border: 2px solid var(--ink);
-}
-.plan-preview {
-  border: 1px solid var(--line);
-  background: var(--canvas);
-  padding: 18px;
-  margin: 18px 0 8px;
-}
-.plan-preview .plan-snapshot {
-  height: 320px;
-}
-.dimension-preview {
-  display: grid;
-  gap: 12px;
-  padding: 22px;
-  background: var(--canvas);
-  border: 1px solid var(--line);
-  margin: 18px 0;
-  font-family: var(--mono);
-}
 .native-file-actions {
   display: flex;
   flex-wrap: wrap;
@@ -57,22 +27,6 @@
     font-size: 12px;
     padding: 6px 9px;
   }
-}
-
-.exchange-preview {
-  margin-top: 18px;
-}
-.exchange-text {
-  height: 300px;
-  border: 1px solid var(--line);
-  background: var(--canvas);
-}
-.exchange-preview pre {
-  padding: 18px;
-  margin: 0;
-  font: 12px var(--mono);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 .assistant {
   display: block;

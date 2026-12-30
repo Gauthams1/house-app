@@ -17,7 +17,7 @@ function entry(
 export const mcpAppCatalog: McpToolPermission[] = [
   entry(
     'house_get_preferences',
-    'Read display, units and rendering preferences; no credentials or access grants',
+    'Read display, units and rendering preferences; no passwords or permissions',
     'application',
   ),
   entry(

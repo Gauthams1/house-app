@@ -5,6 +5,7 @@ import { car, motorcycle, tree } from './outdoor';
 import { bed, plainObject, sofa } from './furniture';
 import { toilet } from './fixtures';
 import { pathExtent } from './path-extent-fixture';
+import { metreGrid } from './ItemSymbol';
 import { drawFor, isPlant, planSymbol } from './symbol-kind';
 const element = (over: Partial<Element>): Element => ({
   id: 'F1',
@@ -64,4 +65,10 @@ it('tells a motorcycle from a car', () => {
 it('puts pillows at the back of the bed', () => {
   const pillows = bed(1.8, 2.1).detail.split('M').slice(2, 4).join('M');
   expect(pathExtent(`M${pillows}`).bottom).toBeLessThan(-0.3);
+});
+it('starts the metre grid at the corner of an item, so its size can be counted', () => {
+  const lines = metreGrid({ width: 2, depth: 1 }, 3);
+  expect(lines.match(/V/g)).toHaveLength(3);
+  expect(lines).toContain('M-50.0 -75.0 V75.0M0.0 -75.0 V75.0M50.0 -75.0 V75.0');
+  expect(lines).toContain('M-75.0 -25.0H75.0');
 });

@@ -1,5 +1,9 @@
-@import './styles/settings.css';
-@import './ui/connections/connections.css';
-@import './ui/connections/permissions/permissions.css';
+@import './styles/frame.css';
+@import './styles/forms.css';
+@import './styles/results.css';
+@import './styles/pages.css';
+@import './styles/lists.css';
+@import './styles/connections.css';
+@import './styles/permissions.css';
 @import './styles/developer.css';
 @import './styles/components.css';

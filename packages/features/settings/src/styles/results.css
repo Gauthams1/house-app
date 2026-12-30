@@ -1,0 +1,172 @@
+/* The table: lit from the top left, so its upper and left edges lie in shade. */
+.settings-result {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 32px clamp(24px, 3vw, 64px);
+  background: var(--table);
+  box-shadow: inset 5px 5px 0 var(--shade);
+}
+.settings-result:focus-visible {
+  outline-offset: -4px;
+}
+.result-head,
+.result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.result-head {
+  min-height: 26px;
+  overflow-wrap: anywhere;
+}
+.result-line {
+  font-size: 12px;
+  line-height: 16px;
+}
+.result-stage {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+}
+/* A drawing takes the space there is, however wide or high. */
+[data-drawing] .result-stage,
+.result-stage:has(> .settings-sheet) {
+  flex: 1 1 0;
+  min-height: 320px;
+  container-type: size;
+}
+.settings-plate {
+  width: min(100%, 640px);
+  padding: 28px;
+  background: var(--tray);
+  box-shadow: 6px 6px 0 var(--cast);
+  overflow-wrap: anywhere;
+}
+.settings-plate > section {
+  display: grid;
+  gap: 14px;
+}
+.settings-plate > section + section {
+  margin-top: 24px;
+}
+.settings-plate h3 {
+  font-size: 16px;
+  line-height: 20px;
+}
+.settings-plate > section > p + .settings-hint {
+  margin-top: -9px;
+}
+.settings-facts {
+  display: grid;
+  gap: 12px;
+}
+.settings-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.settings-facts dt {
+  flex: none;
+  max-width: 60%;
+  color: var(--muted);
+}
+.settings-facts dd {
+  text-align: right;
+}
+.settings-facts dd > button {
+  height: auto;
+  padding: 0;
+  font-weight: 400;
+}
+/* A white sheet with the proportions of A3 and A4, always seen whole. */
+.settings-sheet {
+  width: min(100cqw, 141.4cqh, 1050px);
+  aspect-ratio: 420 / 297;
+  overflow: hidden;
+  background: white;
+  color: black;
+  box-shadow: 7px 8px 0 var(--cast);
+}
+.settings-sheet > * {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.settings-sheet :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.settings-sheet small {
+  display: none;
+}
+/* The plan, lying on its plot. */
+.settings-picture {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.settings-picture .plan {
+  background-color: var(--plan-plot);
+}
+.settings-code {
+  max-height: 60vh;
+  overflow: auto;
+  padding: 14px;
+  background: var(--field);
+  font: 12px/1.55 var(--f-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.settings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.settings-table :is(th, td) {
+  padding: 7px 8px 7px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.settings-table th {
+  font-weight: 600;
+}
+.settings-table :is(th, td):nth-child(n + 4) {
+  padding-right: 0;
+  text-align: right;
+}
+@media (max-width: 1179px) {
+  .settings-result {
+    flex: none;
+    gap: 14px;
+    overflow: visible;
+    padding: 20px 28px 28px;
+  }
+  /* A drawing is seen first: what you change below shows in it at once. */
+  [data-drawing] .settings-result {
+    order: -1;
+    gap: 4px;
+    height: 260px;
+    padding: 10px 28px;
+  }
+  [data-drawing] .result-stage {
+    min-height: 0;
+  }
+}
+@media (max-height: 760px) {
+  .settings-result {
+    padding-block: 20px;
+  }
+}

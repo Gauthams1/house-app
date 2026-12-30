@@ -1,22 +1,45 @@
-import type { SettingsServices } from '@house/settings';
-import { SettingsActions } from './SettingsActions';
-import { SettingsPreview } from './SettingsPreview';
-import { clearRecovery, storageError, checkpoints } from '../projects/recovery-storage';
-import { downloadFile } from '../projects/project-transfer';
+import type { ReactElement } from 'react';
+import type { SettingsControl, SettingsServices } from '@house/settings';
+import { BarSlot } from '../bar/BarSlot';
+import { ExportFile, ExportWalls } from '../drawings/ExportButtons';
+import { NewProject } from '../projects/NewProject';
+import { ProjectFiles } from '../projects/ProjectFiles';
 import {
   activeProjectId,
   libraryProjects,
   subscribeProjects,
 } from '../projects/project-library';
+import { downloadFile } from '../projects/project-transfer';
+import { checkpoints, clearRecovery, storageError } from '../projects/recovery-storage';
+import { RestoreVersion } from '../projects/RestoreVersion';
+import { SaveCopyButton } from '../projects/SaveCopyButton';
+import { settingsDrawings } from './settings-drawings';
+import { storedVersions } from './stored-versions';
+const controls: Record<SettingsControl, () => ReactElement> = {
+  'new-project': NewProject,
+  'project-file': ProjectFiles,
+  'earlier-version': RestoreVersion,
+  'save-copy': SaveCopyButton,
+  'export-file': ExportFile,
+  'export-drawing': () => <ExportFile format="svg" />,
+  'export-walls': ExportWalls,
+};
 export const settingsServices: SettingsServices = {
-  action: (section) => <SettingsActions section={section} />,
-  preview: (kind) => <SettingsPreview kind={kind} />,
+  draw: settingsDrawings,
+  control: (name) => {
+    const Control = controls[name];
+    return <Control />;
+  },
+  bar: (content) => <BarSlot>{content}</BarSlot>,
   storageError,
   checkpoints,
+  storedVersions,
   clearRecovery,
   download: downloadFile,
-  projects: (): { id: string; name: string }[] =>
-    libraryProjects().map((p) => ({ id: p.id, name: p.file.name })),
+  projects: () =>
+    libraryProjects()
+      .filter((project) => !project.deletedAt)
+      .map(({ id, file, updatedAt }) => ({ id, name: file.name, savedAt: updatedAt })),
   subscribeProjects,
   projectId: activeProjectId,
 };
