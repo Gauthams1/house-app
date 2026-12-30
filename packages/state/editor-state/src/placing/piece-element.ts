@@ -14,10 +14,10 @@ import { partDefaults } from './part-defaults';
 import type { Piece, PieceOf, Place } from './piece';
 const DEFAULT_CEILING = 2.8;
 /** Height of the rooms on the floor a piece is set down on, in metres. */
-export function ceilingOf({ building, activeLevel }: Place): number {
+function ceilingOf({ building, activeLevel }: Place): number {
   return building?.levels.find((l) => l.id === activeLevel)?.height ?? DEFAULT_CEILING;
 }
-export function roomsOn({ building, elements, activeLevel }: Place): Element[] {
+function roomsOn({ building, elements, activeLevel }: Place): Element[] {
   return elements.filter(
     (e) => e.kind === 'room' && (!building || (e.levelId ?? 'G') === activeLevel),
   );
