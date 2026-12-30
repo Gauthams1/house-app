@@ -15,9 +15,10 @@
   touch-action: none;
 }
 .placing-plan {
+  --placing-ink: light-dark(var(--plan-on-live), var(--plan-text));
   --placing-edge: light-dark(
     color-mix(in srgb, var(--plan-live) 62%, var(--plan-tile)),
-    var(--plan-live)
+    color-mix(in srgb, var(--plan-live) 36%, var(--plan-tile))
   );
   position: absolute;
   inset: 0;
@@ -55,12 +56,12 @@
 .placing-plan[data-refused] {
   --plan-live: color-mix(in srgb, var(--bad) 55%, var(--bad-wash));
   --plan-live-line: var(--bad);
-  --plan-on-live: var(--ink);
+  --placing-ink: var(--ink);
   --placing-edge: var(--bad-wash);
 }
 .placing-label text {
   /* What lies below shows through the piece. The edge keeps the words clear of it. */
-  fill: var(--plan-on-live);
+  fill: var(--placing-ink);
   stroke: var(--placing-edge);
   stroke-width: 3px;
   stroke-linejoin: round;

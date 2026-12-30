@@ -6,6 +6,7 @@ import * as furniture from './furniture';
 import * as outdoor from './outdoor';
 /** First match wins, so sets and special cases come before the general words. */
 const rules: [RegExp, DrawSymbol][] = [
+  [/pendant|chandelier/i, fixtures.light],
   [/dining table|coffee table/i, furniture.table],
   [/dining chair/i, furniture.chair],
   [/outdoor dining/i, furniture.bistroSet],
@@ -27,7 +28,7 @@ const rules: [RegExp, DrawSymbol][] = [
   [/kitchen|counter|island\b(?! tree)/i, furniture.worktop],
   [/equipment|inverter|outdoor unit/i, fixtures.equipment],
   [/curtain|sheers/i, fixtures.curtain],
-  [/light|pendant|chandelier|sconce|\blamp\b/i, fixtures.light],
+  [/light|sconce|\blamp\b/i, fixtures.light],
   [/solar/i, outdoor.solarPanel],
   [/interceptor|motorcycle|\bbike\b/i, outdoor.motorcycle],
   [/\bcar\b|\bsuv\b|sedan|lexus|toyota|mercedes/i, outdoor.car],

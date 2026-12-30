@@ -3,7 +3,7 @@ import { assetCatalog, isPlaceable } from '@house/project-model';
 import type { Element } from '@house/editor-state';
 import { car, motorcycle, tree } from './outdoor';
 import { bed, plainObject, sofa } from './furniture';
-import { toilet } from './fixtures';
+import { light, toilet } from './fixtures';
 import { pathExtent } from './path-extent-fixture';
 import { metreGrid } from './ItemSymbol';
 import { drawFor, isPlant, planSymbol } from './symbol-kind';
@@ -41,6 +41,10 @@ it.each(placeable.map((a) => [a.id, a.name] as const))(
     expect(e.bottom).toBeLessThanOrEqual(depth / 2 + 0.011);
   },
 );
+it('draws a lamp over the dining table as a lamp', () => {
+  const pendant = placeable.find((a) => a.name === 'Dining pendant');
+  expect(drawFor(element({ assetId: pendant?.id }))).toBe(light);
+});
 it('uses the catalogue item before a name the person typed', () => {
   expect(drawFor(element({ assetId: 'FUR-001-ALT', name: 'My bed' }))).toBe(sofa);
   expect(drawFor(element({ name: 'WC 2 (measured proxy)' }))).toBe(toilet);
