@@ -56,7 +56,7 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 | Editing and placing on the drawing, history with named steps | open  |
 | Projects page and dialogs                                    | done  |
 | Settings pages                                               | open  |
-| Exported sheet drawn by the plan renderer (S07)              | open  |
+| Exported sheet drawn by the plan renderer (S07)              | done  |
 
 ## First slice: evidence
 
@@ -113,3 +113,15 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
   names. Left out: centring a short shelf in a wide window, because its rows would jump while you type in Find.
 - Four acceptance scenarios (keyboard, plot, field errors, view memory) pass against the web build in Chrome with real
   key and mouse events. Not run: native acceptance, the Mac's own open dialog, VoiceOver.
+
+## Fifth slice: evidence (exported sheet)
+
+- The SVG export is an architect's sheet: the open floor in black on white, A3 or A4, one metre exactly 1000/scale
+  millimetres, with dimensions, floor finishes, a room list, a scale bar, north and a title block. A house that does not
+  fit takes the next standard scale and says so. The preview in Settings is that same sheet.
+- It reads the shapes of the plan, so sheet and screen cannot show different walls, doors or furniture.
+- 102 sheets (six kinds of project, A3 and A4, 1:50 to 1:200) drawn by Chrome and by the Preview engine agree within
+  0.5 mm. A sheet takes 5 ms; its code (10 kB gzip) loads on demand.
+- Found on the way: a house shown without its plot lost the doors and windows on its north and east side. Fixed.
+- Limits: figures and areas run to the middle of the walls, as the sheet says. No finishes beyond 1:125 and no garden
+  beyond 1:200. Not run: Illustrator, Inkscape, CAD, print.

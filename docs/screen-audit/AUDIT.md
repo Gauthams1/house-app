@@ -111,7 +111,16 @@ Browser checks: 44 doors, windows, stairs and objects select by click; plain dra
 production build. Not run: native acceptance, VoiceOver.
 
 Changed on purpose: floors show drawn hatches instead of photo textures, and Home previews show the
-house without its garden. The exported SVG sheet still uses the old outline renderer (with S07).
+house without its garden.
+
+## Fixed by the redesign
+
+Evidence for each slice is in [the design](DESIGN.md).
+
+| IDs           | Result                                                                                                         |
+| ------------- | -------------------------------------------------------------------------------------------------------------- |
+| H01, H02, H04 | Projects are models with one line of facts each; "Move to Trash" is announced as that; dialogs share one frame |
+| S07           | The preview is the exported sheet itself: true scale, dimensions, room list and a title block that can be read |
 
 ## Sound already
 
