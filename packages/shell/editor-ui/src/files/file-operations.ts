@@ -5,9 +5,9 @@ import { activeProjectId, projectsUnsaved } from '../projects/project-library';
 import { storageError } from '../projects/recovery-storage';
 import { performFileAction, writeNativeFile, readNativeFile } from './file-actions';
 import { fileSession, changeFileSession } from './file-session';
-import type { FileAction } from './file-session';
+import type { FileAction, FilePrompt } from './file-session';
 import { fileDigest, fileSnapshot } from './file-snapshot';
-import { deviceSaving, failureText, fileSaving, problemOf } from './saving';
+import { deviceSaving, failureText, fileSaving, isRefused, problemOf } from './saving';
 type Task = (bridge: ProjectFileBridge) => Promise<unknown>;
 export async function runFileOperation(
   store: EditorStore,
@@ -28,13 +28,21 @@ export async function resolveFilePrompt(
 ): Promise<void> {
   const { prompt } = fileSession();
   if (!prompt) return;
-  await attempt(save ? 'save' : prompt.action, async (bridge) => {
-    if (prompt.projectId !== activeProjectId() || prompt.text !== fileSnapshot(store))
-      throw new Error('Project changed. Cancel and open the file again.');
-    if (save && !(await writeNativeFile(store, bridge, 'save'))) return;
+  const write = (): Promise<boolean> =>
+    attempt('save', (bridge) => {
+      assertSame(store, prompt);
+      return writeNativeFile(store, bridge, 'save');
+    });
+  if (save && !(await write())) return;
+  await attempt(prompt.action, async (bridge) => {
+    assertSame(store, prompt);
     changeFileSession({ prompt: null });
     await readNativeFile(store, bridge, prompt.action);
   });
+}
+function assertSame(store: EditorStore, { projectId, text }: FilePrompt): void {
+  if (projectId !== activeProjectId() || text !== fileSnapshot(store))
+    throw new Error('Project changed. Cancel and open the file again.');
 }
 /** Writes to the project's own file without asking or saying so. */
 export async function autosaveFile(store: EditorStore): Promise<void> {
@@ -47,23 +55,30 @@ export async function autosaveFile(store: EditorStore): Promise<void> {
     changeFileSession({ problem: { projectId, kind: problemOf(error) } });
   }
 }
-/** One at a time. What went wrong is said once, and a save that failed stays in sight. */
-async function attempt(action: FileAction, task: Task): Promise<void> {
+/**
+ * One at a time. What went wrong is said once, and a save that failed stays in sight. False
+ * when the task did not do what it was asked for.
+ */
+async function attempt(action: FileAction, task: Task): Promise<boolean> {
   const bridge = window.houseDesktop?.files;
-  if (!bridge || fileSession().busy) return;
+  if (!bridge || fileSession().busy) return false;
   const projectId = activeProjectId();
   changeFileSession({ busy: true, message: '', failed: false });
   try {
-    await task(bridge);
+    return (await task(bridge)) !== false;
   } catch (error) {
-    const message = failureText(action, error);
-    changeFileSession({ failed: true, message });
-    if (action === 'save')
-      changeFileSession({ problem: { projectId, kind: problemOf(error) } });
-    else notify(message);
+    sayFailed(action, projectId, error);
+    return false;
   } finally {
     changeFileSession({ busy: false });
   }
+}
+function sayFailed(action: FileAction, projectId: string, error: unknown): void {
+  const message = failureText(action, error);
+  changeFileSession({ failed: true, message });
+  if (action === 'save' && !isRefused(error))
+    changeFileSession({ problem: { projectId, kind: problemOf(error) } });
+  else notify(message);
 }
 /** Nothing is lost when another project is opened now. */
 async function isKept(store: EditorStore): Promise<boolean> {

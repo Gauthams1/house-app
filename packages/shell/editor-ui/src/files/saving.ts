@@ -39,6 +39,10 @@ function reasonOf(error: unknown): string {
 export function problemOf(error: unknown): FileProblem['kind'] {
   return reasonOf(error).endsWith(CHANGED_OUTSIDE) ? 'changed' : 'write';
 }
+/** Home did not try to write, so there is nothing wrong with the file. */
+export function isRefused(error: unknown): boolean {
+  return /^Read-only|^Project changed/.test(reasonOf(error));
+}
 /** Reasons that are written for people. All others are technical. */
 const written =
   /newer version of Home|^Project changed|^Read-only|to a file first|^Home keeps up to|^There is no room|changed outside Home\.$/;
