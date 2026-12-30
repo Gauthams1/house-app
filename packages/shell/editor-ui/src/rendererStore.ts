@@ -5,6 +5,7 @@ import { currentProject, trackProjectViews } from './projects/project-transfer';
 import {
   activeProjectId,
   initializeProjectLibrary,
+  libraryProjects,
   saveActiveProject,
 } from './projects/project-library';
 import {
@@ -40,11 +41,14 @@ function hydrate(store: EditorStore): void {
 }
 function hydrateProjects(store: EditorStore): void {
   const fallback = recoveredProject() ?? currentProject(store);
-  const file = initializeProjectLibrary(
-    fallback,
-    store.getState().preferences.localRecovery,
-  );
-  store.dispatch(projectFileOpened(file));
+  const { localRecovery } = store.getState().preferences;
+  try {
+    store.dispatch(projectFileOpened(initializeProjectLibrary(fallback, localRecovery)));
+  } catch {
+    // The list of projects cannot be read or written: the project that is open in it goes on.
+    const open = libraryProjects().find(({ id }) => id === activeProjectId());
+    store.dispatch(projectFileOpened(structuredClone(open?.file ?? fallback)));
+  }
 }
 function persist(store: EditorStore): void {
   syncNative(store);
@@ -59,8 +63,9 @@ function persist(store: EditorStore): void {
 function keepProject(store: EditorStore): void {
   const { localRecovery, autosave, recoveryCount } = store.getState().preferences;
   const file = currentProject(store);
-  if (localRecovery) keepOpened(file, recoveryCount);
+  // First the list, which refuses everything while Home cannot read it.
   saveActiveProject(file, localRecovery && autosave);
+  if (localRecovery) keepOpened(file, recoveryCount);
   if (!activeProjectId()) return;
   if (!localRecovery) clearRecovery();
   else if (autosave) writeRecovery(file, recoveryCount);
