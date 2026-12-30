@@ -1,3 +1,7 @@
+/* Focus rests on the dialog only until you move on; its edge is enough to see that. */
+.project-dialog:focus {
+  outline: none;
+}
 .project-dialog header {
   display: flex;
   align-items: center;

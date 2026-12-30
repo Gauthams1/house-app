@@ -129,6 +129,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* A licence has lines of its own, so its dialog is as wide as they are. */
+.project-dialog:has(> .dialog-body > .settings-code) {
+  width: min(620px, calc(100vw - 32px));
+}
 .settings-table {
   width: 100%;
   border-collapse: collapse;
@@ -149,13 +153,14 @@
 }
 @media (max-width: 1179px) {
   .settings-result {
-    flex: none;
+    flex: 1 0 auto;
     gap: 14px;
     overflow: visible;
     padding: 20px 28px 28px;
   }
   /* A drawing is seen first: what you change below shows in it at once. */
   [data-drawing] .settings-result {
+    flex: none;
     order: -1;
     gap: 4px;
     height: 260px;
