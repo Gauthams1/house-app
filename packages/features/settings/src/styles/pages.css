@@ -1,3 +1,26 @@
+/* General: the title block beside the fields that fill it, in a small window too. */
+.settings-title-block {
+  height: min(100cqh, 620px);
+}
+.settings-title-block > img {
+  display: block;
+  max-width: 100cqw;
+  height: 100%;
+  object-fit: contain;
+  /* The picture is the paper itself, so this shadow has its shape at every size. */
+  filter: drop-shadow(7px 8px 0 var(--cast));
+}
+@media (min-width: 720px) and (max-width: 1179px) {
+  [data-page='general'] {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 350px;
+  }
+}
+@media (max-width: 719px) {
+  [data-page='general'] .result-stage {
+    min-height: 460px;
+  }
+}
 /* Appearance */
 .theme-tiles {
   display: grid;
@@ -94,10 +117,4 @@
 /* Canvas: the plan on the table, with the grid of the workspace. */
 [data-page='canvas'] .settings-picture {
   box-shadow: inset 0 0 0 1px var(--rule);
-}
-[data-page='canvas'] .settings-picture .plan {
-  background: none;
-}
-[data-page='canvas'] .settings-picture[data-grid='true'] {
-  background: radial-gradient(var(--edge) 0.8px, transparent 0.8px) 0 0 / 20px 20px;
 }

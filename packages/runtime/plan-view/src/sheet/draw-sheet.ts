@@ -14,8 +14,8 @@ import { roomNames } from './room-names';
 import type { RoomEntry, RoomNames } from './room-names';
 import { sheetTitles } from './sheet-titles';
 import type { SheetTitles } from './sheet-titles';
-import { stripNotes } from './strip-notes';
-import { LETTERING, titleBlock } from './title-block';
+import { officeName, stripNotes } from './strip-notes';
+import { LETTERING, PAD, titleBlock } from './title-block';
 export interface SheetRequest {
   file: ProjectFile;
   /** Floor to draw, by id. Without it: the floor all elements are on, else the ground. */
@@ -26,6 +26,8 @@ export interface SheetRequest {
 export interface DrawnSheet {
   /** A complete file: no styles, scripts, fonts or patterns that a program could miss. */
   svg: string;
+  /** Only the office and the title block, for a picture in which they can be read. */
+  titleBlock: string;
   sheet: Preferences['sheet'];
   /** Size of the paper in millimetres. */
   width: number;
@@ -54,6 +56,7 @@ export function drawSheet(request: SheetRequest): DrawnSheet {
       drawAll({ file, floor, floors, layout, preferences, titles, pens }),
       titles,
     ),
+    titleBlock: drawBlock(titles, papers[sheet].strip, pens),
     sheet,
     width: papers[sheet].width,
     height: papers[sheet].height,
@@ -136,8 +139,29 @@ function drawStrip(job: Job, rooms: RoomEntry[]): string {
     drawn(boxPath(frameBox(preferences.sheet)), { pen: Math.min(pens.cut, FRAME) }),
   ]);
 }
+/** Paper around the title block that is drawn by itself, in millimetres. */
+const EDGE = 5;
+/** The two parts of the strip that say whose drawing it is, one right below the other. */
+function drawBlock(titles: SheetTitles, wide: number, pens: Pens): string {
+  const [x, y, right] = [EDGE, EDGE, EDGE + wide];
+  const head = { x: x + PAD, y, right: right - PAD, bottom: y };
+  const name = officeName(titles.office, head);
+  const high = -titleBlock(titles, { x, y, right, bottom: 0 }, pens).top;
+  const strip = { x, y, right, bottom: name.bottom + high };
+  const block = titleBlock(titles, strip, pens);
+  const frame = boxPath({ ...strip, y: name.bottom }) + boxPath(strip);
+  return page(
+    { width: right + EDGE, height: strip.bottom + EDGE },
+    [...name.marks, ...block.marks, drawn(frame, { pen: pens.opening })],
+    titles,
+  );
+}
 /** One unit is one millimetre on paper. */
-function page({ width, height }: Paper, parts: string[], titles: SheetTitles): string {
+function page(
+  { width, height }: Pick<Paper, 'width' | 'height'>,
+  parts: string[],
+  titles: SheetTitles,
+): string {
   const [w, h] = [String(width), String(height)];
   const { project, drawing, scale, sheet } = titles;
   return [

@@ -51,7 +51,8 @@ function barBox(ring: Point, right: number): Box {
   if (right - left > WIDE) return { x: left, y: foot + 9.5, right, bottom: foot + 11.1 };
   return { x: ring.x + RING + 4.5, y: foot - 1.6, right, bottom: foot };
 }
-function officeName(
+/** The name in the head of the strip. `bottom` is where the line under it stands. */
+export function officeName(
   office: string,
   { x, y, right }: Box,
 ): { marks: string[]; bottom: number } {

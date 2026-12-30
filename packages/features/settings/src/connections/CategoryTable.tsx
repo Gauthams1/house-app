@@ -91,21 +91,28 @@ function Presets({ editor }: { editor: PolicyEditor }): ReactElement {
     </div>
   );
 }
+/** What is saved, and for which Home: the browser and the Mac app keep their own. */
 function Saved({ editor }: { editor: PolicyEditor }): ReactElement {
+  const { loaded, saved, changes, draft, busy } = editor;
+  const inBrowser = !window.houseDesktop;
   return (
-    <div className="connection-line">
-      <p className="settings-hint">
-        Saved: {editor.loaded ? `${toolsOn(editor.saved.policy)} tools on` : 'not known'}
-        {editor.changes > 0 && ` · Not yet applied: ${toolsOn(editor.draft)}`}
-      </p>
-      <Button
-        type="button"
-        variant="link"
-        disabled={editor.busy}
-        onClick={(): void => void editor.reload()}
-      >
-        Reload saved
-      </Button>
+    <div>
+      <div className="connection-line">
+        <p className="settings-hint">
+          {inBrowser ? 'Saved in this browser: ' : 'Saved: '}
+          {loaded ? `${toolsOn(saved.policy)} tools on` : 'not known'}
+          {changes > 0 && ` · Not yet applied: ${toolsOn(draft)}`}
+        </p>
+        <Button
+          type="button"
+          variant="link"
+          disabled={busy}
+          onClick={(): void => void editor.reload()}
+        >
+          Reload saved
+        </Button>
+      </div>
+      {inBrowser && <Hint>These permissions don’t affect Home for macOS.</Hint>}
     </div>
   );
 }
@@ -143,12 +150,6 @@ function Explanation(): ReactElement {
         Changes take effect when you select Apply, which also ends edit permission. Reload
         saved discards unapplied changes.
       </Hint>
-      {!window.houseDesktop && (
-        <Hint>
-          You can edit and save permissions in this browser, but Home for macOS does not
-          use them.
-        </Hint>
-      )}
     </>
   );
 }

@@ -40,7 +40,7 @@
 /* Keyboard */
 .shortcut-choices {
   display: grid;
-  gap: 4px;
+  gap: 14px;
 }
 .shortcut-choices > label {
   display: grid;

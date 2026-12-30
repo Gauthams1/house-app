@@ -9,6 +9,7 @@ export function servicesFixture(): SettingsServices {
       plan: drawing('plan'),
       canvas: drawing('canvas'),
       sheet: drawing('sheet'),
+      titleBlock: drawing('title-block'),
       sheetSize: drawing('size'),
       sheetNote: drawing('note'),
       firstRoom: drawing('room'),

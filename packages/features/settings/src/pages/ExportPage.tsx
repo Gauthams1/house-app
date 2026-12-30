@@ -5,7 +5,7 @@ import { usePreferences, useWorkspace } from '@house/editor-react';
 import { Preference } from '../fields/Preference';
 import { Page } from '../layout/Page';
 import { Code, Plate, Result } from '../layout/Result';
-import { Section } from '../layout/Section';
+import { Hint, Section } from '../layout/Section';
 import { useSettingsServices } from '../services/SettingsServices';
 import { SheetResult, WallQuantities } from './DrawingsPage';
 import { scheduleRows } from './element-text';
@@ -21,6 +21,10 @@ export function ExportPage(): ReactElement {
       <Section title="Export format">
         <Preference name="exportFormat" />
         {useSettingsServices().control('export-file')}
+        <Hint>
+          A drawing shows the current floor to scale; a schedule (CSV) is in metric units;
+          a project file reopens in Home. IFC, DWG and BCF aren't supported.
+        </Hint>
       </Section>
       <WallQuantities />
     </Page>

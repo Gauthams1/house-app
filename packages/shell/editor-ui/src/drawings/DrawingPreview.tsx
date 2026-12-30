@@ -19,7 +19,7 @@ function Sheet(): ReactElement {
   return (
     <>
       <img
-        src={`data:image/svg+xml,${encodeURIComponent(svg)}`}
+        src={pictureOf(svg)}
         width={width}
         height={height}
         alt={`${title} of ${projectName}, ${printed} on ${sheet}`}
@@ -28,3 +28,22 @@ function Sheet(): ReactElement {
     </>
   );
 }
+/** The title block of that sheet by itself, so that its small writing can be read. */
+export function TitleBlockPreview(): ReactElement {
+  return (
+    <Suspense>
+      <TitleBlock />
+    </Suspense>
+  );
+}
+function TitleBlock(): ReactElement {
+  const { office, author, projectName } = usePreferences();
+  return (
+    <img
+      src={pictureOf(useDrawnSheet().titleBlock)}
+      alt={`Title block: ${office}, ${projectName}, drawn by ${author}`}
+    />
+  );
+}
+const pictureOf = (svg: string): string =>
+  `data:image/svg+xml,${encodeURIComponent(svg)}`;

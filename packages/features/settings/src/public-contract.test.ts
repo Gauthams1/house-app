@@ -43,7 +43,8 @@ it('shows each preference on its own page and on no other', () => {
   }
 });
 it('places the drawings and controls of the app', () => {
-  expect(render('general')).toContain('drawing:sheet');
+  expect(render('general')).toContain('drawing:title-block');
+  expect(render('drawings')).toContain('drawing:sheet');
   expect(render('defaults')).toContain('control:new-project');
   expect(render('drawings')).toContain('control:export-drawing');
   expect(render('files')).toContain('control:project-file');

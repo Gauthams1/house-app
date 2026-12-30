@@ -9,19 +9,20 @@ import { drawingSvg, scheduleCsv } from './export-project';
 type Format = Preferences['exportFormat'];
 interface FileKind {
   type: string;
-  done: string;
+  /** What the file is, on the button and in the message. */
+  name: string;
   content: (store: EditorStore) => string | Promise<string>;
 }
 const kinds: Record<Format, FileKind> = {
   json: {
     type: 'application/json',
-    done: 'Project file exported',
+    name: 'Project file',
     content: (store) => JSON.stringify(currentProject(store), null, 2),
   },
-  svg: { type: 'image/svg+xml', done: 'Drawing exported', content: openFloorSvg },
+  svg: { type: 'image/svg+xml', name: 'Drawing', content: openFloorSvg },
   csv: {
     type: 'text/csv',
-    done: 'Element schedule exported',
+    name: 'Element schedule',
     content: (store) => scheduleCsv(currentProject(store)),
   },
 };
@@ -36,15 +37,15 @@ export function ExportFile({ format }: { format?: Format } = {}): ReactElement {
       variant="default"
       onClick={(): void => void exportFile(store, chosen)}
     >
-      Export file
+      Export {kinds[chosen].name.toLowerCase()}
     </Button>
   );
 }
 async function exportFile(store: EditorStore, format: Format): Promise<void> {
-  const { type, done, content } = kinds[format];
+  const { type, name, content } = kinds[format];
   try {
     downloadFile(`house-project.${format}`, await content(store), type);
-    notice.say(done);
+    notice.say(`${name} exported`);
   } catch {
     notice.say('The file could not be made. Try again.', true);
   }

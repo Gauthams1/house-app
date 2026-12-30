@@ -24,6 +24,7 @@
   color: var(--muted);
   font-size: 12px;
   line-height: 16px;
+  text-wrap: pretty;
 }
 .settings-error {
   color: var(--bad);
@@ -63,12 +64,7 @@ label.settings-field {
   gap: 14px 12px;
   align-items: start;
 }
-/* Two short fields that stand side by side only where the form is wide. */
-@media (min-width: 1180px) {
-  .settings-two[data-wide] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+
 .settings-line {
   display: flex;
   flex-wrap: wrap;

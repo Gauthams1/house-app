@@ -5,7 +5,7 @@ import { newProject } from '@house/project-model';
 import { HouseModel, ItemSymbol, PlanSnapshot } from '@house/plan-view';
 import type { SettingsDrawings } from '@house/settings';
 import { BrandMark } from '../bar/BrandMark';
-import { DrawingPreview } from '../drawings/DrawingPreview';
+import { DrawingPreview, TitleBlockPreview } from '../drawings/DrawingPreview';
 import { useDrawnSheet } from '../drawings/useDrawnSheet';
 export const settingsDrawings: SettingsDrawings = {
   mark: () => (
@@ -17,6 +17,7 @@ export const settingsDrawings: SettingsDrawings = {
   plan: () => <PlanSnapshot marks={false} />,
   canvas: () => <CanvasPicture />,
   sheet: () => <DrawingPreview />,
+  titleBlock: () => <TitleBlockPreview />,
   sheetSize: () => (
     <Suspense>
       <SheetSize />

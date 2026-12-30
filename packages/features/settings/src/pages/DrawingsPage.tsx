@@ -21,22 +21,16 @@ export function DrawingsPage(): ReactElement {
     </Page>
   );
 }
-/** The same on Drawing standards and on Export: wall quantities, and what each file is. */
+/** The same on Drawing standards and on Export. */
 export function WallQuantities(): ReactElement {
   return (
-    <>
-      <Section title="Wall quantities">
-        {useSettingsServices().control('export-walls')}
-        <Hint>
-          Shared walls at right angles count once and net areas exclude doors and windows;
-          quantities are estimates.
-        </Hint>
-      </Section>
+    <Section title="Wall quantities">
+      {useSettingsServices().control('export-walls')}
       <Hint>
-        A drawing shows the current floor to scale; a schedule (CSV) is in metric units; a
-        project file reopens in Home. IFC, DWG and BCF aren't supported.
+        Shared walls at right angles count once and net areas exclude doors and windows;
+        quantities are estimates.
       </Hint>
-    </>
+    </Section>
   );
 }
 /** The open floor on its sheet, and whether it fits. */

@@ -88,7 +88,8 @@ function ToolRow({
   tool: McpToolPermission;
   editor: PolicyEditor;
 }): ReactElement {
-  const state = toolState(tool, editor.draft);
+  // `Blocked: Write is off for …`: the word stands by the name, the reason below it.
+  const [state, reason = toolNeeds(tool)] = toolState(tool, editor.draft).split(': ');
   return (
     <section className="permission-tool">
       <label className="settings-check">
@@ -101,12 +102,12 @@ function ToolRow({
         />
         <b>{toolTitle(tool.name)}</b>
       </label>
-      <code>{tool.name}</code>
+      {state === 'Blocked' ? <b>{state}</b> : <span>{state}</span>}
+      <p className="permission-name">
+        <code>{tool.name}</code> · {accessNames[tool.mode]}
+      </p>
       <Hint>{tool.description}</Hint>
-      <Hint>
-        {accessNames[tool.mode]} · {state}
-      </Hint>
-      {!state.startsWith('Blocked') && <Hint>{toolNeeds(tool)}</Hint>}
+      <Hint>{reason}</Hint>
     </section>
   );
 }

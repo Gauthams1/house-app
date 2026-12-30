@@ -57,7 +57,7 @@ it('names the first uses of an item with their floor and counts the rest', () =>
   const chairs = ['1', '2', '3', '4', '5'].map((id) => chair(id, 'L1'));
   expect(itemUses('FUR-002-1', chairs.slice(0, 1), building)).toBe('Chair 1, First');
   expect(itemUses('FUR-002-1', chairs, building)).toMatch(/Chair 3, First · 2 more$/);
-  expect(itemUses('FUR-002-1', elements, building)).toBe('No matching items');
+  expect(itemUses('FUR-002-1', elements, building)).toBe('Not used');
 });
 it('writes schedule rows in words and metres', () => {
   const [row] = scheduleRows([chair('7', 'L1')], building);

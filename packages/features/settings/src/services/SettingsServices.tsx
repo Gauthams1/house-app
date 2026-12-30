@@ -17,6 +17,8 @@ export interface SettingsDrawings {
   canvas: () => ReactNode;
   /** The sheet as it is exported. */
   sheet: () => ReactNode;
+  /** The title block of that sheet by itself. */
+  titleBlock: () => ReactNode;
   /** Its paper and the scale it is really drawn at, and whether that is the chosen one. */
   sheetSize: () => ReactNode;
   sheetNote: () => ReactNode;

@@ -4,8 +4,13 @@ import { Preference } from '../fields/Preference';
 import { Page } from '../layout/Page';
 import { Result } from '../layout/Result';
 import { Hint, Section } from '../layout/Section';
+/** The sample room, in metres. */
+const WIDTH = 5;
+const DEPTH = 4;
 export function UnitsPage(): ReactElement {
-  const { units } = usePreferences();
+  const preferences = usePreferences();
+  const { units } = preferences;
+  const size = [WIDTH, DEPTH].map((length) => lengthLabel(length, preferences));
   return (
     <Page
       id="units"
@@ -13,11 +18,11 @@ export function UnitsPage(): ReactElement {
       result={
         <Result
           title="Sample room"
-          note="5 × 4 m"
+          note={size.join(' × ')}
           left={`Length · ${units}`}
           right={`Area · ${units === 'ft' ? 'ft²' : 'm²'}`}
         >
-          <SampleRoom width={5} depth={4} />
+          <SampleRoom width={WIDTH} depth={DEPTH} />
         </Result>
       }
     >

@@ -7,7 +7,7 @@ export function itemUses(id: string, elements: Element[], building: Building): s
   const uses = elements.filter((e) =>
     [e.assetId, e.material, e.finishes?.interior, e.finishes?.exterior].includes(id),
   );
-  if (!uses.length) return 'No matching items';
+  if (!uses.length) return 'Not used';
   const floor = (e: Element): string =>
     building?.levels.find((level) => level.id === (e.levelId ?? 'G'))?.name ?? '';
   const names = uses

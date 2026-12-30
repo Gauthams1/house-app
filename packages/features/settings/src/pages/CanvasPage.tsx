@@ -26,9 +26,7 @@ export function CanvasPage(): ReactElement {
           left={`Grid ${grid ? 'on' : 'off'} · Texture repeat ${String(textureRepeat)} m`}
           right={`${String(Math.round(zoom * 100))}%`}
         >
-          <div className="settings-picture" data-grid={grid}>
-            {draw.canvas()}
-          </div>
+          <div className="settings-picture">{draw.canvas()}</div>
         </Result>
       }
     >

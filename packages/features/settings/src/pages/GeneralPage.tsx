@@ -12,7 +12,6 @@ export function GeneralPage(): ReactElement {
   return (
     <Page
       id="general"
-      drawing
       result={
         <Result
           title="Drawing title block"
@@ -20,15 +19,13 @@ export function GeneralPage(): ReactElement {
           left={useLevelName()}
           right="Schematic draft"
         >
-          <div className="settings-sheet">{draw.sheet()}</div>
+          <div className="settings-title-block">{draw.titleBlock()}</div>
         </Result>
       }
     >
       <Section title="Your practice">
-        <div className="settings-two" data-wide>
-          <Preference name="office" />
-          <Preference name="author" />
-        </div>
+        <Preference name="office" />
+        <Preference name="author" />
         <Hint>Shown in drawing title blocks.</Hint>
       </Section>
       <Section title="Current project">

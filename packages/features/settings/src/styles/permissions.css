@@ -52,9 +52,12 @@
   overflow-y: auto;
   padding: 2px 20px 20px 5px;
 }
+/* A tool, and at the right whether it can be used now. */
 .permission-tool {
   display: grid;
-  gap: 5px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 12px;
+  align-items: center;
 }
 .permission-tool + .permission-tool {
   margin-top: 18px;
@@ -65,12 +68,15 @@
 .permission-tool b {
   font-weight: 600;
 }
-.permission-tool > :is(code, .settings-hint) {
+.permission-tool > p {
+  grid-column: 1 / -1;
   margin-left: 27px;
 }
-.permission-tool > code {
-  margin: -5px 0 3px 27px;
+.permission-tool > .permission-name {
+  margin-top: -5px;
   color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
 }
 /* What waits to be applied stands below both, whatever you scrolled to. */
 .permission-bar {

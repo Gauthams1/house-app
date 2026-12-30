@@ -38,6 +38,17 @@ it('fills the title block from the project and the preferences', () => {
     expect(said).toContain(value);
   expect(said).toContain('Schematic, not for construction');
 });
+it('draws the title block by itself with the same words, all of them inside', () => {
+  const over = { office: 'Studio Nord', author: 'A. Berg', units: 'm' } as const;
+  const { svg, titleBlock } = draw(villa, over, 'L1');
+  const said = texts(titleBlock);
+  for (const value of ['Studio Nord', 'Reference villa', 'A. Berg', 'A-01'])
+    expect(said).toContain(value);
+  expect(texts(layer(svg, 'title-block'))).toEqual(expect.arrayContaining(said));
+  const height = Number(/viewBox="0 0 72 ([\d.]+)"/.exec(titleBlock)?.[1]);
+  expect(height).toBeGreaterThan(80);
+  for (const { y } of linesOf(titleBlock)) expect(y).toBeLessThan(height - 5);
+});
 it('writes names as text, whatever is in them', () => {
   const name = 'Haus <b> & "Söhne"\u0000\u000b';
   const { svg } = draw({

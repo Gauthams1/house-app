@@ -1,10 +1,17 @@
 import { useId, useRef } from 'react';
 import type { ReactElement } from 'react';
 import type { Element } from '@house/editor-state';
-import type { ProjectFile } from '@house/project-model';
-import { useLevelName, usePreferences, useVisibleWorkspace } from '@house/editor-react';
+import type { Building, ProjectFile } from '@house/project-model';
+import {
+  useLevelName,
+  usePlanParts,
+  usePreferences,
+  useVisibleWorkspace,
+} from '@house/editor-react';
 import { PlanDimensions } from './annotations/PlanDimensions';
 import { PlanRoomLabels } from './annotations/PlanRoomLabels';
+import { gridPatch } from './grid/grid-patch';
+import { PlanGrid } from './grid/PlanGrid';
 import { planBounds } from './plan-bounds';
 import { viewTransform } from './plan-camera';
 import type { PlanView } from './plan-camera';
@@ -49,12 +56,26 @@ export function PlanSnapshot({ file, marks = !file, zoom }: Props): ReactElement
       >
         <FloorPatterns prefix={prefix} />
         <g transform={viewTransform(view)}>
-          {zoom !== undefined && building && <SiteDrawing building={building} />}
+          {zoom !== undefined && <Ground building={building} view={view} />}
           <PlanLayers elements={elements} building={building} prefix={prefix} />
         </g>
         {marks && <Marks elements={elements} view={view} />}
       </svg>
     </div>
+  );
+}
+interface GroundProps {
+  building: Building | undefined;
+  view: PlanView;
+}
+/** What the canvas shows under the house. */
+function Ground({ building, view }: GroundProps): ReactElement {
+  const { grid } = usePlanParts();
+  return (
+    <>
+      {building && <SiteDrawing building={building} />}
+      {grid && <PlanGrid {...gridPatch(view)} />}
+    </>
   );
 }
 interface MarksProps {

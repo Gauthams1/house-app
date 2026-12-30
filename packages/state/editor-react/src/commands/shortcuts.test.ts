@@ -47,9 +47,6 @@ it('lists the keys that were chosen in Settings', () => {
     assetKey: 'a',
   } as const;
   const all = new Map(gestureGroups(keys).flatMap((group) => group.gestures));
-  expect(['Undo', 'Redo', 'Open library'].map((what) => all.get(what))).toEqual([
-    '⌘U',
-    '⌘R',
-    '⌘A',
-  ]);
+  const named = ['Undo', 'Redo', 'Show or hide library'];
+  expect(named.map((what) => all.get(what))).toEqual(['⌘U', '⌘R', '⌘A']);
 });

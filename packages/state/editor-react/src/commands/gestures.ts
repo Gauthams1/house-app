@@ -86,7 +86,7 @@ export function gestureGroups(keys: ShortcutKeys): GestureGroup[] {
       ['Rotate it by 90°', 'R'],
       ['Set it down', 'Enter'],
       ['Put it away', 'Escape'],
-      ['Open library', command(keys.assetKey)],
+      ['Show or hide library', command(keys.assetKey)],
     ],
   };
   const project: GestureGroup = {
