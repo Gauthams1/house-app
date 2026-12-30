@@ -59,7 +59,7 @@ it('does not change the in-memory record when storage rejects a deletion', (): v
   });
   expect(() => {
     setProjectTrashed(id, true, currentProject(store), true);
-  }).toThrow('Full');
+  }).toThrow('is full');
   expect(libraryProjects()).toBe(before);
   expect(activeProjectId()).toBe(id);
 });

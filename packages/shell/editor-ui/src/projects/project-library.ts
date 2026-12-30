@@ -1,7 +1,7 @@
 import { Observable } from '@house/editor-react';
 import { projectFileSchema } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
-import { readLibrary, savedProject } from './project-library-storage';
+import { LibraryError, readLibrary, savedProject } from './project-library-storage';
 import type { ProjectLibrary, SavedProject } from './project-library-storage';
 import { SharedList } from './shared-list';
 import { libraryTracker, unreadableLibrary } from './unreadable-recovery';
@@ -9,8 +9,6 @@ import type { UnreadableRecovery } from './unreadable-recovery';
 const sameLibrary = (a: ProjectLibrary, b: ProjectLibrary): boolean =>
   a.activeId === b.activeId && a.projects === b.projects;
 const missing = (): Error => new Error('Project no longer exists.');
-/** A project that is fine but cannot be added, with a message for the person. */
-export class LibraryError extends Error {}
 const sameFile = (a: unknown, b: unknown): boolean =>
   JSON.stringify(a) === JSON.stringify(b);
 

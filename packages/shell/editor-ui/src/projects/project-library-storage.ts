@@ -12,6 +12,8 @@ export interface ProjectLibrary {
   activeId: string;
   projects: SavedProject[];
 }
+/** A project that is fine but cannot be kept, with a message for the person. */
+export class LibraryError extends Error {}
 export const libraryKey = 'house-project-library-v2';
 /** Only read, and only until there is a list under the new key. */
 export const oldLibraryKey = 'house-project-library-v1';
@@ -74,7 +76,11 @@ function includeRequestedHouse(projects: SavedProject[]): void {
 export function writeLibrary(library: ProjectLibrary): void {
   const text = JSON.stringify(library);
   parseLibrary(text);
-  if (localStorage.getItem(libraryKey) !== text) localStorage.setItem(libraryKey, text);
+  try {
+    if (localStorage.getItem(libraryKey) !== text) localStorage.setItem(libraryKey, text);
+  } catch {
+    throw new LibraryError('Storage on this device is full or unavailable.');
+  }
 }
 
 function deletedMetadata(value: unknown): { deletedAt?: number } {

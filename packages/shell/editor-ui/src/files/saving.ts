@@ -68,7 +68,7 @@ export function isRefused(error: unknown): boolean {
 }
 /** Reasons that are written for people. All others are technical. */
 const written =
-  /newer version of Home|^Project changed|^Read-only|to a file first|^Home keeps up to|^There is no room|changed outside Home\.$/;
+  /newer version of Home|^Project changed|^Read-only|to a file first|^Home keeps up to|^There is no room|^Storage on this device|changed outside Home\.$/;
 const failures: Record<FileAction, string> = {
   open: "This file can't be read as a Home project.",
   import: "This file can't be read as a Home project.",

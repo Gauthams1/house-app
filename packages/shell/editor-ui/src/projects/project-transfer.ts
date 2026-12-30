@@ -6,11 +6,15 @@ import type { EditorStore, ProjectFile } from '@house/editor-state';
 import {
   activeProjectId,
   createLibraryProject,
-  LibraryError,
   openLibraryProject,
   setProjectTrashed,
 } from './project-library';
-import { readViews, resolveView, writeViews } from './project-library-storage';
+import {
+  LibraryError,
+  readViews,
+  resolveView,
+  writeViews,
+} from './project-library-storage';
 import type { Views } from './project-library-storage';
 export function currentProject(store: EditorStore): ProjectFile {
   const state = store.getState();

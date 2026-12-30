@@ -4,7 +4,8 @@ import { useStore } from 'react-redux';
 import type { RootState, EditorStore } from '@house/editor-state';
 import { currentProject, downloadHouseProject, loadProject } from './project-transfer';
 import { storageError, writeRecovery } from './recovery-storage';
-import { LibraryError, saveActiveProject } from './project-library';
+import { saveActiveProject } from './project-library';
+import { LibraryError } from './project-library-storage';
 export function useProjectFiles(onOpened?: () => void): {
   message: string;
   save: () => void;

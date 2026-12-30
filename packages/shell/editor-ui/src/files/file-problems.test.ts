@@ -57,3 +57,15 @@ it('does not say that the file cannot be written when someone may only look', as
     problem: null,
   });
 });
+it('says that this device is full, not that the file is damaged', async (): Promise<void> => {
+  const { store, files } = desktop('architect');
+  const text = JSON.stringify({ version: 1, name: 'Other house', elements: [] });
+  vi.mocked(files.choose).mockResolvedValue({ ...info, text, ticket: 'ticket' });
+  await runFileOperation(store, 'import');
+  const full = vi.spyOn(localStorage, 'setItem').mockImplementation((): never => {
+    throw new DOMException('Setting the value exceeded the quota.');
+  });
+  await resolveFilePrompt(store, false);
+  full.mockRestore();
+  expect(fileSession().message).toBe('Storage on this device is full or unavailable.');
+});
