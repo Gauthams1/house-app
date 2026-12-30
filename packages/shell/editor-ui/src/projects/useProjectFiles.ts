@@ -55,10 +55,11 @@ const KEEPS_NOTHING =
   "Home doesn't keep projects on this device. Save a copy of your project.";
 /** Saves the open project on this device now, and keeps it as an earlier version. */
 export function saveProjectOnDevice(store: EditorStore): string {
+  const { localRecovery, recoveryCount } = store.getState().preferences;
   if (!activeProjectId()) return 'Open a project first.';
-  if (!store.getState().preferences.localRecovery) return KEEPS_NOTHING;
+  if (!localRecovery) return KEEPS_NOTHING;
   saveActiveProject(currentProject(store), true);
-  keepSavedVersion(store);
+  writeRecovery(currentProject(store), recoveryCount, 'saved');
   return storageError() || 'Saved on this device';
 }
 /** With autosave off, what nobody saved stays as a version when Home closes. */
@@ -67,8 +68,4 @@ export function keepUnsaved(store: EditorStore): void {
   const id = activeProjectId();
   if (id && localRecovery && projectsUnsaved())
     keepVersion(id, currentProject(store), recoveryCount, 'closed');
-}
-export function keepSavedVersion(store: EditorStore): void {
-  const { localRecovery, recoveryCount } = store.getState().preferences;
-  if (localRecovery) writeRecovery(currentProject(store), recoveryCount, 'saved');
 }

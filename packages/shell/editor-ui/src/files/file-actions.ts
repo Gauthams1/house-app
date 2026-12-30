@@ -8,16 +8,15 @@ import type {
 } from '@house/desktop-bridge';
 import { appSession, changeAppSession, notify } from '@house/editor-react';
 import { notice } from '@house/settings';
-import { loadProject } from '../projects/project-transfer';
+import { currentProject, loadProject } from '../projects/project-transfer';
 import {
   activeProjectId,
   libraryProjects,
   openLibraryFile,
 } from '../projects/project-library';
 import type { SavedProject } from '../projects/project-library-storage';
-import { currentProject } from '../projects/project-transfer';
-import { keepVersion } from '../projects/recovery-storage';
-import { keepSavedVersion } from '../projects/useProjectFiles';
+import { keepVersion, reportStorageError } from '../projects/recovery-storage';
+import { saveProjectOnDevice } from '../projects/useProjectFiles';
 import { fileSnapshot } from './file-snapshot';
 import { changeFileSession, fileSession, rememberFileInfo } from './file-session';
 import type { FileAction } from './file-session';
@@ -40,16 +39,24 @@ export async function writeNativeFile(
   if (mode !== 'autosave') sayWritten({ info, mode, unchanged });
   return unchanged;
 }
-/** The version is what went into the file, whatever happened while that was written. */
+/**
+ * Home keeps what went into the file, also without autosave: Projects shows it, and the next
+ * start may come without the file. Edits made meanwhile are not part of it.
+ */
 function keepSaved(
   store: EditorStore,
   { projectId, text }: Pick<ProjectFileSave, 'projectId' | 'text'>,
   unchanged: boolean,
 ): void {
   const { localRecovery, recoveryCount } = store.getState().preferences;
-  if (unchanged) keepSavedVersion(store);
-  else if (localRecovery)
-    keepVersion(projectId, parseProject(text), recoveryCount, 'saved');
+  if (!localRecovery) return;
+  try {
+    if (unchanged) saveProjectOnDevice(store);
+    else keepVersion(projectId, parseProject(text), recoveryCount, 'saved');
+  } catch {
+    // The file is written, so the save itself has worked.
+    reportStorageError();
+  }
 }
 function projectToWrite(
   store: EditorStore,

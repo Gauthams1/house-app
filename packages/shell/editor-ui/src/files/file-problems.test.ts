@@ -5,10 +5,10 @@ import type { ProjectFileBridge, ProjectFileInfo } from '@house/desktop-bridge';
 import { changeAppSession } from '@house/editor-react';
 import { notice } from '@house/settings';
 import { createRendererStore } from '../rendererStore';
-import { activeProjectId } from '../projects/project-library';
+import { activeProjectId, projectsUnsaved } from '../projects/project-library';
 import { currentProject } from '../projects/project-transfer';
 import { MemoryStorage } from '../projects/storage-fixture';
-import { earlierVersions } from '../projects/recovery-storage';
+import { earlierVersions, storageError } from '../projects/recovery-storage';
 import { changeFileSession, fileSession } from './file-session';
 import { fileSnapshot } from './file-snapshot';
 import { resolveFilePrompt, runFileOperation } from './file-operations';
@@ -87,6 +87,25 @@ it('keeps as saved what went into the file, not what came after', async (): Prom
   expect(fileSession().message).toBe('Saved. Newer edits still need saving.');
   const saved = earlierVersions().filter(({ kind }) => kind === 'saved');
   expect(saved.map(({ text }) => text)).toEqual([written]);
+});
+it('keeps in Home what went into the file, also without autosave', async (): Promise<void> => {
+  const { store } = desktop('architect');
+  store.dispatch(roomAdded());
+  const now = JSON.stringify(currentProject(store).elements);
+  const isKept = (): boolean =>
+    localStorage.getItem('house-project-library-v2')?.includes(now) ?? false;
+  expect([isKept(), projectsUnsaved()]).toEqual([false, true]);
+  await runFileOperation(store, 'save');
+  expect([isKept(), projectsUnsaved()]).toEqual([true, false]);
+});
+it('counts a save as done when only this device cannot keep it', async (): Promise<void> => {
+  const { store } = desktop('architect');
+  vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+    throw new Error('QuotaExceededError');
+  });
+  await runFileOperation(store, 'save');
+  expect(fileSession()).toMatchObject({ message: 'Saved.', problem: null });
+  expect(storageError()).not.toBe('');
 });
 it('does not call a file unreadable that is open but cannot be linked', async (): Promise<void> => {
   const { store, files } = desktop('architect');
