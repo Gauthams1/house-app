@@ -18,7 +18,7 @@ import {
   useWorkspaceKeys,
 } from './workspace/composition/useWorkspaceKeys';
 import { featurePanels } from './workspace/composition/WorkspaceFeatures';
-import { useIssueCount } from './workspace/composition/useIssueCount';
+import { useIssueCount } from './workspace/inspection/useIssueCount';
 import { FloorRail } from './floors/FloorRail';
 import { FloorStack } from './floors/FloorStack';
 import { DrawingMessages } from './messages/DrawingMessages';

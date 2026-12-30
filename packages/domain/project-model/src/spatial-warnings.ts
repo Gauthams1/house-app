@@ -44,22 +44,28 @@ function furnitureOutside(e: ModelElement, all: ModelElement[]): boolean {
     { x: -e.width / 2, y: e.depth / 2 },
   ].some((point): boolean => !containsPoint(room, worldPoint(e, point)));
 }
-export function spatialWarnings(all: ModelElement[]): string[] {
+export interface SpatialWarning {
+  /** The element that a person can select to put it right. */
+  id: string;
+  message: string;
+}
+/** What is odd in a project without a building: access, overlaps and loose objects. */
+export function spatialWarnings(all: ModelElement[]): SpatialWarning[] {
   const rooms = all.filter((e): boolean => e.kind === 'room');
-  const access = rooms.flatMap((room): string[] =>
-    accessWarnings(room, all).map((warning): string => `${room.name}: ${warning}`),
+  const access = rooms.flatMap((room): SpatialWarning[] =>
+    accessWarnings(room, all).map((message) => ({ id: room.id, message })),
   );
-  const overlaps = rooms.flatMap((room, index): string[] =>
+  const overlaps = rooms.flatMap((room, index): SpatialWarning[] =>
     rooms
       .slice(index + 1)
       .filter((other): boolean => roomOverlap(room, other))
-      .map((other): string => `${room.name} overlaps ${other.name}.`),
+      .map((other) => ({ id: room.id, message: `Overlaps ${other.name}.` })),
   );
   const furniture = all
     .filter((e): boolean => e.kind === 'furniture' && furnitureOutside(e, all))
-    .map((e): string => `${e.name}: footprint extends outside a room.`);
+    .map(({ id }) => ({ id, message: 'Footprint extends outside a room.' }));
   const unhosted = all
     .filter((e): boolean => e.kind === 'door' && !e.opening)
-    .map((e): string => `${e.name}: attach this doorway to a room wall.`);
+    .map(({ id }) => ({ id, message: 'Attach this doorway to a room wall.' }));
   return [...access, ...overlaps, ...furniture, ...unhosted];
 }

@@ -4,7 +4,7 @@ import { BuildFeature } from './BuildFeature';
 import { Inspector } from '@house/properties-panel';
 import { AssetTray } from '@house/asset-library';
 import { useEditorSelection } from '@house/editor-react';
-import { InspectionPanel } from '../inspection/InspectionPanel';
+import { IssuesPanel } from '../inspection/IssuesPanel';
 import { Assistant } from '../assistant/Assistant';
 import { ModelFeature } from './PanelFeatures';
 import { panelDefinitions } from './panel-definitions';
@@ -16,7 +16,7 @@ export function featurePanels(selection: WorkspaceSelection): PanelRegistration[
     build: <BuildFeature selected={element} select={select} />,
     assets: <AssetTray selected={element} onPlaced={select} />,
     properties: <Inspector element={element} />,
-    issues: <InspectionPanel element={element} select={select} />,
+    issues: <IssuesPanel />,
     assistant: <Assistant />,
   };
   return panelDefinitions.map((p) => ({ ...p, content: content[p.id] }));

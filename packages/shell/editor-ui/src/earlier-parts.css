@@ -9,9 +9,6 @@
   border: 0;
   background: none;
 }
-.tray-panel > .spatial-warnings {
-  padding: 10px 14px;
-}
 .tray-panel :is(input, select) {
   max-width: 100%;
   min-width: 0;

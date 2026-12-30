@@ -20,6 +20,7 @@
 @import './drawings/drawing-preview.css';
 @import './files/project-files.css';
 @import './earlier-parts.css';
+@import './workspace/inspection/issues.css';
 @import '@house/panel-system/styles.css';
 @import '@house/workspace-shell/styles.css';
 body {
