@@ -1,4 +1,4 @@
-import type { EditorStore } from '@house/editor-state';
+import type { EditorStore, ProjectFile } from '@house/editor-state';
 import { parseProject, projectFileOpened } from '@house/editor-state';
 import type {
   ProjectFileBridge,
@@ -13,7 +13,9 @@ import {
   libraryProjects,
   openLibraryFile,
 } from '../projects/project-library';
+import type { SavedProject } from '../projects/project-library-storage';
 import { currentProject } from '../projects/project-transfer';
+import { keepReplaced } from '../projects/recovery-storage';
 import { keepSavedVersion } from '../projects/useProjectFiles';
 import { fileSnapshot } from './file-snapshot';
 import { changeFileSession, fileSession, rememberFileInfo } from './file-session';
@@ -124,14 +126,18 @@ function acceptFile(
     loadProject(store, choice.text);
     return;
   }
-  openLibraryFile(
-    linked.id,
-    file,
-    currentProject(store),
-    store.getState().preferences.localRecovery,
-  );
+  const { localRecovery } = store.getState().preferences;
+  keepBefore(store, linked, file);
+  openLibraryFile(linked.id, file, currentProject(store), localRecovery);
   store.dispatch(projectFileOpened(file));
   changeAppSession({ selected: '' });
+}
+/** The file may be older than the project here: what it replaces stays as a version. */
+function keepBefore(store: EditorStore, linked: SavedProject, after: ProjectFile): void {
+  const { localRecovery, recoveryCount } = store.getState().preferences;
+  const before = linked.id === activeProjectId() ? currentProject(store) : linked.file;
+  if (localRecovery && JSON.stringify(before) !== JSON.stringify(after))
+    keepReplaced(linked.id, before, recoveryCount);
 }
 export async function performFileAction(
   store: EditorStore,
