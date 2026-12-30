@@ -1,7 +1,7 @@
 import { sleep } from './input.mjs';
 export function canvasBox(client) {
   return client.evaluate(`(() => {
-    const r = document.querySelector('canvas').getBoundingClientRect();
+    const r = document.querySelector('.three-host canvas').getBoundingClientRect();
     return { left: r.left, top: r.top, width: r.width, height: r.height };
   })()`);
 }

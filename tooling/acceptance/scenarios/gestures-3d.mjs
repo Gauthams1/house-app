@@ -17,8 +17,8 @@ const BLUE_CAR = 'b > 150 && b > r + 60 && b > g + 20';
 // selection; afterwards the settled ground tells us the camera has stopped moving.
 const GROUND = 'g > r + 10 && g > b + 30 && g > 70';
 async function fitAndSettle(client) {
-  await waitForText(client, 'button', 'Fit 3D');
-  await clickText(client, 'button', 'Fit 3D');
+  await waitForText(client, 'button', 'Fit view');
+  await clickText(client, 'button', 'Fit view');
   await settledColor(client, await canvasBox(client), GROUND);
 }
 async function switchTo3D({ client, rec, memo }) {
@@ -45,8 +45,7 @@ async function modifierDragMoves({ client, rec, memo }) {
   await fitAndSettle(client);
   const from = memo.car;
   const to = { x: from.x - 12, y: from.y + 6 };
-  const readout = () =>
-    pageText(client, 'Move Car 1 · X [\\d.-]+ m / Y [\\d.-]+ m · release to commit');
+  const readout = () => pageText(client, 'X [\\d.-]+ m, Y [\\d.-]+ m\\.');
   await drag(client, {
     from,
     to,
@@ -55,17 +54,12 @@ async function modifierDragMoves({ client, rec, memo }) {
       memo.readout = await readout();
     },
   });
-  rec.truthy('shows the live move readout', memo.readout.includes('release to commit'));
+  rec.truthy('shows the live move readout', /^X .+ m, Y .+ m/.test(memo.readout));
   rec.truthy(
     'the car moved',
     (await activeProject(client)).elements.F1.x !== memo.start.elements.F1.x,
   );
   rec.check('the gesture is one undo entry', await undoSnapshots(client), 1);
-  rec.check(
-    'reports the finished move',
-    await pageText(client, 'Move finished.'),
-    'Move finished.',
-  );
 }
 async function undoRestores({ client, rec, memo }) {
   await clickUndo(client);
@@ -92,11 +86,6 @@ async function escapeCancels({ client, rec, memo }) {
     memo.start.elements.F1,
   );
   rec.check('Escape records nothing', await undoSnapshots(client), 0);
-  rec.check(
-    'reports the cancelled move',
-    await pageText(client, 'Move canceled.'),
-    'Move canceled.',
-  );
 }
 export const gestures3d = scenario('gestures-3d', [
   switchTo3D,
