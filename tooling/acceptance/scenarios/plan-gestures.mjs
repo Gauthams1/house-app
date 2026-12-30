@@ -12,8 +12,8 @@ import {
   undoSnapshots,
   viewState,
 } from '../ui.mjs';
-const car = 'g.plan-element[data-id="F1"]';
-const room = 'g.plan-element[data-id="R5"]';
+const car = '.plan-surface g.plan-element[data-id="F1"]';
+const room = '.plan-surface g.plan-element[data-id="R5"]';
 const carried = 'Release to set it down. Escape puts it back.';
 async function openInPlan({ client, rec, memo }) {
   await openProject(client, 'test mcp');
