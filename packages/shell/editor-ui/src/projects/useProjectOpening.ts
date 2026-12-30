@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useStore } from 'react-redux';
 import type { RootState } from '@house/editor-state';
+import { shownText } from './project-library-storage';
 import { openSavedProject } from './project-transfer';
 export function useProjectOpening(onOpened: () => void): {
   open: (id: string) => void;
@@ -13,7 +14,7 @@ export function useProjectOpening(onOpened: () => void): {
       openSavedProject(store, id);
       onOpened();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Could not open project.');
+      setMessage(shownText(error, 'Could not open the project.'));
     }
   }
   return { open, message };

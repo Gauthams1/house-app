@@ -5,7 +5,7 @@ import type { RootState, EditorStore } from '@house/editor-state';
 import { currentProject, downloadHouseProject, loadProject } from './project-transfer';
 import { storageError, writeRecovery } from './recovery-storage';
 import { activeProjectId, saveActiveProject } from './project-library';
-import { LibraryError } from './project-library-storage';
+import { shownText } from './project-library-storage';
 export function useProjectFiles(onOpened?: () => void): {
   message: string;
   save: () => void;
@@ -21,7 +21,7 @@ export function useProjectFiles(onOpened?: () => void): {
       setMessage('Project opened');
       onOpened?.();
     } catch (error) {
-      setMessage(error instanceof LibraryError ? error.message : NOT_A_PROJECT);
+      setMessage(shownText(error, NOT_A_PROJECT));
     }
   }
   function save(): void {

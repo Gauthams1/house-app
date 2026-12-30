@@ -8,7 +8,7 @@ import { libraryTracker, unreadableLibrary } from './unreadable-recovery';
 import type { UnreadableRecovery } from './unreadable-recovery';
 const sameLibrary = (a: ProjectLibrary, b: ProjectLibrary): boolean =>
   a.activeId === b.activeId && a.projects === b.projects;
-const missing = (): Error => new Error('Project no longer exists.');
+const missing = (): Error => new LibraryError('Project no longer exists.');
 const sameFile = (a: unknown, b: unknown): boolean =>
   JSON.stringify(a) === JSON.stringify(b);
 

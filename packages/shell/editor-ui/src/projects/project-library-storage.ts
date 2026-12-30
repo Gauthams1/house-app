@@ -14,6 +14,10 @@ export interface ProjectLibrary {
 }
 /** A project that is fine but cannot be kept, with a message for the person. */
 export class LibraryError extends Error {}
+/** What to show of an error: the words of Home, or for a technical one those of the place. */
+export function shownText(error: unknown, otherwise: string): string {
+  return error instanceof LibraryError ? error.message : otherwise;
+}
 export const libraryKey = 'house-project-library-v2';
 /** Only read, and only until there is a list under the new key. */
 export const oldLibraryKey = 'house-project-library-v1';

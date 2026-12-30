@@ -5,6 +5,7 @@ import { usePreferences } from '@house/editor-react';
 import type { RootState } from '@house/editor-state';
 import { Button, ConfirmationDialog, Input } from '@house/ui';
 import { activeProjectId } from '../projects/project-library';
+import { LibraryError, shownText } from '../projects/project-library-storage';
 import { loadProject } from '../projects/project-transfer';
 import { longestName, startingProject } from '../projects/starting-project';
 import { StartingModelChoice } from './StartingModels';
@@ -86,16 +87,14 @@ function useProjectCreation(created: () => void): {
     try {
       const { preferences } = store.getState();
       if (preferences.role === 'reviewer')
-        throw new Error('Reviewers cannot create projects.');
-      if (!name.trim()) throw new Error('Enter a project name.');
+        throw new LibraryError('Reviewers cannot create projects.');
+      if (!name.trim()) throw new LibraryError('Enter a project name.');
       const file = startingProject(name.trim(), kind, preferences);
       loadProject(store, JSON.stringify(file));
       created();
       return true;
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : 'Could not create the project.',
-      );
+      setMessage(shownText(error, 'Could not create the project.'));
       return false;
     }
   }

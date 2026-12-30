@@ -9,6 +9,7 @@ import {
 import { createRendererStore } from '../rendererStore';
 import { currentProject, loadProject, openSavedProject } from './project-transfer';
 import { activeProjectId, libraryProjects } from './project-library';
+import { LibraryError, shownText } from './project-library-storage';
 import { libraryKey, parseLibrary } from './project-library-storage';
 import { MemoryStorage } from './storage-fixture';
 import { exampleProjects } from './example-projects';
@@ -154,4 +155,13 @@ it('goes on with the open project as it is, with its steps to undo', (): void =>
   expect(currentProject(store)).toEqual(edited);
   store.dispatch(editUndone());
   expect(currentProject(store)).toEqual(before);
+});
+it('shows its own words to people, and never the report of a validator', (): void => {
+  const report = new Error('[{ "code": "too_big", "maximum": 80 }]');
+  expect(shownText(report, 'Could not create the project.')).toBe(
+    'Could not create the project.',
+  );
+  expect(shownText(new LibraryError('Enter a project name.'), 'x')).toBe(
+    'Enter a project name.',
+  );
 });
