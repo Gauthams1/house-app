@@ -7,6 +7,12 @@ import type { Range } from '@house/editor-react';
 import { carrierLength, hostOf, wallDefaults } from './measures';
 import type { MeasureId } from './measures';
 type Ranges = Partial<Record<MeasureId, Range>>;
+/** Nobody gets through a narrower door. */
+const LEAST_DOOR = 0.4;
+/** A door that is narrower already may stay so. Windows can be slits. */
+function leastWidth(e: Element): number {
+  return e.kind === 'door' ? Math.min(LEAST_DOOR, e.width) : LEAST;
+}
 /** Along a wall and up it; growing stops at the next door or window. */
 function openingRanges(e: Element, elements: Element[]): Ranges {
   const { opening } = e;
@@ -20,7 +26,11 @@ function openingRanges(e: Element, elements: Element[]): Ranges {
     .map((o): number => o.offset);
   const along = range('On this wall it can be', 0, length - e.width);
   return {
-    width: range('This wall has room for', LEAST, Math.min(length, ...next) - offset),
+    width: range(
+      'This wall has room for',
+      leastWidth(e),
+      Math.min(length, ...next) - offset,
+    ),
     depth: range('Enter', LEAST, 20),
     offset: along,
     remaining: along,

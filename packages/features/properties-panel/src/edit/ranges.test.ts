@@ -9,9 +9,14 @@ const around = { elements: [room, first, second], building: building() };
 
 describe('a door or window', () => {
   it('grows until the next one, or to the end of the wall', () => {
-    expect(rangeOf('width', first, around)).toMatchObject({ lo: 0.01, hi: 2.5 });
+    expect(rangeOf('width', first, around)).toMatchObject({ lo: 0.4, hi: 2.5 });
     expect(rangeOf('width', second, around)).toMatchObject({ hi: 2 });
     expect(rangeOf('width', second, around).why).toBe('This wall has room for');
+  });
+  it('may be a slit as a window, and as a door only if it is one already', () => {
+    const slit: typeof first = { ...first, kind: 'window' };
+    expect(rangeOf('width', slit, around).lo).toBe(0.01);
+    expect(rangeOf('width', { ...first, width: 0.3 }, around).lo).toBe(0.3);
   });
   it('slides along the whole wall, seen from either end', () => {
     expect(rangeOf('offset', first, around)).toMatchObject({ lo: 0, hi: 4.1 });
