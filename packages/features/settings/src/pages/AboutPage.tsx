@@ -48,9 +48,16 @@ function Diagnostics(): ReactElement {
           platform: window.houseDesktop?.platform ?? 'browser',
         };
         const text = JSON.stringify(facts, null, 2);
-        void download('house-diagnostics.json', text, 'application/json').then((name) => {
-          if (name) notice.say('Diagnostics exported');
-        });
+        download('house-diagnostics.json', text, 'application/json').then(
+          (name) => {
+            if (name) notice.say('Diagnostics exported');
+          },
+          () => {
+            notice.say(
+              "The file couldn't be saved. Try again, or choose another folder.",
+            );
+          },
+        );
       }}
     >
       Export diagnostics

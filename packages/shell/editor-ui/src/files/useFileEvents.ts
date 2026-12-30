@@ -5,6 +5,7 @@ import type { MenuAction } from '@house/desktop-bridge';
 import { prepareToClose, runFileOperation } from './file-operations';
 import type { NativeFilesState } from './useNativeFiles';
 import { changeFileSession } from './file-session';
+import { failureText } from './saving';
 const ON_TOP = '[role=dialog][data-open],[role=alertdialog][data-open]';
 /** Takes the value that someone is typing. */
 function takeTyped(): void {
@@ -74,11 +75,7 @@ export function usePendingFiles(store: EditorStore, files: NativeFilesState): vo
         if (pending && live) void runFileOperation(store, 'open');
       })
       .catch((error: unknown) => {
-        if (live)
-          changeFileSession({
-            message:
-              error instanceof Error ? error.message : 'Could not open requested file',
-          });
+        if (live) changeFileSession({ message: failureText('open', error) });
       });
     return (): void => {
       live = false;
