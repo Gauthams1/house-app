@@ -7,7 +7,6 @@ export interface Point {
 }
 export interface DragGesture {
   pointer: number;
-  revision: number;
   origin: Point;
   element: Element;
   before: Element[];

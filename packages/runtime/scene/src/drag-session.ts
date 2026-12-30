@@ -53,12 +53,11 @@ function grab(
   hit: Hit | undefined,
 ): DragGesture | undefined {
   if (!hit || !movesElements(session, event)) return undefined;
-  const { elements, revision, building } = session.state();
+  const { elements, building } = session.state();
   const element = elements.find((e): boolean => e.id === hit.id);
   if (!element) return undefined;
   return {
     pointer: event.pointerId,
-    revision,
     origin: { x: hit.point.x, y: hit.point.z },
     element,
     before: elements,
@@ -97,9 +96,10 @@ function drag(
     `X ${x.toFixed(2)} m, Y ${y.toFixed(2)} m. Escape puts it back.`,
   );
 }
+/** The project changed under the drag. Opening the floor of the element is no change. */
 function outdated(session: PointerSession, gesture: DragGesture): boolean {
-  const { revision, readOnly } = session.state();
-  return readOnly || revision !== gesture.revision;
+  const { elements, building, readOnly } = session.state();
+  return readOnly || elements !== gesture.before || building !== gesture.building;
 }
 export function pointerUp(session: PointerSession, event: PointerEvent): void {
   const { press } = session;
@@ -112,7 +112,7 @@ function drop(session: PointerSession, gesture: DragGesture): void {
   const { ctx, state, actions } = session;
   const fits = validGesture(gesture);
   if (fits && !outdated(session, gesture))
-    actions.commit(gesture.revision, gesture.latest);
+    actions.commit(state().revision, gesture.latest);
   else previewTransform(ctx, state().elements);
   actions.status(fits ? '' : "It doesn't fit there, so it went back.");
 }

@@ -14,7 +14,6 @@ const element = {
 };
 const gesture: DragGesture = {
   pointer: 1,
-  revision: 0,
   origin: { x: 10, y: 20 },
   element,
   before: [element],

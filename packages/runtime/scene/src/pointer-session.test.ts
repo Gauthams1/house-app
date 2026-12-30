@@ -155,3 +155,29 @@ it('pans, and moves nothing, when a drag in Move starts on nothing', () => {
   pointerUp(s, at(790));
   expect(actions.select).not.toHaveBeenCalled();
 });
+it('moves an element of another floor, which opens when it is selected', () => {
+  const s = session({ mode: 'move', activeLevel: 'L1' });
+  const before = s.state();
+  let state = before;
+  s.state = (): SpatialViewState => state;
+  // The workspace opens the floor of what is selected. That is a new revision.
+  actions.select.mockImplementation(() => {
+    state = { ...before, activeLevel: 'G', revision: before.revision + 1 };
+  });
+  drag(s);
+  pointerUp(s, at(497));
+  expect(actions.commit).toHaveBeenCalledExactlyOnceWith(
+    before.revision + 1,
+    expect.objectContaining({ id: 'F1', x: 2.9 }),
+  );
+});
+it('puts an element back when the project changed during the drag', () => {
+  const s = session({ mode: 'move' });
+  let state = s.state();
+  s.state = (): SpatialViewState => state;
+  drag(s);
+  state = { ...state, elements: [room, { ...chair, x: 1 }], revision: 8 };
+  pointerUp(s, at(497));
+  expect(actions.commit).not.toHaveBeenCalled();
+  expect(s.ctx.model.getObjectByName('F1')?.position.x).toBe(1);
+});
