@@ -17,7 +17,7 @@ export function PanelHeader({ panel, side, overlay, panels }: Props): ReactEleme
       <strong id={'house-panel-title-' + panel.id}>{panel.title}</strong>
       <small>{overlay ? 'Overlay' : 'Pinned'}</small>
       <IconButton
-        icon="pin"
+        icon="dock"
         label={(layout.pinned[side] ? 'Unpin ' : 'Pin ') + panel.title}
         aria-pressed={layout.pinned[side]}
         onClick={(): void => {

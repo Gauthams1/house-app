@@ -17,7 +17,7 @@ export function ActionsExample({
             <Icon name="build" />
             <Icon name="settings" />
             <IconButton
-              icon="home"
+              icon="project"
               label="Example home action"
               disabled={disabled}
               onClick={(): void => {

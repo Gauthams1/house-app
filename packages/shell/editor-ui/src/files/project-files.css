@@ -19,7 +19,7 @@
   min-height: 36px;
   gap: 10px;
 }
-.project-files-menu [role='menuitem'] > span:not(.house-icon) {
+.project-files-menu [role='menuitem'] > span {
   flex: 1;
 }
 .project-files-menu kbd {

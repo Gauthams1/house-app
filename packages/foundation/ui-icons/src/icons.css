@@ -1,10 +1,13 @@
+/* Drawn for 16 px: edges fall on whole or half pixels. Use 32 px where it must be larger. */
 .house-icon {
-  width: 20px;
-  height: 20px;
-  display: inline-block;
-  background-color: currentColor;
-  mask-size: contain;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.house-icon .solid {
+  fill: currentColor;
+  stroke: none;
 }

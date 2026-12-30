@@ -12,15 +12,16 @@ Icon, IconName; add shared primitives here, not per-feature.
 
 ## ui-icons (`packages/foundation/ui-icons`)
 
-Raster icon set: `Icon`, `IconName`, catalog (56 PNG assets, provenance JSON,
-sources.csv, reviewed list) and `icons.css` (`.house-icon` mask styles, imported by
-ui styles.css). Imports nothing in-repo. Add a glyph here with provenance.
+Own icon set: 123 drawings as path data in `src/drawings/`, `Icon` (inline SVG),
+`IconName`, `icons.css` (`.house-icon`, imported by ui styles.css). 16 px grid; how to
+add one is in `src/README.md`. The PNG files are the earlier set, imported by nothing.
 
 ## ui-tokens (`packages/foundation/ui-tokens`)
 
-Theme tokens: `theme.css`, `shadcn.css` (package exports `@house/ui-tokens/theme.css`,
-`/shadcn.css`) and the `UiTheme` provider. Imports nothing in-repo; `@house/ui`
-re-exports UiTheme and its styles.css imports theme.css.
+`theme.css`: all colours as `light-dark()` in one block, type, shadows; its last lines
+alias the names used before December 2026. `fonts.css`: bundled Archivo and National
+Park. `shadcn.css`: the same tokens as Tailwind names, in pixels. `UiTheme` sets
+`data-theme`. Gotcha: `editor-ui/vite.config.ts` keeps `light-dark()` in the build.
 
 ## project-model (`packages/domain/project-model`)
 

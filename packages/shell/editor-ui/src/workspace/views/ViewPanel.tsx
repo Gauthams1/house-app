@@ -30,7 +30,7 @@ export function ViewPanel({
           setView('3d');
         }}
       >
-        <Icon name="views" />
+        <Icon name="three" />
         3D Model
       </Button>
       <p>

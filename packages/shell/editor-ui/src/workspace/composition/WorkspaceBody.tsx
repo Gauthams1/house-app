@@ -42,11 +42,11 @@ export function WorkspaceBody({
               <InspectionPanel element={selection.element} select={selection.select} />
             ),
           },
-          { id: 'changes', title: 'Changes', icon: 'changes', content: <ChangesPanel /> },
+          { id: 'changes', title: 'Changes', icon: 'history', content: <ChangesPanel /> },
           {
             id: 'commands',
             title: 'Commands',
-            icon: 'commands',
+            icon: 'terminal',
             content: <CommandsPanel openSettings={openSettings} />,
           },
         ]}

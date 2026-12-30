@@ -10,7 +10,7 @@ export function LayoutToolbar({ panels }: { panels: PanelDefinition[] }): ReactE
         Adaptive Canvas <small>+ Precision BIM</small>
       </span>
       <IconButton
-        icon="focus"
+        icon="full"
         label={focused ? 'Restore panels' : 'Focus canvas'}
         onClick={(): void => {
           toggleFocus();
@@ -18,7 +18,7 @@ export function LayoutToolbar({ panels }: { panels: PanelDefinition[] }): ReactE
         }}
       />
       <IconButton
-        icon="reset"
+        icon="refresh"
         label="Reset layout"
         onClick={(): void => {
           dispatch({ type: 'reset', layout: defaultLayout(panels) });

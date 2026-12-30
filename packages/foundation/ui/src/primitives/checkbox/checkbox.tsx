@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 import { cn } from '../../lib/cn';
-import { PrimitiveGlyph } from '../primitive-glyph';
+import { Icon } from '@house/ui-icons';
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props): ReactElement {
   return (
@@ -17,7 +17,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props): ReactE
         data-slot="checkbox-indicator"
         className="grid place-content-center text-current transition-none [&>svg]:size-3.5"
       >
-        <PrimitiveGlyph icon="check" />
+        <Icon name="check" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

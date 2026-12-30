@@ -19,7 +19,7 @@ export function ProjectSearch({
       </div>
       <label className="project-search">
         <span className="sr-only">Search projects</span>
-        <Icon name="search" />
+        <Icon name="find" />
         <Input
           type="search"
           placeholder="Find a project…"

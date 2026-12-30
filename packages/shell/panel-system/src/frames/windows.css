@@ -53,10 +53,6 @@
   display: grid;
   place-items: center;
 }
-.house-panel-header .house-icon {
-  width: 16px;
-  height: 16px;
-}
 .house-panel-body {
   flex: 1;
   min-height: 0;

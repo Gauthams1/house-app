@@ -32,10 +32,6 @@
   font-size: 10px;
   color: var(--muted);
 }
-.project-preview-heading .house-icon {
-  width: 14px;
-  height: 14px;
-}
 .project-preview-heading .project-current {
   color: var(--ink);
   background: var(--surface);

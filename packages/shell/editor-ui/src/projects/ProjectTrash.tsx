@@ -10,7 +10,7 @@ export function ProjectTrash({ projects }: { projects: SavedProject[] }): ReactE
       className="project-trash"
       summary={
         <>
-          <Icon name="files" />
+          <Icon name="delete" />
           Trash <span className="trash-count">{projects.length}</span>
         </>
       }

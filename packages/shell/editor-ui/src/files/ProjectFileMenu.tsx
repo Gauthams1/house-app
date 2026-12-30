@@ -19,7 +19,7 @@ export function ProjectFileMenu(): ReactElement {
       <DropdownMenuTrigger
         render={
           <Button className="project-files-trigger">
-            <Icon name="files" />
+            <Icon name="file" />
             Project files
           </Button>
         }

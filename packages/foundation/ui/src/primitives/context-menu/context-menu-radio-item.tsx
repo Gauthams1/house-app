@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
 import { cn } from '../../lib/cn';
-import { PrimitiveGlyph } from '../primitive-glyph';
+import { Icon } from '@house/ui-icons';
 
 function ContextMenuRadioItem({
   className,
@@ -23,7 +23,7 @@ function ContextMenuRadioItem({
     >
       <span className="pointer-events-none absolute right-2">
         <ContextMenuPrimitive.RadioItemIndicator>
-          <PrimitiveGlyph icon="check" />
+          <Icon name="check" />
         </ContextMenuPrimitive.RadioItemIndicator>
       </span>
       {children}

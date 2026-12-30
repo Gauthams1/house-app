@@ -13,7 +13,7 @@ export function AssetPreview({ asset, loading, placeable }: Props): ReactElement
         <img loading={loading} src={asset.texture} alt={asset.name} />
       ) : (
         <span className="footprint-symbol">
-          <Icon name={placeable ? 'assets' : 'views'} />
+          <Icon name={placeable ? 'library' : 'model'} />
         </span>
       )}
     </div>

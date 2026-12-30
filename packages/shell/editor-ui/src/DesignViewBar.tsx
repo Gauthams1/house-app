@@ -18,7 +18,7 @@ export function DesignViewBar({ view, setView }: Props): ReactElement {
             setView('plan');
           }}
         >
-          <Icon name="model" />
+          <Icon name="plan" />
           2D Plan
         </Button>
         <Button
@@ -28,7 +28,7 @@ export function DesignViewBar({ view, setView }: Props): ReactElement {
             setView('3d');
           }}
         >
-          <Icon name="views" />
+          <Icon name="three" />
           Whole house 3D
         </Button>
       </div>
@@ -44,7 +44,7 @@ export function DesignViewBar({ view, setView }: Props): ReactElement {
           dispatch({ type: 'open', id: 'assets' });
         }}
       >
-        <Icon name="assets" />
+        <Icon name="library" />
         Add assets
       </Button>
     </div>

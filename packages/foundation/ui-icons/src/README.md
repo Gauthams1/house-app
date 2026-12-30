@@ -1,26 +1,23 @@
-# Raster UI icons
+# Home icons
 
-Google Material Icons Outlined, downloaded as official 48 × 48 transparent PNGs.
-Source: https://github.com/google/material-design-icons
-Revision: 49d4db35df873165d6bd6ba09b063c7dafbac2f4
-License: Apache 2.0; the complete upstream text is in LICENSE.txt.
+123 icons drawn for Home on a 16 × 16 grid, stroke 1.5, edges on whole or half
+pixels. Solid parts are what a section cuts or what the icon is about; lines are the
+rest. Building parts look like their plan symbol, so the tree, the Build tools and
+the drawing agree.
 
-sources.csv records each role, pinned download URL, SHA-256 and dimensions.
-The window role uses grid_on as a pane-grid symbol. Ramp uses ramp_right.
+- `drawings/`: path data in four groups (structure, contents, actions, views). Each
+  icon has `line`, `solid` or `cut` (a fill with holes); see `drawing.ts`.
+- `catalog.ts`: `IconName`, `iconNames`, `drawingOf`.
+- `Icon.tsx`: inline SVG in the colour of the text beside it, so themes, selected and
+  disabled states need no extra rule. Show it at 16 px, or 32 px where larger.
+- Icons are decorative and hidden from assistive tools. Name the control.
 
-Icon renders a local PNG alpha mask tinted with currentColor. This keeps light,
-dark, selected and disabled states aligned with the existing theme tokens.
-Vite bundles the PNGs with the desktop application; no runtime CDN is involved.
-These files replace UI icon SVG paths, not the architectural plan geometry.
-Keep controls labelled: icon spans are decorative and hidden from assistive tools.
+To add one: draw it on the grid, put the path data in the right group, run the tests.
 
-## Reviewed semantic collection — 18 October 2026
+Origin: drawn for this project in the December 2026 redesign (`docs/screen-audit/DESIGN.md`).
+No third-party paths.
 
-The hierarchy and project-file refinement adds42 reviewed type/action PNGs from
-Google Material Symbols Outlined and Lucide brick-wall. These replace generic
-building glyphs with actual room/floor/wall/opening/furniture/file meanings.
-OpenDesign artifact: hierarchy-sidebar/index.html, run3f70db3c-f989-42d4-b65e-bb62bdb307db.
-Runtime uses48px PNG masks at18px; acquisition SVGs are not shipped.
-Source URLs, original and raster hashes, licenses and dimensions: provenance/.
-Lucide/Feather license: LICENSE-LUCIDE.txt. Both licenses bundled in public/third-party.
-Source workspace assets/ remains unchanged.
+## Earlier set
+
+`assets/*.png`, `sources.csv`, `provenance/` and the two licence files belong to the
+Google Material and Lucide set used until December 2026. Nothing imports them any more.

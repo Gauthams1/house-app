@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cn } from '../../lib/cn';
-import { PrimitiveGlyph } from '../primitive-glyph';
+import { Icon } from '@house/ui-icons';
 
 function DropdownMenuRadioItem({
   className,
@@ -26,7 +26,7 @@ function DropdownMenuRadioItem({
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <MenuPrimitive.RadioItemIndicator>
-          <PrimitiveGlyph icon="check" />
+          <Icon name="check" />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}

@@ -1,34 +1,33 @@
 import type { Element, ElementKind } from '@house/editor-state';
 import type { IconName } from '@house/ui';
-const componentIcons: Partial<Record<string, IconName>> = {
-  wall: 'wall',
-  slab: 'slab',
-  gate: 'gate',
-  path: 'path',
-  lawn: 'landscape',
-  planting: 'landscape',
-  light: 'light',
-  roof: 'building',
-  boundary: 'wall',
-};
-type IconResolver = (element: Element) => IconName;
-
-function carOr(icon: IconName): IconResolver {
-  return (element): IconName => (element.assetId?.startsWith('CAR-') ? 'car' : icon);
-}
-
-const iconByKind: Record<ElementKind, IconResolver> = {
-  component: (element): IconName =>
-    componentIcons[element.architecture?.type ?? ''] ?? 'building',
-  stair: (): IconName => 'stair',
-  void: (): IconName => 'floor',
-  room: carOr('room'),
-  door: carOr('door'),
-  furniture: carOr('furniture'),
-  window: carOr('window'),
-  ramp: carOr('ramp'),
+/** Asset id starts with; the first match wins, so single assets come before their family. */
+const assetIcons: [string, IconName][] = [
+  ['KIT-001', 'kitchen'],
+  ['KIT-002', 'kitchen'],
+  ['KIT-', 'bath'],
+  ['CAR-', 'vehicle'],
+  ['VEH-', 'vehicle'],
+  ['LAND-', 'planting'],
+  ['LGT-', 'light'],
+  ['DEC-', 'decor'],
+  ['SRV-', 'services'],
+  ['SITE-001', 'solar'],
+  ['SITE-', 'environment'],
+];
+const kindIcons: Record<ElementKind, IconName> = {
+  component: 'building',
+  stair: 'stairs',
+  void: 'void',
+  room: 'room',
+  door: 'door',
+  furniture: 'furniture',
+  window: 'window',
+  ramp: 'ramp',
 };
 
 export function elementIcon(element: Element): IconName {
-  return iconByKind[element.kind](element);
+  if (element.kind === 'component')
+    return element.architecture?.type ?? kindIcons.component;
+  const asset = assetIcons.find(([start]) => element.assetId?.startsWith(start));
+  return asset?.[1] ?? kindIcons[element.kind];
 }

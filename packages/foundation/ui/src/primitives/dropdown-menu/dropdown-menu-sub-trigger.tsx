@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cn } from '../../lib/cn';
-import { PrimitiveGlyph } from '../primitive-glyph';
+import { Icon } from '@house/ui-icons';
 
 function DropdownMenuSubTrigger({
   className,
@@ -22,7 +22,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <PrimitiveGlyph icon="right" className="cn-rtl-flip ml-auto" />
+      <Icon name="chevron-right" className="ml-auto" />
     </MenuPrimitive.SubmenuTrigger>
   );
 }

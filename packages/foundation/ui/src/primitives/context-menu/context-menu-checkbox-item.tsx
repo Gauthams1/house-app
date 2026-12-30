@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
 import { cn } from '../../lib/cn';
-import { PrimitiveGlyph } from '../primitive-glyph';
+import { Icon } from '@house/ui-icons';
 
 function ContextMenuCheckboxItem({
   className,
@@ -25,7 +25,7 @@ function ContextMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute right-2">
         <ContextMenuPrimitive.CheckboxItemIndicator>
-          <PrimitiveGlyph icon="check" />
+          <Icon name="check" />
         </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}

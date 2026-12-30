@@ -8,7 +8,7 @@ export const fileMenuItems: {
 }[] = [
   { action: 'open', label: 'Open project…', icon: 'open', shortcut: '⌘O' },
   { action: 'save', label: 'Save', icon: 'save', shortcut: '⌘S' },
-  { action: 'saveAs', label: 'Save as…', icon: 'saveAs', shortcut: '⇧⌘S' },
+  { action: 'saveAs', label: 'Save as…', icon: 'save-as', shortcut: '⇧⌘S' },
   { action: 'import', label: 'Import project…', icon: 'import', shortcut: '' },
   { action: 'export', label: 'Export copy…', icon: 'export', shortcut: '' },
 ];

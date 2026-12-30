@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
 import { cn } from '../../lib/cn';
-import { PrimitiveGlyph } from '../primitive-glyph';
+import { Icon } from '@house/ui-icons';
 
 function ContextMenuSubTrigger({
   className,
@@ -22,7 +22,7 @@ function ContextMenuSubTrigger({
       {...props}
     >
       {children}
-      <PrimitiveGlyph icon="right" className="cn-rtl-flip ml-auto" />
+      <Icon name="chevron-right" className="ml-auto" />
     </ContextMenuPrimitive.SubmenuTrigger>
   );
 }

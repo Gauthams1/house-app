@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cn } from '../../lib/cn';
 import { Button } from '../button';
-import { PrimitiveGlyph } from '../primitive-glyph';
+import { Icon } from '@house/ui-icons';
 import { DialogPortal } from './dialog-portal';
 import { DialogOverlay } from './dialog-overlay';
 
@@ -33,7 +33,7 @@ function DialogContent({
               <Button variant="ghost" className="absolute top-2 right-2" size="icon-sm" />
             }
           >
-            <PrimitiveGlyph icon="close" />
+            <Icon name="close" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}

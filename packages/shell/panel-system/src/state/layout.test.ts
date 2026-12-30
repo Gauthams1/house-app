@@ -5,11 +5,11 @@ import { layoutReducer } from './layout-reducer';
 import type { PanelDefinition } from '../contracts/panels';
 const panels: PanelDefinition[] = [
   { id: 'model', title: 'Model', icon: 'model', side: 'left', initiallyOpen: true },
-  { id: 'assets', title: 'Assets', icon: 'assets', side: 'left' },
+  { id: 'assets', title: 'Assets', icon: 'library', side: 'left' },
   {
     id: 'properties',
     title: 'Properties',
-    icon: 'properties',
+    icon: 'selection',
     side: 'right',
     initiallyOpen: true,
   },

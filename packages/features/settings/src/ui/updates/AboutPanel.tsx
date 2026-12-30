@@ -12,7 +12,6 @@ export function AboutPanel(): ReactElement {
   return (
     <div className="settings-control">
       <p>Home · 0.0.0 development build</p>
-      <p>Icons: Google Material Icons Outlined · Apache License 2.0</p>
       <p>Type: Archivo and National Park · SIL Open Font License 1.1</p>
       <Button
         type="button"

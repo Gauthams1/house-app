@@ -8,8 +8,8 @@
   background: var(--surface);
 }
 .project-empty > .house-icon {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   color: var(--muted);
   margin-bottom: 16px;
 }
@@ -39,10 +39,6 @@
 }
 .project-trash .house-disclosure-trigger:hover {
   background: var(--surface);
-}
-.project-trash .house-icon {
-  width: 15px;
-  height: 15px;
 }
 .trash-count {
   padding: 1px 6px;

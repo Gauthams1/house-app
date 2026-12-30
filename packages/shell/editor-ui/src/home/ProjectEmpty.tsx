@@ -9,7 +9,7 @@ export function ProjectEmpty({
 }): ReactElement {
   return (
     <div className="project-empty">
-      <Icon name={query ? 'search' : 'project'} />
+      <Icon name={query ? 'find' : 'project'} />
       <h3>{query ? 'No matching projects' : 'Your next house starts here'}</h3>
       <p>
         {query
