@@ -34,6 +34,7 @@ export const LibraryPanel = memo(function LibraryPanel({
       <ItemFoot
         item={library.chosen}
         selected={selected}
+        nothing={!library.found.items.length}
         showOffline={(): void => {
           library.choose(undefined);
           library.change({ offline: true, category: '' });

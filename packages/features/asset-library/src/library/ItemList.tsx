@@ -59,18 +59,11 @@ export function ItemList({ library, list, draw }: Props): ReactElement {
 /** Says when nothing fits, and where the rest of what you typed is. */
 function Elsewhere({ library }: { library: Library }): ReactElement | null {
   const { found, shown, change } = library;
-  const typed = shown.typed.trim();
-  const more = found.elsewhere > 0 && (typed || !found.items.length);
+  const more = found.elsewhere > 0 && (shown.typed.trim() || !found.items.length);
   if (found.items.length > 0 && !more) return null;
   return (
     <div className="library-none">
-      {!found.items.length && (
-        <p>
-          {typed
-            ? `Nothing here matches “${typed}”.`
-            : 'Nothing in this category is available offline.'}
-        </p>
-      )}
+      {!found.items.length && <p>{nothingFound(library)}</p>}
       {more && (
         <Button
           variant="secondary"
@@ -83,6 +76,16 @@ function Elsewhere({ library }: { library: Library }): ReactElement | null {
       )}
     </div>
   );
+}
+/** Says where was searched, because the category stays chosen while you type. */
+function nothingFound({ found, shown }: Library): string {
+  const { category, offline } = shown;
+  const typed = shown.typed.trim();
+  if (!typed) return 'Nothing in this category is available offline.';
+  const what = offline ? 'Nothing available offline' : 'Nothing';
+  return found.elsewhere
+    ? `${what} in ${category} matches “${typed}”.`
+    : `${what} in the library matches “${typed}”. Try another name.`;
 }
 /** Other filters start at the top. An item chosen elsewhere comes into sight. */
 function useScroll(

@@ -23,11 +23,15 @@ interface Actions {
 interface Props extends Actions {
   item: LibraryItem | undefined;
   selected: Element | undefined;
+  /** Nothing is listed, so there is nothing to choose. */
+  nothing: boolean;
 }
 const VIEW_ONLY = 'View only. Reviewers can’t change the model.';
 /** What the chosen item is, and the button that brings it into the project. */
-export function ItemFoot({ item, selected, ...actions }: Props): ReactElement {
+export function ItemFoot(props: Props): ReactElement | null {
+  const { item, selected, nothing, ...actions } = props;
   const { readOnly } = useWorkspace();
+  if (!item && nothing && !readOnly) return null;
   if (!item)
     return (
       <div className="library-foot">
@@ -61,7 +65,7 @@ function Facts({ item }: { item: LibraryItem }): ReactElement {
     </p>
   );
 }
-type UseProps = Props & { item: LibraryItem };
+type UseProps = Omit<Props, 'nothing'> & { item: LibraryItem };
 function Use({ item, selected, showOffline, back }: UseProps): ReactNode {
   switch (itemUse(item)) {
     case 'place':
