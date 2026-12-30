@@ -22,6 +22,7 @@ import {
   workspacePolicyChanged,
 } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
+import { keepReplacedHouses } from './projects/restore-version';
 import {
   recoveredProject,
   writeRecovery,
@@ -100,6 +101,7 @@ export function createRendererStore(): EditorStore {
   trackProjectViews(store);
   persist(store);
   installApplicationCommands(store);
+  keepReplacedHouses(store);
   store.subscribe((): void => {
     enforcePolicy(store);
     persist(store);

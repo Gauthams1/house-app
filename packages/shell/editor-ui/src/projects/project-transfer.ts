@@ -2,7 +2,7 @@ import { encodeHouseFile } from '@house/project-model';
 import { appSession, changeAppSession, subscribeAppSession } from '@house/editor-react';
 import { preserveUnreadableRecovery } from './unreadable-recovery';
 import { activeLevelChanged, parseProject, projectFileOpened } from '@house/editor-state';
-import type { EditorStore, ProjectFile } from '@house/editor-state';
+import type { EditorStore, ProjectFile, RootState } from '@house/editor-state';
 import {
   activeProjectId,
   createLibraryProject,
@@ -17,7 +17,9 @@ import {
 } from './project-library-storage';
 import type { Views } from './project-library-storage';
 export function currentProject(store: EditorStore): ProjectFile {
-  const state = store.getState();
+  return projectIn(store.getState());
+}
+export function projectIn(state: RootState): ProjectFile {
   return {
     version: 1,
     name: state.preferences.projectName,

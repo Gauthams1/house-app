@@ -4,6 +4,10 @@ import type { BuildingCommand } from '@house/project-model';
 import type { WorkspaceState } from './workspace-types';
 import { contents, record, restore } from './workspace-types';
 import { commandMessage } from './command-error';
+/** The name of the step that puts another house in the place of this one. */
+export const houseReplaced = 'House replaced';
+const startsOver = (command: BuildingCommand): boolean =>
+  command.type === 'batch' ? command.commands.some(startsOver) : command.type === 'new';
 function apply(state: WorkspaceState, command: BuildingCommand): void {
   const before = contents(state);
   const file = { version: 1 as const, name: 'Project', ...before };
@@ -12,7 +16,7 @@ function apply(state: WorkspaceState, command: BuildingCommand): void {
   record(state);
   restore(state, {
     ...next,
-    ...(command.type === 'new' ? { step: 'House replaced' } : {}),
+    ...(startsOver(command) ? { step: houseReplaced } : {}),
   });
 }
 export const buildingReducers = {
