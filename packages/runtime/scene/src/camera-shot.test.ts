@@ -7,6 +7,7 @@ import {
   fitScene,
   followFloor,
   keepPicture,
+  moveAlong,
   restoreShot,
   stepCamera,
   subjectPoints,
@@ -70,6 +71,13 @@ function corners({ ctx, canvas }: Stage): { x: number; y: number }[] {
     };
   });
 }
+/** The picture is where it was, or that much further to the right. */
+function expectPicture(at: Stage, before: { x: number; y: number }[], right = 0): void {
+  corners(at).forEach((point, i) => {
+    expect(point.x).toBeCloseTo((before[i]?.x ?? 0) + right, 3);
+    expect(point.y).toBeCloseTo(before[i]?.y ?? 0, 3);
+  });
+}
 function edges(at: Stage): Record<'left' | 'right' | 'top' | 'bottom', number> {
   const [xs, ys] = [corners(at).map((p) => p.x), corners(at).map((p) => p.y)];
   const { left, top, width, height } = at.canvas;
@@ -81,14 +89,8 @@ function edges(at: Stage): Record<'left' | 'right' | 'top' | 'bottom', number> {
   };
 }
 const views: BuildingView[] = [
-  'exterior',
-  'cutaway',
-  'interior',
-  'section',
-  'site',
-  'stacked',
-  'active',
-  'roof',
+  ...(['exterior', 'cutaway', 'interior', 'section'] as const),
+  ...(['site', 'stacked', 'active', 'roof'] as const),
 ];
 const sizes = [
   [864, 737],
@@ -110,20 +112,20 @@ it.each(views)('frames all of the house with a small margin: %s', (view) => {
     ).toBeLessThan(2);
   }
 });
-it.each(views)(
-  'frames the house beside a tray that floats over the picture: %s',
-  (view) => {
-    coverRight('302px');
-    const at = stage(view);
-    const free = edges(at);
-    const margin = marginOf({ width: lens.width - 302, height: lens.height, open: 1 });
-    expect(free.right).toBeGreaterThan(302 + margin - 1);
-    expect(Math.min(...Object.values(free))).toBeGreaterThan(margin - 1);
-  },
-);
-it('stands the views from outside on the lower edge of the picture', () => {
-  for (const view of ['exterior', 'cutaway', 'interior'] as const)
-    expect(edges(stage(view)).bottom).toBeCloseTo(marginOf({ ...lens, open: 1 }), 0);
+it.each(views)('frames the house beside a tray that floats over it: %s', (view) => {
+  coverRight('302px');
+  const at = stage(view);
+  const free = edges(at);
+  const margin = marginOf({ width: lens.width - 302, height: lens.height, open: 1 });
+  expect(free.right).toBeGreaterThan(302 + margin - 1);
+  expect(Math.min(...Object.values(free))).toBeGreaterThan(margin - 1);
+});
+it('stands the views from outside a little below the middle of the picture', () => {
+  const { top, bottom } = edges(stage('exterior'));
+  expect(bottom).toBeGreaterThan(2 * marginOf({ ...lens, open: 1 }));
+  expect(top).toBeGreaterThan(1.5 * bottom);
+  const cut = edges(stage('section'));
+  expect(cut.top).toBeCloseTo(cut.bottom, 0);
 });
 it('keeps the picture where it is while a tray opens or hides', () => {
   const at = stage('exterior');
@@ -131,12 +133,24 @@ it('keeps the picture where it is while a tray opens or hides', () => {
   const from = at.ctx.camera.position.clone();
   Object.assign(at.canvas, { left: 0, width: 1112 });
   keepPicture(at.ctx);
-  corners(at).forEach((point, i) => {
-    expect(point.x).toBeCloseTo(before[i]?.x ?? 0, 3);
-    expect(point.y).toBeCloseTo(before[i]?.y ?? 0, 3);
-  });
+  expectPicture(at, before);
   expect(at.ctx.camera.position.distanceTo(from)).toBeCloseTo(0);
 });
+it.each([1, 1.3])(
+  'takes the picture along with the canvas, zoomed %s times',
+  (nearer) => {
+    const at = stage('exterior');
+    stepCamera(at.ctx, { nearer });
+    const before = corners(at);
+    at.canvas.left -= 288;
+    moveAlong(at.ctx);
+    expectPicture(at, before, -288);
+    // A tray that opens later covers a part of the picture where it is by then.
+    at.canvas.width -= 200;
+    keepPicture(at.ctx);
+    expectPicture(at, before, -288);
+  },
+);
 it('frames again in another window, unless somebody moved the camera', () => {
   const [framed, moved] = [stage('exterior'), stage('exterior')];
   stepCamera(moved.ctx, { right: 0.4, nearer: 1.3 });
@@ -158,10 +172,7 @@ it('gives back the camera of an earlier visit, also beside other trays', () => {
   const later = stage('cutaway');
   Object.assign(later.canvas, { left: 0, width: 1112 });
   if (shot) restoreShot(later.ctx, shot);
-  corners(later).forEach((point, i) => {
-    expect(point.x).toBeCloseTo(before[i]?.x ?? 0, 3);
-    expect(point.y).toBeCloseTo(before[i]?.y ?? 0, 3);
-  });
+  expectPicture(later, before);
 });
 it('goes up with the current floor and keeps a camera that somebody placed', () => {
   const { ctx } = stage('active');

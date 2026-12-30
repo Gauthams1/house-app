@@ -14,6 +14,7 @@ import {
   cameraShot,
   fitScene,
   followFloor,
+  moveAlong,
   restoreShot,
   stepCamera,
 } from './camera-shot';
@@ -32,6 +33,8 @@ export interface MountedScene {
   settings: (value: RenderSettings) => void;
   /** Frames the view again. */
   fit: () => void;
+  /** The canvas has another place, because something beside it came or went. */
+  moved: () => void;
   step: (by: { right?: number; up?: number; nearer?: number }) => void;
   shot: () => CameraShot | undefined;
   capture: () => Promise<Blob>;
@@ -83,6 +86,9 @@ function handleOf(running: Running): Omit<MountedScene, 'dispose'> {
     },
     fit: (): void => {
       frame(ctx, start.state());
+    },
+    moved: (): void => {
+      moveAlong(ctx);
     },
     step: (by): void => {
       stepCamera(ctx, by);

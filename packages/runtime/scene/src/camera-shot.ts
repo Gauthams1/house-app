@@ -16,7 +16,7 @@ const directions: Record<BuildingView, [number, number, number]> = {
   active: [0.65, 0.95, -0.65],
   roof: [0.6, 1.15, -0.8],
 };
-/** These stand on the lower edge of the picture, like a model on a table. */
+/** These stand a little low in the picture, like a model on a table. */
 const standing = new Set<BuildingView>(['exterior', 'cutaway', 'interior']);
 /** The earth hides everything below, in metres. */
 const GROUND = -0.25;
@@ -72,6 +72,12 @@ export function keepPicture(ctx: Host): void {
     apply(ctx, { ...now, ...place, cut });
   } else if (now.framed) fitScene(ctx, now.view, now.floor);
   else apply(ctx, { ...now, ...place, ...rescaled(now, place.canvas) });
+}
+/** After something else took a place beside the canvas. The picture goes where it goes. */
+export function moveAlong(ctx: Host): void {
+  const now = cameraShot(ctx);
+  if (now?.framed) fitScene(ctx, now.view, now.floor);
+  else if (now) apply(ctx, { ...now, ...canvasPlace(ctx) });
 }
 /** Keeps the size of the subject while the angle of view changes. */
 export function changeOpening(ctx: Host, fov: number): void {

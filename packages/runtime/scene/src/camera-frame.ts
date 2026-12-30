@@ -24,6 +24,8 @@ interface Extent {
   top: number;
 }
 const NEAREST = 6;
+/** A house stands a little low: 0 is in the middle, 1 on the lower edge of the picture. */
+const LOW = 0.35;
 export function openingOf(fov: number): number {
   return Math.tan((fov * Math.PI) / 360);
 }
@@ -47,15 +49,19 @@ export function framePoints(
   const distance = fitDistance(seen, lens);
   const extent = extentAt(seen, distance);
   const scale = lens.height / (2 * lens.open);
-  const margin = marginOf(lens);
-  const y = foot
-    ? -extent.bottom * scale - lens.height / 2 + margin
-    : (-(extent.bottom + extent.top) / 2) * scale;
   return {
     target,
     position: target.clone().addScaledVector(axes.back, distance),
-    shift: { x: ((extent.left + extent.right) / 2) * scale, y },
+    shift: {
+      x: ((extent.left + extent.right) / 2) * scale,
+      y: -((extent.bottom + extent.top) / 2) * scale - (foot ? sunk(extent, lens) : 0),
+    },
   };
+}
+/** How far below the middle of the picture a subject stands, in pixels. */
+function sunk(extent: Extent, lens: Lens): number {
+  const size = ((extent.top - extent.bottom) * lens.height) / (2 * lens.open);
+  return LOW * Math.max(0, (lens.height - size) / 2 - marginOf(lens));
 }
 export function marginOf({ width, height }: Lens): number {
   return Math.min(28, Math.max(12, Math.min(width, height) * 0.035));

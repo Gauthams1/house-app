@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { StripButton } from '@house/workspace-shell';
 import { RenderPanel } from './render-studio/RenderPanel';
-import { useOverlayPanel } from './render-studio/render-panel-hooks';
+import { useOverlayPanel, usePictureMoved } from './render-studio/render-panel-hooks';
 import { ThreeStage } from './three/ThreeStage';
 import { ThreeStrip } from './three/ThreeStrip';
 import { useSceneNews } from './three/scene-news';
@@ -24,6 +24,7 @@ export function ThreeCanvas({ selected, select }: Props): ReactElement {
   const state = useThreeState({ selected, mode, buildingView: view });
   const scene = useThreeScene({ host, project, state, actions: news.actions });
   const [settings, trigger] = useOverlayPanel();
+  usePictureMoved(settings.open, scene.moved);
   useZoomKeys(scene.zoom);
   return (
     <section className="three" aria-label="3D design view">
