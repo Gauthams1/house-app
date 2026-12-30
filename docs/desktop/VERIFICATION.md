@@ -18,7 +18,7 @@ running app, and read the files on the disk afterwards.
 | Closing, quitting | The last change is written first, within 0.3 s. One question when something would be lost. A page that hangs or has crashed is closed after 3 s                                                                                                         |
 | Crash             | SIGKILL right after the bar said Saved: everything is there, in Home and in the file                                                                                                                                                                    |
 | Coming back       | Project, floor, view and trays. An earlier version can be restored, and one Undo takes that back                                                                                                                                                        |
-| 3D                | A house of 139 elements: first picture after 3.5 s, at rest after 5.8 s (packaged 4.6 and 7.4 s). 33 surface pictures read from the app itself, none failed. Eight views, moving, Render settings                                                       |
+| 3D                | Opens nearly as fast as in Chrome. Only the very first time on a Mac is slow (figures below). 33 surface pictures read from the app itself, none failed. Eight views, moving, Render settings                                                           |
 | Exports           | Drawing (20 m are 200 mm at 1:100), schedule, project file, wall quantities, drawing standards, diagnostics and the 3D image are on the disk before Home says so. Nothing is said after Cancel; a locked folder is said                                 |
 | Settings          | Connections: start, port in use, test (49 tools), refusal without the token, stop. Files & recovery, About. Light and dark                                                                                                                              |
 
@@ -27,6 +27,27 @@ Not tried: full screen; moving the window by hand; the open and save panels of m
 restart (only `terminate:`, which macOS calls then); Developer ID signing, notarization
 and Gatekeeper on a downloaded copy; the DMG and the ZIP; VoiceOver; a second Mac; the
 check for updates.
+
+### How long 3D takes to open
+
+Packaged app on an M1 Pro, 1440 × 900, medians of three runs, from the click on 3D until
+the graphics card had finished the first picture, and until the view was at rest. In
+brackets the times before all shaders of the house were asked for together.
+
+| When                                | Henderson, 139 elements        | Reference villa, 175 elements  |
+| ----------------------------------- | ------------------------------ | ------------------------------ |
+| First 3D after a start              | 0.65 s, rest 1.1 s (0.70, 1.2) | 0.75 s, rest 1.3 s (0.78, 1.4) |
+| 3D again, after the plan            | 0.28 s, rest 0.7 s (0.35, 0.8) | 0.48 s, rest 0.9 s (0.56, 0.9) |
+| The very first 3D of Home on a Mac  | 3.2 s, rest 4.2 s (4.5, 5.4)   | 3.1 s, rest 5.4 s (4.2, 5.8)   |
+| Headless Chrome, first 3D of a page | 0.56 s, rest 1.2 s (0.62, 1.3) | 0.63 s, rest 1.4 s (0.68, 1.5) |
+
+The very first time, macOS translates the 26 shader programs and keeps them for the app.
+Before the change that took 4.7 of 6.0 s in the run that was looked at closely. The window
+does not answer meanwhile, now for 2.1 s at a stretch instead of 3.4 s. Every run began
+with an emptied shader cache of the test app, not on a new Mac. Reading files is not the
+cause: nine calls bring 19.3 MB in less than 20 ms, and the surface pictures arrive after
+the first picture. Not proven, because single runs overlap: that the villa rests sooner the
+very first time, and that it opens sooner after a start.
 
 The sections below are from 18 October 2026. They describe the app of that day, which was
 still called House.

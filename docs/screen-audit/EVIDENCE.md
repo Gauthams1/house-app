@@ -171,9 +171,10 @@ This replaces every "Not run: the desktop app" above.
 - **By script**: 92 acceptance checks in the desktop app, 66 of them also in Chrome; every tip by keyboard at three sizes
   and in 3D; 64 views of the production build in both themes without an error or a request to the outside.
 - axe finds nothing on the pages; for an open menu it advises a landmark, which menus do not have.
-- Full check: 1874 tests in 270 files, types, lint, format and build. Production build in Chrome, villa: 3D shows its
+- Full check: 1875 tests in 271 files, types, lint, format and build. Production build in Chrome, villa: 3D shows its
   first picture after 0.5 s and rests after 1.5 s; eight views at 60 frames a second, 59 to 60 at Retina resolution.
-  The Mac app needs longer for a bigger house: 3.5 s and 5.8 s with the 139 elements of Henderson.
+  The Mac app is nearly as quick. Only the very first 3D on a Mac takes 3 s, it was 4.5 s: macOS translates the shaders
+  then ([figures](../desktop/VERIFICATION.md#how-long-3d-takes-to-open)).
 
 Limits:
 

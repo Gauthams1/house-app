@@ -25,6 +25,7 @@ export class RenderPipeline {
   private readonly output = new OutputPass();
   private readonly mask: OcclusionMask;
   private faded = true;
+  private asked = false;
   constructor(private readonly ctx: SceneContext) {
     this.highlight = new Highlight(ctx);
     this.occlusion = new GTAOPass(ctx.scene, ctx.camera, 1, 1);
@@ -44,10 +45,21 @@ export class RenderPipeline {
     this.prepare();
     if (plain) this.highlight.fill.visible = false;
     renderer.setRenderTarget(this.picture);
+    if (!this.asked) this.askForShaders();
     renderer.render(scene, camera);
     const lit = this.contact() ? this.shade() : this.picture;
     this.output.render(renderer, this.shaded, lit, 0, false);
     if (!plain) this.highlight.draw();
+  }
+  /**
+   * Asks for the shaders of the whole house together, before its first picture. While it
+   * draws, three asks for one, waits for it and only then comes to the next. That takes
+   * seconds the first time on a Mac, when macOS has to translate every one of them.
+   */
+  private askForShaders(): void {
+    this.asked = true;
+    const { renderer, scene, camera } = this.ctx;
+    renderer.compile(scene, camera);
   }
   /** Brings sizes, colours, places and marks up to date. */
   private prepare(): void {
