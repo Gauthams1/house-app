@@ -65,6 +65,8 @@ storeys → pieces (blocks) → paint order (viewer south-west) → faces merged
 one em is a metre; `modelSize` gives the size without drawing; `EmptyPlot` outlines a plot.
 sheet/ draws the exported sheet in mm from the plan's own shapes (`loadSheets()`, own chunk). Gotcha: the
 shapes it reads stay free of hooks, and a class without a rule in `sheet/pens.ts` is not drawn.
+Editing: `usePlanEditor` joins figures/ (measures you type into), moving/ (snap, guides, sliding openings),
+keyboard/, marks/ and strip/ (the hint). A held element lives in local state until the release commits one step.
 
 ## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 
@@ -75,7 +77,8 @@ in editor-ui's workspace/composition/PanelContents.
 
 ## Feature packages (`packages/{building-controls,asset-library,project-browser,settings,properties-panel}`)
 
-Per-domain editors and panels, all above editor-react. properties-panel also
+Per-domain editors and panels, all above editor-react. project-browser lists a floor by room
+(`roomOf` in project-model decides). properties-panel: a set of fields per kind of element; also
 imports building-controls. Gotcha: keep domain concepts separate — plot ≠
 building ≠ level ≠ space ≠ opening; interior ≠ exterior finishes.
 

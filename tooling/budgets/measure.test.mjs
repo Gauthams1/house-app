@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, URL } from 'node:url';
@@ -6,6 +6,9 @@ import { join } from 'node:path';
 import { afterEach, expect, it } from 'vitest';
 import { measureWorkspace } from './measure.mjs';
 const roots = [];
+const policy = JSON.parse(
+  readFileSync(new URL('./policy.json', import.meta.url), 'utf8'),
+);
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'house-budget-'));
   roots.push(root);
@@ -46,14 +49,8 @@ it('counts physical source lines consistently and excludes test/build/dependency
 
 function workspace(path, count) {
   const root = fixture();
-  for (const unit of [
-    'foundation/ui',
-    'domain/project-model',
-    'shell/editor-ui',
-    'runtime/scene',
-  ])
-    write(root, `packages/${unit}/src/base.ts`);
-  write(root, 'apps/desktop/src/base.ts');
+  // The gate refuses a policy for a package that is not there.
+  for (const unit of Object.keys(policy.packages)) write(root, `${unit}/src/base.ts`);
   for (let i = 1; i < count; i += 1)
     write(root, `${path}/source-${i}.ts`, '// measured line\n'.repeat(40));
   write(root, `${path}/base.ts`, '// measured line\n'.repeat(40));

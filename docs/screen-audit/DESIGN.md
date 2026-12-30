@@ -150,3 +150,26 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 - By script in Chrome: undo, history, find, floors, views, full canvas, trays by mouse and keyboard, reload, full
   storage. Both trays open on the 175-element villa: pan, drag and tray edge have a median frame of 16.7 ms.
 - Not run: the desktop app, VoiceOver.
+
+## Eighth slice: evidence (editing on the drawing)
+
+- The selected element shows its measures as figures on blue dimension lines. Click one and type m, cm or mm: one edit
+  is one step to undo, and an impossible value stays in its figure with the reason in the strip.
+- ⌘-drag moves in steps of 0.10 m with live figures and guide lines; doors and windows slide along the walls of their
+  room. Arrow keys go through the elements, R turns, Delete removes, Shift+F10 opens the menu.
+- The strip says what is possible now and holds zoom, Fit house, Fit plot, Names and Dimensions. "Show canvas grid" draws
+  a quiet metre grid under the house again.
+- 123 steps by pointer and keyboard in Chrome, no axe finding, both themes at four sizes. Villa with 175 elements and
+  Henderson with 139: pan, zoom and drag keep 60 frames a second; the longest frame of a drag fell from 121 to 34 ms.
+
+## Ninth slice: evidence (Model, Selection, Issues, Assistant)
+
+- Model lists a floor by room, 28 px a row, with doors named by where they lead, and is a real tree for the keyboard.
+- Selection starts with the name, edited in place, then the fields of that kind in the order people need them. Numbers
+  take m, cm, mm and ft; what does not fit stays in its field with the range that does. With nothing selected it gives
+  the facts of the floor.
+- Issues are grouped by floor and element and lead to the element. Assistant says who may connect; its sample
+  suggestion lies on the plan as a preview until Apply or Reject.
+- All 556 elements of seven projects at three tray widths, both themes, three units and view only: no axe finding and no
+  cut text. Looking for issues takes 0.8 ms with 175 elements, never during a drag.
+- Not run for both: the desktop app, VoiceOver, a running assistant.
