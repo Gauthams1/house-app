@@ -117,10 +117,12 @@ house without its garden.
 
 Evidence for each slice is in [the design](DESIGN.md).
 
-| IDs           | Result                                                                                                         |
-| ------------- | -------------------------------------------------------------------------------------------------------------- |
-| H01, H02, H04 | Projects are models with one line of facts each; "Move to Trash" is announced as that; dialogs share one frame |
-| S07           | The preview is the exported sheet itself: true scale, dimensions, room list and a title block that can be read |
+| IDs           | Result                                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| H01, H02, H04 | Projects are models with one line of facts each; "Move to Trash" is announced as that; dialogs share one frame  |
+| S07           | The preview is the exported sheet itself: true scale, dimensions, room list and a title block that can be read  |
+| S02 to S06    | 28 px navigation, developer mode in About, one main action per page, every library item has its own plan symbol |
+| S08 to S10    | No footer, one title per page, and only what deletes or resets is red                                           |
 
 ## Sound already
 

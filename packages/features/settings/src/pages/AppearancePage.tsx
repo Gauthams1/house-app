@@ -2,16 +2,10 @@ import type { ReactElement } from 'react';
 import { useSelector } from 'react-redux';
 import { themeChanged } from '@house/editor-state';
 import type { RootState } from '@house/editor-state';
-import {
-  useEditorDispatch,
-  useIsDark,
-  useLevelName,
-  usePreferences,
-} from '@house/editor-react';
+import { useEditorDispatch, useIsDark, useLevelName } from '@house/editor-react';
 import { Page } from '../layout/Page';
 import { Result } from '../layout/Result';
 import { Hint, Section } from '../layout/Section';
-import { sheetText } from '../registry/preference-option';
 import { useSettingsServices } from '../services/SettingsServices';
 type Theme = RootState['ui']['theme'];
 /** System shows both: it follows the Mac. */
@@ -30,7 +24,7 @@ export function AppearancePage(): ReactElement {
       result={
         <Result
           title={useLevelName()}
-          note={sheetText(usePreferences())}
+          note={draw.sheetSize()}
           left={`Canvas · ${theme}`}
           right="Drawing paper"
         >

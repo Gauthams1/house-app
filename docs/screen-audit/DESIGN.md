@@ -55,7 +55,7 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 | Panels: Model, Build, Library, Selection, Issues, Assistant  | open  |
 | Editing and placing on the drawing, history with named steps | open  |
 | Projects page and dialogs                                    | done  |
-| Settings pages                                               | open  |
+| Settings pages                                               | done  |
 | Exported sheet drawn by the plan renderer (S07)              | done  |
 
 ## First slice: evidence
@@ -125,3 +125,13 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 - Found on the way: a house shown without its plot lost the doors and windows on its north and east side. Fixed.
 - Limits: figures and areas run to the middle of the walls, as the sheet says. No finishes beyond 1:125 and no garden
   beyond 1:200. Not run: Illustrator, Inkscape, CAD, print.
+
+## Sixth slice: evidence (Settings)
+
+- All 17 pages: navigation in 28 px rows, the form in the middle, and beside it what the setting changes, in the plan's
+  own drawing: the exported sheet, the first room as a model, each of the 132 library items by its plan symbol.
+- Developer mode moved to About & updates. No footer, no repeated titles; reset and delete are red and ask first.
+- The line above a sheet states the scale it is really drawn at, also when the chosen one did not fit.
+- 136 captures (17 pages, four sizes, both themes) and 46 of the desktop states on a stand-in bridge: no axe finding.
+  By keyboard: every page, the dialogs, the reviewer role. Library scroll stays under 18 ms a frame.
+- Not run: the desktop app itself, VoiceOver.

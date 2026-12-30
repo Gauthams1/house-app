@@ -1,5 +1,4 @@
 import { assetCatalog, shortAssetName } from '@house/editor-state';
-import type { Preferences } from '@house/editor-state';
 import type { PreferenceKey } from './preference-fields';
 type Labels = Record<string, string>;
 const labels: Partial<Record<PreferenceKey, Labels>> = {
@@ -22,8 +21,4 @@ export function preferenceOption(key: PreferenceKey, value: string): string {
     key === 'defaultFinish' ? assetCatalog.find((a): boolean => a.id === value) : null;
   if (asset) return shortAssetName(asset.name);
   return labels[key]?.[value] ?? value;
-}
-/** Paper size and scale, as they stand on every drawing: A3 · 1:100. */
-export function sheetText({ sheet, scale }: Preferences): string {
-  return `${sheet} · 1:${scale}`;
 }

@@ -80,7 +80,12 @@ Per-domain editors and panels, all above editor-react. properties-panel also
 imports building-controls. Gotcha: keep domain concepts separate — plot ≠
 building ≠ level ≠ space ≠ opening; interior ≠ exterior finishes.
 
-## Developer tools (`packages/features/settings/src/developer`)
+## Settings and developer tools (`packages/features/settings`)
+
+A page is a form and its result (`layout/`). registry/ holds fields, readable option names and shortcuts.
+Drawings and file buttons come from editor-ui through `SettingsServices` (settings-adapters/). asset-library
+inventory/ says what an item is, where it is used and how it is drawn. Gotcha: a new `@house/ui` export must
+be in a family under developer/components/samples, or its test fails.
 
 Settings owns the gated Tickets and UI Components screens; preferencesSchema owns
 the persisted developerMode flag. Tickets load validated docs/tickets/**/*.json

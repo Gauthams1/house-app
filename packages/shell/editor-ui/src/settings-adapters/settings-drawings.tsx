@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 import type { ReactElement } from 'react';
-import { usePreferences, useVisibleWorkspace } from '@house/editor-react';
+import { usePreferences } from '@house/editor-react';
 import { newProject } from '@house/project-model';
 import { HouseModel, ItemSymbol, PlanSnapshot } from '@house/plan-view';
 import type { SettingsDrawings } from '@house/settings';
 import { BrandMark } from '../bar/BrandMark';
 import { DrawingPreview } from '../drawings/DrawingPreview';
-import { fitsSheet } from './sheet-fit';
+import { useDrawnSheet } from '../drawings/useDrawnSheet';
 export const settingsDrawings: SettingsDrawings = {
   mark: () => (
     <span className="app-brand">
@@ -17,7 +17,16 @@ export const settingsDrawings: SettingsDrawings = {
   plan: () => <PlanSnapshot marks={false} />,
   canvas: () => <CanvasPicture />,
   sheet: () => <DrawingPreview />,
-  sheetNote: () => <SheetNote />,
+  sheetSize: () => (
+    <Suspense>
+      <SheetSize />
+    </Suspense>
+  ),
+  sheetNote: () => (
+    <Suspense fallback="Schematic draft">
+      <SheetNote />
+    </Suspense>
+  ),
   firstRoom: () => <FirstRoom />,
   item: (asset, large) =>
     asset.texture ? (
@@ -33,12 +42,14 @@ function CanvasPicture(): ReactElement {
 function TextureImage({ src }: { src: string }): ReactElement {
   return <img loading={usePreferences().thumbnailMode} src={src} alt="" />;
 }
-/** Says so when the open floor is larger than the paper at this scale. */
+function SheetSize(): ReactElement {
+  const { sheet, scale } = useDrawnSheet();
+  return <>{`${sheet} · 1:${String(scale)}`}</>;
+}
+/** Says so when the sheet had to take a smaller scale than the one chosen. */
 function SheetNote(): ReactElement | string {
-  const preferences = usePreferences();
-  const { elements } = useVisibleWorkspace();
-  if (fitsSheet(elements, preferences)) return 'Schematic draft';
-  return <b>The house does not fit. Choose a larger sheet or a smaller scale.</b>;
+  const { note } = useDrawnSheet();
+  return note ? <b>{note}</b> : 'Schematic draft';
 }
 function FirstRoom(): ReactElement {
   const preferences = usePreferences();

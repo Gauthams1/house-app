@@ -15,8 +15,10 @@ export interface SettingsDrawings {
   plan: () => ReactNode;
   /** The open floor as the canvas opens it, at the chosen zoom. */
   canvas: () => ReactNode;
-  /** The sheet as it is exported, and in words whether the floor fits on it. */
+  /** The sheet as it is exported. */
   sheet: () => ReactNode;
+  /** Its paper and the scale it is really drawn at, and whether that is the chosen one. */
+  sheetSize: () => ReactNode;
   sheetNote: () => ReactNode;
   /** The room that a new project starts with. */
   firstRoom: () => ReactNode;

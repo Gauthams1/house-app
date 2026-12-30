@@ -9,7 +9,7 @@ export function NewProject(): ReactElement {
   return (
     <>
       <Button
-        variant="outline"
+        variant="default"
         onClick={(): void => {
           setShown(true);
         }}

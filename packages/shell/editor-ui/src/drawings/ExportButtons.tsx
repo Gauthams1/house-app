@@ -49,13 +49,9 @@ async function exportFile(store: EditorStore, format: Format): Promise<void> {
     notice.say('The file could not be made. Try again.', true);
   }
 }
-function openFloorSvg(store: EditorStore): string | Promise<string> {
-  const file = currentProject(store);
+function openFloorSvg(store: EditorStore): Promise<string> {
   const { workspace, preferences } = store.getState();
-  const elements = file.elements.filter(
-    (e): boolean => !file.building || (e.levelId ?? 'G') === workspace.activeLevel,
-  );
-  return drawingSvg({ ...file, elements }, preferences);
+  return drawingSvg(currentProject(store), preferences, workspace.activeLevel);
 }
 export function ExportWalls(): ReactElement {
   const store = useEditorStore();

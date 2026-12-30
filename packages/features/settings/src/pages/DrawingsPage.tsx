@@ -4,7 +4,6 @@ import { Preference } from '../fields/Preference';
 import { Page } from '../layout/Page';
 import { Result } from '../layout/Result';
 import { Hint, Section } from '../layout/Section';
-import { sheetText } from '../registry/preference-option';
 import { useSettingsServices } from '../services/SettingsServices';
 export function DrawingsPage(): ReactElement {
   return (
@@ -47,7 +46,7 @@ export function SheetResult(): ReactElement {
   return (
     <Result
       title={useLevelName()}
-      note={sheetText(preferences)}
+      note={draw.sheetSize()}
       left={draw.sheetNote()}
       right={`${String(preferences.lineWeight)} mm`}
     >
