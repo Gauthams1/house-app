@@ -58,12 +58,14 @@ export async function hasProject(client, name) {
   );
   return (await Promise.all(found)).some(Boolean);
 }
+/** Opens a project with nothing selected. One that is open already goes on as it was left. */
 export async function openProject(client, name) {
   await goTo(client, 'Projects');
   const open = await textPoint(client, projectButton, `Continue ${name}`);
   await clickText(client, projectButton, `${open ? 'Continue' : 'Open'} ${name}`);
   await sleep(900);
   await goTo(client, 'Design');
+  await press(client, 'Escape');
 }
 /** Goes through the New project dialog with its suggested model. */
 export async function createProject(client, name) {
