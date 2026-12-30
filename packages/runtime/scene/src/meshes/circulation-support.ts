@@ -8,8 +8,9 @@ export function circulationSupport(group: Group, e: Element, rise: number): void
     return;
   }
   const length = Math.hypot(e.depth, rise);
+  // 4 mm wider than the treads: in one plane with their ends it would flicker.
   const support = box(
-    [e.width, 0.12, length],
+    [e.width + 0.008, 0.12, length],
     [e.width / 2, rise / 2 - 0.18, e.depth / 2],
     0x99968e,
   );

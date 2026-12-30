@@ -29,28 +29,24 @@ const FOOT = 0.23;
 function componentBox(e: Element): Mesh {
   const foot = e.architecture?.type === 'boundary' ? FOOT : 0;
   const h = (e.height ?? 0.2) + foot;
-  const middle: [number, number, number] = [e.width / 2, h / 2 - foot, e.depth / 2];
-  const mesh = box([e.width, h, e.depth], middle, 0xffffff);
-  if (Array.isArray(mesh.material))
-    mesh.material.forEach((m): void => {
-      m.dispose();
-    });
-  else mesh.material.dispose();
-  bevelComponent(mesh, [e.width, h, e.depth]);
-  mesh.castShadow = mesh.receiveShadow = true;
-  mesh.material = componentMaterial(e);
-  return mesh;
+  return part(e, [e.width, h, e.depth], [e.width / 2, h / 2 - foot, e.depth / 2]);
 }
 
 function timberFin(e: Element, z: number): Mesh {
-  const mesh = box(
-    [e.width, e.height ?? 2.9, 0.06],
-    [e.width / 2, (e.height ?? 2.9) / 2, z],
-    0xffffff,
-  );
+  const h = e.height ?? 2.9;
+  return part(e, [e.width, h, 0.06], [e.width / 2, h / 2, z]);
+}
+
+type Measure = [number, number, number];
+/** Every side stays this far inside its measure: where a room or a ramp has a face in the
+ * same plane, that one shows and the two do not flicker. */
+const INSIDE = 0.001;
+function part(e: Element, [width, height, depth]: Measure, middle: Measure): Mesh {
+  const size: Measure = [width - 2 * INSIDE, height - 2 * INSIDE, depth - 2 * INSIDE];
+  const mesh = box(size, middle, 0xffffff);
   if (mesh.material instanceof MeshStandardMaterial) mesh.material.dispose();
   mesh.material = componentMaterial(e);
-  bevelComponent(mesh, [e.width, e.height ?? 2.9, 0.06]);
+  bevelComponent(mesh, size);
   mesh.castShadow = mesh.receiveShadow = true;
   return mesh;
 }

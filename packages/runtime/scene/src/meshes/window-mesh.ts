@@ -42,7 +42,8 @@ function sash(width: number, height: number, d: number, i: number): BufferGeomet
   ]);
   const parts: BufferGeometry[] = [
     rim,
-    new BoxGeometry(2 * d + 0.064, 0.018, width + 0.04).translate(0, -0.009, 0),
+    // The sill lies 4 mm above the cut edge of the wall, not in its plane.
+    new BoxGeometry(2 * d + 0.064, 0.018, width + 0.04).translate(0, -0.005, 0),
   ];
   if (width >= 1.6)
     parts.push(

@@ -21,18 +21,21 @@ export function circulationMesh(e: Element, state: SpatialViewState): Group {
         ),
       );
   } else group.add(rampMesh(e, m.rise));
-  const landing = e.circulation?.landing ?? 1.2;
-  group.add(
-    box(
-      [e.width, 0.15, landing],
-      [e.width / 2, m.rise - 0.075, e.depth + landing / 2],
-      0xb9afa0,
-    ),
-  );
-  group.add(box([e.width, 0.15, landing], [e.width / 2, -0.075, -landing / 2], 0xb9afa0));
+  group.add(landing(e, m.rise, 1), landing(e, 0, -1));
   if (e.kind === 'ramp') finishLandings(group);
   circulationSupport(group, e, m.rise);
   return group;
+}
+
+/** A floor that joins shows its own finish: the landing stays 4 mm inside it all round. */
+function landing(e: Element, level: number, side: 1 | -1): Mesh {
+  const length = e.circulation?.landing ?? 1.2;
+  const middle = (side > 0 ? e.depth : 0) + (side * length) / 2;
+  return box(
+    [e.width - 0.008, 0.15, length - 0.008],
+    [e.width / 2, level - 0.079, middle],
+    0xb9afa0,
+  );
 }
 
 function finishLandings(group: Group): void {

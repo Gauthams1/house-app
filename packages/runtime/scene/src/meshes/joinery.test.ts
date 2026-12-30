@@ -52,6 +52,23 @@ it('keeps profiled panels and lever sets on the hinged leaf within three meshes'
   }
 });
 
+it('lines a doorway in front of the cut edge of the wall, not in its plane', () => {
+  const group = doorMesh({ ...door, opening });
+  group.updateMatrixWorld(true);
+  const lining = group.children[0];
+  if (!lining) throw new Error('No frame');
+  const reach = (x: number, y: number, z: number): number =>
+    new Raycaster(new Vector3(0, 1, 0.45), new Vector3(x, y, z)).intersectObject(
+      lining,
+    )[0]?.distance ?? Infinity;
+  expect(reach(0, 0, -1)).toBeCloseTo(0.446, 4);
+  expect(reach(0, 0, 1)).toBeCloseTo(0.446, 4);
+  expect(reach(0, 1, 0)).toBeCloseTo(1.096, 4);
+  // The skirting is 14 mm deep. The casing covers its end.
+  expect(new Box3().setFromObject(lining).max.x).toBeCloseTo(0.06 + 0.017, 4);
+  disposeObject(group);
+});
+
 it('keeps a clear pane between the sill and stepped rails in two meshes', () => {
   const group = windowMesh({
     ...door,

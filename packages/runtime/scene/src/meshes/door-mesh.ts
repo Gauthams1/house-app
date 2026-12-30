@@ -69,14 +69,16 @@ function hardware(width: number, h: number, direction: number): Mesh {
   );
 }
 
+/** The casing stands 3 mm in front of the skirting, which runs on behind it. */
 function frame(width: number, h: number, depth: number): Mesh {
   const casing = moulding({ width: width + 0.12, height: h + 0.06, openBottom: true }, [
-    [0, depth + 0.009],
-    [0.004, depth + 0.014],
-    [0.042, depth + 0.014],
+    [0, depth + 0.012],
+    [0.004, depth + 0.017],
+    [0.042, depth + 0.017],
     [0.048, depth + 0.008],
     [0.048, depth + 0.004],
-    [0.06, depth + 0.004],
+    // The lining stands 4 mm into the opening: in one plane with the cut wall both would flicker.
+    [0.064, depth + 0.004],
   ]).translate(0, 0, width / 2);
   return joinery([casing], surfaceMaterial('MAT-008'));
 }
