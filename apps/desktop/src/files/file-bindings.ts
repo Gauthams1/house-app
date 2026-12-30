@@ -31,17 +31,20 @@ function parseBindings(text: string): Map<string, ProjectFileInfo> {
 export function boundFile(projectId: string): ProjectFileInfo | null {
   return bindings.get(projectIdSchema.parse(projectId)) ?? null;
 }
+/** Lists from before a file held one project can name it twice: the later one has it. */
 export function boundProject(path: string): string | undefined {
-  return [...bindings.entries()].find(([, file]) => file.path === path)?.[0];
+  return [...bindings].reverse().find(([, file]) => file.path === path)?.[0];
 }
+/** A file holds one project: the one that was there before no longer belongs to it. */
 export async function rememberFile(
   projectId: string,
   file: ProjectFileInfo,
 ): Promise<void> {
-  const next = new Map(bindings).set(
-    projectIdSchema.parse(projectId),
-    fileInfoSchema.parse(file),
-  );
+  const id = projectIdSchema.parse(projectId);
+  const info = fileInfoSchema.parse(file);
+  const next = new Map(
+    [...bindings].filter(([other, { path }]) => other === id || path !== info.path),
+  ).set(id, info);
   const entries = [...next]
     .slice(-1000)
     .map(([id, info]) => ({ projectId: id, file: info }));

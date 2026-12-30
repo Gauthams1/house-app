@@ -5,6 +5,7 @@ import type { ProjectFileBridge, ProjectFileInfo } from '@house/desktop-bridge';
 import { createRendererStore } from '../rendererStore';
 import { MemoryStorage } from '../projects/storage-fixture';
 import { activeProjectId, libraryProjects } from '../projects/project-library';
+import { loadProject } from '../projects/project-transfer';
 import { clearStorageError } from '../projects/recovery-storage';
 import { fileSnapshot, fileDigest } from './file-snapshot';
 import { readNativeFile, writeNativeFile } from './file-actions';
@@ -144,4 +145,13 @@ it('keeps a failed save in sight until one works', async (): Promise<void> => {
     problem: null,
     message: 'Saved.',
   });
+});
+it('takes a file away from the project that another one was saved over', async (): Promise<void> => {
+  const { store, files } = changedFile();
+  const before = activeProjectId();
+  vi.stubGlobal('window', {});
+  loadProject(store, JSON.stringify({ version: 1, name: 'Other house', elements: [] }));
+  vi.mocked(files.save).mockResolvedValue(info);
+  await writeNativeFile(store, files, 'saveAs');
+  expect(fileSession().files).toEqual({ [before]: null, [activeProjectId()]: info });
 });

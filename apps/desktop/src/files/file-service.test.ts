@@ -137,3 +137,12 @@ it('gives a file back that is newer than the copy in Home, as Home left it', asy
   expect(await newer(Date.now() - 2000)).toBeNull();
   expect(await newerProjectText({ projectId: 'p2', keptAt: 0 })).toBeNull();
 });
+it('gives a file to the last project that was saved to it', async () => {
+  const path = join(directory, 'House.house');
+  dialogs.save.mockResolvedValue({ canceled: false, filePath: path });
+  dialogs.open.mockResolvedValue({ canceled: false, filePaths: [path] });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'saveAs' });
+  await saveBoundProject({ projectId: 'p2', text: second, mode: 'saveAs' });
+  expect(await chooseProjectFile()).toMatchObject({ projectId: 'p2', text: second });
+  expect(boundFile('p1')).toBeNull();
+});

@@ -44,8 +44,12 @@ export class FileSessionStore {
   change(update: Partial<FileSession>): void {
     this.state.update((current): FileSession => ({ ...current, ...update }));
   }
+  /** A file holds one project: the one that was there before has no file any more. */
   remember(id: string, info: ProjectFileInfo | null): void {
-    this.change({ files: { ...this.get().files, [id]: info } });
+    const files = { ...this.get().files };
+    for (const [other, file] of Object.entries(files))
+      if (info && file?.path === info.path) files[other] = null;
+    this.change({ files: { ...files, [id]: info } });
   }
 }
 const session = new FileSessionStore();
