@@ -35,7 +35,9 @@ export function floorLabels(plan: NamedPlan): FloorLabels {
     if (label) taken.push(labelBox(label));
     return label ? [label] : [];
   });
-  const labels = { rooms, key: keyFor(rooms, plan) };
+  const key = keyFor(rooms, plan);
+  // A mark that no key explains says nothing. Far out, only the names that fit stay.
+  const labels = { rooms: key.length ? rooms : rooms.filter((l) => !l.mark), key };
   known.set(plan.view, { ...plan, labels });
   return labels;
 }
@@ -64,7 +66,7 @@ function moveLabel(
 function areaOf(room: Element, preferences: Preferences): string {
   return areaLabel(room.width * room.depth, preferences);
 }
-/** Far out, too many rooms are marks for a key to help. */
+/** Far out, a key for all the marks would be larger than the house. */
 const MOST_KEYS = 8;
 /** A longer key leaves out the areas. */
 const SHORT_KEY = 4;

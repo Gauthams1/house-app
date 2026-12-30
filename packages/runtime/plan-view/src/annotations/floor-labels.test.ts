@@ -45,6 +45,15 @@ it('never writes one name over another, in the house or in the key', () => {
     expect(clashes([...rooms.map(labelBox), ...key])).toBe(0);
   }
 });
+it('explains every mark in the key, and leaves the marks out where it cannot', () => {
+  const plot = { minX: 0, minY: 0, width: 28, depth: 36 };
+  const far = views.slice(0, 3).map((view) => ({ ...view, frame: plot }));
+  for (const view of [...views, ...far]) {
+    const { rooms, key } = floorLabels({ elements, view, preferences });
+    const marks = rooms.filter((r) => r.mark).map((r) => r.id);
+    expect(new Set(key.map((k) => k.id))).toEqual(new Set(marks));
+  }
+});
 it('sets the key below the house, no wider than the house', () => {
   for (const view of views) {
     const end = toScreen(view, { x: frame.minX + frame.width, y: frame.minY });

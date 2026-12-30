@@ -89,10 +89,14 @@ it('names the wall of a door, in ever fewer words and never in too many', () => 
   };
   expect(spots(at(7.2, 13.95))).toEqual([
     'Bedroom 2, east wall, 2.50 m from the corner.',
+    'Bedroom 2, east wall, 2.50 m',
     'East wall, 2.50 m from the corner.',
     'East wall, 2.50 m',
   ]);
-  expect(spots(at(10, 11.2))?.[0]).toMatch(/^North wall, \d\.\d\d m from the corner\.$/);
+  // A long name costs the corner, not the room.
+  expect(spots(at(10, 11.2))?.[0]).toMatch(
+    /^Double-height family living, north wall, \d\.\d\d m$/,
+  );
 });
 it('tells where a piece stands: in its room, or on the plot', () => {
   const place = (hand: Hand, hold: Hold): string | undefined => {

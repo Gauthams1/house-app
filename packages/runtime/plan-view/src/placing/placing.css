@@ -75,7 +75,11 @@
 }
 .placing-label.beside text {
   fill: var(--plan-text);
-  stroke: var(--plan-tile);
+  stroke: none;
+}
+.placing-label.beside rect {
+  fill: var(--plan-plot);
+  opacity: 0.9;
 }
 /* Names of rooms that lie under the piece. */
 .plan-labels [data-covered] {

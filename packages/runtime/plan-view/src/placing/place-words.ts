@@ -19,6 +19,7 @@ export function openingSpots(
   const start = wall.charAt(0).toUpperCase() + wall.slice(1);
   return [
     `${room?.name ?? 'House'}, ${wall}, ${from} from the corner.`,
+    `${room?.name ?? 'House'}, ${wall}, ${from}`,
     `${start}, ${from} from the corner.`,
     `${start}, ${from}`,
   ].filter((sentence): boolean => sentence.length <= MOST);

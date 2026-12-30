@@ -57,16 +57,17 @@ function wordsFor(
   const { shape } = partDefaults[architecture.type];
   return [partNames[architecture.type], shape === 'line' ? length(width) : both];
 }
-/** On the piece, or under it when it is too small for its own name. */
+/** On the piece, or under it on a ground of its own when it is too small for its name. */
 export function PieceLabel({ element, box, length }: LabelProps): ReactElement | null {
   const words = wordsFor(element, length);
   if (!words) return null;
-  const wide = Math.max(words[0].length * 7.6, words[1].length * 6.2) + 16;
+  const wide = Math.max(words[0].length * 7.6, words[1].length * 5.5) + 16;
   const fits = box.right - box.x >= wide && box.bottom - box.y >= 40;
   const x = (box.x + box.right) / 2;
-  const y = fits ? (box.y + box.bottom) / 2 : box.bottom + 20;
+  const y = fits ? (box.y + box.bottom) / 2 : box.bottom + 24;
   return (
     <g className={fits ? 'placing-label' : 'placing-label beside'}>
+      {!fits && <rect x={x - wide / 2} y={y - 17} width={wide} height={36} />}
       <text className="name" x={x} y={y - 2}>
         {words[0]}
       </text>
