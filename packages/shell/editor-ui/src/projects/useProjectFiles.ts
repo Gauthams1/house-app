@@ -4,7 +4,7 @@ import { useStore } from 'react-redux';
 import type { RootState, EditorStore } from '@house/editor-state';
 import { currentProject, downloadHouseProject, loadProject } from './project-transfer';
 import { storageError, writeRecovery } from './recovery-storage';
-import { saveActiveProject } from './project-library';
+import { activeProjectId, saveActiveProject } from './project-library';
 import { LibraryError } from './project-library-storage';
 export function useProjectFiles(onOpened?: () => void): {
   message: string;
@@ -53,6 +53,7 @@ async function projectText(file: File): Promise<string> {
 
 /** Saves the open project on this device now, and keeps it as an earlier version. */
 export function saveProjectOnDevice(store: EditorStore): string {
+  if (!activeProjectId()) return 'Open a project first.';
   saveActiveProject(currentProject(store), store.getState().preferences.localRecovery);
   keepSavedVersion(store);
   return storageError() || 'Saved on this device';

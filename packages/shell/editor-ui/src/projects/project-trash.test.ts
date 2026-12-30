@@ -1,8 +1,14 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createRendererStore } from '../rendererStore';
 import { activeProjectId, libraryProjects, setProjectTrashed } from './project-library';
-import { currentProject, loadProject, openSavedProject } from './project-transfer';
+import {
+  changeProjectTrash,
+  currentProject,
+  loadProject,
+  openSavedProject,
+} from './project-transfer';
 import { libraryKey, parseLibrary } from './project-library-storage';
+import { saveProjectOnDevice } from './useProjectFiles';
 import { MemoryStorage } from './storage-fixture';
 import type { EditorStore } from '@house/editor-state';
 beforeEach((): void => {
@@ -76,4 +82,11 @@ it('rejects invalid trash timestamps and an active project pointing into Trash',
   expect(() => parseLibrary(JSON.stringify({ ...saved, activeId: id }))).toThrow(
     'Active project',
   );
+});
+it('saves nothing while no project is open, and says so', (): void => {
+  const { store, id } = authored();
+  changeProjectTrash(store, id, true);
+  const copy = localStorage.getItem('house-project');
+  expect(saveProjectOnDevice(store)).toBe('Open a project first.');
+  expect(localStorage.getItem('house-project')).toBe(copy);
 });
