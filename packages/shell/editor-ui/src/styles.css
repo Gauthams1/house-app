@@ -18,6 +18,7 @@
 @import '@house/project-browser/styles.css';
 @import '@house/properties-panel/styles.css';
 @import './bar/app-bar.css';
+@import './drawings/drawing-preview.css';
 @import './product-shell.css';
 @import './product-workspace.css';
 @import './spatial.css';

@@ -1,0 +1,20 @@
+/* An exported sheet: white paper in either appearance, lying on the table. */
+.drawing-preview {
+  margin: 0;
+}
+.drawing-preview :is(img, .blank) {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 7px 8px 0 var(--cast);
+}
+.drawing-preview .blank {
+  aspect-ratio: 420 / 297;
+}
+.drawing-preview figcaption {
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}

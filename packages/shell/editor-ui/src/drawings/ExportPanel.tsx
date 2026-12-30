@@ -16,31 +16,26 @@ export function ExportPanel({
   const p = usePreferences();
   const selected = format ?? p.exportFormat;
   const [message, setMessage] = useState('');
-  function exportFile(): void {
+  async function exportFile(): Promise<void> {
     const file = currentProject(store);
     const content = {
-      json: JSON.stringify(file, null, 2),
-      svg: drawingSvg(
-        {
-          ...file,
-          elements: file.elements.filter(
-            (e): boolean => !file.building || (e.levelId ?? 'G') === activeLevel,
-          ),
-        },
-        p,
-      ),
-      csv: scheduleCsv(file),
+      json: (): string => JSON.stringify(file, null, 2),
+      svg: (): Promise<string> => drawingSvg(file, p, activeLevel),
+      csv: (): string => scheduleCsv(file),
     }[selected];
     downloadFile(
       `house-project.${selected}`,
-      content,
+      await content(),
       { json: 'application/json', svg: 'image/svg+xml', csv: 'text/csv' }[selected],
     );
     setMessage(`${selected.toUpperCase()} export downloaded`);
   }
+  const failed = (): void => {
+    setMessage('The file could not be made. Try again.');
+  };
   return (
     <div className="settings-control">
-      <Button type="button" onClick={exportFile}>
+      <Button type="button" onClick={(): void => void exportFile().catch(failed)}>
         Export current project
       </Button>
       <p role="status">{message}</p>

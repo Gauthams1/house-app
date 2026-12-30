@@ -65,17 +65,18 @@ it('retains the current model when an import is invalid', (): void => {
   }).toThrow();
   expect(store.getState().workspace.elements).toHaveLength(9);
 });
-it('exports scaled white paper with escaped project names', (): void => {
+it('exports the open floor to scale, with escaped project names', async (): Promise<void> => {
   const store = createRendererStore();
   const file = { ...currentProject(store), name: '<House & studio>' };
-  const svg = drawingSvg(file, {
+  const svg = await drawingSvg(file, {
     ...store.getState().preferences,
     sheet: 'A4',
     scale: '50',
   });
   expect(svg).toContain('width="297mm"');
   expect(svg).toContain('&lt;House &amp; studio&gt;');
-  expect(svg).toContain('1:50');
+  // The courtyard house is too deep for A4 at 1:50.
+  expect(svg).toContain('>1:75</text>');
   expect(scheduleCsv(file)).toContain('width_m');
 });
 it('converts length and area with selected precision without mutating SI geometry', (): void => {

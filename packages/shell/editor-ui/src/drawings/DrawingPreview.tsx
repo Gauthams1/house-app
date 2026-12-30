@@ -1,30 +1,30 @@
+import { Suspense } from 'react';
 import type { ReactElement } from 'react';
 import { usePreferences } from '@house/editor-react';
-import { useWorkspace } from '@house/editor-react';
-import { drawingSvg } from './export-project';
+import { useDrawnSheet } from './useDrawnSheet';
+/** The sheet that Export makes, as wide as the space it is placed in. */
 export function DrawingPreview(): ReactElement {
-  const p = usePreferences();
-  const state = useWorkspace();
-  const svg = drawingSvg(
-    {
-      version: 1,
-      name: p.projectName,
-      elements: state.elements.filter(
-        (e): boolean => !state.building || (e.levelId ?? 'G') === state.activeLevel,
-      ),
-      building: state.building,
-    },
-    p,
-  );
   return (
-    <div className="drawing-preview">
-      <small>
-        {p.sheet} · 1:{p.scale} · schematic draft
-      </small>
+    <figure className="drawing-preview">
+      <Suspense fallback={<div className="blank" />}>
+        <Sheet />
+      </Suspense>
+    </figure>
+  );
+}
+function Sheet(): ReactElement {
+  const { projectName } = usePreferences();
+  const { svg, sheet, width, height, scale, title, note } = useDrawnSheet();
+  const printed = `1:${String(scale)}`;
+  return (
+    <>
       <img
         src={`data:image/svg+xml,${encodeURIComponent(svg)}`}
-        alt={`${p.projectName} ${p.sheet} drawing preview at 1:${p.scale}`}
+        width={width}
+        height={height}
+        alt={`${title} of ${projectName}, ${printed} on ${sheet}`}
       />
-    </div>
+      <figcaption>{note ?? `${sheet} · ${printed}`}</figcaption>
+    </>
   );
 }

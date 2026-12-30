@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import type { FloorFinish } from './floor-finish';
-interface Hatch {
+export interface Hatch {
   /** Repeat in metres. */
   width: number;
   height: number;
@@ -8,7 +8,7 @@ interface Hatch {
   lines: string;
 }
 /** Hatches at true size: boards 180 mm wide, tiles 600 mm, slabs 900 × 600 mm. */
-const hatches: Record<FloorFinish, Hatch> = {
+export const hatches: Record<FloorFinish, Hatch> = {
   timber: { width: 1.8, height: 0.36, lines: 'M0 0H90M0 9H90M20 0V9M65 9V18' },
   tile: { width: 0.6, height: 0.6, lines: 'M0 0H30M0 0V30' },
   stone: { width: 0.9, height: 1.2, lines: 'M0 0H45M0 30H45M0 0V30M22.5 30V60' },

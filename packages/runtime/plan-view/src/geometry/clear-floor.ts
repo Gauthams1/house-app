@@ -95,9 +95,10 @@ function blocks(e: Element): boolean {
 }
 /** Floor an object needs: its footprint, or for a door the square its leaf sweeps. */
 function taken(e: Element): Box {
-  return inset(e.kind === 'door' ? swingBox(e) : objectBox(e), -OBJECT_GAP);
+  return inset(e.kind === 'door' ? doorSweep(e) : objectBox(e), -OBJECT_GAP);
 }
-function swingBox(door: Element): Box {
+/** Square that a door needs to open. */
+export function doorSweep(door: Element): Box {
   const reach = swingDirection(door.opening) * door.width;
   const end = worldPoint(door, { x: reach, y: door.width });
   return {

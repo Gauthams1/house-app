@@ -4,6 +4,8 @@ import { lengthLabel, usePreferences, useWorkspace } from '@house/editor-react';
 import { objectBox } from '@house/project-model';
 import { pixelsPerMetre, toScreen } from '../plan-camera';
 import type { PlanView } from '../plan-camera';
+/** Points up, around its own middle. */
+export const NORTH_ARROW = 'M0 -13L6 7L0 3L-6 7z';
 export function NorthArrow({ x, y }: { x: number; y: number }): ReactElement {
   const north = useWorkspace().building?.plot.north ?? 0;
   return (
@@ -11,7 +13,7 @@ export function NorthArrow({ x, y }: { x: number; y: number }): ReactElement {
       className="north"
       transform={`translate(${String(x)} ${String(y)}) rotate(${String(north)})`}
     >
-      <path d="M0 -13L6 7L0 3L-6 7z" />
+      <path d={NORTH_ARROW} />
       <text y={-17}>N</text>
     </g>
   );
