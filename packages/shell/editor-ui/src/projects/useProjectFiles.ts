@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { useStore } from 'react-redux';
 import type { RootState, EditorStore } from '@house/editor-state';
 import { currentProject, downloadHouseProject, loadProject } from './project-transfer';
-import { storageError, writeRecovery } from './recovery-storage';
-import { activeProjectId, saveActiveProject } from './project-library';
+import { keepVersion, storageError, writeRecovery } from './recovery-storage';
+import { activeProjectId, projectsUnsaved, saveActiveProject } from './project-library';
 import { shownText } from './project-library-storage';
 export function useProjectFiles(onOpened?: () => void): {
   message: string;
@@ -60,6 +60,13 @@ export function saveProjectOnDevice(store: EditorStore): string {
   saveActiveProject(currentProject(store), true);
   keepSavedVersion(store);
   return storageError() || 'Saved on this device';
+}
+/** With autosave off, what nobody saved stays as a version when Home closes. */
+export function keepUnsaved(store: EditorStore): void {
+  const { localRecovery, recoveryCount } = store.getState().preferences;
+  const id = activeProjectId();
+  if (id && localRecovery && projectsUnsaved())
+    keepVersion(id, currentProject(store), recoveryCount, 'closed');
 }
 export function keepSavedVersion(store: EditorStore): void {
   const { localRecovery, recoveryCount } = store.getState().preferences;

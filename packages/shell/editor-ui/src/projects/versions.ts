@@ -2,7 +2,7 @@
 export interface Version {
   /** Milliseconds, or 0 for one from before versions had a time. */
   at: number;
-  kind: 'opened' | 'saved' | 'autosaved' | 'replaced';
+  kind: 'opened' | 'saved' | 'autosaved' | 'replaced' | 'closed';
   text: string;
 }
 /** Autosave keeps a version at most this often, in milliseconds. */
@@ -37,6 +37,7 @@ const words: Record<Version['kind'], string> = {
   saved: 'Saved',
   autosaved: 'Autosaved',
   replaced: 'Replaced',
+  closed: 'Closed',
 };
 /** Saved at 15:28, or Saved on 28 December at 15:28. */
 export function versionName({ at, kind }: Version, now = Date.now()): string {

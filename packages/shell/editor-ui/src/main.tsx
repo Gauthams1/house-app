@@ -4,13 +4,18 @@ import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { createRendererStore } from './rendererStore';
 import { App } from './App';
+import { keepUnsaved } from './projects/useProjectFiles';
 import './styles.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing application root');
+const store = createRendererStore();
+window.addEventListener('pagehide', (): void => {
+  keepUnsaved(store);
+});
 createRoot(container).render(
   <StrictMode>
-    <Provider store={createRendererStore()}>
+    <Provider store={store}>
       <TooltipProvider delay={400}>
         <App />
       </TooltipProvider>
