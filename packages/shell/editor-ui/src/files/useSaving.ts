@@ -1,21 +1,13 @@
 import { useSyncExternalStore } from 'react';
 import { notify, useEditorStore, usePreferences } from '@house/editor-react';
 import type { EditorStore } from '@house/editor-state';
-import type { ProjectFileInfo } from '@house/desktop-bridge';
 import { projectsUnsaved, subscribeUnsaved } from '../projects/project-library';
 import { currentProject, downloadHouseProject } from '../projects/project-transfer';
 import { storageError, subscribeStorage } from '../projects/recovery-storage';
 import { saveProjectOnDevice } from '../projects/useProjectFiles';
-import type { FileProblem } from './file-session';
-import { deviceSaving, fileSaving } from './saving';
-import type { SavingState } from './saving';
+import { deviceSaving, fileFailure, fileSaving } from './saving';
+import type { SavingFailure, SavingState } from './saving';
 import { useNativeFiles } from './useNativeFiles';
-export interface SavingFailure {
-  title: string;
-  text: string;
-  /** What the button that writes it after all says. */
-  retry: string;
-}
 export interface Saving {
   state: SavingState;
   failure: SavingFailure | null;
@@ -36,7 +28,11 @@ export function useSaving(): Saving {
   const failed = problem !== null;
   return {
     state: file ? fileSaving({ file, dirty, autosave, failed }) : device.state,
-    failure: problem ? fileFailure(problem, file) : file ? null : device.failure,
+    failure: problem
+      ? fileFailure(problem, { file, autosave })
+      : file
+        ? null
+        : device.failure,
     place:
       file?.path ?? (inApp ? 'Not saved to a file' : 'In this browser, on this device'),
     keeps: inApp || localRecovery,
@@ -59,19 +55,6 @@ function useDeviceSaving(): Pick<Saving, 'state' | 'failure'> {
   const retry = window.houseDesktop?.files ? 'Save to a file…' : 'Try again';
   const failure = { title: 'Saving failed.', text, retry };
   return { state, failure: text ? failure : null };
-}
-function fileFailure({ kind }: FileProblem, file: ProjectFileInfo | null): SavingFailure {
-  if (kind === 'changed')
-    return {
-      title: 'Autosave has stopped.',
-      text: `${file?.name ?? 'The file'} was changed outside Home. Save replaces that with the project you see here.`,
-      retry: 'Save',
-    };
-  return {
-    title: 'Saving failed.',
-    text: `Home can't write to ${file?.path ?? 'the project file'}. Your changes are safe while Home stays open.`,
-    retry: 'Try again',
-  };
 }
 function saveHere(store: EditorStore): void {
   try {

@@ -39,6 +39,29 @@ function reasonOf(error: unknown): string {
 export function problemOf(error: unknown): FileProblem['kind'] {
   return reasonOf(error).endsWith(CHANGED_OUTSIDE) ? 'changed' : 'write';
 }
+export interface SavingFailure {
+  title: string;
+  text: string;
+  /** What the button that writes it after all says. */
+  retry: string;
+}
+/** What the bar says about a file that is behind. */
+export function fileFailure(
+  { kind }: FileProblem,
+  { file, autosave }: { file: ProjectFileInfo | null; autosave: boolean },
+): SavingFailure {
+  if (kind === 'changed')
+    return {
+      title: autosave ? 'Autosave has stopped.' : 'Not saved.',
+      text: `${file?.name ?? 'The file'} was changed outside Home. Save replaces that with the project you see here.`,
+      retry: 'Save',
+    };
+  return {
+    title: 'Saving failed.',
+    text: `Home can't write to ${file?.path ?? 'the project file'}. Your changes are safe while Home stays open.`,
+    retry: 'Try again',
+  };
+}
 /** Home did not try to write, so there is nothing wrong with the file. */
 export function isRefused(error: unknown): boolean {
   return /^Read-only|^Project changed/.test(reasonOf(error));

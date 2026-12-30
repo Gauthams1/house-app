@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { deviceSaving, failureText, fileSaving, problemOf } from './saving';
+import { deviceSaving, failureText, fileFailure, fileSaving, problemOf } from './saving';
 const file = { name: 'Villa.house', path: '/Users/me/Villa.house', digest: 'a' };
 const invoke = (text: string): Error =>
   new Error(`Error invoking remote method 'house:file-save': Error: ${text}`);
@@ -36,4 +36,10 @@ it('shows reasons written for people and replaces technical ones', () => {
     "This file can't be read as a Home project.",
   );
   expect(failureText('export', invoke('EROFS'))).toMatch(/^Home can't write a copy/);
+});
+it('says that autosave has stopped only when it was on', () => {
+  const problem = { projectId: 'p1', kind: 'changed' } as const;
+  const title = (autosave: boolean): string =>
+    fileFailure(problem, { file, autosave }).title;
+  expect([title(true), title(false)]).toEqual(['Autosave has stopped.', 'Not saved.']);
 });

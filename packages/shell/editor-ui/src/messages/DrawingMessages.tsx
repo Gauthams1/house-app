@@ -4,7 +4,8 @@ import { changeAppSession, notify, useWorkspace } from '@house/editor-react';
 import { focusCanvas, usePanelController } from '@house/panel-system';
 import { Button, IconButton } from '@house/ui';
 import { useSaving } from '../files/useSaving';
-import type { Saving, SavingFailure } from '../files/useSaving';
+import type { SavingFailure } from '../files/saving';
+import type { Saving } from '../files/useSaving';
 import { NoticeLine } from './NoticeLine';
 import './messages.css';
 /** Lies over the drawing: what needs an answer at the top, what was just done at the bottom. */
