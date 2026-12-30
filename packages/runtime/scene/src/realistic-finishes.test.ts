@@ -1,17 +1,10 @@
 import { afterEach, expect, it } from 'vitest';
-import {
-  BoxGeometry,
-  Group,
-  Mesh,
-  MeshStandardMaterial,
-  PerspectiveCamera,
-  Vector3,
-} from 'three';
+import { BoxGeometry, Group, Mesh, MeshStandardMaterial, PerspectiveCamera } from 'three';
 import { surfaceMaterial } from './surfaces/surface-material';
 import { surfaceSpec } from './surfaces/surface-spec';
 import { clearSurfaceTextures } from './surfaces/surface-textures';
 import { releaseTextures } from './surfaces/texture-ownership';
-import { visibleBounds } from './visible-bounds';
+import { subjectPoints } from './camera-shot';
 import { interiorWalls } from './meshes/interior-walls';
 import { OcclusionMask } from './occlusion-mask';
 afterEach(clearSurfaceTextures);
@@ -43,23 +36,23 @@ it('interior orbit reveals back walls and hides the walls facing the camera', ()
   interiorWalls({ model, camera });
   expect(model.children[0]?.visible).toBe(true);
 });
-it('fit ignores hidden walls and site geometry in an interior view', () => {
-  const model = scene(),
+it('frames what is in view, without stairs that only arrive on the floor', () => {
+  const shown = scene(),
     hidden = scene(),
-    site = scene();
+    arriving = scene();
   hidden.visible = false;
   hidden.position.x = 100;
-  site.userData['site'] = true;
-  site.position.x = 200;
-  model.add(hidden, site);
-  expect(visibleBounds(model, 'interior').getSize(new Vector3()).x).toBe(4);
+  arriving.userData['passing'] = true;
+  arriving.position.x = 200;
+  const points = subjectPoints(new Group().add(shown, hidden, arriving));
+  expect(Math.max(...points.map((p) => p.x))).toBe(2);
 });
 it('AO masks transmissive panes and restores their visibility without revealing hidden panes', () => {
   const model = new Group(),
     glass = new Mesh(new BoxGeometry(), surfaceMaterial('glass'));
   model.add(glass);
   const mask = new OcclusionMask(model);
-  mask.render();
+  mask.hide();
   expect(glass.visible).toBe(false);
   mask.restore();
   expect(glass.visible).toBe(true);
@@ -67,7 +60,7 @@ it('AO masks transmissive panes and restores their visibility without revealing 
 });
 function checkHidden(mask: OcclusionMask, glass: Mesh): void {
   glass.visible = false;
-  mask.render();
+  mask.hide();
   mask.restore();
   expect(glass.visible).toBe(false);
 }

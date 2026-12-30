@@ -17,6 +17,10 @@ export function releaseTexture(texture: Texture): void {
   } else references.set(texture, count - 1);
 }
 
+/** False once nothing uses the texture any more. */
+export function retained(texture: Texture): boolean {
+  return references.has(texture);
+}
 export function retainTexture(texture: Texture): void {
   references.set(texture, (references.get(texture) ?? 0) + 1);
 }

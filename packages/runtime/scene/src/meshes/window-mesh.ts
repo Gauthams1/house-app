@@ -2,14 +2,12 @@ import { Mesh, BoxGeometry, MeshStandardMaterial } from 'three';
 import type { Group, BufferGeometry } from 'three';
 import type { Element } from '@house/editor-state';
 import { architecturalGlass } from './architectural-glass';
-import { elementGroup } from './mesh-tools';
+import { elementGroup, outerSide } from './mesh-tools';
 import { joinery, moulding } from './joinery';
 
-export function windowMesh(e: Element, selected: boolean): Group {
+export function windowMesh(e: Element): Group {
   const group = elementGroup(e);
-  group.userData['openingSide'] = ['north', 'east'].includes(e.opening?.wall ?? '')
-    ? 'east'
-    : 'west';
+  group.userData['openingSide'] = outerSide(e);
   const sill = e.opening?.sill ?? 0.9,
     height = e.opening?.height ?? 1.2,
     width = e.width,
@@ -23,7 +21,7 @@ export function windowMesh(e: Element, selected: boolean): Group {
   const frame = joinery(
     sash(width, height, depth, inset),
     new MeshStandardMaterial({
-      color: selected ? 0x3c865e : 0x444b4a,
+      color: 0x444b4a,
       metalness: 0.48,
       roughness: 0.38,
     }),

@@ -35,7 +35,7 @@ it('renders physically transmissive glass independently from opaque interior fin
   });
 });
 it('creates a selectable passenger car body, cabin and four wheels without a GLB download', (): void => {
-  const mesh = carMesh(car, false);
+  const mesh = carMesh(car);
   expect(proxyOnly(car)).toBe(false);
   expect(mesh.name).toBe('F1');
   expect(mesh.children.filter((e): boolean => e instanceof Mesh)).toHaveLength(6);

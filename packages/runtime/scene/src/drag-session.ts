@@ -1,106 +1,135 @@
-import { levelElevation } from './building-view';
 import type { SceneContext, SceneActions, SpatialViewState } from './scene-types';
-import type { DragGesture, Point } from './gesture-model';
-import type { Element } from '@house/editor-state';
-import { groundPoint, pickedId } from './picking';
+import type { DragGesture } from './gesture-model';
+import { levelPoint, pick } from './picking';
+import type { Hit } from './picking';
 import { previewElement, previewTransform } from './preview-transform';
 import { moveGesture, validGesture } from './gesture-model';
-export interface DragSession {
+/** Pixels the pointer may tremble during a click. */
+const STILL = 4;
+export interface PointerSession {
   ctx: SceneContext;
   state: () => SpatialViewState;
-  actions: SceneActions;
-  gesture: DragGesture | undefined;
+  actions: Pick<SceneActions, 'select' | 'commit' | 'status'>;
+  /** Marks the element that a drag would move. */
+  point: (id: string) => void;
+  press?: Press | undefined;
 }
-export function cancelDrag(session: DragSession): void {
-  if (!session.gesture) return;
-  previewTransform(session.ctx, session.state().elements);
-  session.gesture = undefined;
-  session.ctx.controls.enabled = true;
-  session.actions.status('Move canceled.');
+interface Press {
+  pointer: number;
+  x: number;
+  y: number;
+  /** What was pressed, '' for nothing. */
+  id: string;
+  moved: boolean;
+  /** Only when this press may move the element. */
+  gesture?: DragGesture | undefined;
+  /** Height of the point that was grabbed. It stays under the pointer. */
+  height: number;
 }
-function startDrag(
-  session: DragSession,
-  event: PointerEvent,
-  element: Element,
-  origin: Point,
-): void {
-  const snapshot = session.state();
+/** A drag moves elements in Move, and in Orbit with the command key. */
+export function movesElements(session: PointerSession, event: PointerEvent): boolean {
+  const { mode, readOnly } = session.state();
+  return !readOnly && (mode === 'move' || event.metaKey || event.ctrlKey);
+}
+export function pointerDown(session: PointerSession, event: PointerEvent): void {
+  if (event.button !== 0 || session.press) return;
+  const hit = pick(session.ctx, event);
+  session.press = {
+    pointer: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    id: hit?.id ?? '',
+    moved: false,
+    gesture: grab(session, event, hit),
+    height: hit?.point.y ?? 0,
+  };
+  if (!session.press.gesture) return;
   session.ctx.controls.enabled = false;
   session.ctx.renderer.domElement.setPointerCapture(event.pointerId);
-  session.gesture = {
-    pointer: event.pointerId,
-    revision: snapshot.revision,
-    origin,
-    element,
-    before: snapshot.elements,
-    latest: element,
-    building: snapshot.building,
-  };
-  session.actions.select(element.id);
 }
-function elementAndSnapshot(
-  session: DragSession,
+function grab(
+  session: PointerSession,
   event: PointerEvent,
-): { element: Element; snapshot: SpatialViewState } | undefined {
-  const snapshot = session.state();
-  const id = pickedId(session.ctx, event);
-  const element = snapshot.elements.find((e): boolean => e.id === id);
-  return element ? { element, snapshot } : undefined;
+  hit: Hit | undefined,
+): DragGesture | undefined {
+  if (!hit || !movesElements(session, event)) return undefined;
+  const { elements, revision, building } = session.state();
+  const element = elements.find((e): boolean => e.id === hit.id);
+  if (!element) return undefined;
+  return {
+    pointer: event.pointerId,
+    revision,
+    origin: { x: hit.point.x, y: hit.point.z },
+    element,
+    before: elements,
+    latest: element,
+    building,
+  };
 }
-export function pointerDown(session: DragSession, event: PointerEvent): void {
-  if (event.button !== 0 || session.state().mode === 'orbit') return;
-  const picked = elementAndSnapshot(session, event);
-  if (!picked) return;
-  const { element, snapshot } = picked;
-  session.actions.select(element.id);
-  const dragAllowed =
-    !snapshot.readOnly &&
-    !inactiveFloor(element, snapshot) &&
-    (event.metaKey || event.ctrlKey);
-  const origin = dragAllowed
-    ? groundPoint(session.ctx, event, levelElevation(element, snapshot))
-    : undefined;
-  if (!origin) return;
-  startDrag(session, event, element, origin);
+export function pointerMove(session: PointerSession, event: PointerEvent): void {
+  const { press } = session;
+  if (event.pointerId !== press?.pointer) return;
+  if (
+    !press.moved &&
+    Math.hypot(event.clientX - press.x, event.clientY - press.y) < STILL
+  )
+    return;
+  if (!press.moved && press.gesture) session.actions.select(press.id);
+  press.moved = true;
+  if (press.gesture) drag(session, press.gesture, press.height, event);
 }
-export function pointerMove(session: DragSession, event: PointerEvent): void {
-  const gesture = session.gesture;
-  if (event.pointerId !== gesture?.pointer) return;
-  if (session.state().revision !== gesture.revision || session.state().readOnly) {
+function drag(
+  session: PointerSession,
+  gesture: DragGesture,
+  height: number,
+  event: PointerEvent,
+): void {
+  if (outdated(session, gesture)) {
     cancelDrag(session);
     return;
   }
-  const point = groundPoint(
-    session.ctx,
-    event,
-    levelElevation(gesture.element, session.state()),
-  );
+  const point = levelPoint(session.ctx, event, height);
   if (!point) return;
   gesture.latest = moveGesture(gesture, point, event.altKey);
   previewElement(session.ctx, gesture.before, gesture.latest);
+  const { x, y } = gesture.latest;
   session.actions.status(
-    `Move ${gesture.element.name} · X ${gesture.latest.x.toFixed(2)} m / Y ${gesture.latest.y.toFixed(2)} m · release to commit`,
+    `X ${x.toFixed(2)} m, Y ${y.toFixed(2)} m. Escape puts it back.`,
   );
 }
-export function pointerUp(session: DragSession, event: PointerEvent): void {
-  const done = session.gesture;
-  if (event.pointerId !== done?.pointer) return;
-  session.gesture = undefined;
-  session.ctx.controls.enabled = true;
-  if (
-    !session.state().readOnly &&
-    session.state().revision === done.revision &&
-    validGesture(done)
-  )
-    session.actions.commit(done.revision, done.latest);
-  else previewTransform(session.ctx, session.state().elements);
-  session.actions.status(
-    validGesture(done) ? 'Move finished.' : 'Move rejected: invalid bounds or doorway.',
-  );
-  if (session.ctx.renderer.domElement.hasPointerCapture(event.pointerId))
-    session.ctx.renderer.domElement.releasePointerCapture(event.pointerId);
+function outdated(session: PointerSession, gesture: DragGesture): boolean {
+  const { revision, readOnly } = session.state();
+  return readOnly || revision !== gesture.revision;
 }
-
-function inactiveFloor(element: Element, state: SpatialViewState): boolean {
-  return !!state.building && (element.levelId ?? 'G') !== state.activeLevel;
+export function pointerUp(session: PointerSession, event: PointerEvent): void {
+  const { press } = session;
+  if (event.pointerId !== press?.pointer) return;
+  release(session);
+  if (!press.moved) session.actions.select(press.id);
+  else if (press.gesture) drop(session, press.gesture);
+}
+function drop(session: PointerSession, gesture: DragGesture): void {
+  const { ctx, state, actions } = session;
+  const fits = validGesture(gesture);
+  if (fits && !outdated(session, gesture))
+    actions.commit(gesture.revision, gesture.latest);
+  else previewTransform(ctx, state().elements);
+  actions.status(fits ? '' : "It doesn't fit there, so it went back.");
+}
+/** Puts the element back. True when something was being dragged. */
+export function cancelDrag(session: PointerSession): boolean {
+  const { press } = session;
+  release(session);
+  if (!press?.gesture || !press.moved) return false;
+  previewTransform(session.ctx, session.state().elements);
+  session.actions.status('');
+  return true;
+}
+function release(session: PointerSession): void {
+  const { press, ctx } = session;
+  session.press = undefined;
+  ctx.controls.enabled = true;
+  const canvas = ctx.renderer.domElement;
+  if (press && canvas.hasPointerCapture(press.pointer))
+    canvas.releasePointerCapture(press.pointer);
 }

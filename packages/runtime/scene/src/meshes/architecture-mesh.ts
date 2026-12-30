@@ -7,14 +7,14 @@ import type { Element } from '@house/editor-state';
 import { box, elementGroup } from './mesh-tools';
 import { bevelComponent } from './finish-geometry';
 import { componentMaterial } from '../surfaces/component-material';
-export function architectureMesh(e: Element, selected: boolean): Group {
+export function architectureMesh(e: Element): Group {
   const group = elementGroup(e);
   const t = e.architecture?.type;
   if (e.kind === 'void') return group;
-  if (t === 'gate' || t === 'railing') return guardMesh(e, group, selected);
+  if (t === 'gate' || t === 'railing') return guardMesh(e, group);
   if (t === 'planting') return palmMesh(e, group);
   if (t === 'screen' && e.material === 'timber') return fins(e, group);
-  group.add(componentBox(e, selected));
+  group.add(componentBox(e));
   if (t === 'light') group.add(new PointLight(0xffd2a0, 4, 5, 2));
   return group;
 }
@@ -24,7 +24,7 @@ function fins(e: Element, group: Group): Group {
   return group;
 }
 
-function componentBox(e: Element, selected: boolean): Mesh {
+function componentBox(e: Element): Mesh {
   const h = e.height ?? 0.2;
   const mesh = box([e.width, h, e.depth], [e.width / 2, h / 2, e.depth / 2], 0xffffff);
   if (Array.isArray(mesh.material))
@@ -34,7 +34,7 @@ function componentBox(e: Element, selected: boolean): Mesh {
   else mesh.material.dispose();
   bevelComponent(mesh, [e.width, h, e.depth]);
   mesh.castShadow = mesh.receiveShadow = true;
-  mesh.material = componentMaterial(e, selected);
+  mesh.material = componentMaterial(e);
   return mesh;
 }
 
@@ -45,14 +45,14 @@ function timberFin(e: Element, z: number): Mesh {
     0xffffff,
   );
   if (mesh.material instanceof MeshStandardMaterial) mesh.material.dispose();
-  mesh.material = componentMaterial(e, false);
+  mesh.material = componentMaterial(e);
   bevelComponent(mesh, [e.width, e.height ?? 2.9, 0.06]);
   mesh.castShadow = mesh.receiveShadow = true;
   return mesh;
 }
 
-function guardMesh(e: Element, group: Group, selected: boolean): Group {
+function guardMesh(e: Element, group: Group): Group {
   return e.architecture?.type === 'railing' && e.material === 'glass'
     ? glassGuard(e, group)
-    : gateMesh(e, group, selected);
+    : gateMesh(e, group);
 }

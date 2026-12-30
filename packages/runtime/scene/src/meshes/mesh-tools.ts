@@ -25,3 +25,8 @@ export function tagGroup(group: Group, id: string): void {
     child.userData['elementId'] = id;
   });
 }
+/** The side of an opening that looks outside, as it is turned in its wall. */
+export function outerSide({ opening }: Element): 'east' | 'west' | undefined {
+  if (opening?.destinationId) return undefined;
+  return opening?.wall === 'north' || opening?.wall === 'east' ? 'east' : 'west';
+}

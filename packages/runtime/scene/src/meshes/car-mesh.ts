@@ -16,9 +16,9 @@ const colors: Record<string, number> = {
   red: 0xa74343,
   silver: 0xb8bdc4,
 };
-export function carMesh(e: Element, selected: boolean): Group {
+export function carMesh(e: Element): Group {
   const group = elementGroup(e);
-  const color = selected ? 0x8baa84 : (colors[e.material] ?? 0x3c709e);
+  const color = colors[e.material] ?? 0x3c709e;
   const body = new Mesh(
     new RoundedBoxGeometry(e.width * 0.96, 0.65, e.depth, 2, 0.16),
     new MeshPhysicalMaterial({ color, metalness: 0.58, roughness: 0.29, clearcoat: 0.8 }),

@@ -1,61 +1,53 @@
 import { InstancedMesh, BoxGeometry, MeshStandardMaterial } from 'three';
 import type { Group } from 'three';
+import type { Element } from '@house/editor-state';
 import type { SpatialViewState } from './scene-types';
 import { proxyOnly } from './proxy-kind';
-import { proxyMatrix, colorProxy } from './proxy-transform';
+import { proxyMatrix } from './proxy-transform';
 import { levelElevation } from './building-view';
 import { disposeObject } from './dispose';
+import { visibleInView } from './view-rules';
+/** One mesh draws every measured stand-in. A view shows the first `count` of them. */
 export function updateProxyLayer(model: Group, state: SpatialViewState): void {
-  const elements = state.elements.filter(proxyOnly);
-  const key = JSON.stringify([elements, state.selected, state.building?.levels]);
+  const all = state.elements.filter(proxyOnly);
+  const shown = all.filter((e) => visibleInView(e, state));
+  const heights = shown.map((e) => levelElevation(e, state));
+  const key = JSON.stringify([all.length, shown, heights]);
   const current = model.getObjectByName('__proxy_layer');
   if (current?.userData['sceneKey'] === key) return;
-  const mesh = prepareProxyLayer(model, elements.length, key);
+  const mesh = proxyMesh(model, all.length);
   if (!mesh) return;
-  elements.forEach((e, index): void => {
-    mesh.setMatrixAt(index, proxyMatrix(e, levelElevation(e, state)));
-    colorProxy(mesh, index, state.selected === e.id);
-  });
-  installIndices(
-    mesh,
-    elements.map((e): string => e.id),
-  );
-  model.add(mesh);
-}
-function createProxyLayer(count: number, key: string): InstancedMesh {
-  const mesh = new InstancedMesh(
-    new BoxGeometry(1, 1, 1),
-    new MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }),
-    count,
-  );
-  mesh.name = '__proxy_layer';
   mesh.userData['sceneKey'] = key;
-  return mesh;
+  place(mesh, shown, heights);
 }
-function installIndices(mesh: InstancedMesh, ids: string[]): void {
-  mesh.userData['ids'] = ids;
+function place(mesh: InstancedMesh, shown: Element[], heights: number[]): void {
+  shown.forEach((e, index): void => {
+    mesh.setMatrixAt(index, proxyMatrix(e, heights[index] ?? 0));
+  });
+  mesh.count = shown.length;
+  mesh.userData['ids'] = shown.map((e): string => e.id);
   mesh.userData['indices'] = new Map(
-    ids.map((id, index): [string, number] => [id, index]),
+    shown.map((e, index): [string, number] => [e.id, index]),
   );
   mesh.instanceMatrix.needsUpdate = true;
-  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   mesh.computeBoundingBox();
   mesh.computeBoundingSphere();
 }
-
-function prepareProxyLayer(
-  model: Group,
-  count: number,
-  key: string,
-): InstancedMesh | undefined {
+function proxyMesh(model: Group, capacity: number): InstancedMesh | undefined {
   const current = model.getObjectByName('__proxy_layer');
-  if (current instanceof InstancedMesh && current.count === count) {
-    current.userData['sceneKey'] = key;
+  if (current instanceof InstancedMesh && current.instanceMatrix.count === capacity)
     return current;
-  }
   if (current) {
     model.remove(current);
     disposeObject(current);
   }
-  return count > 0 ? createProxyLayer(count, key) : undefined;
+  if (capacity === 0) return undefined;
+  const mesh = new InstancedMesh(
+    new BoxGeometry(1, 1, 1),
+    new MeshStandardMaterial({ color: 0xc7b999, roughness: 0.8 }),
+    capacity,
+  );
+  mesh.name = '__proxy_layer';
+  model.add(mesh);
+  return mesh;
 }

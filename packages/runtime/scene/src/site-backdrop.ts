@@ -60,7 +60,7 @@ function createDome(): Mesh {
   dome.frustumCulled = false;
   dome.raycast = (): void => undefined;
   dome.onBeforeRender = (_renderer, _scene, camera): void => {
-    dome.position.copy(camera.position);
+    dome.matrixWorld.setPosition(camera.position);
   };
   return dome;
 }
@@ -133,6 +133,13 @@ function removeRidge(scene: Scene): void {
   scene.remove(current);
   disposeObject(current);
   scene.userData[RIDGE_KEY] = '';
+}
+/** The sky and the ridge belong together: without a ridge the house stands on the table. */
+export function showBackdrop(scene: Scene, shown: boolean): void {
+  for (const name of [NAME, RIDGE]) {
+    const part = scene.getObjectByName(name);
+    if (part) part.visible = shown;
+  }
 }
 /** Distant mountain-ridge backdrop, only when site.terrain.mountains; idempotent per plot and time. */
 export function applyMountains(

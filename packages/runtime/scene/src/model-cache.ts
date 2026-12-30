@@ -1,6 +1,6 @@
 import { retainGeometry } from './geometry-ownership';
 import { retainTextures } from './surfaces/texture-ownership';
-import { Mesh } from 'three';
+import { Mesh, Texture } from 'three';
 import type { Group, Material, BufferGeometry } from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { disposeObject } from './dispose';
@@ -39,6 +39,26 @@ function trimCache(): void {
   models.delete(oldest[0]);
   void oldest[1].then(disposeObject).catch((): void => {
     return;
+  });
+}
+/**
+ * Gives back what the graphics card holds of the kept models. The decoded data stays, so
+ * the next 3D view uploads it again without reading a file.
+ */
+export function releaseModels(): void {
+  for (const model of models.values())
+    void model.then(release).catch((): void => undefined);
+}
+function release(model: Group): void {
+  model.traverse((child): void => {
+    if (!(child instanceof Mesh)) return;
+    (child.geometry as BufferGeometry).dispose();
+    const materials = Array.isArray(child.material)
+      ? (child.material as Material[])
+      : [child.material as Material];
+    for (const material of materials)
+      for (const value of Object.values(material))
+        if (value instanceof Texture) value.dispose();
   });
 }
 function copyModel(source: Group): Group {

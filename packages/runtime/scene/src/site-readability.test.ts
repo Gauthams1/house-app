@@ -47,7 +47,7 @@ it('makes ascending and descending ramp tops meet both endpoint elevations with 
   }
 });
 it('renders bounded gate slats with real gaps rather than a solid blocking box', () => {
-  const group = architectureMesh(gate, false);
+  const group = architectureMesh(gate);
   group.updateMatrixWorld(true);
   const bounds = new Box3().setFromObject(group);
   expect(bounds.max.x - bounds.min.x).toBeCloseTo(gate.width);

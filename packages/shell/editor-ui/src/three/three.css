@@ -1,0 +1,140 @@
+/* The house stands on the table; the views and the strip lie under it like tools. */
+.three {
+  position: relative;
+  container: drawing / inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.three-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--table);
+}
+.three-host,
+.three-host > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The picture takes its colours from here: table, foam, and foam for lines. */
+.three-host > canvas {
+  display: block;
+  border: 0 solid var(--foam);
+  background: var(--table);
+  color: var(--foam-line);
+  touch-action: none;
+}
+.three-host > canvas:focus-visible {
+  outline-offset: -2px;
+}
+.three-host > canvas[data-over='element'] {
+  cursor: move;
+}
+.three-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: 8px;
+  width: min(380px, calc(100% - 32px));
+  translate: -50% -50%;
+}
+.three-message h3 {
+  margin: 0;
+  font: 600 16px/20px var(--f-name);
+}
+.three-message p {
+  margin: 0;
+}
+.three-message > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.three-notice {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 5;
+  max-width: calc(100% - 24px);
+  min-height: 40px;
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: var(--r);
+  background: var(--ink);
+  color: var(--tray);
+  box-shadow: 4px 4px 0 var(--cast);
+  overflow-wrap: anywhere;
+  translate: -50% 0;
+}
+.three-notice[data-shown='false'] {
+  clip-path: inset(50%);
+}
+.view-row {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  padding: 5px 5px 4px;
+  background: var(--tray);
+  box-shadow:
+    inset 1px 0 0 var(--rule),
+    inset -1px 0 0 var(--rule),
+    inset 0 -1px 0 var(--rule);
+}
+.view-row > button {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 2px;
+  min-height: 70px;
+  padding: 5px 3px 3px;
+  border-radius: var(--r);
+  text-align: center;
+  font-size: 12px;
+  line-height: 14px;
+}
+.view-row > button:hover {
+  background: var(--well);
+}
+.view-row > button[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--tray);
+}
+.view-row > button:disabled {
+  background: none;
+  color: var(--edge);
+}
+.view-row > button:focus-visible {
+  outline-offset: -2px;
+}
+.view-row > button[aria-checked='true']:focus-visible {
+  outline-color: var(--foam);
+}
+.view-row small {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.view-row > button:is(:disabled, [aria-checked='true']) small {
+  color: inherit;
+}
+@container drawing (max-width: 600px) {
+  .view-row > button {
+    align-content: end;
+    min-height: 52px;
+  }
+  .view-row span {
+    display: none;
+  }
+}

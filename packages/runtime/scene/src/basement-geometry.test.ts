@@ -39,7 +39,7 @@ it('cuts the higher ground slab for a descending basement ramp and retains the b
     height: 2.8,
   });
   const basement = { ...room, id: 'RB', levelId: 'B1' };
-  const ground = roomMesh(room, [room, basement, ramp], false, { repeat: 1, building });
+  const ground = roomMesh(room, [room, basement, ramp], { repeat: 1, building });
   ground.updateMatrixWorld(true);
   expect(
     new Raycaster(new Vector3(3.5, 1, 4), new Vector3(0, -1, 0), 0, 2).intersectObject(
@@ -47,7 +47,7 @@ it('cuts the higher ground slab for a descending basement ramp and retains the b
       true,
     ),
   ).toHaveLength(0);
-  const lower = roomMesh(basement, [room, basement, ramp], false, {
+  const lower = roomMesh(basement, [room, basement, ramp], {
     repeat: 1,
     building,
   });

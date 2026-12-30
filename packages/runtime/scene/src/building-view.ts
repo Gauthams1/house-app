@@ -1,9 +1,10 @@
 import { elementOffset } from '@house/project-model';
-import { architectureVisibility, sectionMaterial } from './architecture-view';
-import { Mesh, MeshStandardMaterial } from 'three';
+import { Mesh, MeshStandardMaterial, Plane, PointLight, Vector3 } from 'three';
 import type { Group, Object3D } from 'three';
 import type { Element } from '@house/editor-state';
 import type { SpatialViewState } from './scene-types';
+import { outerWall } from './meshes/interior-walls';
+import { arrives, floorLift, followsFloor, sectionAt, visibleInView } from './view-rules';
 const views = new WeakMap<Group, { element: Element; state: SpatialViewState }>();
 const originals = new WeakMap<
   MeshStandardMaterial,
@@ -13,45 +14,74 @@ export function refreshBuildingView(group: Group): void {
   const view = views.get(group);
   if (view) applyBuildingView(group, view.element, view.state);
 }
+/** Height of the element's floor in the picture: floors stand apart in Whole house. */
 export function levelElevation(element: Element, state: SpatialViewState): number {
-  return (
-    state.building?.levels.find((l): boolean => l.id === (element.levelId ?? 'G'))
-      ?.elevation ?? 0
-  );
+  const level = state.building?.levels.find((l) => l.id === (element.levelId ?? 'G'));
+  return (level?.elevation ?? 0) + floorLift(element, state);
 }
+export function sectionPlane(state: SpatialViewState): Plane | undefined {
+  if (state.buildingView !== 'section') return undefined;
+  return new Plane(new Vector3(-1, 0, 0), sectionAt(state));
+}
+/** Puts an element where it belongs and shows what the view shows of it. */
 export function applyBuildingView(
   group: Group,
   element: Element,
   state: SpatialViewState,
 ): void {
   views.set(group, { element, state });
-  group.position.y = levelElevation(element, state) + elementOffset(element);
-  architectureVisibility(group, element, state);
-  group.userData['elevation'] = group.position.y;
+  const elevation = levelElevation(element, state) + elementOffset(element);
+  group.position.set(element.x, elevation, element.y);
+  group.rotation.y = (-element.rotation * Math.PI) / 180;
+  const shown = visibleInView(element, state);
+  group.visible = shown;
+  Object.assign(group.userData, {
+    elevation,
+    inView: shown,
+    passing: followsFloor(state) && arrives(element, state),
+  });
+  cutObject(group, state);
+  if (element.architecture?.type === 'light') dimLamp(group, shown);
+}
+/**
+ * A lamp that the view leaves out goes dark. Its light stays in the scene: with another
+ * number of lights every material would be prepared again.
+ */
+function dimLamp(group: Group, shown: boolean): void {
+  group.visible = true;
   group.traverse((child): void => {
+    if (child instanceof Mesh) child.visible = shown;
+    if (!(child instanceof PointLight)) return;
+    const full = (child.userData['full'] ??= child.intensity) as number;
+    child.intensity = shown ? full : 0;
+  });
+}
+export function cutObject(object: Object3D | undefined, state: SpatialViewState): void {
+  const cut = sectionPlane(state);
+  object?.traverse((child): void => {
     if (!(child instanceof Mesh)) return;
     const materials = Array.isArray(child.material) ? child.material : [child.material];
-    for (const material of materials) applyMaterial(material, child, state);
+    for (const material of materials)
+      if (material instanceof MeshStandardMaterial)
+        applyMaterial(material, child, { view: state.buildingView, cut });
   });
 }
 function applyMaterial(
-  material: unknown,
+  material: MeshStandardMaterial,
   child: Object3D,
-  state: SpatialViewState,
+  { view, cut }: { view: SpatialViewState['buildingView']; cut: Plane | undefined },
 ): void {
-  if (!(material instanceof MeshStandardMaterial)) return;
   restoreMaterial(material);
-  sectionMaterial(material, state);
+  if (Boolean(material.clippingPlanes?.length) !== Boolean(cut))
+    material.needsUpdate = true;
+  material.clippingPlanes = cut ? [cut] : null;
+  if (cut) material.clipShadows = true;
   if (!child.userData['wall']) return;
-  child.visible = state.buildingView !== 'interior';
-  if (state.buildingView === 'cutaway') {
-    if (!material.transparent) material.needsUpdate = true;
-    material.transparent = true;
-    material.opacity = 0.35;
-    material.depthWrite = false;
-  }
+  child.visible = view !== 'interior' || !outerWall(child);
+  if (view !== 'cutaway') return;
+  if (!material.transparent) material.needsUpdate = true;
+  Object.assign(material, { transparent: true, opacity: 0.35, depthWrite: false });
 }
-
 function restoreMaterial(material: MeshStandardMaterial): void {
   const original = originals.get(material) ?? {
     opacity: material.opacity,

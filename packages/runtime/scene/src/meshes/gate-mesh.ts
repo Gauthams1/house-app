@@ -2,7 +2,7 @@ import { BoxGeometry, Mesh } from 'three';
 import type { Group } from 'three';
 import type { Element } from '@house/editor-state';
 import { componentMaterial } from '../surfaces/component-material';
-export function gateMesh(e: Element, group: Group, selected: boolean): Group {
+export function gateMesh(e: Element, group: Group): Group {
   const h = e.height ?? 1.5,
     t = Math.min(0.06, e.width / 8, h / 8);
   const longX = e.width >= e.depth,
@@ -12,7 +12,7 @@ export function gateMesh(e: Element, group: Group, selected: boolean): Group {
     const size: [number, number, number] = longX
       ? [w, height, e.depth]
       : [e.width, height, w];
-    const mesh = new Mesh(new BoxGeometry(...size), componentMaterial(e, selected));
+    const mesh = new Mesh(new BoxGeometry(...size), componentMaterial(e));
     mesh.position.set(
       longX ? u + w / 2 : e.width / 2,
       v + height / 2,

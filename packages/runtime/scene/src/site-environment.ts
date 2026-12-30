@@ -1,78 +1,14 @@
-import { Color, FogExp2, Group, HemisphereLight, MathUtils, PointLight } from 'three';
-import type { Scene } from 'three';
-import type { Building, RenderSettings, Site } from '@house/project-model';
+import { FogExp2, Group, HemisphereLight, PointLight } from 'three';
+import type { Color, Scene } from 'three';
+import type { Building, Site } from '@house/project-model';
 import type { SceneContext } from './scene-types';
-import { applySunLight, currentRenderSettings } from './render-settings';
+import { timeLooks } from './render-lighting';
+import type { TimeLook } from './render-lighting';
+import { applyLight, currentRenderSettings } from './render-settings';
 import { applySky } from './site-backdrop';
 import { disposeObject } from './dispose';
 
-type Time = Site['timeOfDay'];
-export interface TimeLook {
-  sun: number;
-  azimuth: number;
-  elevation: number;
-  environment: number;
-  sunColor: number;
-  sky: number;
-  fog: number;
-  hemiSky: number;
-  hemiGround: number;
-  hemi: number;
-}
-/** Sun, sky and haze for each time of day; azimuth is degrees clockwise from north. */
-export const timeLooks: Record<Time, TimeLook> = {
-  golden: {
-    sun: 3.6,
-    azimuth: 250,
-    elevation: 14,
-    environment: 0.45,
-    sunColor: 0xffbf80,
-    sky: 0xe3b98a,
-    fog: 0xe9c7a2,
-    hemiSky: 0x9fb3da,
-    hemiGround: 0x6e5238,
-    hemi: 0.35,
-  },
-  midday: {
-    sun: 3.2,
-    azimuth: 200,
-    elevation: 68,
-    environment: 0.8,
-    sunColor: 0xfff4e2,
-    sky: 0xb9d4ee,
-    fog: 0xd8e6f1,
-    hemiSky: 0xbcd4f0,
-    hemiGround: 0xa8977a,
-    hemi: 0.55,
-  },
-  dusk: {
-    sun: 0.9,
-    azimuth: 262,
-    elevation: 5,
-    environment: 0.3,
-    sunColor: 0xff9a64,
-    sky: 0x6a5a82,
-    fog: 0x7a6076,
-    hemiSky: 0x6277b0,
-    hemiGround: 0x2b2530,
-    hemi: 0.3,
-  },
-};
 const SITE_KEY = 'siteKey';
-const SITE = 'site';
-/** User render settings with the project's time of day layered over sun and environment. */
-export function withSiteLook(scene: Scene, value: RenderSettings): RenderSettings {
-  const site = scene.userData[SITE] as Site | undefined;
-  if (!site) return value;
-  const look = timeLooks[site.timeOfDay];
-  return {
-    ...value,
-    sun: look.sun,
-    azimuth: look.azimuth,
-    elevation: look.elevation,
-    environment: look.environment,
-  };
-}
 type Colours = Pick<TimeLook, 'sunColor' | 'hemiSky' | 'hemiGround' | 'hemi'>;
 const LEGACY: Colours = {
   sunColor: 0xffedce,
@@ -91,30 +27,19 @@ function lightColours(scene: Scene, look: Colours): void {
   });
 }
 function atmosphere(scene: Scene, site: Site, look: TimeLook): void {
-  scene.background = new Color(look.sky);
   applySky(scene, site.timeOfDay);
   const density = 0.0004 + site.haze * 0.006;
   scene.fog = site.haze > 0 ? new FogExp2(look.fog, density) : null;
-}
-function environment(
-  ctx: Pick<SceneContext, 'scene' | 'model'>,
-  value: RenderSettings,
-): void {
-  ctx.scene.environmentIntensity = value.environment;
-  ctx.scene.environmentRotation.y = MathUtils.degToRad(value.rotation);
-  applySunLight(ctx, value);
 }
 function siteLighting(ctx: Pick<SceneContext, 'scene' | 'model'>, site: Site): void {
   const look = timeLooks[site.timeOfDay];
   atmosphere(ctx.scene, site, look);
   lightColours(ctx.scene, look);
-  environment(ctx, withSiteLook(ctx.scene, currentRenderSettings(ctx.scene)));
 }
-function legacyLighting(ctx: Pick<SceneContext, 'scene' | 'model'>): void {
-  applySky(ctx.scene, undefined);
-  ctx.scene.fog = null;
-  lightColours(ctx.scene, LEGACY);
-  environment(ctx, currentRenderSettings(ctx.scene));
+function legacyLighting({ scene }: Pick<SceneContext, 'scene'>): void {
+  applySky(scene, undefined);
+  scene.fog = null;
+  lightColours(scene, LEGACY);
 }
 /** Applies the project's site lighting to the scene; cheap and idempotent per site value. */
 export function applySiteEnvironment(
@@ -124,9 +49,10 @@ export function applySiteEnvironment(
   const key = site ? `${site.ground}|${site.timeOfDay}|${String(site.haze)}` : '';
   if (ctx.scene.userData[SITE_KEY] === key) return;
   ctx.scene.userData[SITE_KEY] = key;
-  ctx.scene.userData[SITE] = site;
+  ctx.scene.userData['site'] = site;
   if (site) siteLighting(ctx, site);
   else legacyLighting(ctx);
+  applyLight(ctx, currentRenderSettings(ctx.scene));
 }
 
 const DUSK = '__dusk_lights';

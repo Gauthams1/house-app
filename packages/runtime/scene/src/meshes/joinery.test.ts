@@ -41,7 +41,7 @@ function budget(group: Group): [number, number] {
 
 it('keeps profiled panels and lever sets on the hinged leaf within three meshes', () => {
   for (const hinge of ['left', 'right'] as const) {
-    const group = doorMesh({ ...door, opening: { ...opening, hinge } }, false);
+    const group = doorMesh({ ...door, opening: { ...opening, hinge } });
     const [count, triangles] = budget(group);
     expect(count).toBe(3);
     expect(triangles).toBeLessThan(600);
@@ -53,15 +53,12 @@ it('keeps profiled panels and lever sets on the hinged leaf within three meshes'
 });
 
 it('keeps a clear pane between the sill and stepped rails in two meshes', () => {
-  const group = windowMesh(
-    {
-      ...door,
-      kind: 'window',
-      width: 2,
-      opening: { ...opening, sill: 0.9, height: 1.2 },
-    },
-    false,
-  );
+  const group = windowMesh({
+    ...door,
+    kind: 'window',
+    width: 2,
+    opening: { ...opening, sill: 0.9, height: 1.2 },
+  });
   const [count, triangles] = budget(group);
   expect(count).toBe(2);
   expect(triangles).toBeLessThan(200);
@@ -75,7 +72,7 @@ it('keeps a clear pane between the sill and stepped rails in two meshes', () => 
 
 it('keeps wall UVs aligned through a doorway and skirting clear of its opening', () => {
   const room: Element = { ...door, id: 'room', kind: 'room', width: 6, depth: 4 };
-  const group = roomMesh(room, [room, { ...door, opening }], false);
+  const group = roomMesh(room, [room, { ...door, opening }]);
   group.updateMatrixWorld(true);
   const ray = new Raycaster(new Vector3(1.002, 0.04, 0.4), new Vector3(0, 0, -1), 0, 0.8);
   expect(ray.intersectObject(group, true)).toHaveLength(0);

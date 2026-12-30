@@ -43,7 +43,7 @@ it.each([
       material: 'timber',
     };
     expect(proxyOnly(element)).toBe(false);
-    const group = objectMesh(element, false);
+    const group = objectMesh(element);
     checkBatches(group);
     expect(group.position.x).toBe(element.x);
     const bounds = new Box3().setFromObject(group, true),

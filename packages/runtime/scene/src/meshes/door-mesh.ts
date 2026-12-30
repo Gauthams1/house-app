@@ -2,20 +2,20 @@ import { BoxGeometry, CylinderGeometry, Group, MeshStandardMaterial } from 'thre
 import type { BufferGeometry, Mesh } from 'three';
 import type { Element } from '@house/editor-state';
 import { swingDirection } from '@house/project-model';
-import { elementGroup } from './mesh-tools';
+import { elementGroup, outerSide } from './mesh-tools';
 import { surfaceMaterial } from '../surfaces/surface-material';
 import { joinery, moulding } from './joinery';
 
-export function doorMesh(element: Element, selected: boolean): Group {
+export function doorMesh(element: Element): Group {
   const group = elementGroup(element),
     leaf = new Group(),
     right = element.opening?.hinge === 'right',
     h = element.opening?.height ?? 2.1,
     width = element.width;
+  group.userData['openingSide'] = outerSide(element);
   leaf.position.z = right ? width : 0;
   leaf.rotation.y = (swingDirection(element.opening) * (right ? -1 : 1) * Math.PI) / 2;
   const material = doorMaterial(element.material);
-  if (selected) material.color.setHex(0x8baa84);
   const slab = joinery(panels(width, h, element.material), material);
   slab.position.z = (right ? -width : width) / 2;
   leaf.add(slab, hardware(width, h, right ? -1 : 1));

@@ -1,6 +1,25 @@
-import { defaultBuilding } from '@house/project-model';
+import { defaultBuilding, referenceVilla } from '@house/project-model';
 import type { Element } from '@house/editor-state';
-import type { SpatialViewState } from '../scene-types';
+import type { BuildingView, SpatialViewState } from '../scene-types';
+/** The reference villa, as a view of it gets it. */
+export function villaState(
+  buildingView: BuildingView,
+  activeLevel = 'G',
+): SpatialViewState {
+  const { elements, building } = referenceVilla('Villa');
+  return {
+    building,
+    elements,
+    selected: '',
+    revision: 0,
+    readOnly: false,
+    mode: 'orbit',
+    dark: false,
+    textureRepeat: 1,
+    activeLevel,
+    buildingView,
+  };
+}
 export function largeBuildingFixture(): SpatialViewState {
   const building = defaultBuilding();
   building.footprint.depth = 16;
@@ -28,7 +47,6 @@ export function largeBuildingFixture(): SpatialViewState {
   return {
     building,
     elements,
-    allElements: elements,
     selected: '',
     revision: 0,
     readOnly: false,

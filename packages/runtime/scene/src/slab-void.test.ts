@@ -9,13 +9,12 @@ it('a ray passes through the real slab void while the gallery floor remains soli
   const f = referenceVilla('Test');
   const room = f.elements.find((e) => e.id === 'FG');
   if (!room) throw new Error('Gallery missing');
-  const slab = slabMesh(room, f.elements, false, f.building);
+  const slab = slabMesh(room, f.elements, f.building);
   expect(hit(slab, 2, 2)).toHaveLength(0);
   expect(hit(slab, 0.2, 0.2).length).toBeGreaterThan(0);
   const filled = slabMesh(
     room,
     f.elements.filter((e) => e.kind !== 'void'),
-    false,
     f.building,
   );
   expect(hit(filled, 2, 2).length).toBeGreaterThan(0);

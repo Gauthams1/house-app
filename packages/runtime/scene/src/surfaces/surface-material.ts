@@ -13,6 +13,8 @@ const colors: Record<string, number> = {
   lawn: 0x8d9c6a,
   metal: 0x414946,
 };
+/** Stand in for a normal map and a roughness map that are still on their way. */
+const [FLAT, ROUGH] = [0x8080ff, 0xc8c8c8];
 export function surfaceMaterial(finish: string): MeshPhysicalMaterial {
   if (finish === 'glass') return architecturalGlass();
   const spec = surfaceSpec(finish),
@@ -25,9 +27,10 @@ export function surfaceMaterial(finish: string): MeshPhysicalMaterial {
     metalness: finish === 'metal' ? 0.65 : 0,
   });
   if (spec) {
-    material.map = surfaceTexture(spec.albedo, true);
-    if (spec.normal) material.normalMap = surfaceTexture(spec.normal, false);
-    if (spec.roughness) material.roughnessMap = surfaceTexture(spec.roughness, false);
+    material.map = surfaceTexture(spec.albedo, true, spec.average);
+    if (spec.normal) material.normalMap = surfaceTexture(spec.normal, false, FLAT);
+    if (spec.roughness)
+      material.roughnessMap = surfaceTexture(spec.roughness, false, ROUGH);
     material.normalScale = new Vector2(profile.normal, profile.normal);
   }
   retainTextures(material);

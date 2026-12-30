@@ -1,11 +1,12 @@
-export type { BuildingView } from './views';
-export type { SceneContext, SceneActions, SpatialViewState } from './scene-types';
-export type { MountedScene } from './mounted-scene';
+export type {
+  BuildingView,
+  CameraShot,
+  SceneActions,
+  SpatialViewState,
+} from './scene-types';
+export type { MountedScene, SceneStart } from './mounted-scene';
 export { mountScene } from './mounted-scene';
-export { updateScene } from './update-scene';
-export { fitScene } from './fit-scene';
-export { applyRenderSettings } from './render-settings';
-export { captureRender } from './render-capture';
+export { siteLook } from './render-lighting';
 export { moveGesture, validGesture } from './gesture-model';
 export type { DragGesture, Point } from './gesture-model';
 export { ownedWallParts } from './meshes/owned-wall-parts';

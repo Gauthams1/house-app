@@ -25,7 +25,7 @@ function state(elements: Element[]): SpatialViewState {
     textureRepeat: 1,
   };
 }
-const actions = { select: vi.fn(), commit: vi.fn(), status: vi.fn() };
+const actions = { furniture: vi.fn() };
 it('reuses unchanged room meshes for camera and unrelated edits', (): void => {
   const ctx = { model: new Group(), scene: new Scene(), generation: 0 };
   const elements = [room, { ...room, id: 'R2', x: 6 }];

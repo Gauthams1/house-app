@@ -3,6 +3,7 @@ import { Mesh, MeshStandardMaterial } from 'three';
 import type { Texture, Group, Scene } from 'three';
 import type { SceneContext } from '../scene-types';
 import { renderQuality } from '../render-quality';
+import { uploadAgain } from './surface-textures';
 const limits = new WeakMap<Scene, number>();
 export function updateSurfaceAppearance(
   ctx: SceneContext,
@@ -49,7 +50,7 @@ function applyMaterial(
     if (map.userData['houseSurface']) map.repeat.set(1 / scale, 1 / scale);
     if (map.anisotropy !== anisotropy) {
       map.anisotropy = anisotropy;
-      map.needsUpdate = true;
+      uploadAgain(map);
     }
   }
 }

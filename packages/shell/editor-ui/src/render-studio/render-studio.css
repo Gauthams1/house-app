@@ -1,122 +1,80 @@
-.render-studio {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-.render-actions {
-  flex-wrap: wrap;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-}
-.render-actions span {
-  font-size: 11px;
-  color: var(--muted);
-}
-.render-workbench {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-}
-.render-viewport {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.render-viewport canvas {
-  display: block;
-}
+/* Lies on the drawing at the right, beside a tray that floats there. */
 .render-panel {
-  width: 290px;
-  flex-shrink: 0;
+  position: absolute;
+  top: 12px;
+  right: calc(12px + var(--float-right, 0px));
+  z-index: 4;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border-left: 1px solid var(--line);
-  min-height: 0;
+  width: 288px;
+  max-width: calc(100% - 24px - var(--float-right, 0px));
+  max-height: calc(100% - 24px);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--tray);
+  box-shadow: 6px 6px 0 var(--cast);
 }
-.render-panel header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
+.render-panel h2,
+.render-panel h3,
+.render-panel p {
+  margin: 0;
 }
-.render-controls {
-  padding: 0 14px 14px;
-  overflow: auto;
+.render-panel h2 {
+  font: 600 16px/20px var(--f-name);
 }
-.render-controls section {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+.render-panel h3 {
+  font: 600 14px/18px var(--f-name);
 }
-.render-controls h3 {
-  font-size: 12px;
-  margin: 0 0 10px;
-}
-.render-controls small,
-.render-controls p {
+.render-panel p {
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.render-range {
-  display: block;
-  margin: 12px 0;
-  font-size: 11px;
-}
-.render-range span {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-.render-range output {
+  font-size: 12px;
+  line-height: 16px;
   font-variant-numeric: tabular-nums;
 }
-.render-range input {
-  width: 100%;
-  min-height: 26px;
-  margin: 2px 0;
-  accent-color: var(--ink);
-  padding: 0;
-}
-.render-quality {
+.render-head {
   display: flex;
-  gap: 3px;
-  margin-bottom: 8px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 14px;
 }
-.render-quality button {
+.render-foot {
+  flex: none;
+  padding: 8px 14px;
+  box-shadow: inset 0 1px 0 var(--rule);
+}
+.render-controls {
   flex: 1;
-  font-size: 10px;
-  text-transform: capitalize;
-  padding: 7px 4px;
+  min-height: 0;
+  padding: 0 14px 10px;
+  overflow-y: auto;
+}
+.render-controls > p:last-child {
+  margin-top: 14px;
+}
+.render-group {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+.render-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 12px;
+  line-height: 16px;
+}
+.render-range > span {
+  color: var(--muted);
+}
+.render-range > output {
+  font-variant-numeric: tabular-nums;
+}
+.render-range > [data-slot='slider'] {
+  grid-column: 1 / -1;
 }
 .render-check {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-}
-.render-check input {
-  width: auto;
-}
-@media (max-width: 1100px) {
-  .render-workbench {
-    overflow: hidden;
-  }
-  .render-viewport {
-    min-height: 0;
-  }
-  .render-panel {
-    width: 220px;
-  }
-  .render-controls {
-    display: block;
-  }
+  gap: 9px;
+  min-height: 28px;
 }

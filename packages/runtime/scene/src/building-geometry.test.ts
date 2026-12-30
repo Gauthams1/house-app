@@ -49,7 +49,7 @@ it('cuts a real window void while keeping wall below the sill and above the head
       swing: 'in',
     },
   };
-  const mesh = roomMesh(room, [room, window], false);
+  const mesh = roomMesh(room, [room, window]);
   expect(hits(mesh, [3, 1.3, 1], [0, 0, 1], 1.2)).toBe(0);
   expect(hits(mesh, [3, 0.4, 1], [0, 0, 1], 1.2)).toBeGreaterThan(0);
   expect(hits(mesh, [3, 2.4, 1], [0, 0, 1], 1.2)).toBeGreaterThan(0);
@@ -66,7 +66,7 @@ it('cuts a stair opening in the target slab and preserves neighboring floor', ()
     depth: 2,
     circulation: { from: 'G', to: 'L1', landing: 1 },
   };
-  const mesh = roomMesh(upper, [upper, stair], false);
+  const mesh = roomMesh(upper, [upper, stair]);
   mesh.position.y = 3;
   expect(hits(mesh, [3.5, 4, 4], [0, -1, 0], 2)).toBe(0);
   expect(hits(mesh, [5, 4, 2.5], [0, -1, 0], 2)).toBeGreaterThan(0);
@@ -106,7 +106,6 @@ it('uses separate inside and outside wall materials', (): void => {
   const mesh = roomMesh(
     { ...room, finishes: { interior: 'plaster', exterior: 'brick', thickness: 0.3 } },
     [room],
-    false,
   );
   expect(
     mesh.children.some(

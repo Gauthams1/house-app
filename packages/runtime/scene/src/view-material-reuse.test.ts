@@ -28,7 +28,7 @@ const state: SpatialViewState = {
 };
 it('retains geometry and restores walls, opacity and clipping across view changes', () => {
   const ctx = { model: new Group(), scene: new Scene(), generation: 0 };
-  const actions = { select: vi.fn(), commit: vi.fn(), status: vi.fn() };
+  const actions = { furniture: vi.fn() };
   updateScene(ctx, state, actions);
   const room = ctx.model.getObjectByName('R');
   const wall = room?.children.find((child) => child.userData['wall']) as Mesh;
@@ -40,7 +40,7 @@ it('retains geometry and restores walls, opacity and clipping across view change
 });
 function checkTransitions(
   ctx: { model: Group; scene: Scene; generation: number },
-  actions: SceneActions,
+  actions: Pick<SceneActions, 'furniture'>,
   wall: Mesh,
   material: MeshStandardMaterial,
 ): void {

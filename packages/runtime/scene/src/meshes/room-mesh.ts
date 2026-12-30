@@ -6,12 +6,12 @@ import { MeshStandardMaterial } from 'three';
 import { surfaceMaterial } from '../surfaces/surface-material';
 import { metreFloorUV } from '../surfaces/surface-uv';
 import type { Group, Mesh } from 'three';
-import { ownedWallParts } from './owned-wall-parts';
+import { builtWallParts } from './owned-wall-parts';
 import { wallMaterials, partitionWallFaces } from '../surfaces/wall-materials';
 import type { WallPart } from '@house/project-model';
 import type { Element } from '@house/editor-state';
 import { box, elementGroup } from './mesh-tools';
-function wallMesh(room: Element, part: WallPart, color: number): Mesh {
+function wallMesh(room: Element, part: WallPart): Mesh {
   const horizontal = part.wall === 'north' || part.wall === 'south';
   const axis = part.start + part.length / 2;
   const x = horizontal ? axis : part.wall === 'east' ? room.width : 0;
@@ -22,36 +22,34 @@ function wallMesh(room: Element, part: WallPart, color: number): Mesh {
       ? [part.length, part.height, thickness]
       : [thickness, part.height, part.length],
     [x, part.bottom + part.height / 2, z],
-    color,
+    0xb7b6af,
   );
-  prepareWall(mesh);
-  mesh.userData['wallSide'] = part.wall;
+  prepareWall(mesh, part);
   applyWallFinish(mesh, room, part);
   return mesh;
 }
-function floorTexture(floor: Mesh, room: Element, repeat: number): void {
+/** From outside, the edge of a floor looks like the wall around it. */
+function floorFinish(floor: Mesh, room: Element, repeat: number): void {
   if (!(floor.material instanceof MeshStandardMaterial)) return;
   floor.material.dispose();
-  floor.material = surfaceMaterial(room.material);
+  const surface = surfaceMaterial(room.material);
+  const front = room.finishes?.exterior ?? 'glass';
+  floor.material = front === 'glass' ? surface : [surface, surfaceMaterial(front)];
   metreFloorUV(floor.geometry, repeat);
 }
 export function roomMesh(
   room: Element,
   all: Element[],
-  selected: boolean,
   options: number | { repeat: number; building?: Building | undefined } = 1,
 ): Group {
   const group = elementGroup(room);
   const appearance =
     typeof options === 'number' ? { repeat: options, building: undefined } : options;
-  const floor = slabMesh(room, all, selected, appearance.building);
-  floorTexture(floor, room, appearance.repeat);
-  if (selected && floor.material instanceof MeshStandardMaterial)
-    floor.material.color.setHex(0x93b18a);
+  const floor = slabMesh(room, all, appearance.building);
+  floorFinish(floor, room, appearance.repeat);
   floor.receiveShadow = true;
   group.add(floor);
-  for (const part of ownedWallParts(room, all))
-    group.add(wallMesh(room, part, selected ? 0x829c80 : 0xb7b6af));
+  for (const part of builtWallParts(room, all)) group.add(wallMesh(room, part));
   wallTrim(group);
   return group;
 }
@@ -67,8 +65,10 @@ function wallThickness(room: Element, part: WallPart): number {
   return part.thickness ?? room.finishes?.thickness ?? 0.12;
 }
 
-function prepareWall(mesh: Mesh): void {
+function prepareWall(mesh: Mesh, { wall, oppositeFinish }: WallPart): void {
   wallUV(mesh);
   mesh.castShadow = mesh.receiveShadow = true;
-  mesh.userData['wall'] = true;
+  // A wall between two rooms has a finish on its other side.
+  const shared = oppositeFinish !== undefined;
+  Object.assign(mesh.userData, { wall: true, wallSide: wall, shared });
 }

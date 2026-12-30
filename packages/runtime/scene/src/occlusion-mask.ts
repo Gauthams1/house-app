@@ -1,13 +1,10 @@
 import { Mesh, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
 import type { Group } from 'three';
-import { Pass } from 'three/addons/postprocessing/Pass.js';
-export class OcclusionMask extends Pass {
+/** Glass and see-through walls take no contact shadows: they step aside for that pass. */
+export class OcclusionMask {
   private readonly hidden: Mesh[] = [];
-  constructor(private readonly model: Group) {
-    super();
-    this.needsSwap = false;
-  }
-  override render(): void {
+  constructor(private readonly model: Group) {}
+  hide(): void {
     this.model.traverseVisible((child) => {
       if (child instanceof Mesh && transmissive(child as Mesh)) {
         this.hidden.push(child as Mesh);
@@ -18,15 +15,6 @@ export class OcclusionMask extends Pass {
   restore(): void {
     for (const mesh of this.hidden) mesh.visible = true;
     this.hidden.length = 0;
-  }
-}
-export class RestoreOcclusionMask extends Pass {
-  constructor(private readonly mask: OcclusionMask) {
-    super();
-    this.needsSwap = false;
-  }
-  override render(): void {
-    this.mask.restore();
   }
 }
 function transmissive(mesh: Mesh): boolean {

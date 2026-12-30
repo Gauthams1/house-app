@@ -1,7 +1,7 @@
 import { applyModelFiltering } from './surfaces/surface-appearance';
 import { expect, it, vi, afterEach } from 'vitest';
 import {
-  Texture,
+  DataTexture,
   MeshStandardMaterial,
   Scene,
   Group,
@@ -85,7 +85,7 @@ it('retains AO preference while clipped views and Edit quality suppress the pass
 });
 it('filters late model maps within GPU limits without changing authored UVs', () => {
   const ctx = context(),
-    map = new Texture();
+    map = new DataTexture(new Uint8Array(4), 1, 1);
   map.repeat.set(3, 2);
   const mesh = new Mesh(new BoxGeometry(), new MeshStandardMaterial({ map, aoMap: map }));
   applyRenderSettings(ctx, {

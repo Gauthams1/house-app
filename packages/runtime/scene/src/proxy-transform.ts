@@ -1,4 +1,4 @@
-import { Matrix4, Vector3, Quaternion, Euler, Color, InstancedMesh } from 'three';
+import { Matrix4, Vector3, Quaternion, Euler, InstancedMesh } from 'three';
 import type { Object3D } from 'three';
 import type { Element } from '@house/editor-state';
 export function proxyMatrix(e: Element, elevation: number): Matrix4 {
@@ -8,9 +8,6 @@ export function proxyMatrix(e: Element, elevation: number): Matrix4 {
     new Quaternion().setFromEuler(new Euler(0, (-e.rotation * Math.PI) / 180, 0)),
     new Vector3(e.width, height, e.depth),
   );
-}
-export function colorProxy(mesh: InstancedMesh, index: number, selected: boolean): void {
-  mesh.setColorAt(index, new Color(selected ? 0x8baa84 : 0xc7b999));
 }
 export function previewProxy(model: Object3D, element: Element, elevation: number): void {
   const mesh = model.getObjectByName('__proxy_layer') as InstancedMesh | undefined;

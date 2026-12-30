@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import {
   Group,
   Mesh,
@@ -15,7 +15,6 @@ import { defaultBuilding } from '@house/project-model';
 import { architectureMesh } from './meshes/architecture-mesh';
 import { updateSiteGround } from './meshes/site-ground';
 import { normalizePlanting, renderAssetElement } from './meshes/planting-model';
-import { pointerDown } from './drag-session';
 import { disposeObject } from './dispose';
 const planting: Element = {
   id: 'S21',
@@ -31,17 +30,14 @@ const planting: Element = {
   architecture: { type: 'planting', offset: 0, anchor: 'site' },
 };
 it('uses true glass panels for glass guards and keeps gates open-slatted', () => {
-  const guard = architectureMesh(
-    {
-      ...planting,
-      width: 4,
-      depth: 0.1,
-      height: 1.1,
-      material: 'glass',
-      architecture: { type: 'railing', offset: 0, anchor: 'site' },
-    },
-    false,
-  );
+  const guard = architectureMesh({
+    ...planting,
+    width: 4,
+    depth: 0.1,
+    height: 1.1,
+    material: 'glass',
+    architecture: { type: 'railing', offset: 0, anchor: 'site' },
+  });
   const panels = guard.children.filter(
     (child) => child.name === 'glass-guard-panel',
   ) as Mesh[];
@@ -90,15 +86,4 @@ it('fits planting uniformly inside its authored envelope and grounds the trunk',
   expect(size.z).toBeLessThanOrEqual(1.50001);
   expect(bounds.min.y).toBeCloseTo(0);
   disposeObject(model);
-});
-it('does not select or begin an object move when orbiting over a roof', () => {
-  const select = vi.fn();
-  pointerDown(
-    {
-      state: () => ({ mode: 'orbit' }) as SpatialViewState,
-      actions: { select },
-    } as never,
-    { button: 0 } as PointerEvent,
-  );
-  expect(select).not.toHaveBeenCalled();
 });

@@ -2,27 +2,30 @@ import { wallUV } from './wall-uv';
 import { MeshStandardMaterial } from 'three';
 import type { Group, Mesh } from 'three';
 import { explicitWallParts, wallFaceFinishes } from '@house/project-model';
-import type { WallPart } from '@house/project-model';
+import type { Wall, WallPart } from '@house/project-model';
 import type { Element } from '@house/editor-state';
 import { box, elementGroup } from './mesh-tools';
 
 import { surfaceMaterial } from '../surfaces/surface-material';
-export function explicitWallMesh(
-  wall: Element,
-  all: Element[],
-  selected: boolean,
-): Group {
+export function explicitWallMesh(wall: Element, all: Element[]): Group {
   const group = elementGroup(wall);
   const faces = wallFaceFinishes(wall, all);
-  for (const part of explicitWallParts(wall, all))
-    group.add(segment(wall, part, { faces, selected }));
+  const side = outerSide(wall, all);
+  for (const part of explicitWallParts(wall, all)) {
+    const mesh = segment(wall, part, faces);
+    if (side) mesh.userData['wallSide'] = side;
+    group.add(mesh);
+  }
   return group;
 }
-function segment(
-  wall: Element,
-  p: WallPart,
-  appearance: { faces: [string, string]; selected: boolean },
-): Mesh {
+/** The side that looks away from the room this wall belongs to. */
+function outerSide(wall: Element, all: Element[]): Wall | undefined {
+  const bound = (sides: Wall[]): boolean =>
+    all.some((e) => sides.some((side) => e.wallBindings?.[side] === wall.id));
+  if (bound(['north', 'east'])) return 'north';
+  return bound(['south', 'west']) ? 'south' : undefined;
+}
+function segment(wall: Element, p: WallPart, faces: [string, string]): Mesh {
   const mesh = box(
     [p.length, p.height, wall.depth],
     [p.start + p.length / 2, p.bottom + p.height / 2, 0],
@@ -34,12 +37,8 @@ function segment(
     wall.material,
     wall.material,
     wall.material,
-    ...appearance.faces,
-  ].map((id) => {
-    const m = surfaceMaterial(id);
-    if (appearance.selected) m.color.setHex(0x93b18a);
-    return m;
-  });
+    ...faces,
+  ].map(surfaceMaterial);
   wallUV(mesh);
   mesh.castShadow = mesh.receiveShadow = true;
   mesh.userData['wall'] = true;

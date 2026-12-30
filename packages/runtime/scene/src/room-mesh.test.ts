@@ -34,7 +34,7 @@ const door: Element = {
   },
 };
 it('a low ray passes through the actual doorway gap while other walls remain solid', (): void => {
-  const mesh = roomMesh(room, [room, door], false);
+  const mesh = roomMesh(room, [room, door]);
   mesh.updateMatrixWorld(true);
   const openingHits = new Raycaster(
     new Vector3(1.4, 1, -1),
@@ -49,7 +49,7 @@ it('a low ray passes through the actual doorway gap while other walls remain sol
   disposeObject(mesh);
 });
 it('the lintel above the doorway still blocks a high ray', (): void => {
-  const mesh = roomMesh(room, [room, door], false);
+  const mesh = roomMesh(room, [room, door]);
   mesh.updateMatrixWorld(true);
   const hits = new Raycaster(
     new Vector3(1.4, 2.5, -1),

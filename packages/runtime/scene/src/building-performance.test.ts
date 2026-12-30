@@ -37,7 +37,6 @@ function fixture(): SpatialViewState {
   return {
     building,
     elements,
-    allElements: elements,
     selected: '',
     revision: 0,
     readOnly: false,
@@ -54,7 +53,7 @@ it('profiles 100 rooms across five floors and retains 99 meshes for one independ
     model: new Group(),
     scene: new Scene(),
     generation: 0,
-    actions: { select: vi.fn(), commit: vi.fn(), status: vi.fn() },
+    actions: { furniture: vi.fn() },
   };
   const started = performance.now();
   updateScene(ctx, state, ctx.actions);
@@ -69,11 +68,7 @@ it('profiles 100 rooms across five floors and retains 99 meshes for one independ
       n === 0 ? { ...e, name: 'Changed room' } : e,
     ),
   };
-  updateScene(
-    ctx,
-    { ...state, elements: change.elements, allElements: change.elements },
-    ctx.actions,
-  );
+  updateScene(ctx, { ...state, elements: change.elements }, ctx.actions);
   expect(ctx.model.children.filter((g): boolean => retained.has(g))).toHaveLength(99);
   console.log(
     JSON.stringify({

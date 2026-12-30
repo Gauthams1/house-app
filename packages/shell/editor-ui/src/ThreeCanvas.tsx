@@ -1,48 +1,55 @@
-import { RenderStudio } from './render-studio/RenderStudio';
-import { BuildingViewControls } from './BuildingViewControls';
-import type { BuildingView } from './BuildingViewControls';
-import { ThreeToolbar } from './ThreeToolbar';
 import { useRef, useState } from 'react';
 import type { ReactElement } from 'react';
-import { useThreeState, useSceneActions } from './useThreeState';
-import { useThreeScene } from './useThreeScene';
-import { useViewKey } from '@house/plan-view';
-import { DrawingStrip } from '@house/workspace-shell';
-export function ThreeCanvas({
-  selected,
-  select,
-}: {
+import { Button } from '@house/ui';
+import { RenderPanel } from './render-studio/RenderPanel';
+import type { Notice } from './render-studio/useImageExport';
+import { ThreeStage } from './three/ThreeStage';
+import { ThreeStrip } from './three/ThreeStrip';
+import { useOverlayPanel } from './three/useOverlayPanel';
+import { usePassing } from './three/usePassing';
+import { useSceneNews } from './three/useSceneNews';
+import { useThreeScene } from './three/useThreeScene';
+import { useThreeState } from './three/useThreeState';
+import { useViewChoice } from './three/useViewChoice';
+import { ViewRow } from './three/ViewRow';
+import './three/three.css';
+interface Props {
   selected: string;
   select: (id: string) => void;
-}): ReactElement {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [buildingView, setBuildingView] = useState<BuildingView>('stacked');
-  const [mode, setMode] = useState<'move' | 'orbit'>('move');
-  const [message, setMessage] = useState(
-    'Drag empty space to orbit · right-drag to pan · wheel to zoom · F fits view · ⌘Drag an object to move',
-  );
-  const state = useThreeState(selected, mode, buildingView);
-  const actions = useSceneActions(select, setMessage);
-  const runtime = useThreeScene(canvas, state, actions);
-  useViewKey('f', runtime.fit);
+}
+const silence: Notice = { text: '' };
+/** The house in 3D: the picture, under it a row with eight views, then the strip. */
+export function ThreeCanvas({ selected, select }: Props): ReactElement {
+  const host = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<'orbit' | 'move'>('orbit');
+  const [notice, say] = usePassing(silence, 6000);
+  const { project, view, plot, choose } = useViewChoice();
+  const news = useSceneNews(select);
+  const state = useThreeState({ selected, mode, buildingView: view });
+  const scene = useThreeScene({ host, project, state, actions: news.actions });
+  const [settings, trigger] = useOverlayPanel();
   return (
-    <section className="three-view" aria-label="3D design view">
-      <RenderStudio view={buildingView} capture={runtime.capture}>
-        {runtime.error ? (
-          <p role="alert">{runtime.error}</p>
-        ) : (
-          <canvas
-            ref={canvas}
-            aria-label="Interactive 3D model. Drag empty space to orbit; F to fit the view; Command-drag an object to move."
-          />
+    <section className="three" aria-label="3D design view">
+      <ThreeStage host={host} state={state} scene={scene} notice={notice}>
+        {settings.open && (
+          <RenderPanel view={view} host={host} live={scene.live} close={settings.close} />
         )}
-      </RenderStudio>
-      <DrawingStrip
-        lead={<BuildingViewControls value={buildingView} change={setBuildingView} />}
-        hint={message}
-      >
-        <ThreeToolbar mode={mode} setMode={setMode} fit={runtime.fit} />
-      </DrawingStrip>
+      </ThreeStage>
+      <ViewRow value={view} plot={plot} change={choose} fit={scene.fit} />
+      <ThreeStrip
+        {...{ host, view, mode, setMode, scene, news, say }}
+        settings={
+          <Button
+            variant="ghost"
+            ref={trigger}
+            aria-pressed={settings.open}
+            aria-controls={settings.open ? 'render-settings' : undefined}
+            onClick={settings.toggle}
+          >
+            Render settings
+          </Button>
+        }
+      />
     </section>
   );
 }

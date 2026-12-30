@@ -29,7 +29,7 @@ function fixture(): {
   ctx.model.add(group);
   return { ctx, group };
 }
-const actions = { status: vi.fn(), select: vi.fn(), commit: vi.fn() };
+const actions = { furniture: vi.fn() };
 it('loads a visible planting asset once and keeps it after view updates', async () => {
   const { ctx, group } = fixture(),
     model = new Group();
@@ -42,6 +42,19 @@ it('loads a visible planting asset once and keeps it after view updates', async 
   queueModel(ctx, group, plant, actions);
   expect(load).toHaveBeenCalledOnce();
   expect(group.children).toContain(model);
+});
+it('shows no palm while a plant is on its way, but one where its file is missing', async () => {
+  const { ctx, group } = fixture(),
+    palm = new Mesh(new BoxGeometry(), new MeshStandardMaterial());
+  group.add(palm);
+  load.mockRejectedValue(new Error('No such file'));
+  queueModel(ctx, group, plant, actions);
+  expect(palm.visible).toBe(false);
+  await vi.waitFor(() => {
+    expect(group.userData['assetState']).toBe('failed');
+  });
+  expect(palm.visible).toBe(true);
+  expect(actions.furniture).toHaveBeenLastCalledWith(0, ['Tree']);
 });
 it('does not load hidden planting or procedural furniture', () => {
   const { ctx, group } = fixture();

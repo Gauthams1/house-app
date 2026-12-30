@@ -24,7 +24,7 @@ export function wallTrim(group: Group): void {
     const trim = makeTrim(length, Math.min(0.09, bounds.max.y * 2));
     trim.position.set(wall.position.x, 0, wall.position.z);
     trim.geometry.translate(offset, 0, 0).rotateY(inward[side]);
-    trim.userData = { wall: true, wallSide: side };
+    trim.userData = { ...wall.userData };
     group.add(trim);
   }
 }

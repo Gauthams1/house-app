@@ -1,6 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three';
 import type { SpatialViewState } from '../scene-types';
-import { rampCuts, siteGroundGeometry } from './site-ground-geometry';
+import { inside, rampCuts, siteGroundGeometry } from './site-ground-geometry';
 import type { Point } from './site-ground-geometry';
 
 export interface PlanRect {
@@ -61,15 +61,6 @@ export function flatZones(state: SpatialViewState): PlanRect[] {
   const zones = rampCuts(state).map(bounds);
   if (f) zones.push({ x0: f.x, y0: f.y, x1: f.x + f.width, y1: f.y + f.depth });
   return zones;
-}
-function inside(poly: Point[], p: Point): boolean {
-  let hit = false;
-  poly.forEach((a, i): void => {
-    const b = poly[(i + poly.length - 1) % poly.length] ?? a;
-    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x)
-      hit = !hit;
-  });
-  return hit;
 }
 interface Cell {
   x: number;

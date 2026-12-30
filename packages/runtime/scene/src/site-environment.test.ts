@@ -1,6 +1,7 @@
 import { DirectionalLight, Group, HemisphereLight, Scene } from 'three';
 import { expect, it } from 'vitest';
-import { applySiteEnvironment, timeLooks } from './site-environment';
+import { applySiteEnvironment } from './site-environment';
+import { timeLooks } from './render-lighting';
 
 function fixture(): { scene: Scene; model: Group; sun: DirectionalLight } {
   const scene = new Scene();

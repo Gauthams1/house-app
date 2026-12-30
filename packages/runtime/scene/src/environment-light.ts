@@ -4,10 +4,14 @@ import type { WebGLRenderTarget, Texture } from 'three';
 import { loadEnvironment } from './load-environment';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { SceneContext } from './scene-types';
+import { requestRedraw } from './redraw';
 export function environmentLight(ctx: SceneContext): () => void {
   const generator = new PMREMGenerator(ctx.renderer),
     room = new RoomEnvironment();
-  let target: WebGLRenderTarget | undefined = generator.fromScene(room, 0.04);
+  // As large as the picture of the sky below, so no material is prepared twice.
+  let target: WebGLRenderTarget | undefined = generator.fromScene(room, 0.04, 0.1, 100, {
+    size: 512,
+  });
   let active = true;
   ctx.scene.environment = target.texture;
   ctx.scene.environmentIntensity = currentRenderSettings(ctx.scene).environment;
@@ -39,8 +43,7 @@ function installHDR(
   const target = generator.fromEquirectangular(hdr);
   ctx.scene.environment = target.texture;
   ctx.scene.environmentIntensity = currentRenderSettings(ctx.scene).environment;
-  ctx.scene.environmentRotation.y =
-    (currentRenderSettings(ctx.scene).rotation * Math.PI) / 180;
   ctx.renderer.domElement.dataset['environment'] = 'preserved-hdr';
+  requestRedraw(ctx.model);
   return target;
 }

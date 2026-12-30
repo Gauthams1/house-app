@@ -32,8 +32,8 @@ it('renders one explicit wall per boundary and no duplicate inferred room walls'
   const wall = f.elements.find((e) => e.architecture?.type === 'wall');
   const room = f.elements.find((e) => e.kind === 'room');
   if (!wall || !room) throw new Error('Fixture missing');
-  const group = explicitWallMesh(wall, f.elements, false),
-    floor = roomMesh(room, f.elements, false);
+  const group = explicitWallMesh(wall, f.elements),
+    floor = roomMesh(room, f.elements);
   expect(group.children).toHaveLength(1);
   expect(floor.children.some((e) => e.userData['wall'])).toBe(false);
   expect(wallQuantities(f)).toHaveLength(4);
