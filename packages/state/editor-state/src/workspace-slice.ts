@@ -1,6 +1,7 @@
 import { buildingReducers } from './building-reducers';
+import { historyReducers } from './history/history-reducers';
 import { changedElements, deletedElements, nextElementId } from '@house/project-model';
-import { record, snapshot, restore } from './workspace-types';
+import { record, restore } from './workspace-types';
 import type { WorkspaceState } from './workspace-types';
 import { spatialReducers, acceptElements } from './spatial-reducers';
 import { projectFileOpened } from './project-actions';
@@ -38,6 +39,7 @@ const workspaceSlice = createSlice({
   reducers: {
     ...spatialReducers,
     ...buildingReducers,
+    ...historyReducers,
     workspaceLoaded(state, action: PayloadAction<Element[]>): void {
       const result = projectFileSchema.safeParse({
         version: 1,
@@ -108,22 +110,6 @@ const workspaceSlice = createSlice({
           : placed,
       ]);
     },
-    editUndone(state): void {
-      if (state.readOnly) return;
-      const previous = state.past.pop();
-      if (!previous) return;
-      state.future.push(snapshot(state));
-      restore(state, previous);
-      state.revision += 1;
-    },
-    editRedone(state): void {
-      if (state.readOnly) return;
-      const next = state.future.pop();
-      if (!next) return;
-      state.past.push(snapshot(state));
-      restore(state, next);
-      state.revision += 1;
-    },
   },
 });
 export const workspaceReducer = workspaceSlice.reducer;
@@ -142,4 +128,6 @@ export const {
   catalogAssetPlaced,
   editUndone,
   editRedone,
+  historyStepChosen,
+  versionRestored,
 } = workspaceSlice.actions;

@@ -2,8 +2,19 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 import { applyBuildingCommand } from '@house/project-model';
 import type { BuildingCommand } from '@house/project-model';
 import type { WorkspaceState } from './workspace-types';
-import { record, restore, snapshot } from './workspace-types';
+import { contents, record, restore } from './workspace-types';
 import { commandMessage } from './command-error';
+function apply(state: WorkspaceState, command: BuildingCommand): void {
+  const before = contents(state);
+  const file = { version: 1 as const, name: 'Project', ...before };
+  const next = applyBuildingCommand(file, command);
+  if (JSON.stringify(before) === JSON.stringify(contents(next))) return;
+  record(state);
+  restore(state, {
+    ...next,
+    ...(command.type === 'new' ? { step: 'House replaced' } : {}),
+  });
+}
 export const buildingReducers = {
   buildingCommandIssued(
     state: WorkspaceState,
@@ -15,20 +26,7 @@ export const buildingReducers = {
     }
     state.commandError = '';
     try {
-      const next = applyBuildingCommand(
-        { version: 1, name: 'Project', ...snapshot(state) },
-        action.payload.command,
-      );
-      if (
-        JSON.stringify(snapshot(state)) ===
-        JSON.stringify({
-          elements: next.elements,
-          ...(next.building ? { building: next.building } : {}),
-        })
-      )
-        return;
-      record(state);
-      restore(state, next);
+      apply(state, action.payload.command);
     } catch (error) {
       state.commandError = commandMessage(error, 'Invalid building edit.');
     }
