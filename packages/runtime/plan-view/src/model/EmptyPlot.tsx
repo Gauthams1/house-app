@@ -6,7 +6,7 @@ interface Props {
   /** Metres from west to east, and from north to south. */
   width?: number | undefined;
   depth?: number | undefined;
-  /** Marks the place where a new house can go. */
+  /** A place where a new house can go: dashed, because there is no plot yet, with a plus. */
   add?: boolean;
 }
 /** The outline of a plot with no house on it, sized in metres like <HouseModel>. */
@@ -31,7 +31,7 @@ export function EmptyPlot({ width = 24, depth = 20, add = false }: Props): React
       aria-hidden="true"
     >
       <path
-        className="plot-edge"
+        className={add ? 'plot-free' : undefined}
         d={`M${at(0, 0)}L${at(width, 0)}L${at(width, depth)}L${at(0, depth)}z`}
       />
       {add && (

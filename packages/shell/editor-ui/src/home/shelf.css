@@ -1,8 +1,9 @@
 /* One scale for all models: --metre is how many pixels a metre takes. */
 .home-shelf {
   --columns: 2;
+  --gap: 2vw;
   --stand: clamp(120px, calc(28vh - 94px), 240px);
-  --cell: calc((100cqw - (var(--columns) - 1) * 2vw) / var(--columns));
+  --cell: calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns));
   --metre: min(calc(var(--cell) / var(--widest)), calc(var(--stand) / var(--tallest)));
   min-height: 0;
   /* Room above for the lifted floors of the first row, under the head. */
@@ -15,7 +16,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
+  margin: 0 0 18px;
   font-size: 12px;
   line-height: 16px;
 }
@@ -30,7 +31,7 @@
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   align-content: start;
-  gap: clamp(20px, 4vh, 36px) 2vw;
+  gap: clamp(20px, 3.3vh, 32px) var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -60,7 +61,7 @@
   display: grid;
   align-content: start;
   gap: 4px;
-  padding-right: 38px;
+  padding-right: 30px;
 }
 .home-label b {
   display: -webkit-box;
@@ -105,8 +106,12 @@
 }
 @media (min-width: 1700px) {
   .home-shelf {
-    --columns: 3;
+    --gap: 16px;
     --stand: 15vw;
+  }
+  /* Up to five others fill the height in two columns. */
+  .home-shelf:not([data-few='true']) {
+    --columns: 3;
   }
 }
 @media (max-width: 1150px) {
@@ -115,8 +120,12 @@
     --stand: clamp(112px, 19vh, 180px);
   }
 }
+.home-table[data-open='alone'] .home-shelf {
+  --columns: 1;
+  --stand: clamp(112px, 20vh, 200px);
+}
 /* With no project open the shelf has the whole table. */
-.home-table[data-open='false'] .home-shelf {
+.home-table[data-open='none'] .home-shelf {
   --columns: 3;
   --stand: clamp(140px, 30vh, 360px);
 }

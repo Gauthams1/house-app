@@ -96,8 +96,12 @@
   gap: 3vw;
   min-height: 0;
 }
-.home-table[data-open='true'] {
+.home-table:not([data-open='none']) {
   grid-template-columns: 52vw minmax(0, 1fr);
+}
+/* The only project gets more of the table. */
+.home-table[data-open='alone'] {
+  grid-template-columns: 62vw minmax(0, 1fr);
 }
 .home-open {
   position: relative;
@@ -111,7 +115,7 @@
 }
 .home-title {
   position: relative;
-  margin-top: 10px;
+  margin-top: 14px;
 }
 /* A short name lies in the empty corner in front of the plot. */
 .home-title[data-nested='true'] {
@@ -138,7 +142,7 @@
   .home-head {
     padding: 13px 0;
   }
-  .home-table[data-open='true'] {
+  .home-table:not([data-open='none']) {
     grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
     gap: 12px;
   }

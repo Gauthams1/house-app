@@ -72,17 +72,29 @@
   display: grid;
   gap: 14px;
 }
+.new-project .home-start {
+  font-size: 12px;
+  line-height: 16px;
+}
+.new-project .home-start > :last-child {
+  text-wrap: balance;
+}
 .new-project-name {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
 }
 .new-project-name input {
   color: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
 }
+/* The note belongs to the name above it. */
 .new-project form > p {
   min-height: 18px;
-  margin: 0;
+  margin: -6px 0 0;
 }
 /* The next step stays in sight when the window is too low for the whole dialog. */
 .new-project .dialog-actions {
@@ -117,13 +129,16 @@
 }
 @media (max-height: 720px) {
   .home-start {
-    padding: 6px 9px;
+    padding: 6px 8px;
   }
   .new-project .home-start > .home-fit {
     height: 56px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .new-project form {
     gap: 10px;
+  }
+  .new-project form > p {
+    margin-top: -2px;
   }
 }

@@ -63,7 +63,7 @@ function Projects({ projects, query, setQuery, ...rest }: ProjectsProps): ReactE
         count={all.length}
         trashed={trash.length}
       />
-      <div className="home-table" data-open={open !== undefined}>
+      <div className="home-table" data-open={open ? openAmong(others.length) : 'none'}>
         {open && <OpenProject project={open} open={rest.open} show={rest.show} />}
         <ProjectShelf
           projects={others}
@@ -79,6 +79,7 @@ function Projects({ projects, query, setQuery, ...rest }: ProjectsProps): ReactE
     </>
   );
 }
+const openAmong = (others: number): string => (others ? 'among others' : 'alone');
 function nothingFound(
   query: string,
   matches: number | undefined,

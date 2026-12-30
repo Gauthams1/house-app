@@ -23,7 +23,12 @@ export function ProjectShelf(props: Props): ReactElement {
   const size = useMemo(() => shelfSize(projects.map((p) => p.file)), [projects]);
   const scale = { '--widest': size.width, '--tallest': size.height, '--lift': LIFT };
   return (
-    <section className="home-shelf" aria-label="Projects" style={scale as CSSProperties}>
+    <section
+      className="home-shelf"
+      aria-label="Projects"
+      data-few={projects.length <= 5}
+      style={scale as CSSProperties}
+    >
       {found.length > 0 && <ScaleBar />}
       <ul>
         {found.map((project) => (

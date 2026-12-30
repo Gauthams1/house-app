@@ -107,5 +107,9 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 - Seen in both themes at 1440×900, 1920×1200, 1024×700 and 800×600 with 0, 1, 2, 8, 15 and 40 projects, and in 22
   states at 1440×900; axe finds nothing on the page or in its dialogs. With 40 projects (development build): page 245 ms, dialog 110 ms, a typed letter 20 ms,
   lift 60 frames a second with one frame of 33 ms.
+- Astra compared the built page with its own design and found eight points. Seven are in: a saved blank plot has a solid
+  outline and only the place for a new house is dashed, the scale stands clear of the first roof, a single project gets
+  more of the table, five or fewer others fill a wide window in two columns, and the dialog's text is quieter than its
+  names. Left out: centring a short shelf in a wide window, because its rows would jump while you type in Find.
 - Four acceptance scenarios (keyboard, plot, field errors, view memory) pass against the web build in Chrome with real
   key and mouse events. Not run: native acceptance, the Mac's own open dialog, VoiceOver.
