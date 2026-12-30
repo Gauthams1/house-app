@@ -164,6 +164,9 @@
   fill: var(--plan-plot);
   stroke-dasharray: 18 4 3 4;
 }
+.plan-site .house {
+  stroke-dasharray: 8 4;
+}
 .plan-site .setback {
   stroke: var(--plan-faint);
   stroke-dasharray: 4 4;

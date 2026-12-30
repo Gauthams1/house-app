@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { useWorkspace } from '@house/editor-react';
+
 import { Button } from '@house/ui';
 import type { ModelTreeModel } from '../tree/useModelTree';
 interface Props {
@@ -16,24 +16,11 @@ export function SearchStatus({ model }: Props): ReactElement {
     </p>
   );
 }
-/** Below the list: where else to look, or how to start on an empty floor. */
-export function NextStep({
-  model,
-  addRoom,
-}: Props & { addRoom: () => void }): ReactElement | null {
-  const { readOnly } = useWorkspace();
+/** Below the list: where else to look, or that there is nothing yet. The plan says how to start. */
+export function NextStep({ model }: Props): ReactElement | null {
   if (model.searching) return <OtherFloors model={model} />;
   if (!model.empty) return null;
-  return (
-    <div className="model-message">
-      <p>{model.floor} has no elements yet.</p>
-      {!readOnly && (
-        <Button type="button" onClick={addRoom}>
-          Add room
-        </Button>
-      )}
-    </div>
-  );
+  return <p className="model-message">{model.floor} has no elements yet.</p>;
 }
 function OtherFloors({ model }: Props): ReactElement | null {
   const { found, elsewhere, wide } = model;

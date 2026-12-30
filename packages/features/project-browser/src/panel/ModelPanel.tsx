@@ -8,7 +8,7 @@ import { focusRow } from '../tree/row-focus';
 import { useModelTree } from '../tree/useModelTree';
 import type { TreeRow } from '../tree/rows';
 /** Everything in the house, floor by floor: rooms with their contents, then the groups. */
-export function ModelPanel({ addRoom }: { addRoom: () => void }): ReactElement {
+export function ModelPanel(): ReactElement {
   const list = useRef<HTMLDivElement>(null);
   const model = useModelTree();
   const show = useShowElement();
@@ -49,7 +49,7 @@ export function ModelPanel({ addRoom }: { addRoom: () => void }): ReactElement {
           }}
         />
       )}
-      <NextStep model={model} addRoom={addRoom} />
+      <NextStep model={model} />
     </div>
   );
 }

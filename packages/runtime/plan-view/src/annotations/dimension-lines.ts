@@ -2,7 +2,7 @@ import type { Box } from '@house/project-model';
 import type { Element, Preferences } from '@house/editor-state';
 import { lengthLabel } from '@house/editor-react';
 import { roomBounds } from '@house/project-model';
-import { planBounds } from '../plan-bounds';
+import type { PlanBounds } from '../plan-bounds';
 import { isDetailed, toScreen } from '../plan-camera';
 import type { PlanView } from '../plan-camera';
 import { faceChain } from './face-chain';
@@ -29,18 +29,25 @@ export interface DimensionLine {
   texts: DimensionText[];
   overall: boolean;
 }
-/** Room by room along the north and west faces, then the overall size outside that. */
+/**
+ * Room by room along the north and west faces, then the overall size outside that.
+ * Without rooms, the size of the ground for the first one.
+ */
 export function dimensionLines(
   elements: Element[],
   view: PlanView,
   preferences: Preferences,
+  ground?: PlanBounds,
 ): DimensionLine[] {
   const rooms = elements.filter((e): boolean => e.kind === 'room').map(roomBounds);
-  if (!rooms.length) return [];
-  const { minX, minY } = planBounds(elements);
-  const corner = toScreen(view, { x: minX, y: minY });
+  const measured = rooms.length || !ground ? rooms : [boxOf(ground)];
+  if (!measured.length) return [];
+  const corner = toScreen(view, {
+    x: Math.min(...measured.map((b): number => b.x)),
+    y: Math.min(...measured.map((b): number => b.y)),
+  });
   return (['x', 'y'] as const).flatMap((axis): DimensionLine[] => {
-    const marks = faceChain(rooms, axis);
+    const marks = faceChain(measured, axis);
     const face = axis === 'x' ? corner.y : corner.x;
     const split = marks.length > 2 && isDetailed(view);
     const chain = { axis, view, preferences };
@@ -49,6 +56,11 @@ export function dimensionLines(
     return split ? [lineAt(chain, marks, face - CHAIN, false), outer] : [outer];
   });
 }
+const boxOf = ({ minX: x, minY: y, width, depth }: PlanBounds): Box => ({
+  ...{ x, y },
+  right: x + width,
+  bottom: y + depth,
+});
 interface Chain {
   axis: Axis;
   view: PlanView;

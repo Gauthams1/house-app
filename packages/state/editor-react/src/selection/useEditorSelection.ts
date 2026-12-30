@@ -11,7 +11,7 @@ export function useEditorSelection(): {
   select: (id: string) => void;
   element: Element | undefined;
 } {
-  const { selected } = useSyncExternalStore(subscribeAppSession, appSession);
+  const { selected } = useSyncExternalStore(subscribeAppSession, appSession, appSession);
   return {
     selected,
     select: selectElement,

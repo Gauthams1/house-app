@@ -63,6 +63,13 @@ it('labels the overall width and depth, and the rooms between them', () => {
   for (const text of ['12.00 m', '8.00 m', '>7.00<', '>5.00<'])
     expect(markup).toContain(text);
 });
+it('measures the ground for the first room as long as there is none', () => {
+  const ground = { minX: 0, minY: 0, width: 12, depth: 8 };
+  const at = (elements: Element[]): string =>
+    html(createElement(PlanDimensions, { elements, view: view(), ground }));
+  expect(at([])).toMatch(/>12\.00 m<.*>8\.00 m</);
+  expect(at([room('A', 'Living', [0, 0, 7, 8])])).not.toContain('12.00 m');
+});
 it('leaves out a measure that has no space for its text', () => {
   const elements = [
     room('A', 'Living', [0, 0, 11.8, 8]),

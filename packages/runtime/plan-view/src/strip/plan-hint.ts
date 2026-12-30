@@ -14,6 +14,8 @@ export interface PlanSituation {
   selected: Element | undefined;
   /** The Selection panel is open and shows the name. */
   isNamed: boolean;
+  /** Nothing is on this floor, so there is nothing to click. */
+  isEmpty: boolean;
 }
 /** Sentences for the strip, at most 60 characters long, the best one first. */
 export function planHints(s: PlanSituation): string[] {
@@ -22,7 +24,7 @@ export function planHints(s: PlanSituation): string[] {
   if (s.moving === 'drag')
     return ['Release to set it down. Escape puts it back.', 'Release to set it down.'];
   if (s.moving) return [`${s.moving.at} Escape puts it back.`, s.moving.at];
-  return forElement(s) ?? (s.readOnly ? forReader : forNothing);
+  return forElement(s) ?? forNothing(s);
 }
 function forElement(s: PlanSituation): string[] | undefined {
   const { marked, selected: e } = s;
@@ -32,7 +34,6 @@ function forElement(s: PlanSituation): string[] | undefined {
   if (!s.isNamed) return [`${nameOf(e)} · ${kindOf(e)}`, nameOf(e)];
   return s.readOnly ? undefined : changing(e);
 }
-const forReader = ['View only. Drag to move the view, scroll to zoom.', 'View only'];
 const LONGEST_NAME = 42;
 function nameOf({ name }: Element): string {
   return name.length > LONGEST_NAME ? `${name.slice(0, LONGEST_NAME - 1)}…` : name;
@@ -42,10 +43,15 @@ function shortened(problem: string): string[] {
   const [first = problem] = problem.split(/(?<=\.) (?=[A-Z])/);
   return [problem, first];
 }
-const forNothing = [
-  'Click an element to change it. Drag to move the view.',
-  'Click an element to change it.',
-];
+const LOOK = 'Drag to move the view, scroll to zoom.';
+function forNothing({ readOnly, isEmpty }: PlanSituation): string[] {
+  if (readOnly) return [`View only. ${LOOK}`, 'View only'];
+  if (isEmpty) return [LOOK, 'Drag to move the view.'];
+  return [
+    'Click an element to change it. Drag to move the view.',
+    'Click an element to change it.',
+  ];
+}
 function changing(e: Element): string[] {
   if (e.opening)
     return [

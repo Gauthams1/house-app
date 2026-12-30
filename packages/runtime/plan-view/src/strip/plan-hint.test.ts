@@ -10,7 +10,7 @@ const get = (id: string): Element => {
   return e;
 };
 const calm: PlanSituation = {
-  ...{ readOnly: false, hand: undefined, isNamed: true },
+  ...{ readOnly: false, hand: undefined, isNamed: true, isEmpty: false },
   ...{ problem: undefined, moving: undefined, marked: undefined, selected: undefined },
 };
 const say = (over: Partial<PlanSituation>): string | undefined =>
@@ -39,6 +39,10 @@ it('offers no change to people who can only look', () => {
   const reader = { readOnly: true, selected: get('D4') };
   expect(say(reader)).toBe('View only. Drag to move the view, scroll to zoom.');
   expect(say({ ...reader, isNamed: false })).toMatch(/ · Door$/);
+});
+it('asks nobody to click an element on an empty floor', () => {
+  expect(say({ isEmpty: true })).toBe('Drag to move the view, scroll to zoom.');
+  expect(say({ isEmpty: true, readOnly: true })).toMatch(/^View only\. Drag to move/);
 });
 it('never says more than 60 characters about any element', () => {
   const long = { ...get('I5'), name: 'A very long name that somebody pasted '.repeat(4) };

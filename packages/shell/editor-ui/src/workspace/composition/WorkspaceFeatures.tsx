@@ -5,15 +5,16 @@ import { LibraryPanel } from '@house/asset-library';
 import type { useEditorSelection } from '@house/editor-react';
 import type { AssetRecord } from '@house/editor-state';
 import { ItemSymbol } from '@house/plan-view';
+import { ModelPanel } from '@house/project-browser';
 import { IssuesPanel } from '../inspection/IssuesPanel';
 import { AssistantPanel } from '../assistant/AssistantPanel';
-import { ModelFeature, SelectionFeature } from './PanelFeatures';
+import { SelectionFeature } from './PanelFeatures';
 import { panelDefinitions } from './panel-definitions';
 const drawItem = (asset: AssetRecord): ReactElement => <ItemSymbol asset={asset} />;
 export type WorkspaceSelection = ReturnType<typeof useEditorSelection>;
 export function featurePanels({ element }: WorkspaceSelection): PanelRegistration[] {
   const content: Record<string, ReactNode> = {
-    model: <ModelFeature />,
+    model: <ModelPanel />,
     build: <BuildFeature selected={element} />,
     assets: <LibraryPanel selected={element} draw={drawItem} />,
     properties: <SelectionFeature />,

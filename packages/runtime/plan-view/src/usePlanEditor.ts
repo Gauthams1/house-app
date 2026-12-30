@@ -65,7 +65,10 @@ export function usePlanEditor(options: Options): PlanEditor {
   return {
     ...{ elements: seen, selected, marked, held: move.held, figures, ...acts },
     avoid: useCovered(selected, figures.boxes, camera),
-    situation: { ...useSaying(move, figures), marked, selected },
+    situation: {
+      ...{ ...useSaying(move, figures), marked, selected },
+      isEmpty: elements.length === 0,
+    },
   };
 }
 function found(elements: Element[], id: string): Element | undefined {

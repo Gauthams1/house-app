@@ -16,6 +16,7 @@ import { isDetailed, pixelsPerMetre, UNITS, viewTransform } from './plan-camera'
 import type { PlanView } from './plan-camera';
 import { PlanGrid } from './grid/PlanGrid';
 import { gridPatch } from './grid/grid-patch';
+import { startOf } from './plan-bounds';
 import { PlanLayers } from './PlanLayers';
 import { FloorPatterns } from './shapes/FloorPatterns';
 import { SiteDrawing } from './SiteDrawing';
@@ -37,6 +38,7 @@ export function PlanDrawing({
   const { width, height } = view.size;
   const { names, dimensions, grid } = usePlanParts();
   const { building, elements: all, activeLevel } = useWorkspace();
+  const start = startOf({ elements, building, activeLevel });
   const prefix = useId();
   return (
     <svg
@@ -47,7 +49,7 @@ export function PlanDrawing({
     >
       <FloorPatterns prefix={prefix} />
       <g data-model-space transform={viewTransform(view)}>
-        {building && <SiteDrawing building={building} />}
+        {building && <SiteDrawing building={building} start={start} />}
         {grid && <PlanGrid {...gridPatch(view)} />}
         <ArrivalDrawing elements={all} level={activeLevel} building={building} />
         <PlanLayers
@@ -59,7 +61,9 @@ export function PlanDrawing({
         />
       </g>
       <g className="plan-annotations">
-        {dimensions && <PlanDimensions elements={elements} view={view} avoid={figures} />}
+        {dimensions && (
+          <PlanDimensions {...{ elements, view }} avoid={figures} ground={start?.frame} />
+        )}
         {names && <PlanRoomLabels {...{ elements, view, selected, avoid }} />}
         <NorthArrow x={width - 30} y={42} />
         <ScaleBar view={view} />
