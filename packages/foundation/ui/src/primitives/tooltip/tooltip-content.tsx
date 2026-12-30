@@ -2,6 +2,8 @@ import type { ReactElement } from 'react';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { cn } from '../../lib/cn';
 
+/** A tip never covers the bar of Home, 48 px at the top and full of things to click. */
+const keepClear = { top: 48, right: 5, bottom: 5, left: 5 };
 function TooltipContent({
   className,
   side = 'top',
@@ -22,6 +24,7 @@ function TooltipContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        collisionPadding={keepClear}
         className="isolate z-50"
       >
         <TooltipPrimitive.Popup
