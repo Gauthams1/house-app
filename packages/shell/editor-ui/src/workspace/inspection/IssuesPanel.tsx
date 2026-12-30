@@ -3,9 +3,8 @@ import type { ReactElement } from 'react';
 import { kindName } from '@house/editor-state';
 import type { Element } from '@house/editor-state';
 import { useEditorSelection, useShowElement, useWorkspace } from '@house/editor-react';
-import { issuesOf } from './house-issues';
-import { groupIssues } from './issue-groups';
-import type { FloorIssues, IssueGroup } from './issue-groups';
+import { groupIssues, issuesOf } from './house-issues';
+import type { FloorIssues, IssueGroup } from './house-issues';
 const counted = (count: number, noun: string): string =>
   `${String(count)} ${noun}${count === 1 ? '' : 's'}`;
 /** Everything the checks found, by floor and by element. A press shows the element. */
@@ -24,11 +23,11 @@ export function IssuesPanel(): ReactElement {
   const byId = new Map(elements.map((e) => [e.id, e]));
   return (
     <div className="issues">
-      <h2 tabIndex={-1}>
+      <h3 tabIndex={-1}>
         {issues.length
           ? `${counted(issues.length, 'issue')} on ${counted(count, 'element')}`
           : 'No issues'}
-      </h2>
+      </h3>
       <p className="issues-note">Not a structural or regulatory check.</p>
       {floors.map((floor) => (
         <Floor
@@ -49,10 +48,10 @@ interface FloorProps {
 function Floor({ floor, name, elements }: FloorProps): ReactElement {
   return (
     <section>
-      <h3>
+      <h4>
         <span>{name}</span>
         <span>{floor.count}</span>
-      </h3>
+      </h4>
       {floor.groups.map((group) => (
         <ElementIssues
           key={group.id}

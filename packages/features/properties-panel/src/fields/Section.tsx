@@ -6,7 +6,7 @@ interface SectionProps {
 export function Section({ title, children }: SectionProps): ReactElement {
   return (
     <section className="sel-part">
-      <h3>{title}</h3>
+      <h4>{title}</h4>
       {children}
     </section>
   );

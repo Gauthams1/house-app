@@ -2,7 +2,6 @@ import type { ReactElement } from 'react';
 import { useWorkspace } from '@house/editor-react';
 import { ModelPanel } from '@house/project-browser';
 import { SelectionPanel } from '@house/properties-panel';
-import { focusIssues } from '../inspection/focus-issues';
 import { issuesOf } from '../inspection/house-issues';
 import { usePanelLinks } from './usePanelLinks';
 /** The Model panel with its way to Build. */
@@ -12,7 +11,7 @@ export function ModelFeature(): ReactElement {
 }
 /** The Selection panel with its issues and its ways to the other panels. */
 export function SelectionFeature(): ReactElement {
-  const { addRoom, open } = usePanelLinks();
+  const { addRoom, open, openIssues } = usePanelLinks();
   const workspace = useWorkspace();
   const issues = issuesOf(workspace);
   return (
@@ -26,10 +25,7 @@ export function SelectionFeature(): ReactElement {
         openLibrary: () => {
           open('assets');
         },
-        openIssues: () => {
-          open('issues');
-          focusIssues();
-        },
+        openIssues,
         openBuild: () => {
           open('build');
         },

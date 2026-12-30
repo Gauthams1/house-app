@@ -25,7 +25,7 @@ function Attachment(): ReactElement {
       aria-label="Attachment"
       className="sel-group"
     >
-      <h4>Attachment</h4>
+      <h5>Attachment</h5>
       <p className="sel-note">
         What is attached moves and turns with the element that carries it. This is not a
         check of fit or support.
@@ -52,7 +52,7 @@ function SeparateWalls(): ReactElement {
       aria-label="Walls as elements"
       className="sel-group"
     >
-      <h4>Walls as elements</h4>
+      <h5>Walls as elements</h5>
       <p className="sel-note">
         Turns the walls of all rooms into elements that you can select and move. A wall
         between two rooms becomes one element. Doors and windows stay where they are.

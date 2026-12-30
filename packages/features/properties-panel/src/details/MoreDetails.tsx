@@ -46,7 +46,7 @@ function Details(): ReactElement {
       />
       {related.length > 0 && (
         <div>
-          <h4>Related elements</h4>
+          <h5>Related elements</h5>
           {related.map(({ element: other, note }) => (
             <ElementLink key={other.id} element={other} note={note} />
           ))}

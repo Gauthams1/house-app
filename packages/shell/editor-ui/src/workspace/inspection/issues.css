@@ -2,9 +2,10 @@
 .issues {
   padding: 12px 14px 24px;
 }
-.issues h2 {
+.issues h3 {
   margin: 0;
   outline: 0;
+  font: 600 16px/20px var(--f-name);
 }
 .issues-note,
 .issue-id {
@@ -15,7 +16,7 @@
 .issues-note {
   margin: 2px 0 0;
 }
-.issues h3 {
+.issues h4 {
   display: flex;
   justify-content: space-between;
   gap: 8px;

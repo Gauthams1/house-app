@@ -2,11 +2,15 @@
 .assist {
   padding: 12px 14px 24px;
 }
-.assist :is(h2, h3, h4, p, dl, dd) {
+.assist :is(h3, h4, p, dl, dd) {
   margin: 0;
 }
-.assist h2 + div > p:first-child {
+.assist-title + div > p:first-child {
   margin-top: 6px;
+}
+/* The tray names the panel already for people who hear it. */
+.assist-title {
+  font: 600 16px/20px var(--f-name);
 }
 .assist :is(section, [role='group']) {
   outline: 0;

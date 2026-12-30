@@ -13,12 +13,12 @@ export function ElementName(): ReactElement {
   if (renaming && !readOnly) return <NameField close={close} />;
   if (readOnly)
     return (
-      <h2 className="sel-name" id={headingId} tabIndex={-1}>
+      <h3 className="sel-name" id={headingId} tabIndex={-1}>
         {element.name}
-      </h2>
+      </h3>
     );
   return (
-    <h2 className="sel-name">
+    <h3 className="sel-name">
       <button
         type="button"
         id={headingId}
@@ -29,7 +29,7 @@ export function ElementName(): ReactElement {
       >
         {element.name}
       </button>
-    </h2>
+    </h3>
   );
 }
 function NameField({ close }: { close: () => void }): ReactElement {

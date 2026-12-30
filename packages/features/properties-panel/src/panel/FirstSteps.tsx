@@ -16,7 +16,7 @@ export function FirstSteps({ ways }: { ways: Ways }): ReactElement {
   const preferences = usePreferences();
   return (
     <>
-      <h2 className="sel-name">{preferences.projectName}</h2>
+      <h3 className="sel-name">{preferences.projectName}</h3>
       <p className="sel-sub">{useLevelName()} · nothing drawn yet</p>
       {!readOnly && <Steps draw={ways.addRoom} />}
       {building && (

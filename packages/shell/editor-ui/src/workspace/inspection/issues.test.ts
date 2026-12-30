@@ -1,9 +1,8 @@
 import { expect, it } from 'vitest';
 import type { Element } from '@house/editor-state';
 import type { Building } from '@house/project-model';
-import { issuesOf } from './house-issues';
+import { groupIssues, issuesOf } from './house-issues';
 import type { HouseIssue } from './house-issues';
-import { groupIssues } from './issue-groups';
 const issue = (levelId: string, id: string, message: string): HouseIssue => ({
   levelId,
   id,

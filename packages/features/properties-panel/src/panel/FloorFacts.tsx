@@ -23,7 +23,7 @@ export function FloorFacts({ issues, ways }: Props): ReactElement {
   const preferences = usePreferences();
   return (
     <>
-      <h2 className="sel-name">{useLevelName()}</h2>
+      <h3 className="sel-name">{useLevelName()}</h3>
       <p className="sel-sub">Floor · nothing selected</p>
       <Section title="This floor">
         <Facts
