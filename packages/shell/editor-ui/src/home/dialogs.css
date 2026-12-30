@@ -79,6 +79,10 @@
 .new-project .home-start > :last-child {
   text-wrap: balance;
 }
+/* On a tray the land has to be lighter than the tray to be seen in the dark. */
+.new-project .house-model {
+  --plan-plot: light-dark(#d2d6d1, #414948);
+}
 .new-project-name {
   display: grid;
   gap: 4px;
@@ -93,8 +97,11 @@
 }
 /* The note belongs to the name above it. */
 .new-project form > p {
-  min-height: 18px;
-  margin: -6px 0 0;
+  min-height: 16px;
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
 }
 /* The next step stays in sight when the window is too low for the whole dialog. */
 .new-project .dialog-actions {

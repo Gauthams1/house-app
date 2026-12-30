@@ -3,7 +3,7 @@ import { usePreferences } from '@house/editor-react';
 import { Button, Icon } from '@house/ui';
 import type { SavedProject } from '../projects/project-library-storage';
 import type { ShowDialog } from './home-dialog';
-import { dayOf, fitsCorner, floorLabel, plotLabel } from './project-facts';
+import { dayOf, fitsCorner, floorLabel, isSample, plotLabel } from './project-facts';
 import { ProjectMenu } from './ProjectMenu';
 import { ProjectModel } from './ProjectModel';
 import { useProjectMenu } from './useProjectMenu';
@@ -20,7 +20,9 @@ export function OpenProject({ project, open, show }: Props): ReactElement {
   const proceed = (): void => {
     open(id);
   };
-  const facts = [floorLabel(file), plotLabel(file, units), `Edited ${dayOf(updatedAt)}`];
+  const sample = isSample(file);
+  const edited = sample ? 'Sample' : `Edited ${dayOf(updatedAt)}`;
+  const facts = [floorLabel(file), plotLabel(file, units), edited];
   return (
     <article className="home-open" onContextMenu={onContextMenu}>
       {/* For the mouse only: the button below does the same. */}
@@ -40,7 +42,7 @@ export function OpenProject({ project, open, show }: Props): ReactElement {
         </p>
         <div>
           <Button variant="default" size="lg" onKeyDown={onKeyDown} onClick={proceed}>
-            Continue
+            {sample ? 'Open' : 'Continue'}
             <span className="sr-only"> {file.name}</span>
             <Icon name="arrow-right" />
           </Button>

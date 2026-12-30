@@ -27,6 +27,13 @@
   padding: 14px 20px 0;
   border-top: 1px solid var(--rule);
 }
+/* The step that takes something away is the one with colour. */
+:is(.dialog-actions, [data-slot='alert-dialog-footer']) > .text-destructive {
+  background: var(--bad-wash);
+}
+:is(.dialog-actions, [data-slot='alert-dialog-footer']) > .text-destructive:hover {
+  background: color-mix(in srgb, var(--bad) 14%, var(--bad-wash));
+}
 .dialog-body > form {
   display: grid;
   gap: 14px;

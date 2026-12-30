@@ -1,10 +1,12 @@
-import { expect, it } from 'vitest';
-import { defaultPreferences } from '@house/editor-state';
+import { expect, it, vi } from 'vitest';
+import { createEditorStore, defaultPreferences } from '@house/editor-state';
 import { emptyPlotSize } from '@house/plan-view';
 import type { ProjectFile } from '@house/project-model';
 import { exampleProjects } from '../projects/example-projects';
+import { readLibrary } from '../projects/project-library-storage';
+import { currentProject } from '../projects/project-transfer';
 import { longestName, startingProject } from '../projects/starting-project';
-import { fitsCorner, floorLabel, plotLabel, sizeLabel } from './project-facts';
+import { fitsCorner, floorLabel, isSample, plotLabel, sizeLabel } from './project-facts';
 import { shelfSize } from './shelf-scale';
 import { startingModels } from './starting-models';
 import { namedLike } from './useSavedProjects';
@@ -31,6 +33,17 @@ it('takes a name that is as long as the name of a project can be', (): void => {
     startingProject(name, 'blank', defaultPreferences);
   expect(named('x'.repeat(longestName)).name).toHaveLength(80);
   expect(() => named('x'.repeat(longestName + 1))).toThrow();
+});
+it('calls the houses of a new library samples until something in them changes', (): void => {
+  vi.stubGlobal('localStorage', { getItem: () => null });
+  const { projects } = readLibrary(currentProject(createEditorStore()));
+  vi.unstubAllGlobals();
+  expect(projects).toHaveLength(2);
+  for (const { file } of projects) {
+    expect(isSample(file)).toBe(true);
+    expect(isSample({ ...file, elements: file.elements.slice(1) })).toBe(false);
+  }
+  expect(isSample(made('reference-villa'))).toBe(false);
 });
 it('lets only a short name lie in the corner of the plot', (): void => {
   const villa = made('reference-villa');

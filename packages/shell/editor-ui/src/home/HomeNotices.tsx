@@ -35,8 +35,8 @@ function Unreadable({ text }: { text: string }): ReactElement {
     <Notice>
       <b>Saved data can&rsquo;t be read</b>
       <span>
-        Home has kept the unreadable data. Open a project file or start a new project to
-        save again.
+        Nothing is saved until you open a project file or start a new project. Home has
+        kept the unreadable data.
       </span>
       <Button
         variant="outline"

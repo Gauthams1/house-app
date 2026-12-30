@@ -6,14 +6,16 @@ import {
   DropdownMenuTrigger,
   Icon,
 } from '@house/ui';
-import type { ReactElement } from 'react';
+import type { ReactElement, RefObject } from 'react';
 import type { ProjectMenuState } from './useProjectMenu';
 interface Props {
   name: string;
   menu: ProjectMenuState['menu'];
+  /** The menu opens below this and leaves it readable. Without it: below its button. */
+  below?: RefObject<HTMLElement | null>;
   remove: () => void;
 }
-export function ProjectMenu({ name, menu, remove }: Props): ReactElement {
+export function ProjectMenu({ name, menu, below, remove }: Props): ReactElement {
   return (
     <DropdownMenu open={menu.open} onOpenChange={menu.change}>
       <DropdownMenuTrigger
@@ -28,7 +30,7 @@ export function ProjectMenu({ name, menu, remove }: Props): ReactElement {
       >
         <Icon name="more" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" anchor={below}>
         <DropdownMenuItem variant="destructive" onClick={remove}>
           <Icon name="delete" />
           Move to Trash

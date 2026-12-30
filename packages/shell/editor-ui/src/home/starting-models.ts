@@ -12,7 +12,7 @@ export interface StartingModel {
   file: ProjectFile;
 }
 const models: Omit<StartingModel, 'file'>[] = [
-  { kind: 'defaults', name: 'Starter house from your defaults', text: '' },
+  { kind: 'defaults', name: 'Starter house', text: '' },
   {
     kind: 'reference-villa',
     name: 'Reference villa',
@@ -26,8 +26,8 @@ const models: Omit<StartingModel, 'file'>[] = [
   { kind: 'blank', name: 'Blank house', text: 'An empty ground floor.' },
   {
     kind: 'test mcp',
-    name: '4-floor house with basement and cars',
-    text: 'A garage under three floors.',
+    name: '4-floor house with garage',
+    text: 'The garage is in the basement.',
   },
   { kind: 'Two floor starter', name: '2-floor starter', text: 'One room on each floor.' },
   {
@@ -42,7 +42,7 @@ const models: Omit<StartingModel, 'file'>[] = [
 export function startingModels(preferences: Preferences): StartingModel[] {
   return models.map((model) => ({
     ...model,
-    text: model.text || `One ${firstRoom(preferences)} room.`,
+    text: model.text || `Your default room, ${firstRoom(preferences)}.`,
     file: startingProject(model.name, model.kind, preferences),
   }));
 }

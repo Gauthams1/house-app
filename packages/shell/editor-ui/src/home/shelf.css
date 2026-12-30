@@ -94,7 +94,7 @@
   display: grid;
   justify-items: center;
   gap: 8px;
-  padding: 6vh 0;
+  padding: 18vh 0 6vh;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -119,10 +119,6 @@
     --columns: 3;
     --stand: clamp(112px, 19vh, 180px);
   }
-}
-.home-table[data-open='alone'] .home-shelf {
-  --columns: 1;
-  --stand: clamp(112px, 20vh, 200px);
 }
 /* With no project open the shelf has the whole table. */
 .home-table[data-open='none'] .home-shelf {

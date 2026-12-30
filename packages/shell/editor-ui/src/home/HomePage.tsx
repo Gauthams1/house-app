@@ -52,10 +52,11 @@ interface ProjectsProps {
   openFile: ReactElement;
   show: (dialog: HomeDialog) => void;
 }
-/** The open project stays where it is while you look for another one. */
+/** The open project stays where it is while you look for another one, until none is found. */
 function Projects({ projects, query, setQuery, ...rest }: ProjectsProps): ReactElement {
-  const { all, open, others, trash } = projects;
+  const { all, others, trash } = projects;
   const matches = query.trim() ? namedLike(all, query).length : undefined;
+  const open = matches === 0 ? undefined : projects.open;
   return (
     <>
       <HomeHead

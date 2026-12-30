@@ -1,8 +1,8 @@
-import { memo } from 'react';
+import { memo, useRef } from 'react';
 import type { ReactElement } from 'react';
 import type { SavedProject } from '../projects/project-library-storage';
 import type { ShowDialog } from './home-dialog';
-import { dayOf, floorLabel } from './project-facts';
+import { dayOf, floorLabel, isSample } from './project-facts';
 import { ProjectMenu } from './ProjectMenu';
 import { ProjectModel } from './ProjectModel';
 import { useProjectMenu } from './useProjectMenu';
@@ -19,6 +19,7 @@ export const ShelfProject = memo(function ShelfProject({
 }: Props): ReactElement {
   const { file, id, updatedAt } = project;
   const { menu, onContextMenu, onKeyDown } = useProjectMenu();
+  const label = useRef<HTMLSpanElement>(null);
   return (
     <li onContextMenu={onContextMenu}>
       <button
@@ -33,17 +34,18 @@ export const ShelfProject = memo(function ShelfProject({
         <span className="home-stand">
           <ProjectModel file={file} />
         </span>
-        <span className="home-label">
+        <span className="home-label" ref={label}>
           <span className="sr-only">Open </span>
           <b>{file.name}</b>
           <small>
-            {floorLabel(file)} · {dayOf(updatedAt)}
+            {floorLabel(file)} · {isSample(file) ? 'Sample' : dayOf(updatedAt)}
           </small>
         </span>
       </button>
       <ProjectMenu
         name={file.name}
         menu={menu}
+        below={label}
         remove={(): void => {
           show({ kind: 'move', project });
         }}
