@@ -4,6 +4,7 @@ import { configureAppProfile } from './app-profile';
 import { initializeProjectFiles } from './files/file-bindings';
 import { setCommandAccess } from './document-command-channel';
 import { initializeMcpPolicy } from './mcp-policy-service';
+import { initializeWindowTheme, windowColour } from './window-theme';
 import { join } from 'node:path';
 import { installConnectionIpc } from './connection-ipc';
 import { stopConnection } from './connections';
@@ -17,6 +18,7 @@ function createWindow(): void {
     height: 850,
     minWidth: 800,
     minHeight: 600,
+    backgroundColor: windowColour(),
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
@@ -63,6 +65,7 @@ installFileOpenEvents();
 void app
   .whenReady()
   .then(async (): Promise<void> => {
+    initializeWindowTheme(join(app.getPath('userData'), 'window-theme.json'));
     await initializeMcpPolicy(join(app.getPath('userData'), 'mcp-permissions.json'));
     await initializeProjectFiles(
       join(app.getPath('userData'), 'project-file-locations.json'),

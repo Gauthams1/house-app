@@ -31,11 +31,12 @@ export class ApplicationChannel {
   applicationPending(): boolean {
     return !!this.awaiting || !!this.uncertain;
   }
-  syncApplication(text: unknown, send: (text: string) => void): void {
+  syncApplication(text: unknown, send: (text: string) => void): AppSnapshot {
     if (typeof text !== 'string' || text.length > 200_000)
       throw new Error('Invalid app state');
     this.snapshot = appSnapshotSchema.parse(JSON.parse(text));
     this.deliver = send;
+    return this.snapshot;
   }
   applicationState(): AppSnapshot {
     if (!this.snapshot)
@@ -107,8 +108,11 @@ const defaultChannel = createApplicationChannel();
 export function applicationPending(): boolean {
   return defaultChannel.applicationPending();
 }
-export function syncApplication(text: unknown, send: (text: string) => void): void {
-  defaultChannel.syncApplication(text, send);
+export function syncApplication(
+  text: unknown,
+  send: (text: string) => void,
+): AppSnapshot {
+  return defaultChannel.syncApplication(text, send);
 }
 export function applicationState(): AppSnapshot {
   return defaultChannel.applicationState();
