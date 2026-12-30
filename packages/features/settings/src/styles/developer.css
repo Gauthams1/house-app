@@ -62,8 +62,8 @@
   background: var(--surface);
 }
 .developer-list button[aria-current='true'] {
-  background: var(--selected);
-  box-shadow: inset 2px 0 var(--accent);
+  background: var(--well);
+  box-shadow: inset 3px 0 var(--ink);
 }
 .developer-list small,
 .developer-muted {
@@ -91,7 +91,7 @@
   margin: 20px 0 8px;
 }
 .developer-callout {
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--ink);
   background: var(--surface);
   padding: 4px 16px;
   margin: 22px 0;

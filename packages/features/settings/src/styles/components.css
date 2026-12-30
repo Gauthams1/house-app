@@ -45,11 +45,11 @@
   border-radius: 5px;
 }
 .component-theme span:first-child {
-  background: var(--paper);
+  background: var(--field);
 }
 .component-theme span:nth-child(2) {
   background: var(--surface);
 }
 .component-theme span:nth-child(3) {
-  background: var(--selected);
+  background: var(--well);
 }

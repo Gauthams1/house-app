@@ -1,50 +1,58 @@
+/* Tailwind names for the tokens in theme.css. Sizes are pixels: one unit is 4 px. */
 @theme inline {
-  --color-background: var(--bg);
-  --color-foreground: var(--fg);
-  --color-card: var(--surface);
-  --color-card-foreground: var(--fg);
-  --color-popover: var(--surface);
-  --color-popover-foreground: var(--fg);
-  --color-primary: var(--accent);
-  --color-primary-foreground: var(--accent-ink);
-  --color-secondary: var(--selected);
-  --color-secondary-foreground: var(--fg);
-  --color-muted: var(--selected);
+  --color-background: var(--tray);
+  --color-foreground: var(--ink);
+  --color-card: var(--tray);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--tray);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--foam);
+  --color-primary-foreground: var(--on-foam);
+  --color-secondary: var(--well);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--well);
   --color-muted-foreground: var(--muted);
-  --color-accent: var(--selected);
-  --color-accent-foreground: var(--fg);
-  --color-destructive: var(--warn);
-  --color-border: var(--line);
-  --color-input: var(--control-border);
-  --color-sidebar: var(--surface);
-  --color-sidebar-foreground: var(--fg);
-  --color-sidebar-primary: var(--accent);
-  --color-sidebar-primary-foreground: var(--accent-ink);
-  --color-sidebar-accent: var(--selected);
-  --color-sidebar-accent-foreground: var(--fg);
-  --color-sidebar-border: var(--line);
-  --color-sidebar-ring: var(--focus);
-  --color-ring: var(--focus);
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  --color-accent: var(--well);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--bad);
+  --color-border: var(--rule);
+  --color-input: var(--edge);
+  --color-ring: var(--ink);
+  --color-field: var(--field);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-tray: var(--tray);
+  --color-foam-line: var(--foam-line);
+  --color-foam-wash: var(--foam-wash);
+  --color-bad-wash: var(--bad-wash);
+  --color-veil: var(--veil);
+  --font-sans: var(--f-ui);
+  --font-name: var(--f-name);
+  --font-mono: var(--f-code);
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 13px;
+  --text-base--line-height: 18px;
+  --text-lg: 15px;
+  --text-lg--line-height: 20px;
+  --radius-sm: var(--r);
+  --radius-md: var(--r);
+  --radius-lg: var(--r);
+  --radius-xl: var(--r);
+  --shadow-piece: 2px 2px 0 var(--cast);
+  --shadow-laid: 6px 6px 0 var(--cast);
+  --spacing: 4px;
 }
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 [data-slot] {
   box-sizing: border-box;
 }
-[data-slot='checkbox'] {
-  border-color: var(--control-border);
-}
 [data-slot='dialog-content'],
 [data-slot='alert-dialog-content'] {
-  max-height: 85vh;
+  max-height: calc(100vh - 48px);
   overflow-y: auto;
-}
-[data-slot='dialog-overlay'],
-[data-slot='alert-dialog-overlay'] {
-  background: #10111480;
 }
 
 @custom-variant data-horizontal (&[data-orientation="horizontal"]);

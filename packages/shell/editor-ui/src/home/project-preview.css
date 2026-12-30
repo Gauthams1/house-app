@@ -37,7 +37,7 @@
   height: 14px;
 }
 .project-preview-heading .project-current {
-  color: var(--accent);
+  color: var(--ink);
   background: var(--surface);
   padding: 3px 8px;
   border: 1px solid var(--line);

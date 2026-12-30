@@ -36,8 +36,8 @@
   gap: 15px 10px;
 }
 .area {
-  font-family: Georgia, serif;
-  font-size: 28px;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
   margin: 0;
 }
 .fields > small {
@@ -59,7 +59,7 @@
   margin: 0;
 }
 .impact {
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--foam-line);
   padding-left: 12px;
   margin-top: 25px;
   font-size: 11px;

@@ -1,66 +1,66 @@
-:root,
-.app {
-  --bg: #f0f1ee;
-  --fg: #292f2b;
-  --muted: #626962;
-  --surface: #fcfcfa;
-  --line: #ccd1ca;
-  --control-border: #7b837b;
-  --canvas: #f7f5ee;
-  --floor: #eceee7;
-  --ink: #333a34;
-  --accent: #45624a;
-  --accent-ink: #fff;
-  --selected: #dbe4d9;
-  --focus: #155fab;
-  --warn: #93472f;
-  --display: 'Avenir Next', 'Segoe UI', sans-serif;
-  --mono: 'SFMono-Regular', Menlo, monospace;
+@import './fonts.css';
+
+/*
+ * The house is a model on a table, lit by one sun from the top left.
+ * Ink = cut by the section: walls, the chosen option. Foam = the piece in your hand
+ * and the next step, nothing else. Shadows are hard and fall right and down.
+ * Each colour is light-dark(light, dark); data-theme only sets color-scheme.
+ */
+:root {
+  color-scheme: light dark;
+  /* Surfaces: the table, the trays on it, the cards you write on. */
+  --table: light-dark(#c5c9c6, #131616);
+  --tray: light-dark(#eef0ed, #222626);
+  --field: light-dark(#ffffff, #171a1a);
+  --well: light-dark(#dce0dc, #333a3a);
+  --hover: light-dark(#ced4cf, #404848);
+  --rule: light-dark(#cdd2ce, #3a4140);
+  /* Text and boundaries. Edge holds 3:1 against tray and field. */
+  --ink: light-dark(#1a201f, #eceeeb);
+  --muted: light-dark(#47504d, #aab2ae);
+  --edge: light-dark(#747d7a, #7e8884);
+  /* Foam is a fill. Lines, icons and text on a tray use foam-line. */
+  --foam: light-dark(#62b5ea, #69b9ec);
+  --foam-line: light-dark(#0f6ba3, #a5dafb);
+  --on-foam: #10191d;
+  --foam-wash: color-mix(in srgb, var(--foam) 24%, var(--tray));
+  --bad: light-dark(#a3261b, #ff9d8f);
+  --bad-wash: light-dark(#f3dcd8, #45292a);
+  /* One sun: shade lies on the table, cast falls from things laid on top. */
+  --shade: light-dark(rgb(22 31 29 / 0.2), rgb(0 0 0 / 0.42));
+  --cast: light-dark(rgb(22 31 29 / 0.26), rgb(0 0 0 / 0.46));
+  --veil: rgb(12 16 15 / 0.5);
+  --f-ui: 'Archivo Variable', 'Helvetica Neue', Helvetica, sans-serif;
+  --f-name: 'National Park Variable', 'Archivo Variable', 'Helvetica Neue', sans-serif;
+  --f-code: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --r: 2px;
+  --quick: 0.09s;
+  --move: 0.16s cubic-bezier(0.2, 0.7, 0.3, 1);
+  /* Earlier names, still used by pages that have not moved to the names above. */
+  --bg: var(--table);
+  --canvas: var(--table);
+  --surface: var(--tray);
+  --fg: var(--ink);
+  --line: var(--rule);
+  --control-border: var(--edge);
+  --accent: var(--foam);
+  --accent-ink: var(--on-foam);
+  --selected: var(--foam-wash);
+  --focus: var(--ink);
+  --warn: var(--bad);
+  --display: var(--f-name);
+  --mono: var(--f-code);
+}
+[data-theme='light'] {
   color-scheme: light;
 }
-:root[data-theme='dark'],
-.app[data-theme='dark'] {
-  --bg: #101114;
-  --fg: #ececee;
-  --muted: #adb1b8;
-  --surface: #191b1f;
-  --line: #45494f;
-  --control-border: #858c95;
-  --canvas: #15171a;
-  --floor: #222529;
-  --ink: #d7d9dd;
-  --accent: #a1b89f;
-  --accent-ink: #172019;
-  --selected: #3b4540;
-  --focus: #8dc5ff;
-  --warn: #efb49c;
+[data-theme='dark'] {
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root[data-theme='system'],
-  .app[data-theme='system'] {
-    --bg: #101114;
-    --fg: #ececee;
-    --muted: #adb1b8;
-    --surface: #191b1f;
-    --line: #45494f;
-    --control-border: #858c95;
-    --canvas: #15171a;
-    --floor: #222529;
-    --ink: #d7d9dd;
-    --accent: #a1b89f;
-    --accent-ink: #172019;
-    --selected: #3b4540;
-    --focus: #8dc5ff;
-    --warn: #efb49c;
-    color-scheme: dark;
-  }
-}
-
 .app {
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--table);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
 }

@@ -30,7 +30,7 @@
   border-radius: 0;
 }
 .house-rail button[aria-expanded='true'] {
-  background: var(--selected);
+  background: var(--well);
 }
 .house-rail button[aria-expanded='true']::before {
   content: '';
@@ -38,12 +38,12 @@
   left: 0;
   top: 8px;
   bottom: 8px;
-  width: 2px;
-  background: var(--accent);
+  width: 3px;
+  background: var(--ink);
 }
 .house-rail .house-settings-entry {
   margin-top: auto;
 }
 .house-rail button:hover {
-  background: var(--bg);
+  background: var(--well);
 }

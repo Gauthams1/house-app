@@ -30,7 +30,7 @@
   border-radius: 3px;
 }
 .settings-nav button[aria-current='page'] {
-  background: var(--selected);
+  background: var(--well);
   font-weight: 600;
 }
 .settings-main-column {
@@ -85,13 +85,13 @@
 .settings-control input[type='checkbox'] {
   width: 17px;
   min-height: 17px;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
 }
 .settings-control button {
   width: fit-content;
 }
 .settings-control p[role='status'] {
-  color: var(--accent);
+  color: var(--muted);
   font-size: 12px;
   margin: 0;
 }

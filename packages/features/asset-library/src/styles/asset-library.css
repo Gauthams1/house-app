@@ -57,7 +57,7 @@
 }
 .footprint-symbol {
   font-size: 40px;
-  color: var(--accent);
+  color: var(--muted);
 }
 .asset-status {
   color: var(--muted);

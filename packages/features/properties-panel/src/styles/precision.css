@@ -16,11 +16,7 @@
   background: none;
 }
 .inspector .scope button[aria-pressed='true'] {
-  border-bottom: 2px solid var(--accent);
-}
-.inspector .area {
-  font-family: var(--mono);
-  font-size: 22px;
+  border-bottom: 3px solid var(--ink);
 }
 
 .scope,

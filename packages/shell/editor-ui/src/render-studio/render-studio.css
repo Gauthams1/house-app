@@ -83,7 +83,7 @@
   width: 100%;
   min-height: 26px;
   margin: 2px 0;
-  accent-color: var(--accent);
+  accent-color: var(--ink);
   padding: 0;
 }
 .render-quality {

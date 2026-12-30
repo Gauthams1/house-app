@@ -17,7 +17,7 @@
   min-height: 32px;
 }
 .house-bottom-panels > nav button[aria-expanded='true'] {
-  background: var(--selected);
+  background: var(--well);
 }
 .house-bottom-panels .house-icon {
   width: 16px;
