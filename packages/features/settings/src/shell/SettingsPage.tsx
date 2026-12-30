@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useState, useSyncExternalStore } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import type { ComponentType, ReactElement, ReactNode } from 'react';
 import { usePreferences } from '@house/editor-react';
 import { StatusMessage } from '@house/ui';
 import { SettingsNavigation } from '../navigation/SettingsNavigation';
@@ -25,8 +25,7 @@ import {
 } from '../services/SettingsServices';
 import type { SettingsServices } from '../services/SettingsServices';
 import { ConnectionsPage } from '../connections/ConnectionsPage';
-const DeveloperPage = lazy(() => import('../developer/DeveloperPage'));
-const pages: Record<string, () => ReactElement> = {
+const pages: Record<string, ComponentType> = {
   general: GeneralPage,
   appearance: AppearancePage,
   assets: LibraryPage,
@@ -42,6 +41,8 @@ const pages: Record<string, () => ReactElement> = {
   privacy: PrivacyPage,
   performance: PerformancePage,
   about: AboutPage,
+  'developer-tickets': lazy(() => import('../developer/tickets/TicketsPage')),
+  'developer-components': lazy(() => import('../developer/components/ComponentsPage')),
 };
 interface Props {
   services: SettingsServices;
@@ -57,7 +58,7 @@ export function SettingsPage({
   const [ownTab, setOwnTab] = useState('general');
   const { developerMode } = usePreferences();
   const tab = visibleSettingsTab(chosenTab ?? ownTab, developerMode);
-  const Shown = pages[tab];
+  const Shown = pages[tab] ?? GeneralPage;
   return (
     <SettingsServicesContext value={services}>
       <div className="settings-page">
@@ -67,15 +68,11 @@ export function SettingsPage({
           developerMode={developerMode}
         />
         <BarNotice />
-        {Shown ? (
-          <Shown />
-        ) : (
-          <DeveloperBoundary key={tab}>
-            <Suspense fallback={<Loading />}>
-              <DeveloperPage tab={tab} />
-            </Suspense>
-          </DeveloperBoundary>
-        )}
+        <PageBoundary key={tab}>
+          <Suspense fallback={<Loading />}>
+            <Shown />
+          </Suspense>
+        </PageBoundary>
       </div>
     </SettingsServicesContext>
   );
@@ -91,30 +88,30 @@ function BarNotice(): ReactNode {
 }
 function Loading(): ReactElement {
   return (
-    <main id="main-content" className="settings-main" aria-label="Developer tools">
+    <main id="main-content" className="settings-main" aria-label="Loading">
       <p className="settings-form" role="status">
         Loading…
       </p>
     </main>
   );
 }
-/** Tickets are read from files: a broken one must not take Settings down with it. */
-class DeveloperBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** One page that fails must not take the others with it. */
+class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
   static getDerivedStateFromError(): { failed: boolean } {
     return { failed: true };
   }
   override render(): ReactNode {
-    return this.state.failed ? (
-      <main id="main-content" className="settings-main" aria-label="Developer tools">
+    if (!this.state.failed) return this.props.children;
+    return (
+      <main id="main-content" className="settings-main" aria-label="Page not shown">
         <div className="settings-form">
           <StatusMessage error>
-            Developer tools could not load. Check the ticket files, then reload Home.
+            This page could not be shown. Reload Home to try again. Your project is not
+            affected.
           </StatusMessage>
         </div>
       </main>
-    ) : (
-      this.props.children
     );
   }
 }

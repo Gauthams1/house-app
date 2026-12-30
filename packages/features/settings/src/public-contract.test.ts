@@ -5,43 +5,19 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { createEditorStore, preferencesChanged } from '@house/editor-state';
 import type { Preferences } from '@house/editor-state';
 import { SettingsPage, settingsSections } from './index';
-import type { SettingsServices } from './index';
 import { preferenceFields } from './registry/preference-fields';
+import { servicesFixture } from './services/services-fixture';
 beforeEach(() => {
   vi.stubGlobal('window', {});
   return (): void => {
     vi.unstubAllGlobals();
   };
 });
-const drawing = (name: string): (() => string) => vi.fn(() => `drawing:${name}`);
-function fixture(): SettingsServices {
-  return {
-    draw: {
-      mark: drawing('mark'),
-      plan: drawing('plan'),
-      canvas: drawing('canvas'),
-      sheet: drawing('sheet'),
-      sheetNote: drawing('note'),
-      firstRoom: drawing('room'),
-      item: drawing('item'),
-    },
-    control: (name: string) => `control:${name}`,
-    bar: () => null,
-    storageError: () => '',
-    checkpoints: () => [],
-    storedVersions: () => ({ versions: 0, projects: 0 }),
-    clearRecovery: vi.fn(),
-    download: vi.fn(),
-    projects: () => [],
-    subscribeProjects: () => vi.fn(),
-    projectId: () => 'fixture',
-  };
-}
 function render(tab: string, change: Partial<Preferences> = {}): string {
   const store = createEditorStore();
   store.dispatch(preferencesChanged({ ...store.getState().preferences, ...change }));
   const before = store.getState();
-  const services = fixture();
+  const services = { ...servicesFixture(), download: vi.fn(), clearRecovery: vi.fn() };
   const page = createElement(SettingsPage, { services, tab });
   const html = renderToStaticMarkup(createElement(Provider, { store, children: page }));
   expect(store.getState()).toBe(before);

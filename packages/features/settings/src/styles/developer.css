@@ -1,149 +1,123 @@
-.developer-filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 170px;
-  gap: 14px;
+/* Tickets. Their ids stand in a column, so that the names line up. */
+[data-page='developer-tickets'] .pick-list small:first-child {
+  flex: none;
+  min-width: 72px;
+  white-space: nowrap;
 }
-.developer-page label {
+.ticket-scenario {
   display: grid;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.developer-page input,
-.developer-page textarea,
-.developer-page select {
+  gap: 8px;
   min-width: 0;
-  width: 100%;
-}
-.developer-toolbar,
-.developer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.developer-toolbar {
-  justify-content: space-between;
-  margin: 18px 0;
-  font-size: 12px;
-}
-.developer-toolbar label:has([role='checkbox']) {
-  display: flex;
-  align-items: center;
-}
-.developer-browser {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  border-top: 1px solid var(--line);
-  gap: 22px;
-}
-.developer-list {
-  max-height: 72vh;
-  overflow: auto;
-  padding: 14px 10px 14px 0;
-  border-right: 1px solid var(--line);
-  scrollbar-width: thin;
-}
-.developer-list button {
-  width: 100%;
-  height: auto;
-  display: grid;
-  justify-content: stretch;
-  white-space: normal;
-  text-align: left;
-  gap: 5px;
-  padding: 12px;
-  margin-bottom: 4px;
-  font-size: 12px;
-  background: transparent;
+  margin: 0;
+  padding: 0;
   border: 0;
 }
-.developer-list button:hover {
-  background: var(--surface);
+.ticket-scenario + .ticket-scenario {
+  margin-top: 10px;
 }
-.developer-list button[aria-current='true'] {
-  background: var(--well);
-  box-shadow: inset 3px 0 var(--ink);
+.ticket-scenario textarea {
+  min-height: 52px;
 }
-.developer-list small,
-.developer-muted {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
+[data-page='developer-tickets'] .settings-facts dd {
+  max-width: 44ch;
 }
-.developer-list button[aria-current='true'] small {
-  color: var(--fg);
+.ticket-source {
+  margin-top: 16px;
 }
-.developer-detail {
+.ticket-source > button {
+  padding-inline: 0;
+}
+.ticket-source section {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ticket-source section > p {
+  white-space: pre-wrap;
+}
+.ticket-source section + .settings-hint {
+  margin-top: 16px;
+}
+/* UI components: two columns on the table, one for each appearance. */
+[data-page='developer-components'] .settings-result {
+  padding: 26px;
+}
+.result-stage:has(> .component-columns) {
+  place-items: start stretch;
+}
+.component-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.component-columns > section {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
   min-width: 0;
-  padding: 22px 0;
-  font-size: 13px;
-  line-height: 1.65;
+  padding: 18px;
+  background: var(--tray);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
-.developer-detail h2 {
-  font-size: 22px;
-  line-height: 1.25;
-  margin: 8px 0 16px;
+.component-columns > section > h2 + p {
+  margin-top: -10px;
 }
-.developer-detail h3 {
-  font-size: 14px;
-  margin: 20px 0 8px;
+.component-columns code {
+  font: 12px/16px var(--f-code);
 }
-.developer-callout {
-  border-left: 2px solid var(--ink);
-  background: var(--surface);
-  padding: 4px 16px;
-  margin: 22px 0;
-}
-.developer-check {
-  min-width: 0;
-  margin: 18px 0;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+.component-sample {
   display: grid;
   gap: 12px;
-}
-.developer-check legend {
-  padding: 0 6px;
-  font: 11px var(--mono);
-  color: var(--muted);
-}
-.developer-check p {
-  white-space: pre-wrap;
+  width: 100%;
+  min-width: 0;
   margin: 0;
+  padding: 0;
+  border: 0;
 }
-.developer-check textarea {
-  min-height: 80px;
+.component-sample .component-icon {
+  width: 32px;
+  height: 32px;
 }
-.developer-source p {
-  white-space: pre-wrap;
+.component-sample > :is(button, .house-choice-group) {
+  justify-self: start;
+}
+.component-sample label:not(.settings-check):has(> :is(input, select)) {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
   font-size: 12px;
+  line-height: 15px;
 }
-.developer-path {
-  display: block;
-  font: 11px var(--mono);
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
+.component-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-@media (max-width: 1100px) {
-  .developer-browser {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+.component-surfaces > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.component-surfaces span {
+  width: 72px;
+  height: 32px;
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.component-model {
+  height: 240px;
+  container-type: size;
+}
+@media (min-width: 1180px) and (max-width: 1320px) {
+  [data-page='developer-components'] {
+    grid-template-columns: 320px minmax(0, 1fr);
   }
-  .developer-list {
-    max-height: 180px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+  [data-page='developer-components'] .settings-result {
+    padding: 16px;
   }
 }
-@media (max-width: 700px) {
-  .developer-filters {
+@media (max-width: 620px) {
+  .component-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { tickets } from './catalog';
 import { parseTicketCatalog, ticketSchema } from './schema';
-import { filterTickets } from './filter';
+import { filterTickets, ticketName, tickets } from './ticket-list';
+import type { TicketFilter } from './ticket-list';
 import {
   emptyVerification,
   parseVerification,
@@ -40,18 +40,28 @@ it('rejects duplicate IDs, malformed tickets and duplicate criterion IDs', () =>
 });
 it('filters by category, status, ID and acceptance text and excludes retired work', () => {
   const retired = { ...ticket(), id: 'OLD01', status: 'retired' } as const;
-  const data = [ticket(), retired];
-  expect(
-    filterTickets(data, { query: 'TEST01', group: 'product', status: 'partial' }).map(
-      (t) => t.id,
-    ),
-  ).toEqual(['TEST01']);
-  expect(
-    filterTickets(data, { query: 'VoiceOver', group: 'all', status: 'active' }),
-  ).toHaveLength(1);
-  expect(
-    filterTickets(data, { query: 'no-such-ticket', group: 'all', status: 'all' }),
-  ).toEqual([]);
+  const find = (filter: Partial<TicketFilter>): string[] =>
+    filterTickets([ticket(), retired], {
+      text: '',
+      area: '',
+      status: 'all',
+      ...filter,
+    }).map((found) => found.id);
+  expect(find({ text: 'TEST01', area: 'product', status: 'partial' })).toEqual([
+    'TEST01',
+  ]);
+  expect(find({ text: 'VoiceOver', status: 'active' })).toEqual(['TEST01']);
+  expect(find({ text: 'VoiceOver' })).toEqual(['TEST01', 'OLD01']);
+  expect(find({ area: 'building' })).toEqual([]);
+  expect(find({ text: 'no-such-ticket' })).toEqual([]);
+});
+it('names a ticket without repeating its id', () => {
+  const name = (id: string, title: string): string => ticketName({ id, title });
+  expect(name('HEN04', 'HEN04 — Planting panel')).toBe('Planting panel');
+  expect(name('10', '10-macos-release')).toBe('macOS release');
+  expect(name('09', '09-mcp')).toBe('MCP');
+  expect(name('X1', 'Split project-model')).toBe('Split project-model');
+  for (const each of tickets) expect(ticketName(each)).not.toMatch(/^[^A-Za-z0-9]|^$/);
 });
 it('roundtrips local manual results and rejects stale or cross-ticket evidence', () => {
   const data = new Map<string, string>();
@@ -61,7 +71,14 @@ it('roundtrips local manual results and rejects stale or cross-ticket evidence',
   });
   const record = emptyVerification(ticket());
   saveVerification(ticket(), record);
-  expect(readVerification(ticket())).toEqual(record);
+  const saved = readVerification(ticket());
+  expect(saved).toMatchObject({ record, blocked: false, error: '' });
+  data.set('house-ticket-checks-v1:TEST01', '{ half a file');
+  expect(readVerification(ticket())).toMatchObject({
+    blocked: true,
+    original: '{ half a file',
+    error: expect.stringContaining('cannot be read') as string,
+  });
   expect(() => parseVerification({ ...record, ticketId: 'OTHER' }, ticket())).toThrow(
     'older',
   );

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { Button } from '@house/ui';
 import { Plate, PlateSection, Result } from '../layout/Result';
@@ -54,10 +55,34 @@ function ServerNow({ access, stop }: { access: Access; stop: boolean }): ReactEl
         )}
       </div>
       <code>{running ? status.endpoint : `http://127.0.0.1:${String(port)}/mcp`}</code>
+      {running && <CopyToken key={status.token} token={status.token} />}
       <Hint>
-        {tested ? 'Tested' : 'Not tested.'}
-        {running && ` · ${String(status.requests)} requests`}
+        {tested ? 'Tested' : 'Not tested'}
+        {running &&
+          ` · ${String(status.requests)} ${status.requests === 1 ? 'request' : 'requests'}`}
       </Hint>
     </PlateSection>
+  );
+}
+/** For an assistant that knows the address already and needs the token of this start. */
+function CopyToken({ token }: { token: string }): ReactElement {
+  const [message, setMessage] = useState('');
+  async function copy(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(token);
+      setMessage('Token copied. Keep it out of shared logs.');
+    } catch {
+      setMessage('The clipboard is not available. Show the token in step 03 instead.');
+    }
+  }
+  return (
+    <div className="connection-line">
+      <Button type="button" onClick={(): void => void copy()}>
+        Copy token
+      </Button>
+      <p className="settings-hint" role="status">
+        {message}
+      </p>
+    </div>
   );
 }

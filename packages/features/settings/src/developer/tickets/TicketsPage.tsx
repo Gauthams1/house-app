@@ -1,41 +1,89 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { EmptyState } from '@house/ui';
-import { tickets, ticketAreas } from './catalog';
-import { filterTickets } from './filter';
-import { CatalogFilters } from '../shared/CatalogFilters';
-import { TicketStatusFilter, TicketResults } from './TicketResults';
-import { TicketDetail } from './TicketDetail';
+import { FilterSelect, SearchField } from '../../fields/Filters';
+import { Page } from '../../layout/Page';
+import { PickList } from '../../layout/PickList';
+import { NoMatches } from '../../layout/Result';
+import { Section } from '../../layout/Section';
+import {
+  filterTickets,
+  plainWords,
+  statusNames,
+  ticketAreas,
+  ticketName,
+  tickets,
+} from './ticket-list';
+import type { TicketFilter } from './ticket-list';
+import { TicketResult } from './TicketResult';
+/** The backlog of Home itself, with a place for what you tried by hand. */
 export default function TicketsPage(): ReactElement {
-  const [filter, setFilter] = useState({ query: '', group: 'all', status: 'active' });
-  const [selected, select] = useState('');
-  const visible = filterTickets(tickets, filter);
-  const ticket = visible.find((t) => t.id === selected) ?? visible[0];
+  const [filter, setFilter] = useState<TicketFilter>({
+    text: '',
+    area: '',
+    status: 'active',
+  });
+  const [picked, setPicked] = useState('');
+  const found = filterTickets(tickets, filter);
+  const shown = found.find((ticket) => ticket.id === picked) ?? found[0];
+  return (
+    <Page
+      id="developer-tickets"
+      result={shown ? <TicketResult key={shown.id} ticket={shown} /> : <NoMatches />}
+    >
+      <Section>
+        <TicketFilters filter={filter} change={setFilter} />
+        <p className="settings-hint" role="status">
+          {found.length} of {tickets.length} tickets
+        </p>
+        <PickList label="Tickets" items={found} chosen={shown?.id} choose={setPicked}>
+          {(ticket) => (
+            <>
+              <small>{ticket.id}</small>
+              <b>{ticketName(ticket)}</b>
+              <small>{statusNames[ticket.status]}</small>
+            </>
+          )}
+        </PickList>
+      </Section>
+    </Page>
+  );
+}
+interface FilterProps {
+  filter: TicketFilter;
+  change: (filter: TicketFilter) => void;
+}
+function TicketFilters({ filter, change }: FilterProps): ReactElement {
   return (
     <>
-      <CatalogFilters
-        label="tickets"
-        filter={filter}
-        groups={ticketAreas}
-        change={(next): void => {
-          setFilter({ ...filter, ...next });
+      <SearchField
+        label="Search tickets"
+        value={filter.text}
+        change={(text): void => {
+          change({ ...filter, text });
         }}
       />
-      <TicketStatusFilter
-        count={visible.length}
-        total={tickets.length}
-        filter={filter}
-        change={setFilter}
-      />
-      <div className="developer-browser">
-        <TicketResults tickets={visible} selected={ticket?.id ?? ''} select={select} />
-        {ticket ? (
-          <TicketDetail key={ticket.id} ticket={ticket} />
-        ) : (
-          <EmptyState>
-            No tickets match these filters. Try another search or status.
-          </EmptyState>
-        )}
+      <div className="settings-two">
+        <FilterSelect
+          label="Category"
+          all="All categories"
+          options={ticketAreas.map((area) => [area, plainWords(area)])}
+          value={filter.area}
+          change={(area): void => {
+            change({ ...filter, area });
+          }}
+        />
+        <FilterSelect
+          label="Status"
+          options={[
+            ['active', 'Active work'],
+            ['all', 'All'],
+            ...Object.entries(statusNames),
+          ]}
+          value={filter.status}
+          change={(status): void => {
+            change({ ...filter, status: status as TicketFilter['status'] });
+          }}
+        />
       </div>
     </>
   );

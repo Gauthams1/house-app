@@ -108,7 +108,7 @@
   max-height: none;
   object-fit: contain;
 }
-.settings-sheet small {
+.settings-sheet :is(small, figcaption) {
   display: none;
 }
 /* The plan, lying on its plot. */

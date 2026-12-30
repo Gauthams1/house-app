@@ -1,63 +1,30 @@
 import { useState } from 'react';
 import type { Ticket } from './schema';
-import { emptyVerification, parseVerification, saveVerification } from './verification';
-import type { ManualCheck, Verification } from './verification';
-interface State {
-  record: Verification;
-  error: string;
-  blocked: boolean;
-  original: string;
-}
-function initial(ticket: Ticket): State {
-  let original = '';
-  try {
-    original = localStorage.getItem(`house-ticket-checks-v1:${ticket.id}`) ?? '';
-    const record = original
-      ? parseVerification(JSON.parse(original) as unknown, ticket)
-      : emptyVerification(ticket);
-    return { record, error: '', blocked: false, original };
-  } catch (error) {
-    return {
-      record: emptyVerification(ticket),
-      error: message(error),
-      blocked: true,
-      original,
-    };
-  }
-}
-function message(error: unknown): string {
-  return error instanceof Error ? error.message : 'Device storage is unavailable.';
-}
-export function useVerification(ticket: Ticket): State & {
+import { clearVerification, readVerification, saveVerification } from './verification';
+import type { ManualCheck, StoredChecks } from './verification';
+export interface VerificationState extends StoredChecks {
   change: (id: string, check: ManualCheck) => void;
   reset: () => void;
-} {
-  const [state, setState] = useState(() => initial(ticket));
+}
+export function useVerification(ticket: Ticket): VerificationState {
+  const [state, setState] = useState(() => readVerification(ticket));
   function change(id: string, check: ManualCheck): void {
     if (state.blocked) return;
     const record = { ...state.record, checks: { ...state.record.checks, [id]: check } };
     try {
       saveVerification(ticket, record);
       setState({ ...state, record, error: '' });
-    } catch (error) {
-      setState({
-        ...state,
-        record,
-        error: `${message(error)} Notes are in memory; export a copy.`,
-      });
+    } catch {
+      const error =
+        'Not saved on this device. Export a copy before you leave this ticket.';
+      setState({ ...state, record, error });
     }
   }
   function reset(): void {
     try {
-      localStorage.removeItem(`house-ticket-checks-v1:${ticket.id}`);
-      setState({
-        record: emptyVerification(ticket),
-        error: '',
-        blocked: false,
-        original: '',
-      });
-    } catch (error) {
-      setState({ ...state, error: message(error) });
+      setState(clearVerification(ticket));
+    } catch {
+      setState({ ...state, error: 'The notes could not be cleared. Try again.' });
     }
   }
   return { ...state, change, reset };
