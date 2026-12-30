@@ -15,7 +15,6 @@ import {
 } from '../ui.mjs';
 const BUILD = '#house-panel-build';
 const SELECTION = '#house-panel-properties';
-const refused = (label, reason) => `${label} was not changed. ${reason}`;
 async function refuse(context, panel, [label, text, message, value]) {
   const { client, rec } = context;
   await typeInField(client, panel, label, text);
