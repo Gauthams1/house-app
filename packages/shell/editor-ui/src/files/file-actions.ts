@@ -98,15 +98,25 @@ export async function readNativeFile(
   if (!choice) return;
   const before = activeProjectId() && currentProject(store).name;
   acceptFile(store, choice, action);
-  const current = activeProjectId();
-  if (action === 'open')
-    rememberFileInfo(
-      current,
-      await bridge.bind({ projectId: current, ticket: choice.ticket }),
-    );
   const { name } = currentProject(store);
-  say(action === 'open' ? `${name} opened.` : importedText(name, before));
+  say(
+    action === 'open' ? await linked(bridge, choice, name) : importedText(name, before),
+  );
   changeAppSession({ page: 'design' });
+}
+/** The project is open. Links it to the file that it came from, and says how that went. */
+async function linked(
+  bridge: ProjectFileBridge,
+  { ticket }: ProjectFileChoice,
+  name: string,
+): Promise<string> {
+  const projectId = activeProjectId();
+  try {
+    rememberFileInfo(projectId, await bridge.bind({ projectId, ticket }));
+    return `${name} opened.`;
+  } catch {
+    return `${name} opened, but Home can't save to its file. Use Save as.`;
+  }
 }
 /** Says that an import adds a project and leaves the open one alone. */
 export function importedText(name: string, before: string): string {

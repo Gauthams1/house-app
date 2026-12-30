@@ -4,6 +4,7 @@ import type { EditorStore } from '@house/editor-state';
 import type { ProjectFileBridge, ProjectFileInfo } from '@house/desktop-bridge';
 import { createRendererStore } from '../rendererStore';
 import { activeProjectId } from '../projects/project-library';
+import { currentProject } from '../projects/project-transfer';
 import { MemoryStorage } from '../projects/storage-fixture';
 import { earlierVersions } from '../projects/recovery-storage';
 import { changeFileSession, fileSession } from './file-session';
@@ -61,9 +62,9 @@ it('does not say that the file cannot be written when someone may only look', as
     problem: null,
   });
 });
+const text = JSON.stringify({ version: 1, name: 'Other house', elements: [] });
 it('says that this device is full, not that the file is damaged', async (): Promise<void> => {
   const { store, files } = desktop('architect');
-  const text = JSON.stringify({ version: 1, name: 'Other house', elements: [] });
   vi.mocked(files.choose).mockResolvedValue({ ...info, text, ticket: 'ticket' });
   await runFileOperation(store, 'import');
   const full = vi.spyOn(localStorage, 'setItem').mockImplementation((): never => {
@@ -84,4 +85,14 @@ it('keeps as saved what went into the file, not what came after', async (): Prom
   expect(fileSession().message).toBe('Saved. Newer edits still need saving.');
   const saved = earlierVersions().filter(({ kind }) => kind === 'saved');
   expect(saved.map(({ text }) => text)).toEqual([written]);
+});
+it('does not call a file unreadable that is open but cannot be linked', async (): Promise<void> => {
+  const { store, files } = desktop('architect');
+  vi.mocked(files.choose).mockResolvedValue({ ...info, text, ticket: 'ticket' });
+  vi.mocked(files.bind).mockRejectedValue(new Error('ENOSPC: no space left on device'));
+  await runFileOperation(store, 'open');
+  await resolveFilePrompt(store, false);
+  expect(currentProject(store).name).toBe('Other house');
+  expect(fileSession().message).toMatch(/^Other house opened, but .* Use Save as\.$/);
+  expect(fileSession().files[activeProjectId()]).toBeUndefined();
 });
