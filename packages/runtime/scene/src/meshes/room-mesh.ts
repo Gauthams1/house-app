@@ -30,6 +30,7 @@ function wallMesh(room: Element, part: WallPart): Mesh {
 }
 /** From outside, the edge of a floor looks like the wall around it. */
 function floorFinish(floor: Mesh, room: Element, repeat: number): void {
+  floor.userData['roomHeight'] = room.height ?? 2.8;
   if (!(floor.material instanceof MeshStandardMaterial)) return;
   floor.material.dispose();
   const surface = surfaceMaterial(room.material);

@@ -1,15 +1,19 @@
 import {
+  Box3,
+  BoxGeometry,
   Color,
   ConstantColorFactor,
   CustomBlending,
   DoubleSide,
   Group,
   InstancedMesh,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   OneFactor,
+  Vector3,
 } from 'three';
-import type { BufferGeometry, Object3D, Plane } from 'three';
+import type { BufferAttribute, BufferGeometry, Object3D, Plane } from 'three';
 import type { SceneContext } from './scene-types';
 import type { ThemeColours } from './table-colour';
 import { modelVersion, requestRedraw } from './redraw';
@@ -18,17 +22,37 @@ interface Copy {
   source: Object3D;
   mesh: Mesh;
 }
-/** One marked element: copies that share its shapes, so marking never rebuilds it. */
+/** Where the space of a room lies in the room. */
+interface Space {
+  floor: Object3D;
+  place: Matrix4;
+}
+/**
+ * One marked element: copies that share its shapes, so marking never rebuilds it. A room is
+ * its floor and the space above it. Its walls say little: one between two rooms is built
+ * once, for either of them.
+ */
 class Mark {
+  /** What is filled. */
   readonly group = new Group();
   id = '';
   private copies: Copy[] = [];
   private version = -1;
+  private space: Space | undefined;
+  private readonly body: Mesh;
   constructor(
     private readonly model: Group,
     private readonly material: MeshBasicMaterial,
   ) {
     this.group.matrixWorldAutoUpdate = false;
+    this.body = this.twin(new BoxGeometry());
+  }
+  /** What the line goes around. */
+  get shape(): Object3D {
+    return this.space ? this.body : this.group;
+  }
+  dispose(): void {
+    this.body.geometry.dispose();
   }
   /** Brings the copies in line with the element. False when there is nothing to mark. */
   sync(): boolean {
@@ -39,6 +63,11 @@ class Mark {
       if (!(source instanceof InstancedMesh)) mesh.matrixWorld.copy(source.matrixWorld);
     }
     this.group.visible = this.copies.some(({ mesh }) => mesh.visible);
+    if (this.space)
+      this.body.matrixWorld.multiplyMatrices(
+        this.space.floor.matrixWorld,
+        this.space.place,
+      );
     return this.group.visible;
   }
   /** False when this is the marked element already. */
@@ -52,7 +81,8 @@ class Mark {
     this.version = version;
     this.group.clear();
     const element = this.model.children.find((group) => group.name === this.id);
-    this.copies = element && this.id ? this.copy(element) : [];
+    this.space = element && spaceOf(element);
+    this.copies = element && this.id ? this.copy(this.space?.floor ?? element) : [];
     for (const { mesh } of this.copies) this.group.add(mesh);
   }
   private copy(element: Object3D): Copy[] {
@@ -75,6 +105,18 @@ class Mark {
     mesh.renderOrder = 10;
     return mesh;
   }
+}
+/** From the underside of the floor to the top of the walls. */
+export function spaceOf(room: Object3D): Space | undefined {
+  const floor = room.children.find((child) => 'roomHeight' in child.userData);
+  if (!(floor instanceof Mesh)) return undefined;
+  const box = new Box3().setFromBufferAttribute(
+    (floor.geometry as BufferGeometry).getAttribute('position') as BufferAttribute,
+  );
+  box.max.y = Number(floor.userData['roomHeight']);
+  const { x, y, z } = box.getSize(new Vector3());
+  const place = new Matrix4().makeScale(x, y, z);
+  return { floor, place: place.setPosition(box.getCenter(new Vector3())) };
 }
 function shown(object: Object3D, model: Group): boolean {
   for (let at: Object3D | null = object; at && at !== model; at = at.parent)
@@ -131,12 +173,14 @@ export class Highlight {
     this.outline.draw(
       this.ctx.renderer,
       this.ctx.camera,
-      [this.selected, this.pointed].map((m, i) => (this.marks[i] ? m.group : undefined)),
+      [this.selected, this.pointed].map((m, i) => (this.marks[i] ? m.shape : undefined)),
       this.cut(),
     );
   }
   dispose(): void {
     this.ctx.scene.remove(this.selected.group);
+    this.selected.dispose();
+    this.pointed.dispose();
     this.tint.dispose();
     this.outline.dispose();
   }
