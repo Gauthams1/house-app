@@ -1,27 +1,19 @@
 import type { ReactElement } from 'react';
-import type { HouseScene } from './house-scene';
-import { sizeInMetres } from './model-size';
+import { plotBox, sizeInMetres, usualPlot } from './model-size';
+import type { PlotSize } from './model-size';
 import { project, round } from './projection';
-interface Props {
-  /** Metres from west to east, and from north to south. */
-  width?: number | undefined;
-  depth?: number | undefined;
+interface Props extends PlotSize {
   /** A place where a new house can go: dashed, because there is no plot yet, with a plus. */
   add?: boolean;
 }
 /** The outline of a plot with no house on it, sized in metres like <HouseModel>. */
-export function EmptyPlot({ width = 24, depth = 20, add = false }: Props): ReactElement {
+export function EmptyPlot({ add = false, ...plot }: Props): ReactElement {
+  const { width = usualPlot.width, depth = usualPlot.depth } = plot;
   const at = (x: number, y: number): string => {
     const point = project({ x, y }, 0);
     return `${round(point.x)} ${round(point.y)}`;
   };
-  const right = project({ x: width, y: depth }, 0).x;
-  const box: HouseScene['viewBox'] = [
-    -0.3,
-    -width / 2 - 0.3,
-    right + 0.6,
-    (width + depth) / 2 + 0.6,
-  ];
+  const box = plotBox({ width, depth });
   const [x, y, arm] = [width / 2, depth / 2, 1.4];
   return (
     <svg

@@ -1,6 +1,7 @@
 export { EmptyPlot } from './model/EmptyPlot';
 export { HouseModel } from './model/HouseModel';
 export { modelSize } from './model/house-scene';
+export { emptyPlotSize } from './model/model-size';
 export { houseFootprint } from './model/storeys';
 export type { HouseModelProps } from './model/HouseModel';
 export { ItemSymbol } from './symbols/ItemSymbol';

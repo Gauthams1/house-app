@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { defaultPreferences } from '@house/editor-state';
+import { emptyPlotSize } from '@house/plan-view';
 import type { ProjectFile } from '@house/project-model';
 import { exampleProjects } from '../projects/example-projects';
 import { startingProject } from '../projects/starting-project';
@@ -46,6 +47,15 @@ it('takes the scale of the shelf from its largest house', (): void => {
   expect(shelfSize([])).toEqual(small);
   expect(both.width).toBeGreaterThan(small.width);
   expect(both).toEqual(shelfSize([made('henderson-residence')]));
+});
+it('has room on the shelf for a new project, and for a large plot without a house', (): void => {
+  expect(shelfSize([])).toEqual(emptyPlotSize());
+  const { building, ...blank } = made('blank');
+  if (!building) throw new Error('No plot');
+  const plot = { ...building.plot, width: 60, depth: 40 };
+  const large = shelfSize([{ ...blank, building: { ...building, plot } }]);
+  expect(large).toEqual(emptyPlotSize(plot));
+  expect(large.width).toBeGreaterThan(shelfSize([]).width);
 });
 it('finds a project by any part of its name', (): void => {
   const projects = ['Reference villa', 'Sea house'].map((name, i) => ({
