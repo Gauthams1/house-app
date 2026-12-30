@@ -91,3 +91,9 @@ for favicon and Dock; native PNG/ICNS are regenerated from the SVG master.
 Existing dark-plan label contrast/native acceptance limits from the initial
 report remain open. No model, storage, IPC or client configuration changes were
 made in this refinement, and no notarized release was published.
+
+## Mark of the redesign — 30 December 2026
+
+The app bar and the README show a new mark: an H drawn as a plan, two walls and between
+them a wall with a door in it. The favicon, the Dock icon and the files above keep the
+courtyard mark; replacing them is still to be decided.

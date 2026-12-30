@@ -12,6 +12,8 @@ is used.
 - `packages/shell/editor-ui/public/brand/home-wordmark.svg`: standalone outlined lettering.
 - `packages/shell/editor-ui/public/brand/home-logo.svg`: outlined wordmark lockup.
 - `build/home-logo.png`: transparent 960px lockup export.
+- `.github/readme/home-logo.svg` / `home-logo-dark.svg`: the mark of the app bar, an H drawn
+  as a plan with a door, and "Home" outlined from National Park Bold (SIL OFL 1.1).
 - `build/home-identity.svg` / `.png`: presentation sheet and small-size study.
 - `packages/shell/editor-ui/public/brand/home-app.png`: runtime Dock icon.
 - `build/icon.svg`: 1024px macOS icon master with transparent outer margins.
