@@ -13,7 +13,7 @@
       "material": "MAT-010",
       "height": 0.29,
       "levelId": "G",
-      "architecture": { "type": "slab", "offset": -0.18, "anchor": "building" }
+      "architecture": { "type": "slab", "offset": -0.29, "anchor": "building" }
     }
   },
   {
@@ -132,7 +132,7 @@
       "material": "MAT-013",
       "height": 0.15,
       "levelId": "L1",
-      "architecture": { "type": "slab", "offset": 0, "anchor": "building" }
+      "architecture": { "type": "slab", "offset": -0.15, "anchor": "building" }
     }
   }
 ]

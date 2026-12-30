@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { assetCatalog, buildingIssues } from '@house/project-model';
+import type { ModelElement } from '@house/project-model';
 import { hendersonResidence } from './index';
 
 const file = hendersonResidence('Henderson Residence');
@@ -41,6 +42,20 @@ it('has no errors and only the standard stair advisories', (): void => {
     'design-review-required',
     'headroom',
   ]);
+});
+const covers = (slab: ModelElement, room: ModelElement): boolean =>
+  slab.levelId === room.levelId &&
+  slab.x < room.x + room.width &&
+  room.x < slab.x + slab.width &&
+  slab.y < room.y + room.depth &&
+  room.y < slab.y + slab.depth;
+it('has no slab that hides the floor of a room', (): void => {
+  const raised = file.elements.filter(
+    ({ architecture, height = 0 }): boolean =>
+      architecture?.type === 'slab' && architecture.offset + height > 0,
+  );
+  for (const room of file.elements.filter((e): boolean => e.kind === 'room'))
+    expect(raised.filter((slab): boolean => covers(slab, room))).toEqual([]);
 });
 it('stores desert ground and golden-hour lighting in the document', (): void => {
   expect(file.building?.site).toEqual({
