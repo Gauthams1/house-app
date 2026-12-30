@@ -7,8 +7,7 @@ import { viewTransform } from '../plan-camera';
 import { useCoveredNames } from './covered-names';
 import { coverOf, onScreen } from './hand-view';
 import type { Scene, Shown } from './hold';
-import { GuideLines, PieceGhost } from './PieceGhost';
-import { PieceLabel } from './PieceLabel';
+import { GuideLines, PieceGhost, PieceLabel } from './PieceGhost';
 import { usePieceInHand } from './usePieceInHand';
 import type { PlacingProps } from './usePieceInHand';
 const HELP =
@@ -37,13 +36,12 @@ export function PieceInHand(props: PlacingProps): ReactElement {
           e.preventDefault();
           e.stopPropagation();
         }}
-      >
-        {seen && box && (
-          <Drawing scene={scene} shown={shown}>
-            <PieceLabel element={seen} box={box} length={scene.length} />
-          </Drawing>
-        )}
-      </button>
+      />
+      {seen && box && (
+        <Drawing scene={scene} shown={shown}>
+          <PieceLabel element={seen} box={box} length={scene.length} />
+        </Drawing>
+      )}
       <p id={help} className="sr-only">
         {HELP}
       </p>

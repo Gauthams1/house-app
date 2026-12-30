@@ -12,6 +12,10 @@
   touch-action: none;
 }
 .placing-plan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
   pointer-events: none;
 }
 /* Rooms and building parts are sheets of foam you can see through. */
@@ -65,6 +69,28 @@
 /* Names of rooms that lie under the piece. */
 .plan-labels [data-covered] {
   visibility: hidden;
+}
+/* The drawing below can still be moved from here. */
+.placing-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(300px, calc(100% - 32px));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+}
+.placing-empty :is(h3, p) {
+  margin: 0;
+}
+.placing-empty h3 {
+  font: 600 16px/20px var(--f-name);
+}
+.placing-empty button {
+  pointer-events: auto;
 }
 .placing-note {
   position: absolute;

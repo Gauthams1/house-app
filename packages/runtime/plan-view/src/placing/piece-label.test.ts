@@ -5,7 +5,7 @@ import type { Hand } from '@house/editor-react';
 import { coverOf, onScreen } from './hand-view';
 import { showPiece } from './hold';
 import type { Scene } from './hold';
-import { PieceLabel } from './PieceLabel';
+import { PieceLabel } from './PieceGhost';
 import { inHand, villaFloor } from './placing.test-support';
 const scene = (zoom: number): Scene => ({
   view: {

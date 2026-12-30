@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { letGo, putAway, useHand, useWorkspace } from '@house/editor-react';
 import type { Hand } from '@house/editor-react';
 import type { PlanView } from '../plan-camera';
+import { EmptyFloor } from './EmptyFloor';
 import { PieceInHand } from './PieceInHand';
 interface Props {
   /** The camera of the plan below. The plan itself is never drawn again from here. */
@@ -22,7 +23,7 @@ export function PlacingOverlay({ camera, select }: Props): ReactElement {
   }, [key, warn]);
   return (
     <>
-      {hand && !readOnly && (
+      {hand && !readOnly ? (
         <PieceInHand
           key={key}
           hand={hand}
@@ -31,6 +32,8 @@ export function PlacingOverlay({ camera, select }: Props): ReactElement {
           warn={warn}
           tell={tell}
         />
+      ) : (
+        <EmptyFloor />
       )}
       <p className={warning ? 'placing-note' : 'sr-only'} role="status">
         {warning}

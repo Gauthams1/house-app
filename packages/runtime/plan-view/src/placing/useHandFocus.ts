@@ -18,7 +18,8 @@ export function useHandFocus(root: RefObject<HTMLElement | null>): (id: string) 
         const idle = !document.activeElement || document.activeElement === document.body;
         if (pieceInHand() || !idle) return;
         const next = surface?.querySelector(`[data-id="${CSS.escape(added.current)}"]`);
-        focusOn(next ?? opener.current);
+        const start = surface?.querySelector('.placing-empty button');
+        focusOn(next ?? stillThere(opener.current) ?? start ?? surface);
       });
     };
   }, [root]);
@@ -26,7 +27,11 @@ export function useHandFocus(root: RefObject<HTMLElement | null>): (id: string) 
     added.current = id;
   }, []);
 }
-function focusOn(target: Element | null): void {
+/** What picked the piece up may be gone, or the piece was in hand from the start. */
+function stillThere(opener: Element | null): Element | undefined {
+  return opener?.isConnected && opener !== document.body ? opener : undefined;
+}
+function focusOn(target: Element | null | undefined): void {
   if (target instanceof HTMLElement || target instanceof SVGElement)
     target.focus({ preventScroll: true });
 }
