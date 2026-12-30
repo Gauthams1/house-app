@@ -12,8 +12,7 @@
     "@house/editor-state": "workspace:*",
     "@house/editor-react": "workspace:*",
     "@house/ui": "workspace:*",
-    "@house/project-model": "workspace:*",
-    "@house/building-controls": "workspace:*"
+    "@house/project-model": "workspace:*"
   },
   "devDependencies": {
     "vitest": "*"

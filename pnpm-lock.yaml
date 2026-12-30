@@ -223,9 +223,6 @@ importers:
 
   packages/features/properties-panel:
     dependencies:
-      '@house/building-controls':
-        specifier: workspace:*
-        version: link:../building-controls
       '@house/editor-react':
         specifier: workspace:*
         version: link:../../state/editor-react

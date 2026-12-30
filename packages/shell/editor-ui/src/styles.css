@@ -68,21 +68,6 @@ fieldset.fields {
     margin: 0 0 8px;
   }
 }
-.eyebrow {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
-}
-.primary {
-  background: var(--foam);
-  color: var(--on-foam);
-  border-color: var(--foam);
-  font-weight: 600;
-  box-shadow: 2px 2px 0 var(--cast);
-}
-.primary:hover {
-  background: color-mix(in srgb, var(--foam) 86%, white);
-}
 .danger {
   color: var(--bad);
 }

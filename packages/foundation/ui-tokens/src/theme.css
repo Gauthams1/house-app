@@ -38,20 +38,6 @@
   --bar: 48px;
   --quick: 0.09s;
   --move: 0.16s cubic-bezier(0.2, 0.7, 0.3, 1);
-  /* Earlier names, still used by pages that have not moved to the names above. */
-  --bg: var(--table);
-  --canvas: var(--table);
-  --surface: var(--tray);
-  --fg: var(--ink);
-  --line: var(--rule);
-  --control-border: var(--edge);
-  --accent: var(--foam);
-  --accent-ink: var(--on-foam);
-  --selected: var(--foam-wash);
-  --focus: var(--ink);
-  --warn: var(--bad);
-  --display: var(--f-name);
-  --mono: var(--f-code);
 }
 [data-theme='light'] {
   color-scheme: light;
