@@ -15,7 +15,7 @@ import { environmentData } from './environment-assets';
 import { modelData } from './model-assets';
 import { checkUpdates, openRelease } from './update-service';
 import { ipcMain } from 'electron';
-import type { IpcMainInvokeEvent } from 'electron';
+import type { IpcMainInvokeEvent, Session } from 'electron';
 import { fileURLToPath } from 'node:url';
 import {
   connectionStatus,
@@ -75,9 +75,24 @@ function installExternalIpc(): void {
   register('house:release-open', openRelease);
 }
 
+/** Milliseconds. The page has stored a change before it tells about it. */
+const SETTLE = 60;
+let writing: ReturnType<typeof setTimeout> | undefined;
+/**
+ * Chromium keeps what a page stores in memory for seconds or minutes before it writes it.
+ * Home calls it saved at once, so it has to be on the disk at once: a crash took it away.
+ */
+function writeStorage(session: Session): void {
+  writing ??= setTimeout((): void => {
+    writing = undefined;
+    session.flushStorageData();
+  }, SETTLE);
+}
+
 function installApplicationIpc(): void {
   ipcMain.handle('house:app-sync', (event, value: unknown): void => {
     trusted(event);
+    writeStorage(event.sender.session);
     const state = syncApplication(value, (text): void => {
       event.sender.send('house:app-command', text);
     });

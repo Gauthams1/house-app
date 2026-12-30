@@ -1,3 +1,4 @@
+import { crash } from './crash.mjs';
 import { fieldErrors } from './field-errors.mjs';
 import { gestures3d } from './gestures-3d.mjs';
 import { keyboardFocus } from './keyboard-focus.mjs';
@@ -14,4 +15,5 @@ export const scenarios = [
   viewMemory,
   plotBoundary,
   mcpAgent,
+  crash,
 ];

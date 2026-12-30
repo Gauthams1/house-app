@@ -48,8 +48,8 @@ async function waitForPage(port, timeoutMs) {
   }
   throw new Error(`Home did not open a window on debugging port ${String(port)}`);
 }
-/** Starts the compiled app on a profile; reuse `profile` and `port` to restart it. */
-export async function launchApp({ profile, port } = {}) {
+/** Starts the compiled app on a profile, with files to open if any; reuse `profile` and `port` to restart it. */
+export async function launchApp({ profile, port, files = [] } = {}) {
   const dir = profile ?? mkdtempSync(join(tmpdir(), 'house-acceptance-'));
   const debugPort = port ?? (await freePort());
   const flags = [
@@ -57,7 +57,8 @@ export async function launchApp({ profile, port } = {}) {
     `--remote-debugging-port=${String(debugPort)}`,
   ];
   const env = { ...process.env, HOUSE_ACCEPTANCE_PROFILE: dir };
-  const child = spawn(electronPath, [...flags, launcher], { env, stdio: 'ignore' });
+  const args = [...flags, launcher, ...files];
+  const child = spawn(electronPath, args, { env, stdio: 'ignore' });
   const client = await openClient(await waitForPage(debugPort, 30_000));
   await sleep(800);
   return { client, child, profile: dir, port: debugPort };
@@ -77,8 +78,18 @@ export async function quitApp(app) {
   if (app.child.exitCode === null) app.child.kill('SIGKILL');
   browser.close();
 }
-export async function restartApp(app) {
+export async function restartApp(app, files) {
   await quitApp(app);
+  return launchApp({ profile: app.profile, port: app.port, files });
+}
+/** Ends the app without a warning, as a crash does, and starts it again. */
+export async function crashApp(app) {
+  const exited = new Promise((done) => {
+    app.child.once('exit', done);
+  });
+  app.client.close();
+  app.child.kill('SIGKILL');
+  await exited;
   return launchApp({ profile: app.profile, port: app.port });
 }
 export function removeProfile(profile) {
