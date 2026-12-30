@@ -94,6 +94,11 @@ made in this refinement, and no notarized release was published.
 
 ## Mark of the redesign — 30 December 2026
 
-The app bar and the README show a new mark: an H drawn as a plan, two walls and between
-them a wall with a door in it. The favicon, the Dock icon and the files above keep the
-courtyard mark; replacing them is still to be decided.
+The app bar, the README, the favicon and the app icon show a new mark: an H drawn as a
+plan, two walls and between them a wall with an open door. It stands on the table of the
+light theme, throws the shadow of the walls in the plan, and its door has the blue of a
+selection. The sizes 16 and 32 px have a drawing of their own on whole pixels.
+
+The courtyard files above stay in the repository; the app no longer uses them. Sources,
+colours and rebuild commands: build/ICON-LICENSE.md. To go back to the courtyard icon,
+revert the commit "give the app icon and the favicon the new mark".

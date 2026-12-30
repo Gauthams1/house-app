@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Home</title>
+  <!-- Every edge lies on a whole pixel at 16 and 32 px. -->
+  <rect x="2" y="2" width="28" height="28" rx="6.4" fill="#c5c9c6" />
+  <path fill="#62b5ea" d="M12 16V8a8 8 0 0 1 8 8z" />
+  <path
+    fill="#1a201f"
+    d="M6 6h4v10h2v4h-2v6H6zM22 6h4v20h-4v-6h-2v-4h2zM12 8h2v8h-2z"
+  />
+</svg>

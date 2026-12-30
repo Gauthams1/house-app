@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><title>Home</title><rect x="64" y="64" width="896" height="896" rx="210" fill="#ae654a"/><g transform="translate(176 176) scale(10.5)" fill="#fff5e5"><path d="M8 8h20v10H18v28h10v10H8Z M36 8h20v48H36V46h10V18H36Z M18 27h28v10H18Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Home</title>
+  <path
+    fill="#c5c9c6"
+    d="M100 330C100 170 170 100 330 100H694C854 100 924 170 924 330V694C924 854 854 924 694 924H330C170 924 100 854 100 694Z"
+  />
+  <!-- The shadows of the two walls and of the wall between them. -->
+  <path fill="#9ba19e" d="M254 254H362L394 286V802H286L254 770Z" />
+  <path fill="#9ba19e" d="M362 490H426L458 522V608H394L362 576Z" />
+  <path fill="#9ba19e" d="M598 490H662L694 522V608H630L598 576Z" />
+  <path fill="#9ba19e" d="M662 254H770L802 286V802H694L662 770Z" />
+  <!-- The door, open. -->
+  <path fill="#62b5ea" d="M426 490V318A172 172 0 0 1 598 490Z" />
+  <path
+    fill="#1a201f"
+    d="M416 490V308H426A182 182 0 0 1 608 490H588A162 162 0 0 0 436 328.3V490Z"
+  />
+  <path fill="#1a201f" d="M254 254H362V490H426V576H362V770H254Z" />
+  <path fill="#1a201f" d="M662 254H770V770H662V576H598V490H662Z" />
+</svg>
