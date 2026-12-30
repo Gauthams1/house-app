@@ -1,12 +1,14 @@
 import { afterEach, expect, it } from 'vitest';
 import { appSession, changeAppSession } from '../app-session';
-import { changeHand, isDrawn, pickUp, pieceInHand, putAway } from './hand';
+import { changeHand, isDrawn, letGo, pickUp, pieceInHand, putAway } from './hand';
 import type { Hand } from './hand';
 import { handHint } from './hand-hint';
 const room: Hand = { tool: 'room', width: 5, depth: 4 };
 const item = (id: string): Hand => ({ tool: 'asset', item: id, width: 1, depth: 1 });
 const part = (type: string): Hand => ({ ...room, tool: 'component', item: type });
-afterEach(putAway);
+afterEach(() => {
+  putAway();
+});
 it('shows the plan when something is picked up in 3D', () => {
   changeAppSession({ page: 'design', view: '3d' });
   pickUp(room);
@@ -23,6 +25,15 @@ it('puts the piece away when the plan is left', () => {
   pickUp(room);
   changeAppSession({ page: 'home' });
   expect(pieceInHand()).toBeNull();
+});
+it('keeps the tool chosen after setting down, with the size it had', () => {
+  changeAppSession({ page: 'design', view: 'plan' });
+  pickUp(room);
+  letGo();
+  expect(pieceInHand()).toBeNull();
+  changeHand({ width: 7 });
+  expect(pieceInHand()).toBeNull();
+  expect(putAway()).toBe(true);
 });
 it('changes the size of what is in hand, and nothing with empty hands', () => {
   changeHand({ width: 6 });

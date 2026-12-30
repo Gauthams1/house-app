@@ -1,2 +1,3 @@
-@import './styles/controls.css';
+@import './styles/build.css';
+@import './styles/plot.css';
 @import './styles/room-access.css';

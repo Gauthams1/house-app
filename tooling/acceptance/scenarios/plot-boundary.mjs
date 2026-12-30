@@ -32,7 +32,7 @@ async function zeroAndNegativeAreRefused({ client, rec }) {
   const width = await fieldState(client, BUILD, 'Plot width');
   rec.truthy(
     'zero width is refused with a reason',
-    width.invalid && width.message.includes('was not changed'),
+    width.invalid && width.message.includes('Kept at 24.00 m.'),
   );
   rec.check('the plot is unchanged', (await activeProject(client)).plot, before);
   rec.check('refused edits record nothing', await undoSnapshots(client), 2);
@@ -59,7 +59,7 @@ async function reopenKeepsPlot(context) {
     [24, memo.created.plot.depth],
   );
   const width = await fieldState(context.client, BUILD, 'Plot width');
-  rec.check('the field shows the saved width', width.value, '24');
+  rec.check('the field shows the saved width', width.value, '24.00');
 }
 export const plotBoundary = scenario('plot-boundary', [
   createPlotProject,

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import {
   lengthLabel,
-  putAway,
+  letGo,
   useEditorStore,
   usePreferences,
   useWorkspace,
@@ -58,7 +58,7 @@ export function useSetDown({ select, warn, tell }: Options): (shown: Shown) => s
       warn(reason);
       return '';
     }
-    putAway();
+    letGo();
     select(element.id);
     tell(addedMessage(element, store.getState().workspace.elements));
     return element.id;

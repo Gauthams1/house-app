@@ -12,7 +12,7 @@ export function featurePanels(selection: WorkspaceSelection): PanelRegistration[
   const { select, element } = selection;
   const content: Record<string, ReactNode> = {
     model: <ModelFeature />,
-    build: <BuildFeature selected={element} select={select} />,
+    build: <BuildFeature selected={element} />,
     assets: <AssetTray selected={element} onPlaced={select} />,
     properties: <SelectionFeature />,
     issues: <IssuesPanel />,

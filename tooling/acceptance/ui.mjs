@@ -179,6 +179,5 @@ export async function openPanel(client, name) {
 }
 export async function openPlotFields(client) {
   await openPanel(client, 'build');
-  await expandDisclosure(client, '#house-panel-build', 'Plot, building');
-  await expandDisclosure(client, '#house-panel-build', 'Plot & buildable');
+  await expandDisclosure(client, '#house-panel-build', 'Plot, house & floors');
 }

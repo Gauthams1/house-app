@@ -30,27 +30,50 @@ export interface Hand {
   /** Pulled out of its panel with the button down: letting go sets it down. */
   dragged?: boolean | undefined;
 }
-const held = new Observable<Hand | null>(null);
+/** The piece you chose. It stays chosen when it is set down, so the next one is a click away. */
+interface Choice {
+  piece: Hand;
+  inHand: boolean;
+}
+const choice = new Observable<Choice | null>(null);
 /** A piece is set down on the plan, so picking one up in 3D shows the plan. */
 export function pickUp(piece: Hand): void {
   changeAppSession({ view: 'plan' });
-  held.set(piece);
+  choice.set({ piece, inHand: true });
 }
-export function putAway(): void {
-  held.set(null);
+/** Shows a tool with empty hands, because it has nothing to set down yet. */
+export function chooseTool(piece: Hand): void {
+  choice.set({ piece, inHand: false });
 }
-/** Changes what is in hand, such as its size. Does nothing with empty hands. */
+/** Empties the hand, such as after setting down. The tool stays chosen. */
+export function letGo(): void {
+  choice.update((now) => (now?.inHand ? { piece: now.piece, inHand: false } : now));
+}
+/** Empties the hand and closes the tool. False when there was nothing to put away. */
+export function putAway(): boolean {
+  return choice.set(null);
+}
+/** Changes the chosen piece, such as its size. Does nothing when nothing is chosen. */
 export function changeHand(change: Partial<Hand>): void {
-  held.update((hand) => hand && { ...hand, ...change });
+  choice.update((now) => now && { ...now, piece: { ...now.piece, ...change } });
 }
-export const pieceInHand = held.get;
+const chosenPiece = (): Hand | null => choice.get()?.piece ?? null;
+export function pieceInHand(): Hand | null {
+  const now = choice.get();
+  return now?.inHand ? now.piece : null;
+}
 subscribeAppSession((): void => {
   const { page, view } = appSession();
-  if (held.get() && (page !== 'design' || view !== 'plan')) putAway();
+  if (page !== 'design') putAway();
+  else if (view !== 'plan') letGo();
 });
 /** The piece in hand, or null. Nothing about it is in the document yet. */
 export function useHand(): Hand | null {
-  return useSyncExternalStore(held.subscribe, held.get, held.get);
+  return useSyncExternalStore(choice.subscribe, pieceInHand, pieceInHand);
+}
+/** The piece you chose last, in hand or already set down. Null once it is put away. */
+export function useChosenPiece(): Hand | null {
+  return useSyncExternalStore(choice.subscribe, chosenPiece, chosenPiece);
 }
 /** Type of the building part in hand, or undefined for everything else. */
 export function partInHand({ tool, item }: Hand): PartType | undefined {

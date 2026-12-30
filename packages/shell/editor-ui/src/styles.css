@@ -4,7 +4,6 @@
 @import '@house/ui-tokens/shadcn.css';
 @source '../../../';
 @import '@house/building-controls/styles.css';
-@import '@house/landscape-controls/styles.css';
 @import '@house/settings/styles.css';
 @import '@house/asset-library/styles.css';
 @import '@house/ui/styles.css';

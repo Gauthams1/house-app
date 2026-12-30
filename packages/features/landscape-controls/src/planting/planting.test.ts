@@ -4,115 +4,84 @@ import {
   createEditorStore,
   editUndone,
 } from '@house/editor-state';
+import { defaultBuilding, objectBox } from '@house/project-model';
 import type { Building, BuildingCommand, ModelElement } from '@house/project-model';
-import {
-  MAX_BATCH_PLANTS,
-  moveCommand,
-  placeCommands,
-  plantsIn,
-  removeCommand,
-  species,
-} from './plants';
-import { defaultScatter, planScatter } from './scatter-plan';
+import { MAX_BATCH_PLANTS, placeCommands, species } from './plants';
+import { defaultScatter, planScatter, takenGround } from './scatter-plan';
 
-type Store = ReturnType<typeof createEditorStore>;
+/** Plot 24 × 20 m, house 16 × 12 m at 2, 2. */
+const building: Building = defaultBuilding();
+const plant = species.find((asset) => asset.width < 1.5) ?? species[0];
+if (!plant) throw new Error('The library has no plants');
+const path: ModelElement = {
+  ...{ id: 'C1', name: 'Path', kind: 'component', material: 'stone', levelId: 'G' },
+  ...{ x: 18.8, y: 0, width: 5.2, depth: 12, rotation: 0 },
+  architecture: { type: 'path', offset: 0, anchor: 'site' },
+};
 
-function first<T>(list: T[]): T {
-  const item = list[0];
-  if (item === undefined) throw new Error('expected an item');
-  return item;
-}
-
-function setup(): { store: Store; building: Building } {
+it('plants them all in one step', (): void => {
   const store = createEditorStore();
-  const { revision } = store.getState().workspace;
-  store.dispatch(buildingCommandIssued({ revision, command: { type: 'initialize' } }));
-  const { building } = store.getState().workspace;
-  if (!building) throw new Error('building expected');
-  return { store, building };
-}
-
-function issue(store: Store, command: BuildingCommand): void {
-  const { revision } = store.getState().workspace;
-  store.dispatch(buildingCommandIssued({ revision, command }));
-}
-
-const asset = first(species);
-const plants = (store: Store): ModelElement[] =>
-  plantsIn(store.getState().workspace.elements);
-
-function scatterBatch(store: Store, building: Building, count: number): void {
-  const { elements } = store.getState().workspace;
-  const settings = { ...defaultScatter, count };
-  const points = planScatter(building, elements, asset, settings);
-  issue(store, {
-    type: 'batch',
-    commands: placeCommands(elements, asset, 'G', points),
-  });
-}
-
-it('lists catalog Vegetation species only', (): void => {
-  expect(species.length).toBeGreaterThan(0);
-  expect(species.every((a): boolean => a.category === 'Vegetation')).toBe(true);
-});
-
-it('commits a scatter as one Undo', (): void => {
-  const { store, building } = setup();
-  const before = store.getState().workspace;
-  scatterBatch(store, building, 12);
-  const after = store.getState().workspace;
-  expect(after.commandError).toBe('');
-  expect(plants(store)).toHaveLength(12);
-  expect(after.past).toHaveLength(before.past.length + 1);
+  const now = (): ReturnType<typeof store.getState>['workspace'] =>
+    store.getState().workspace;
+  const issue = (command: BuildingCommand): void => {
+    store.dispatch(buildingCommandIssued({ revision: now().revision, command }));
+  };
+  issue({ type: 'initialize' });
+  const { elements } = now();
+  const points = planScatter(building, elements, plant, defaultScatter);
+  issue({ type: 'batch', commands: placeCommands(elements, plant, 'G', points) });
+  expect(now().elements).toHaveLength(elements.length + 8);
   store.dispatch(editUndone());
-  expect(store.getState().workspace.elements).toEqual(before.elements);
+  expect(now().elements).toEqual(elements);
 });
 
-it('keeps every scattered plant inside the plot and off the building', (): void => {
-  const { store, building } = setup();
-  scatterBatch(store, building, 12);
-  const { footprint: f, plot } = building;
-  for (const plant of plants(store)) {
-    expect(plant.x - asset.width / 2).toBeGreaterThanOrEqual(0);
-    expect(plant.x + asset.width / 2).toBeLessThanOrEqual(plot.width);
-    expect(plant.y - asset.depth / 2).toBeGreaterThanOrEqual(0);
-    expect(plant.y + asset.depth / 2).toBeLessThanOrEqual(plot.depth);
-    const inside =
-      plant.x > f.x &&
-      plant.x < f.x + f.width &&
-      plant.y > f.y &&
-      plant.y < f.y + f.depth;
-    expect(inside).toBe(false);
+it('keeps plants on the plot, off the house and off paths', (): void => {
+  const settings = { count: MAX_BATCH_PLANTS, gap: 0 };
+  const points = planScatter(building, [path], plant, settings);
+  expect(points.length).toBeGreaterThan(20);
+  for (const { x, y } of points) {
+    expect(x).toBeGreaterThan(0);
+    expect(y).toBeLessThan(20);
+    expect(x > 1.4 && x < 18.6 && y > 1.4 && y < 14.6).toBe(false);
+    expect(x > 18.8 && y < 12).toBe(false);
   }
 });
 
-it('repeats: same seed and document give the same plants', (): void => {
-  const a = setup();
-  const b = setup();
-  scatterBatch(a.store, a.building, 8);
-  scatterBatch(b.store, b.building, 8);
-  expect(plants(a.store)).toEqual(plants(b.store));
+it('sees what stands on the ground, but not what it can grow under', (): void => {
+  const part = (type: 'canopy' | 'lawn' | 'gate', levelId = 'G'): ModelElement => ({
+    ...{ ...path, id: type, levelId },
+    architecture: { type, offset: 0, anchor: 'site' },
+  });
+  const elements = [part('canopy'), part('lawn'), part('gate'), part('gate', 'L1')];
+  expect(takenGround(building, elements)).toHaveLength(2);
 });
 
-it('caps a batch at 100 commands', (): void => {
+it('fills only the part of the plot that you choose, and keeps the space', (): void => {
+  const area = { x: 0, y: 15, width: 24, depth: 5 };
+  const points = planScatter(building, [], plant, { count: 6, gap: 1, area });
+  const apart = Math.max(plant.width, plant.depth) + 1;
+  expect(points).toHaveLength(6);
+  for (const [i, a] of points.entries()) {
+    expect(a.y).toBeGreaterThan(15);
+    for (const b of points.slice(i + 1))
+      expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(apart);
+  }
+});
+
+it('finds another arrangement the next time, clear of the first plants', (): void => {
+  const first = planScatter(building, [], plant, defaultScatter);
+  const standing = first.map((at, i): ModelElement => ({
+    ...{ id: `F${String(i)}`, name: 'Plant', kind: 'furniture', material: 'stone' },
+    ...{ ...at, width: plant.width, depth: plant.depth, rotation: 0, levelId: 'G' },
+  }));
+  const next = planScatter(building, standing, plant, defaultScatter);
+  expect(next).not.toEqual(first);
+  for (const { x, y } of next)
+    for (const box of standing.map(objectBox))
+      expect(x > box.x && x < box.right && y > box.y && y < box.bottom).toBe(false);
+});
+
+it('stops at the most that fit in one step', (): void => {
   const points = Array.from({ length: 80 }, (_, i) => ({ x: 1 + i * 0.1, y: 1 }));
-  expect(placeCommands([], asset, 'G', points)).toHaveLength(MAX_BATCH_PLANTS * 2);
-});
-
-it('moves a plant and rejects a move outside the plot', (): void => {
-  const { store, building } = setup();
-  scatterBatch(store, building, 1);
-  const plant = first(plants(store));
-  issue(store, moveCommand(plant, { x: 22 }));
-  expect(first(plants(store)).x).toBe(22);
-  issue(store, moveCommand(plant, { x: 99 }));
-  expect(store.getState().workspace.commandError).not.toBe('');
-  expect(first(plants(store)).x).toBe(22);
-});
-
-it('removes a plant', (): void => {
-  const { store, building } = setup();
-  scatterBatch(store, building, 1);
-  issue(store, removeCommand(first(plants(store))));
-  expect(plants(store)).toHaveLength(0);
+  expect(placeCommands([], plant, 'G', points)).toHaveLength(MAX_BATCH_PLANTS * 2);
 });

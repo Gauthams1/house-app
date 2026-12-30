@@ -32,24 +32,17 @@ async function openHouse({ client, rec, memo }) {
   memo.start = await activeProject(client);
   rec.check('starts with no undo entries', await undoSnapshots(client), 0);
 }
+/** In the plot fields a refused value stays in its field, next to what would have worked. */
+const kept = (value, unit = ' m') => `Kept at ${value.toFixed(2)}${unit}.`;
 async function plotFieldsRefuseBadEdits(context) {
   const { client, rec, memo } = context;
   await openPlotFields(client);
   const plot = memo.start.plot;
+  const around = 'Around the house and its setbacks, the plot can be 27.00 to 200.00 m.';
   const cases = [
-    [
-      'Plot width',
-      '5',
-      refused('Plot width (m)', 'House footprint must stay inside the plot setbacks.'),
-      String(plot.width),
-    ],
-    ['Plot depth', '', refused('Plot depth (m)', 'Enter a number.'), String(plot.depth)],
-    [
-      'North angle',
-      '400',
-      refused('North angle (°)', 'Plot north must be at most 360.'),
-      String(plot.north),
-    ],
+    ['Plot width', '5', `${around} ${kept(plot.width)}`, '5'],
+    ['Plot depth', '', `Enter a number. ${kept(plot.depth)}`, ''],
+    ['North angle', '400', `Enter 0 to 360°. ${kept(plot.north, '°')}`, '400'],
   ];
   for (const entry of cases) await refuse(context, BUILD, entry);
   rec.check('the saved plot is unchanged', (await activeProject(client)).plot, plot);
@@ -57,21 +50,20 @@ async function plotFieldsRefuseBadEdits(context) {
 }
 async function focusMovesOnAfterRefusal({ client, rec }) {
   await typeInField(client, BUILD, 'Plot width', '5');
-  rec.check(
+  rec.truthy(
     'Tab leaves a refused field and focus moves on',
-    await focusedLabel(client),
-    'Plot depth (m)',
+    (await focusedLabel(client)).startsWith('Plot depth'),
   );
 }
 async function escapeRestoresText({ client, rec, memo }) {
-  await focusField(client, BUILD, 'Plot rear');
+  await focusField(client, BUILD, 'South');
   await insertText(client, '9');
   await press(client, 'Escape');
   rec.check(
     'Escape restores the committed text without a message',
-    await fieldState(client, BUILD, 'Plot rear'),
+    await fieldState(client, BUILD, 'South'),
     {
-      value: String(memo.start.plot.rear),
+      value: memo.start.plot.rear.toFixed(2),
       invalid: false,
       message: null,
     },

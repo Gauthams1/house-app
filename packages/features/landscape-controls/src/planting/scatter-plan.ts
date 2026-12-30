@@ -1,47 +1,65 @@
-import type { AssetRecord, Building, ModelElement } from '@house/project-model';
+import type { AssetRecord } from '@house/editor-state';
+import { isPlacedObject, objectBox, roomBounds } from '@house/project-model';
+import type { Building, ModelElement } from '@house/project-model';
 import { scatterPoints } from '../scatter/scatter';
 import type { Point, Rect } from '../scatter/scatter';
-import { MAX_BATCH_PLANTS, plantsIn } from './plants';
+import { MAX_BATCH_PLANTS, groundLevelId } from './plants';
 
 export interface ScatterSettings {
-  /** `plot` fills the whole plot; `area` fills the rectangle below. */
-  mode: 'plot' | 'area';
   count: number;
-  spacing: number;
-  seed: number;
-  area: Rect;
+  /** Free ground between two plants, in metres. */
+  gap: number;
+  /** The part of the plot to fill. Undefined fills all of it. */
+  area?: Rect | undefined;
 }
 
-export const defaultScatter: ScatterSettings = {
-  mode: 'plot',
-  count: 12,
-  spacing: 2,
-  seed: 1,
-  area: { x: 0, y: 0, width: 8, depth: 6 },
-};
+export const defaultScatter: ScatterSettings = { count: 8, gap: 0 };
 
-function footprintRect(building: Building): Rect {
+/** Plants grow on a lawn, and under a roof or canopy there is ground as well. */
+const over = ['lawn', 'canopy', 'roof', 'parapet', 'solar', 'light'];
+/** Ground that stays free along the walls of the house, in metres. */
+const BESIDE_HOUSE = 0.6;
+
+/** The ground that is taken: the house, paths, walls, objects and other plants. */
+export function takenGround(building: Building, elements: ModelElement[]): Rect[] {
+  const ground = groundLevelId(building);
   const { x, y, width, depth } = building.footprint;
-  return { x, y, width, depth };
+  const standing = elements.filter((e): boolean => {
+    if ((e.levelId ?? 'G') !== ground) return false;
+    if (isPlacedObject(e)) return true;
+    return !!e.architecture && !over.includes(e.architecture.type);
+  });
+  return [
+    {
+      x: x - BESIDE_HOUSE,
+      y: y - BESIDE_HOUSE,
+      width: width + 2 * BESIDE_HOUSE,
+      depth: depth + 2 * BESIDE_HOUSE,
+    },
+    ...standing.map((e): Rect => {
+      const box = isPlacedObject(e) ? objectBox(e) : roomBounds(e);
+      return { ...box, width: box.right - box.x, depth: box.bottom - box.y };
+    }),
+  ];
 }
 
-/** Points for one scatter; the building footprint and existing plants are always kept clear. */
+/** Where the plants go. Fewer come back when there is no free ground for all of them. */
 export function planScatter(
   building: Building,
   elements: ModelElement[],
   asset: AssetRecord,
-  settings: ScatterSettings,
+  { count, gap, area }: ScatterSettings,
 ): Point[] {
-  const { plot } = building;
-  const whole = { x: 0, y: 0, width: plot.width, depth: plot.depth };
+  const { width, depth } = building.plot;
   return scatterPoints({
-    area: settings.mode === 'plot' ? whole : settings.area,
-    plot,
-    exclude: [footprintRect(building)],
-    existing: plantsIn(elements).map((p): Point => ({ x: p.x, y: p.y })),
-    count: Math.min(Math.max(Math.floor(settings.count), 0), MAX_BATCH_PLANTS),
-    seed: settings.seed,
-    spacing: settings.spacing,
+    area: area ?? { x: 0, y: 0, width, depth },
+    plot: { width, depth },
+    exclude: takenGround(building, elements),
+    existing: [],
+    count: Math.min(count, MAX_BATCH_PLANTS),
+    // Another arrangement every time, and the same one after an undo.
+    seed: elements.length + 7,
+    spacing: Math.max(asset.width, asset.depth) + gap,
     half: { x: asset.width / 2, y: asset.depth / 2 },
   });
 }

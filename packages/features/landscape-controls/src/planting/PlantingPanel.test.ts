@@ -1,47 +1,38 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Provider } from 'react-redux';
-import { expect, it, vi } from 'vitest';
-import { buildingCommandIssued, createEditorStore } from '@house/editor-state';
+import { expect, it } from 'vitest';
+import {
+  buildingCommandIssued,
+  createEditorStore,
+  preferencesChanged,
+  shortAssetName,
+} from '@house/editor-state';
 import { PlantingPanel } from './PlantingPanel';
-import { placeCommands, species } from './plants';
+import { species } from './plants';
 
-function render(withBuilding: boolean, withPlant = false): string {
+function render(withPlot: boolean, readOnly = false): string {
   const store = createEditorStore();
   const { revision } = store.getState().workspace;
-  if (withBuilding)
+  if (withPlot)
     store.dispatch(buildingCommandIssued({ revision, command: { type: 'initialize' } }));
-  const asset = species[0];
-  if (withPlant && asset)
+  if (readOnly)
     store.dispatch(
-      buildingCommandIssued({
-        revision: store.getState().workspace.revision,
-        command: {
-          type: 'batch',
-          commands: placeCommands([], asset, 'G', [{ x: 22, y: 18 }]),
-        },
-      }),
+      preferencesChanged({ ...store.getState().preferences, role: 'reviewer' }),
     );
-  const panel = createElement(PlantingPanel, { selected: undefined, select: vi.fn() });
-  return renderToStaticMarkup(createElement(Provider, { store, children: panel }));
+  return renderToStaticMarkup(
+    createElement(Provider, { store, children: createElement(PlantingPanel) }),
+  );
 }
 
-it('asks for a building before offering plants', (): void => {
-  const html = render(false);
-  expect(html).toContain('Set up the building to add plants.');
-  expect(html).not.toContain('Scatter plants');
+it('needs a plot to plant on', (): void => {
+  expect(render(false)).toBe('');
 });
 
-it('shows species, scatter settings and an empty plant list', (): void => {
+it('starts with the first plant of the library, by the name that people read', (): void => {
   const html = render(true);
-  for (const text of ['Planting', 'Species', 'Place one', 'Scatter plants', 'Seed'])
+  for (const text of ['Plant', 'How many', 'Space between', 'Add plants', 'Place one'])
     expect(html).toContain(text);
-  expect(html).toContain('No plants placed yet.');
-  for (const asset of species) expect(html).toContain(asset.id);
-});
-
-it('lists placed plants', (): void => {
-  const html = render(true, true);
-  expect(html).toContain('Placed plants (1)');
-  expect(html).toContain('(22.0, 18.0)');
+  expect(species).toHaveLength(17);
+  expect(html).toContain(shortAssetName(species[0]?.name ?? 'missing'));
 });

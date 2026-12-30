@@ -1,36 +1,19 @@
-import { assetCatalog, nextElementId } from '@house/project-model';
-import type {
-  AssetRecord,
-  ModelElement,
-  SingleBuildingCommand,
-} from '@house/project-model';
+import { assetCatalog, isPlaceable, shortAssetName } from '@house/editor-state';
+import type { AssetRecord } from '@house/editor-state';
+import { nextElementId } from '@house/project-model';
+import type { Building, ModelElement, SingleBuildingCommand } from '@house/project-model';
 import type { Point } from '../scatter/scatter';
 
 /** One batch holds at most 100 commands and each plant takes two (place, then move). */
 export const MAX_BATCH_PLANTS = 50;
 
-/** Catalog species a plant can be chosen from. */
+/** Plants of the library that can stand in the garden. */
 export const species: AssetRecord[] = assetCatalog.filter(
-  (asset): boolean => asset.category === 'Vegetation' && !!asset.model,
+  (asset): boolean => asset.category === 'Vegetation' && isPlaceable(asset),
 );
 
-export function speciesOf(element: ModelElement): AssetRecord | undefined {
-  return species.find((asset): boolean => asset.id === element.assetId);
-}
-
-/** Placed plants: furniture elements whose asset is a Vegetation catalog entry. */
-export function plantsIn(elements: ModelElement[]): ModelElement[] {
-  return elements.filter(
-    (element): boolean => element.kind === 'furniture' && !!speciesOf(element),
-  );
-}
-
-export function plantName(asset: AssetRecord): string {
-  return asset.name.split(' · ')[0] ?? asset.name;
-}
-
-/** Plants live outdoors, so they go on the ground level, never the active upper floor. */
-export function groundLevelId(levels: { id: string; kind: string }[]): string {
+/** Plants live outdoors, so they go on the ground floor, whatever floor you work on. */
+export function groundLevelId({ levels }: Building): string {
   return levels.find((level): boolean => level.kind === 'ground')?.id ?? 'G';
 }
 
@@ -50,7 +33,7 @@ export function placeCommands(
     const id = nextElementId([...existing, ...made], 'F');
     const plant: ModelElement = {
       id,
-      name: plantName(asset),
+      name: shortAssetName(asset.name),
       kind: 'furniture',
       levelId,
       ...point,
@@ -65,15 +48,4 @@ export function placeCommands(
     commands.push({ type: 'element', element: plant });
   }
   return commands;
-}
-
-export function moveCommand(
-  plant: ModelElement,
-  to: Partial<Point>,
-): SingleBuildingCommand {
-  return { type: 'element', element: { ...plant, ...to } };
-}
-
-export function removeCommand(plant: ModelElement): SingleBuildingCommand {
-  return { type: 'delete-element', id: plant.id };
 }

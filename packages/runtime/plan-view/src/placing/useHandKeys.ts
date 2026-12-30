@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, RefObject } from 'react';
-import { putAway } from '@house/editor-react';
+import { letGo, putAway } from '@house/editor-react';
 import type { Point } from '@house/scene';
 const arrows: Record<string, Point> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -35,7 +35,8 @@ const isField = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement && target.matches('input, select, textarea');
 /**
  * Escape puts the piece away wherever the focus is, before it closes anything else. In a
- * field it belongs to the field. A press outside the drawing and its panels does the same.
+ * field it belongs to the field. A press outside the drawing and its panels empties the
+ * hand as well.
  */
 export function usePutAway(
   root: RefObject<HTMLElement | null>,
@@ -51,7 +52,7 @@ export function usePutAway(
     };
     const press = ({ target }: Event): void => {
       if (!(target instanceof Element) || drawing?.contains(target)) return;
-      if (!target.closest('[data-keeps-hand]')) putAway();
+      if (!target.closest('[data-keeps-hand]')) letGo();
     };
     window.addEventListener('keydown', escape, true);
     window.addEventListener('pointerdown', press, true);
@@ -61,15 +62,15 @@ export function usePutAway(
     };
   }, [root, cancelDrawing]);
 }
-/** A piece that was pulled out of its panel is put away when it is let go elsewhere. */
+/** A piece that was pulled out of its panel is gone when it is let go elsewhere. */
 export function useLetGo(dragged: boolean): void {
   useEffect((): (() => void) | undefined => {
     if (!dragged) return undefined;
-    window.addEventListener('pointerup', putAway);
-    window.addEventListener('pointercancel', putAway);
+    window.addEventListener('pointerup', letGo);
+    window.addEventListener('pointercancel', letGo);
     return (): void => {
-      window.removeEventListener('pointerup', putAway);
-      window.removeEventListener('pointercancel', putAway);
+      window.removeEventListener('pointerup', letGo);
+      window.removeEventListener('pointercancel', letGo);
     };
   }, [dragged]);
 }

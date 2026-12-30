@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
-import { putAway, useHand, useWorkspace } from '@house/editor-react';
+import { letGo, putAway, useHand, useWorkspace } from '@house/editor-react';
 import type { Hand } from '@house/editor-react';
 import type { PlanView } from '../plan-camera';
 import { PieceInHand } from './PieceInHand';
@@ -69,7 +69,8 @@ function useNewSurroundings(): void {
   useEffect((): void => {
     const { current } = before;
     const other = opened > 0 && opened !== current.opened;
-    if (readOnly || other || activeLevel !== current.activeLevel) putAway();
+    if (readOnly || other) putAway();
+    else if (activeLevel !== current.activeLevel) letGo();
     before.current = { activeLevel, opened };
   }, [activeLevel, opened, readOnly]);
 }

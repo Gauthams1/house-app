@@ -1,0 +1,97 @@
+/* Fields in two columns, and sections that open. Landscape controls use them as well. */
+.build-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 12px;
+}
+/* A reason needs more room than one column has: it stands below the whole row. */
+.build-pair,
+.build-setbacks > div {
+  grid-auto-flow: dense;
+}
+:is(.build-pair, .build-setbacks > div) > div:has([role='alert']) {
+  display: contents;
+}
+:is(.build-pair, .build-setbacks > div) [role='alert'] {
+  grid-column: 1 / -1;
+}
+.build-field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+.build-field > :is(input, select) {
+  width: 100%;
+  color: var(--ink);
+  font-size: 13px;
+}
+.build-fold {
+  margin-top: 14px;
+}
+.build-fold > .house-disclosure-trigger {
+  padding: 0 4px;
+  gap: 6px;
+  font: 600 14px/18px var(--f-name);
+}
+.build-fold .house-disclosure-chevron {
+  width: 12px;
+  height: 12px;
+}
+.build-fold .build-group {
+  margin-top: 5px;
+}
+.build-panel fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.build-setbacks legend,
+.build-choice > span {
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+.build-setbacks > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+}
+.build-setbacks input {
+  padding: 0 6px;
+}
+.build-floor {
+  display: grid;
+}
+/* A new subject: the floor, what surrounds the house, and starting over. */
+.build-floor,
+.build-floor + .build-choice,
+.build-fold .build-group > .build-actions:last-child {
+  margin-top: 8px;
+}
+.build-floor legend {
+  padding: 0 0 6px;
+  font: 600 13px/18px var(--f-name);
+}
+.build-choice {
+  display: grid;
+  gap: 3px;
+}
+.build-choice .house-choice-group {
+  display: flex;
+}
+.build-choice .house-choice-group > button {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 6px;
+}
+.build-replace {
+  display: grid;
+  gap: 14px;
+}

@@ -1,56 +1,101 @@
-import { ArchitecturalControls } from './ArchitecturalControls';
-import { useState } from 'react';
-import type { ReactElement } from 'react';
+import { useEffect, useRef } from 'react';
+import type { ReactElement, ReactNode, RefObject } from 'react';
+import {
+  pieceInHand,
+  putAway,
+  useBuildingCommand,
+  useWorkspace,
+} from '@house/editor-react';
 import type { Element } from '@house/editor-state';
-import { Icon, Button, Disclosure } from '@house/ui';
-import type { IconName } from '@house/ui';
-import { BuildingControls } from '../building/BuildingControls';
-import { BuildToolContent } from './BuildToolContent';
-const tools: { id: IconName; title: string }[] = [
-  { id: 'room', title: 'Rooms' },
-  { id: 'wall', title: 'Walls' },
-  { id: 'door', title: 'Doors' },
-  { id: 'window', title: 'Windows' },
-  { id: 'stairs', title: 'Stairs' },
-  { id: 'ramp', title: 'Ramps' },
-];
-export function BuildPanel({
-  selected,
-  inspect,
-  select,
-}: {
+import { Button } from '@house/ui';
+import { PlotFold } from '../plot/PlotFold';
+import { Say, Section } from '../section/Section';
+import { FloorVoid } from './FloorVoid';
+import { PartGrid } from './PartGrid';
+import { ToolOptions } from './ToolOptions';
+import { ToolTiles } from './ToolTiles';
+import type { ToolId } from './tools';
+import { useBuildTools } from './useBuildTools';
+interface Props {
   selected: Element | undefined;
+  /** Opens the values of the selected element. */
   inspect: () => void;
-  select: (id: string) => void;
-}): ReactElement {
-  const [tool, setTool] = useState('room');
+  /** More sections, after those about the house and its plot. */
+  children?: ReactNode;
+}
+/** Everything a house is made of: take a piece in hand, then set it down on the drawing. */
+export function BuildPanel({ selected, inspect, children }: Props): ReactElement {
+  const { building, readOnly } = useWorkspace();
+  const build = useBuildTools();
+  const root = useRef<HTMLDivElement>(null);
+  useToolFocus(root, build.chosen);
+  useToolEscape(root);
   return (
-    <section className="house-build-panel">
-      <div className="house-build-tools" role="group" aria-label="Building tools">
-        {tools.map((item) => (
-          <Button
-            type="button"
-            key={item.id}
-            aria-pressed={tool === item.id}
-            onClick={(): void => {
-              setTool(item.id);
-            }}
-          >
-            <Icon name={item.id} />
-            {item.title}
-          </Button>
-        ))}
-      </div>
-      <BuildToolContent
-        tool={tool}
-        selected={selected}
-        inspect={inspect}
-        select={select}
-      />
-      <ArchitecturalControls selected={selected} select={select} />
-      <Disclosure summary={<> Plot, building & floors </>}>
-        <BuildingControls />
-      </Disclosure>
-    </section>
+    <div ref={root} className="build-panel" data-keeps-hand>
+      {readOnly && <Say>View only. Reviewers can’t change the model.</Say>}
+      <ToolTiles build={build} disabled={readOnly} />
+      {!readOnly && (
+        <div className="build-group build-options">
+          <ToolOptions build={build} selected={selected} inspect={inspect} />
+        </div>
+      )}
+      <Section title="Elements">
+        {!building && <SetUp disabled={readOnly} />}
+        <PartGrid held={build.part} disabled={readOnly || !building} />
+      </Section>
+      <FloorVoid selected={selected} disabled={readOnly} />
+      <PlotFold />
+      {children}
+    </div>
   );
+}
+/** A plan without a plot has nowhere for building parts to stand. */
+function SetUp({ disabled }: { disabled: boolean }): ReactElement {
+  const command = useBuildingCommand();
+  return (
+    <>
+      <Say>Building parts, stairs and ramps need a plot and floors.</Say>
+      <div className="build-actions">
+        <Button
+          variant="secondary"
+          disabled={disabled}
+          onClick={(): void => {
+            command({ type: 'initialize' });
+          }}
+        >
+          Set up plot and floors
+        </Button>
+      </div>
+    </>
+  );
+}
+/** With a piece in hand, Escape is for the drawing. After that it closes the tool. */
+function useToolEscape(root: RefObject<HTMLElement | null>): void {
+  useEffect((): (() => void) | undefined => {
+    const panel = root.current;
+    if (!panel) return undefined;
+    const close = (event: KeyboardEvent): void => {
+      if (event.key !== 'Escape' || event.defaultPrevented || pieceInHand()) return;
+      if (putAway()) event.preventDefault();
+    };
+    panel.addEventListener('keydown', close);
+    return (): void => {
+      panel.removeEventListener('keydown', close);
+    };
+  }, [root]);
+}
+/** A tool that closes gives the focus back to its picture, if its own button had it. */
+function useToolFocus(
+  root: RefObject<HTMLElement | null>,
+  chosen: ToolId | undefined,
+): void {
+  const before = useRef(chosen);
+  useEffect((): void => {
+    const closed = before.current;
+    before.current = chosen;
+    if (chosen || !closed || document.activeElement !== document.body) return;
+    root.current
+      ?.querySelector<HTMLElement>(`[data-tool="${closed}"]`)
+      ?.focus({ preventScroll: true });
+  }, [root, chosen]);
 }
