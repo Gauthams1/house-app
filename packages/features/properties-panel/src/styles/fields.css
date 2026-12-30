@@ -1,0 +1,145 @@
+/* Two columns; a field that needs the width takes both. In a narrow tray, one column with
+   the label beside the field. */
+.sel-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 12px;
+}
+.sel-wide {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.sel-choice {
+  display: grid;
+  gap: 3px;
+}
+.sel-choice > span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+.sel-choice .house-choice-group {
+  display: flex;
+}
+.sel-choice .house-choice-group > button {
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 4px;
+}
+@container selection (max-width: 219px) {
+  .sel-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sel-pair label:has(input) {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    align-items: center;
+    gap: 8px;
+  }
+}
+/* Values as text, for people who may look but not change them. */
+.sel-reading,
+.sel-facts {
+  margin: 0;
+}
+.sel-reading {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.sel-reading dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+.sel-panel dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sel-facts {
+  display: grid;
+  gap: 5px;
+}
+.sel-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sel-facts dt {
+  color: var(--muted);
+}
+.sel-facts dd {
+  min-width: 0;
+  text-align: right;
+}
+.sel-pictured {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* A sample of the surface in its own colour; the thin edge shows pale ones on white and dark ones on black. */
+.sel-swatch {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  outline: 1px solid light-dark(rgb(0 0 0 / 24%), rgb(255 255 255 / 32%));
+  outline-offset: -1px;
+}
+.sel-swatch .sel-joints {
+  fill: none;
+  stroke: #000;
+  stroke-opacity: 0.3;
+  stroke-width: 0.9;
+}
+/* A way to another element or panel. */
+.sel-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: calc(100% + 12px);
+  min-height: 28px;
+  margin: 0 -6px;
+  padding: 5px 6px;
+  border-radius: var(--r);
+}
+.sel-link:hover {
+  background: var(--well);
+}
+.sel-link .house-icon {
+  margin-top: 1px;
+}
+.sel-link-text {
+  flex: 1;
+  min-width: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.sel-link-note {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sel-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+/* The plot and plant forms of the Build panel, which use this class as well. */
+.fields,
+.fields label {
+  display: grid;
+  gap: 9px;
+}
+.fields label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fields :is(input, select) {
+  width: 100%;
+}

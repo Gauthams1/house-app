@@ -29,7 +29,8 @@ function freeOffset(
       ),
   );
 }
-function destination(
+/** The room on the other side of an opening; undefined when it leads outside. */
+export function openingDestination(
   room: ModelElement,
   span: { wall: Wall; offset: number; width: number },
   all: ModelElement[],
@@ -78,7 +79,7 @@ export function newDoor(
           height: Math.min(2.1, (room.height ?? 2.8) - 0.1),
           hinge: 'left',
           swing: 'in',
-          destinationId: destination(room, { wall, offset, width }, all),
+          destinationId: openingDestination(room, { wall, offset, width }, all),
         },
       },
       [...all, room],

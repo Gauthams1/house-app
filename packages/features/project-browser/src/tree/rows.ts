@@ -1,7 +1,7 @@
+import { elementIcon } from '@house/editor-state';
 import type { Element } from '@house/editor-state';
 import type { IconName } from '@house/ui';
 import type { Branch } from './branches';
-import { elementIcon } from './element-icon';
 import { rowMeta, rowName } from './naming';
 import type { Naming } from './naming';
 import { matches } from './search';

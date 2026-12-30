@@ -9,11 +9,16 @@ export { floorBeside, sortedFloors } from './levels/floors';
 export type { Floor } from './levels/floors';
 export * from './levels/useLevelName';
 export * from './preferences/units';
+export { measureText, range } from './preferences/measure-text';
+export type { Range, Unit } from './preferences/measure-text';
+export { countEntry, measureEntry } from './preferences/staged-entry';
+export type { StagedEntry } from './preferences/staged-entry';
 export * from './preferences/useIsDark';
 export * from './preferences/usePreferences';
 export * from './store/useWorkspace';
 export { useEditorSelection } from './selection/useEditorSelection';
 export { useShowElement, useTimesShown } from './selection/useShowElement';
+export { LEAST } from './preferences/measure-text';
 
 export { useEditorStore } from './store/useWorkspace';
 export * from './app-session';

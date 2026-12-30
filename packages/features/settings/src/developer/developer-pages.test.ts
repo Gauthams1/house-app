@@ -34,8 +34,8 @@ it.each(families)('shows $name in light and dark', (family) => {
 });
 it('shows every shared control in some family', () => {
   const unseen = Object.keys(ui).filter((name) => !isShown(name));
-  // The key under which several fields hold one unsaved value draws nothing.
-  expect(unseen).toEqual(['stagedFieldKey']);
+  // What several staged fields share draws nothing by itself.
+  expect(unseen).toEqual(['useStagedText']);
 });
 it('shows every ticket with its scenarios and a place for your result', () => {
   for (const ticket of tickets) {

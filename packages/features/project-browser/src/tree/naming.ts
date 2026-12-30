@@ -1,3 +1,4 @@
+import { elementLabel } from '@house/editor-state';
 import type { Element } from '@house/editor-state';
 /** What a row needs to know about the rest of the house to name its element. */
 export interface Naming {
@@ -11,13 +12,8 @@ export interface Naming {
   floor: string;
 }
 const capital = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
-/** A door is named by where it leads; everything else has its own name. */
 export function rowName(e: Element, { nameOf }: Naming): string {
-  if (e.kind !== 'door' || !e.opening) return e.name;
-  const { destinationId } = e.opening;
-  if (!destinationId) return 'Door to outside';
-  const room = nameOf(destinationId);
-  return room ? `Door to ${room}` : e.name;
+  return elementLabel(e, nameOf);
 }
 /** Beside the name: area of a room, wall of a window, start of an arriving stair, or a short ID. */
 export function rowMeta(e: Element, naming: Naming): string {

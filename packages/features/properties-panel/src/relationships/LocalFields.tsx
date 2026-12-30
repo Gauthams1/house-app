@@ -1,33 +1,35 @@
-import { Input } from '@house/ui';
 import type { ReactElement } from 'react';
-import type { ModelElement } from '@house/project-model';
-export function LocalFields({
-  element,
-  disabled,
-}: {
-  element: ModelElement;
-  disabled: boolean;
-}): ReactElement {
-  const local = element.attachment?.local ?? { x: 0, y: 0, z: 0, rotation: 0 };
+import type { Element } from '@house/editor-state';
+import { measureEntry, range } from '@house/editor-react';
+import { StagedField } from '@house/ui';
+import { useSelected } from '../edit/SelectedElement';
+import { Pair } from '../fields/Section';
+type Local = NonNullable<Element['attachment']>['local'];
+const lengths = range('Enter', -100, 100);
+const angles = range('Enter', -360, 360);
+const fields = [
+  { key: 'x', label: 'Along its width', range: lengths },
+  { key: 'y', label: 'Along its depth', range: lengths },
+  { key: 'z', label: 'Above it', range: lengths },
+  { key: 'rotation', label: 'Turned against it', range: angles, unit: '°' },
+] as const;
+interface Props {
+  local: Local;
+  change: (local: Local) => void;
+}
+/** Where an attached element sits, measured from the element that carries it. */
+export function LocalFields({ local, change }: Props): ReactElement {
+  const { preferences } = useSelected();
   return (
-    <div className="numeric-fields">
-      {(['x', 'y', 'z', 'rotation'] as const).map((field) => (
-        <label key={field}>
-          {field === 'rotation'
-            ? 'Relative rotation (°)'
-            : `Local ${field.toUpperCase()} (m)`}
-          <Input
-            name={field}
-            type="number"
-            step="any"
-            required
-            disabled={disabled}
-            defaultValue={local[field]}
-            min={field === 'rotation' ? -36000 : -100}
-            max={field === 'rotation' ? 36000 : 100}
-          />
-        </label>
-      ))}
-    </div>
+    <Pair>
+      {fields.map(({ key, label, ...measure }) => {
+        const set = (typed: number): string => {
+          change({ ...local, [key]: typed });
+          return '';
+        };
+        const entry = measureEntry({ value: local[key], set, ...measure }, preferences);
+        return <StagedField key={key} label={label} {...entry} />;
+      })}
+    </Pair>
   );
 }

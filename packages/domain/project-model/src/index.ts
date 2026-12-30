@@ -34,6 +34,7 @@ export * from './element-names';
 export * from './element-icon';
 export * from './element-label';
 export * from './room-contents';
+export * from './element-placement';
 export * from './opening-intervals';
 export * from './spatial-validation';
 export * from './spatial-edits';

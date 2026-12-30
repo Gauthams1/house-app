@@ -7,11 +7,15 @@ import {
   Input,
   Label,
   NativeSelect,
+  PickList,
+  Problem,
   Slider,
+  StagedField,
   Switch,
   Textarea,
 } from '@house/ui';
 import { SearchField } from '../../../fields/Filters';
+import { Hint } from '../../../layout/Section';
 import type { Family, SampleProps } from '../family';
 const fields = [
   ['Default', {}],
@@ -39,6 +43,60 @@ function Fields(): ReactElement {
           return '';
         }}
       />
+    </>
+  );
+}
+/** Nothing typed is used before you leave the field or press Enter. */
+function StagedFields(): ReactElement {
+  const [name, setName] = useState('Bedroom 2');
+  const [width, setWidth] = useState('0.90');
+  return (
+    <>
+      <StagedField
+        label="Name"
+        shown={name}
+        commit={(text): string => {
+          if (!text.trim()) return 'Enter a name.';
+          setName(text.trim());
+          return '';
+        }}
+      />
+      <StagedField
+        label="Door width"
+        shown={width}
+        unit="m"
+        commit={(text): string => {
+          const next = Number(text);
+          if (!(next >= 0.4 && next <= 1.2))
+            return `Enter 0.40 to 1.20 m. Kept at ${width} m.`;
+          setWidth(next.toFixed(2));
+          return '';
+        }}
+      />
+      <StagedField label="Read only" shown="2.40" unit="m" readOnly commit={String} />
+      <Problem text="This wall has no free space for the door." />
+    </>
+  );
+}
+const rooms = ['Bedroom', 'Hall', 'Kitchen', 'Living room'].map((name) => ({
+  value: name,
+  label: name,
+}));
+function SearchableLists({ act }: SampleProps): ReactElement {
+  const [room, setRoom] = useState('Hall');
+  return (
+    <>
+      <PickList
+        label="Room"
+        value={room}
+        options={rooms}
+        find="Find a room"
+        change={(value): void => {
+          setRoom(value);
+          act();
+        }}
+      />
+      <Hint>The open list follows the appearance of Home.</Hint>
     </>
   );
 }
@@ -112,9 +170,11 @@ function Sliders({ disabled, act }: SampleProps): ReactElement {
 }
 export const inputs: Family[] = [
   { name: 'Fields', parts: 'Input, Label, CommitNumber', Sample: Fields },
+  { name: 'Staged fields', parts: 'StagedField, Problem', Sample: StagedFields },
   { name: 'Text areas', parts: 'Textarea', Sample: TextAreas },
   { name: 'Search', parts: 'Input, Icon', Sample: Search },
   { name: 'Select menus', parts: 'NativeSelect, FloorSelect', Sample: SelectMenus },
+  { name: 'Searchable lists', parts: 'PickList', Sample: SearchableLists },
   { name: 'Checkboxes', parts: 'Checkbox, Switch', Sample: Checkboxes },
   { name: 'Sliders', parts: 'Slider', Sample: Sliders },
 ];

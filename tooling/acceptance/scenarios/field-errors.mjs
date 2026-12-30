@@ -14,7 +14,7 @@ import {
   undoSnapshots,
 } from '../ui.mjs';
 const BUILD = '#house-panel-build';
-const PROPS = '#house-panel-properties';
+const SELECTION = '#house-panel-properties';
 const refused = (label, reason) => `${label} was not changed. ${reason}`;
 async function refuse(context, panel, [label, text, message, value]) {
   const { client, rec } = context;
@@ -81,31 +81,17 @@ async function escapeRestoresText({ client, rec, memo }) {
 async function objectFieldsRefuseBadEdits(context) {
   const { client, rec, memo } = context;
   await openPanel(client, 'model');
-  await clickText(
-    client,
-    '#house-panel-model button, #house-panel-model [role=button]',
-    'Living and dining',
-  );
+  await clickText(client, '#house-panel-model [role=treeitem]', 'Living and dining');
+  // In this panel a refused value stays in its field, next to the range that is allowed.
+  const width = 'With its doors and windows it can be 1.00 to 20.00 m. Kept at 10.00 m.';
+  const place = 'Inside the house it can be 5.00 to 15.00 m. Kept at 5.00 m.';
   const cases = [
-    ['Width', '0', refused('Width (m)', 'Width must be greater than 0.00 m.'), '10.00'],
-    ['Width', '', refused('Width (m)', 'Enter a number.'), '10.00'],
-    [
-      'X position',
-      '500',
-      refused('X position (m)', 'X position must stay within ±100.00 m of the origin.'),
-      '5.00',
-    ],
-    [
-      'X position',
-      '60',
-      refused(
-        'X position (m)',
-        'Keep rooms inside the house footprint, openings on their walls and floor links valid.',
-      ),
-      '5.00',
-    ],
+    ['Width', '0', width, '0'],
+    ['Width', '', 'Enter a number. Kept at 10.00 m.', ''],
+    ['X position', '500', place, '500'],
+    ['X position', '60', place, '60'],
   ];
-  for (const entry of cases) await refuse(context, PROPS, entry);
+  for (const entry of cases) await refuse(context, SELECTION, entry);
   rec.check(
     'the room is unchanged',
     (await activeProject(client)).elements.R5,

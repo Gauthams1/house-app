@@ -1,4 +1,9 @@
 export { CommitNumber } from './fields/CommitNumber';
+export { Problem, StagedField } from './fields/StagedField';
+export { useStagedText } from './fields/useStagedText';
+export type { StagedText } from './fields/useStagedText';
+export { PickList } from './fields/PickList';
+export type { PickOption } from './fields/PickList';
 export * from './overlays/ConfirmAction';
 export * from './overlays/ConfirmationDialog';
 export { RenameDialog } from './overlays/RenameDialog';
