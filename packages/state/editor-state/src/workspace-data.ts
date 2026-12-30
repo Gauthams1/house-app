@@ -111,13 +111,3 @@ export const elements: Element[] = [
     material: 'stone',
   },
 ];
-export const typeNames = {
-  component: 'Architectural element',
-  void: 'Room-hosted slab opening',
-  room: 'Enclosed room',
-  window: 'Hosted window',
-  stair: 'Linked stair',
-  ramp: 'Linked ramp',
-  door: 'Single swing door',
-  furniture: 'Three-seat sofa',
-};

@@ -9,10 +9,6 @@ export const roomSchema = z.object({
 export type Room = z.infer<typeof roomSchema>;
 export const starterRoom: Room = { id: 'R01', name: 'Living', width: 5, depth: 4 };
 
-export function roomArea(room: Room): number {
-  return room.width * room.depth;
-}
-
 export {
   assetCatalog,
   assetCategoryName,
@@ -64,7 +60,6 @@ export * from './circulation-clearance';
 
 export * from './architecture-schema';
 export * from './reference-villa';
-export * from './architecture-placement';
 
 export * from './render-settings';
 

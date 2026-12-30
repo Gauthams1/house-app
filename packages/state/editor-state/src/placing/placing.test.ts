@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { componentTypes, defaultBuilding } from '@house/project-model';
+import { componentTypes, defaultBuilding, worldPoint } from '@house/project-model';
 import {
   createEditorStore,
   editRedone,
@@ -8,6 +8,7 @@ import {
   pieceSetDown,
   workspacePolicyChanged,
 } from '../index';
+import type { Element } from '../workspace-data';
 import type { Piece } from './piece';
 import { blankStore, setDown, storeWith, villaStore } from './placing.test-support';
 const room = { kind: 'room', x: 4, y: 4, width: 5, depth: 4, material: 'stone' } as const;
@@ -104,6 +105,17 @@ it('puts what belongs on the roof above the rooms of its floor', () => {
   expect(setDown(villaStore('L1'), roof as Piece)).toMatchObject({
     architecture: { offset: 3.05 },
   });
+});
+it.each([0, 90, 180, 270])('cuts a void into a room turned by %s degrees', (rotation) => {
+  const hall: Element = {
+    ...{ id: 'R', name: 'Hall', kind: 'room', levelId: 'G', material: 'stone' },
+    ...{ x: 10, y: 9, width: 4, depth: 3, rotation },
+  };
+  const building = defaultBuilding();
+  const store = storeWith({ version: 1, name: 'Turned', elements: [hall], building });
+  const corner = worldPoint(hall, { x: 1, y: 0.5 });
+  const cut = { kind: 'void', roomId: 'R', ...corner, width: 2, depth: 1.5 } as const;
+  expect(setDown(store, cut)).toMatchObject({ kind: 'void', roomId: 'R', rotation });
 });
 it('grows the house with a room beside it, and gives that back with undo', () => {
   const store = blankStore();
