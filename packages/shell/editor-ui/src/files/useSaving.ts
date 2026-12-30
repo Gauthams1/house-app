@@ -58,8 +58,8 @@ function useDeviceSaving(): Pick<Saving, 'state' | 'failure'> {
 }
 function saveHere(store: EditorStore): void {
   try {
-    saveProjectOnDevice(store);
-    if (!storageError()) notify('Saved.');
+    const said = saveProjectOnDevice(store);
+    if (!storageError()) notify(said);
   } catch {
     notify("Home can't save on this device. Save a copy of your project.");
   }

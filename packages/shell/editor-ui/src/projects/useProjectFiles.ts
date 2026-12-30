@@ -51,10 +51,13 @@ async function projectText(file: File): Promise<string> {
   return decodeHouseFile(new Uint8Array(await file.arrayBuffer()));
 }
 
+const KEEPS_NOTHING =
+  "Home doesn't keep projects on this device. Save a copy of your project.";
 /** Saves the open project on this device now, and keeps it as an earlier version. */
 export function saveProjectOnDevice(store: EditorStore): string {
   if (!activeProjectId()) return 'Open a project first.';
-  saveActiveProject(currentProject(store), store.getState().preferences.localRecovery);
+  if (!store.getState().preferences.localRecovery) return KEEPS_NOTHING;
+  saveActiveProject(currentProject(store), true);
   keepSavedVersion(store);
   return storageError() || 'Saved on this device';
 }

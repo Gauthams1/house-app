@@ -10,6 +10,7 @@ import {
 import { libraryKey, parseLibrary } from './project-library-storage';
 import { saveProjectOnDevice } from './useProjectFiles';
 import { MemoryStorage } from './storage-fixture';
+import { preferencesChanged } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
 beforeEach((): void => {
   vi.stubGlobal('localStorage', new MemoryStorage());
@@ -89,6 +90,14 @@ it('saves nothing while no project is open, and says so', (): void => {
   const copy = localStorage.getItem('house-project');
   expect(saveProjectOnDevice(store)).toBe('Open a project first.');
   expect(localStorage.getItem('house-project')).toBe(copy);
+});
+it('does not say that it saved a project when it keeps none on this device', (): void => {
+  const { store } = authored();
+  const { preferences } = store.getState();
+  store.dispatch(preferencesChanged({ ...preferences, localRecovery: false }));
+  // The Save key asks for this in a browser, whatever the button in the bar offers.
+  expect(saveProjectOnDevice(store)).toMatch(/^Home doesn't keep projects/);
+  expect(localStorage.getItem('house-project')).toBeNull();
 });
 it('starts with no project when the open one was moved to Trash', (): void => {
   const { store, id } = authored();
