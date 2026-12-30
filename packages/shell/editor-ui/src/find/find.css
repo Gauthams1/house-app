@@ -54,6 +54,8 @@
   line-height: 16px;
 }
 .find-results {
+  /* Whole rows only: what the sheet leaves beside its edge and the field. */
+  max-height: round(down, min(409px, calc(100vh - 111px)), 30px);
   overflow: auto;
   overscroll-behavior: contain;
 }

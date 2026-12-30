@@ -55,6 +55,14 @@ it('names the other room of an overlap, with and without a building', () => {
   expect(overlaps({ elements, building })).toEqual([issue('G', 'R1', 'Overlaps Bath.')]);
 });
 
+it('does not repeat the name above a message, and parts no range of lengths', () => {
+  const at = { ...base, x: 15, y: 5 };
+  const sofa: Element = { ...at, id: 'F1', name: 'Garden sofa', kind: 'furniture' };
+  const [message = ''] = issuesOf({ elements: [sofa], building }).map((i) => i.message);
+  expect(message).toMatch(/^Lies outside the building footprint /);
+  expect(message).toContain('(x\u00a013.00\u2060–\u206017.00\u00a0m, y');
+});
+
 it('looks for issues once for each state of the document', () => {
   const elements = [kitchen];
   const first = issuesOf({ elements, building });

@@ -4,7 +4,7 @@ import { kindName } from '@house/editor-state';
 import type { Element, ElementKind } from '@house/editor-state';
 import { areaLabel, useLevelName } from '@house/editor-react';
 import { SelectedElement, useSelected } from '../edit/SelectedElement';
-import { counted } from '../edit/words';
+import { capital, counted } from '../edit/words';
 import { LinkRow } from '../fields/LinkRow';
 import { FurnitureFields } from '../kinds/FurnitureFields';
 import { PartFields } from '../kinds/PartFields';
@@ -66,16 +66,24 @@ export function ElementPanel({ element, more, deleted, ...links }: Props): React
     </SelectedElement>
   );
 }
+/** Ids longer than this say nothing to a person. The wall tells a window from the others. */
+const SHORT_ID = 10;
+function whichOne({ id, opening }: Element): string | undefined {
+  if (id.length < SHORT_ID) return id;
+  return opening && `${capital(opening.wall)} wall`;
+}
 function Heading({ issues, openIssues }: Issues): ReactElement {
   const { element, preferences } = useSelected();
   const floor = useLevelName();
   const kind = kindName(element);
-  const id = element.id.length < 16 ? element.id : undefined;
+
   const noun = element.kind === 'component' ? 'element' : kind.toLowerCase();
   return (
     <>
       <ElementName />
-      <p className="sel-sub">{[kind, id, floor].filter(Boolean).join(' · ')}</p>
+      <p className="sel-sub">
+        {[kind, whichOne(element), floor].filter(Boolean).join(' · ')}
+      </p>
       {element.kind === 'room' && (
         <p className="sel-area">
           {areaLabel(element.width * element.depth, preferences)}

@@ -78,7 +78,7 @@ export function ProjectMenu({ saving, restore }: Props): ReactElement {
 }
 function StateText({ saving: { state, failure } }: { saving: Saving }): ReactElement {
   const { readOnly } = useWorkspace();
-  if (readOnly) return <span>Read-only</span>;
+  if (readOnly) return <span>View only</span>;
   if (failure) return <span>Saving failed</span>;
   const words = { saved: 'Saved', saving: 'Saving…', unsaved: 'Unsaved changes' };
   return <span>{words[state]}</span>;
@@ -111,7 +111,7 @@ function Items(props: Props & { rename: () => void }): ReactElement {
       <DropdownMenuSeparator />
       {window.houseDesktop?.files ? <FileItems /> : <DeviceItems saving={saving} />}
       <Item icon="export" label="Save a copy…" act={saving.saveCopy} />
-      <Item icon="restore" label="Restore earlier version…" act={restore} changes />
+      <Item icon="history" label="Restore earlier version…" act={restore} changes />
     </>
   );
 }

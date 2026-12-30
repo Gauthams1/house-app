@@ -12,12 +12,25 @@ export interface House {
   building?: Building | undefined;
 }
 /** Ids stand for elements in some messages; people know them by name. */
-function readable(message: string, names: Map<string, string>): string {
-  const [ids = '', text] = message.split(': rooms overlap.');
-  if (text === undefined) return message;
-  const other = ids.split('/')[1] ?? '';
-  return `Overlaps ${names.get(other) ?? other}.`;
+function readable(
+  { id, message }: Omit<HouseIssue, 'levelId'>,
+  names: Map<string, string>,
+): string {
+  const [ids = '', overlap] = message.split(': rooms overlap.');
+  if (overlap !== undefined) {
+    const other = ids.split('/')[1] ?? '';
+    return `Overlaps ${names.get(other) ?? other}.`;
+  }
+  // The name of the element stands above what is said about it.
+  const start = `${names.get(id) ?? id} `;
+  const text = message.startsWith(start) ? message.slice(start.length) : message;
+  return text.charAt(0).toUpperCase() + whole(text.slice(1));
 }
+/** Keeps a range of lengths, its axis and its unit in one line. */
+const whole = (text: string): string =>
+  text.replace(/([xy] )?-?[\d.]+–[\d.]+( m)?/g, (range) =>
+    range.replaceAll(' ', '\u00a0').replace('–', '\u2060–\u2060'),
+  );
 function findIssues({ elements, building }: House): HouseIssue[] {
   if (!building)
     return spatialWarnings(elements).map((warning) => ({ ...warning, levelId: 'G' }));
@@ -26,7 +39,7 @@ function findIssues({ elements, building }: House): HouseIssue[] {
   return buildingIssues(file).map(({ id, levelId, message }) => ({
     id,
     levelId,
-    message: readable(message, names),
+    message: readable({ id, message }, names),
   }));
 }
 let last: { of: House; issues: HouseIssue[] } | undefined;

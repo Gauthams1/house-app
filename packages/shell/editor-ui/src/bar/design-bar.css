@@ -5,9 +5,10 @@
 .app:has(.design-page:not([hidden]) > .workbench[data-full='true']) > .app-bar {
   display: none;
 }
-/* The project's name is the heading of the page and opens its menu. */
+/* The project's name is the heading of the page and opens its menu. It alone gets shorter. */
 .project-name {
   min-width: 0;
+  max-width: 230px;
   margin: 0;
   font: inherit;
 }
@@ -15,7 +16,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  max-width: 230px;
+  max-width: 100%;
   height: 32px;
   padding: 0 8px 0 10px;
   border-radius: var(--r);
@@ -103,11 +104,8 @@
   outline: 2px solid var(--foam);
   outline-offset: -2px;
 }
-/* The bar never wraps: names get shorter first, then words go. */
+/* The bar never wraps: the name gets shorter first, then words go. */
 @media (max-width: 1179px) {
-  .project-name > button {
-    max-width: 170px;
-  }
   .app-bar[data-page='design'] nav {
     margin-left: 0;
   }
@@ -116,9 +114,6 @@
   }
 }
 @media (max-width: 939px) {
-  .project-name > button {
-    max-width: 130px;
-  }
   .app-bar[data-page='design'],
   .app-bar[data-page='design'] .app-bar-slot {
     gap: 6px;

@@ -37,7 +37,7 @@ export function FloorMenu(): ReactElement | null {
             <IconButton icon="more" label="Floor options" className="floor-options" />
           }
         />
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent align="start">
           <DropdownMenuGroup>
             <DropdownMenuLabel>
               <b className="floor-menu-name">{floor.name}</b>{' '}
@@ -99,7 +99,7 @@ function FloorItems({ floor, floors, ask }: ItemsProps): ReactElement {
         }}
       >
         <Icon name="delete" />
-        {floor.kind === 'ground' ? 'The ground floor stays' : 'Delete floor…'}
+        {floor.kind === 'ground' ? 'Can’t delete the ground floor' : 'Delete floor…'}
       </DropdownMenuItem>
     </>
   );
