@@ -17,7 +17,12 @@ export function ProjectGrid({ onOpened }: { onOpened: () => void }): ReactElemen
     .sort((a, b) => b.updatedAt - a.updatedAt);
   return (
     <section className="project-library" aria-label="Projects">
-      <ProjectSearch query={query} count={saved.length} change={setQuery} />
+      <ProjectSearch
+        query={query}
+        shown={filtered.length}
+        count={saved.length}
+        change={setQuery}
+      />
       <div className="projects-grid">
         {filtered.map((project) => (
           <ProjectCard

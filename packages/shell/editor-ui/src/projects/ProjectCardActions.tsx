@@ -27,12 +27,12 @@ export function ProjectCardActions({
         type="button"
         variant={active ? 'default' : 'outline'}
         className={active ? 'primary' : ''}
-        aria-label={`Open ${project.file.name}`}
+        aria-label={`${active ? 'Continue' : 'Open'} ${project.file.name}`}
         onClick={(): void => {
           openProject(project.id);
         }}
       >
-        {active ? 'Continue' : 'Open project'}
+        {active ? 'Continue' : 'Open'}
         <Icon name="open" />
       </Button>
       {deleting && (

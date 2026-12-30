@@ -4,6 +4,53 @@ import type { ReactElement } from 'react';
 import type { ModelElement } from '@house/project-model';
 import { componentTypes, architecturalDraft, slabVoidDraft } from '@house/project-model';
 import { useWorkspace, useBuildingCommand, useEditorStore } from '@house/editor-react';
+type ComponentType = (typeof componentTypes)[number];
+const componentLabels: Record<ComponentType, string> = {
+  wall: 'Wall',
+  roof: 'Roof',
+  slab: 'Slab',
+  canopy: 'Canopy',
+  balcony: 'Balcony',
+  column: 'Column',
+  parapet: 'Parapet',
+  railing: 'Railing',
+  screen: 'Screen',
+  solar: 'Solar panels',
+  boundary: 'Boundary wall',
+  gate: 'Gate',
+  path: 'Path',
+  lawn: 'Lawn',
+  planting: 'Planting',
+  light: 'Light',
+  apron: 'Apron',
+  retaining: 'Retaining wall',
+};
+function ElementType({
+  type,
+  change,
+}: {
+  type: ComponentType;
+  change: (type: ComponentType) => void;
+}): ReactElement {
+  return (
+    <label>
+      Element type
+      <NativeSelect
+        value={type}
+        onChange={(e): void => {
+          const next = componentTypes.find((t): boolean => t === e.target.value);
+          if (next) change(next);
+        }}
+      >
+        {componentTypes.map((t): ReactElement => (
+          <option key={t} value={t}>
+            {componentLabels[t]}
+          </option>
+        ))}
+      </NativeSelect>
+    </label>
+  );
+}
 export function ArchitecturalControls({
   selected,
   select,
@@ -12,25 +59,12 @@ export function ArchitecturalControls({
   select: (id: string) => void;
 }): ReactElement {
   const state = useWorkspace();
-  const [type, setType] = useState<(typeof componentTypes)[number]>('canopy');
+  const [type, setType] = useState<ComponentType>('canopy');
   const add = useArchitectureAdd({ selected, select, type });
   return (
     <section>
       <h3>Architectural elements</h3>
-      <label>
-        Element type
-        <NativeSelect
-          value={type}
-          onChange={(e): void => {
-            const next = componentTypes.find((t): boolean => t === e.target.value);
-            if (next) setType(next);
-          }}
-        >
-          {componentTypes.map((t): ReactElement => (
-            <option key={t}>{t}</option>
-          ))}
-        </NativeSelect>
-      </label>
+      <ElementType type={type} change={setType} />
       <Button
         type="button"
         disabled={state.readOnly || !state.building}
@@ -62,7 +96,7 @@ function useArchitectureAdd({
 }: {
   selected: ModelElement | undefined;
   select: (id: string) => void;
-  type: (typeof componentTypes)[number];
+  type: ComponentType;
 }): (voidOnly: boolean) => void {
   const state = useWorkspace();
   const command = useBuildingCommand();

@@ -2,10 +2,12 @@ import { Icon, Input } from '@house/ui';
 import type { ReactElement } from 'react';
 export function ProjectSearch({
   query,
+  shown,
   count,
   change,
 }: {
   query: string;
+  shown: number;
   count: number;
   change: (query: string) => void;
 }): ReactElement {
@@ -13,9 +15,7 @@ export function ProjectSearch({
     <div className="project-library-heading">
       <div>
         <h2>Recent projects</h2>
-        <p role="status">
-          {count} {count === 1 ? 'project' : 'projects'} on this device
-        </p>
+        <p role="status">{projectCount(query, shown, count)}</p>
       </div>
       <label className="project-search">
         <span className="sr-only">Search projects</span>
@@ -31,4 +31,10 @@ export function ProjectSearch({
       </label>
     </div>
   );
+}
+function projectCount(query: string, shown: number, count: number): string {
+  const noun = count === 1 ? 'project' : 'projects';
+  return query.trim()
+    ? `${String(shown)} of ${String(count)} ${noun} match`
+    : `${String(count)} ${noun} on this device`;
 }

@@ -72,6 +72,11 @@
   display: grid;
   gap: 8px;
 }
+.house-panel-body label:has([role='checkbox']) {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
 .house-panel-body :is(.tree, .inspector, .asset-library) {
   padding: 0;
   border: 0;

@@ -135,12 +135,14 @@
 .exchange-preview {
   margin-top: 18px;
 }
-.exchange-preview pre {
-  padding: 18px;
+.exchange-text {
+  height: 300px;
   border: 1px solid var(--line);
   background: var(--canvas);
-  max-height: 300px;
-  overflow: auto;
+}
+.exchange-preview pre {
+  padding: 18px;
+  margin: 0;
   font: 12px var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;

@@ -36,7 +36,7 @@ export function SettingsLayout({
           {section && <SettingsContent key={tab} section={section} />}
           {!section && developerMode && (
             <DeveloperBoundary key={tab}>
-              <Suspense fallback={<p role="status">Loading developer tools…</p>}>
+              <Suspense fallback={<DeveloperLoading />}>
                 <DeveloperPage tab={tab} />
               </Suspense>
             </DeveloperBoundary>
@@ -53,5 +53,12 @@ export function SettingsLayout({
         </div>
       </div>
     </div>
+  );
+}
+function DeveloperLoading(): ReactElement {
+  return (
+    <main id="main-content" className="settings-content" aria-label="Developer tools">
+      <p role="status">Loading developer tools…</p>
+    </main>
   );
 }

@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { ScrollArea } from '@house/ui';
 import { usePreferences } from '@house/editor-react';
 import { useWorkspace } from '@house/editor-react';
 import { scheduleCsv } from './export-project';
@@ -18,7 +19,9 @@ export function ExchangePreview(): ReactElement {
   return (
     <div className="exchange-preview">
       <small>{p.exportFormat.toUpperCase()} preview · first 2000 characters</small>
-      <pre>{text.slice(0, 2000)}</pre>
+      <ScrollArea className="exchange-text" aria-label="File preview" role="region">
+        <pre>{text.slice(0, 2000)}</pre>
+      </ScrollArea>
     </div>
   );
 }

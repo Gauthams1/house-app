@@ -71,6 +71,9 @@
   font-size: 12px;
   line-height: 1.6;
 }
+.developer-list button[aria-current='true'] small {
+  color: var(--fg);
+}
 .developer-detail {
   min-width: 0;
   padding: 22px 0;
