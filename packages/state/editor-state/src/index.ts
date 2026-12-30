@@ -17,7 +17,7 @@ export function createEditorStore(): EnhancedStore<RootState> {
 }
 export type EditorStore = ReturnType<typeof createEditorStore>;
 export type AppDispatch = EditorStore['dispatch'];
-export { themeChanged, gridChanged, planTextChanged } from './ui-slice';
+export { themeChanged, gridChanged, dimensionsChanged } from './ui-slice';
 export { roomsAdapter } from './project-slice';
 
 export * from './workspace-slice';

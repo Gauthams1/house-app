@@ -4,7 +4,7 @@ import type { Element } from '@house/editor-state';
 import type { Box } from '@house/project-model';
 import {
   useEditorDispatch,
-  usePlanText,
+  usePlanParts,
   usePreferences,
   useWorkspace,
 } from '@house/editor-react';
@@ -82,7 +82,7 @@ function usePlaced(
   held: FigureKey | undefined,
 ): PlacedString[] {
   const preferences = usePreferences();
-  const { names, dimensions } = usePlanText();
+  const { names, dimensions } = usePlanParts();
   const measured = useMemo(() => {
     const all = element ? elementFigures(element, floor) : [];
     const distances = all.filter(hasDistance);

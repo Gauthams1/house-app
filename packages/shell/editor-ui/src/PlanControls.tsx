@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
-import { useEditorDispatch, usePlanText } from '@house/editor-react';
-import { planTextChanged } from '@house/editor-state';
+import { useEditorDispatch, usePlanParts, usePreferences } from '@house/editor-react';
+import { dimensionsChanged, preferencesChanged } from '@house/editor-state';
 import { ZOOM } from '@house/plan-view';
 import type { PlanCamera } from '@house/plan-view';
 import { Button, IconButton } from '@house/ui';
@@ -62,9 +62,10 @@ function Zoom({ camera }: Props): ReactElement {
     </>
   );
 }
-/** Names and dimensions on the plan. The choice stays on this device. */
+/** Names and dimensions on the plan. Names are the choice from Settings; both stay on this device. */
 function TextSwitches(): ReactElement {
-  const { names, dimensions } = usePlanText();
+  const { names, dimensions } = usePlanParts();
+  const preferences = usePreferences();
   const dispatch = useEditorDispatch();
   return (
     <>
@@ -74,7 +75,7 @@ function TextSwitches(): ReactElement {
         title="Show room names"
         aria-pressed={names}
         onClick={(): void => {
-          dispatch(planTextChanged({ names: !names }));
+          dispatch(preferencesChanged({ ...preferences, showLabels: !names }));
         }}
       />
       <StripButton
@@ -83,7 +84,7 @@ function TextSwitches(): ReactElement {
         title="Show dimensions"
         aria-pressed={dimensions}
         onClick={(): void => {
-          dispatch(planTextChanged({ dimensions: !dimensions }));
+          dispatch(dimensionsChanged(!dimensions));
         }}
       />
     </>

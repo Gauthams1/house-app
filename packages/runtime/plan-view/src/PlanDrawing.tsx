@@ -4,7 +4,7 @@ import type { Element } from '@house/editor-state';
 import type { Box } from '@house/project-model';
 import {
   useLevelName,
-  usePlanText,
+  usePlanParts,
   usePreferences,
   useWorkspace,
 } from '@house/editor-react';
@@ -33,7 +33,7 @@ export function PlanDrawing({
   avoid,
 }: Props): ReactElement {
   const { width, height } = view.size;
-  const { names, dimensions } = usePlanText();
+  const { names, dimensions } = usePlanParts();
   const { building, elements: all, activeLevel } = useWorkspace();
   const prefix = useId();
   return (
