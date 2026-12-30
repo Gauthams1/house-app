@@ -1,46 +1,44 @@
 import type { ReactElement } from 'react';
+import type { Box } from '@house/project-model';
 import type { Element } from '@house/editor-state';
-import { areaLabel, usePreferences } from '@house/editor-react';
-import { planBounds } from '../plan-bounds';
-import { toScreen } from '../plan-camera';
+import { usePreferences } from '@house/editor-react';
 import type { PlanView } from '../plan-camera';
 import { floorFinish } from '../shapes/floor-finish';
-import { LINE, roomLabel } from './room-label';
+import { labelsClearOf, ROW } from './floor-labels';
+import type { KeyEntry } from './floor-labels';
+import { LINE } from './room-label';
 import type { RoomLabel } from './room-label';
 interface Props {
   elements: Element[];
   view: PlanView;
   selected?: string;
+  /** Boxes in pixels that names must not cover. */
+  avoid?: Box[] | undefined;
 }
 /** Room names stand on clear floor. A room too full for its name shows a mark and a key. */
-export function PlanRoomLabels({ elements, view, selected }: Props): ReactElement | null {
+export function PlanRoomLabels({
+  elements,
+  view,
+  selected,
+  avoid = [],
+}: Props): ReactElement {
   const preferences = usePreferences();
-  if (!preferences.showLabels) return null;
-  const area = (e: Element): string => areaLabel(e.width * e.depth, preferences);
-  const labels = elements
-    .filter((e): boolean => e.kind === 'room')
-    .map((room) => ({ room, label: roomLabel(room, elements, view, area(room)) }));
-  const marked = labels.filter((l) => l.label?.mark).map((l) => l.room);
+  const { rooms, key } = labelsClearOf({ elements, view, preferences }, avoid);
   return (
     <g className="plan-labels">
-      {labels.map(
-        ({ room, label }) =>
-          label && (
-            <g
-              key={room.id}
-              className={`on-${room.id === selected ? 'live' : floorFinish(room.material)}`}
-            >
-              <RoomName label={label} />
-            </g>
-          ),
-      )}
-      <RoomKey
-        entries={marked.map((e) => ({ id: e.id, text: `${e.name}  ${area(e)}` }))}
-        elements={elements}
-        view={view}
-      />
+      {rooms.map((label) => (
+        <g key={label.id} className={`on-${under(label.id, elements, selected)}`}>
+          <RoomName label={label} />
+        </g>
+      ))}
+      {key.length > 0 && <RoomKey entries={key} />}
     </g>
   );
+}
+/** What lies behind a name; the edge around its letters takes that colour. */
+function under(id: string, elements: Element[], selected: string | undefined): string {
+  if (id === selected) return 'live';
+  return floorFinish(elements.find((e): boolean => e.id === id)?.material ?? '');
 }
 function RoomName({ label }: { label: RoomLabel }): ReactElement {
   const { x, y, lines, area, mark } = label;
@@ -61,31 +59,13 @@ function RoomName({ label }: { label: RoomLabel }): ReactElement {
     </>
   );
 }
-interface Entry {
-  id: string;
-  text: string;
-}
-const MOST_KEYS = 6;
-const ROW = 17;
-/** One line under the house. Far out, too many rooms are marks for a key to help. */
-function RoomKey({
-  entries,
-  elements,
-  view,
-}: Props & { entries: Entry[] }): ReactElement | null {
-  if (!entries.length || entries.length > MOST_KEYS) return null;
-  const { minX, minY, width, depth } = planBounds(elements);
-  const corner = toScreen(view, { x: minX, y: minY + depth });
-  const right = toScreen(view, { x: minX + width, y: minY }).x;
+function RoomKey({ entries }: { entries: KeyEntry[] }): ReactElement {
   return (
-    <g
-      className="key"
-      transform={`translate(${String(corner.x)} ${String(corner.y + 26)})`}
-    >
-      {placed(entries, right - corner.x).map(({ id, text, x, row, length }) => (
-        <g key={id} transform={`translate(${String(x)} ${String(row * ROW)})`}>
-          <rect x={-5} y={-12.5} width={length - 8} height={ROW} />
-          <text>
+    <g className="key">
+      {entries.map(({ id, text, x, y, right }) => (
+        <g key={id} transform={`translate(${String(x)} ${String(y)})`}>
+          <rect x={-5} width={right - x} height={ROW} />
+          <text y={12.5}>
             <tspan className="mark">{id}</tspan>
             <tspan dx={6}>{text}</tspan>
           </text>
@@ -93,20 +73,4 @@ function RoomKey({
       ))}
     </g>
   );
-}
-interface Placed extends Entry {
-  x: number;
-  row: number;
-  length: number;
-}
-/** Sets entries side by side and starts a new row when the house is too narrow. */
-function placed(entries: Entry[], width: number): Placed[] {
-  let [x, row] = [0, 0];
-  return entries.map((entry) => {
-    const length = (entry.id.length + entry.text.length) * 6.2 + 24;
-    if (x > 0 && x + length > width) [x, row] = [0, row + 1];
-    const at = { ...entry, x, row, length };
-    x += length;
-    return at;
-  });
 }

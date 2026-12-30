@@ -41,7 +41,7 @@ export function roomNames(
   const view = screenOf(paper);
   const named = elements
     .filter((e): boolean => e.kind === 'room')
-    .map((room) => ({ room, label: roomLabel(room, elements, view, area(room)) }));
+    .map((room) => ({ room, label: roomLabel(room, area(room), { elements, view }) }));
   const labels = named.flatMap(({ label }) => (label ? [placed(label, paper)] : []));
   return {
     marks: labels.map((l) => l.text),

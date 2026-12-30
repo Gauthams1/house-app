@@ -1,34 +1,40 @@
 import { useId } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 import type { Element } from '@house/editor-state';
-import { useLevelName, usePreferences, useWorkspace } from '@house/editor-react';
-import { NorthArrow, ScaleBar, SelectionTag } from './annotations/DrawingAids';
+import type { Box } from '@house/project-model';
+import {
+  useLevelName,
+  usePlanText,
+  usePreferences,
+  useWorkspace,
+} from '@house/editor-react';
+import { NorthArrow, ScaleBar } from './annotations/DrawingAids';
 import { PlanDimensions } from './annotations/PlanDimensions';
 import { PlanRoomLabels } from './annotations/PlanRoomLabels';
 import { ArrivalDrawing } from './ArrivalDrawing';
-import { planBounds } from './plan-bounds';
 import { isDetailed, pixelsPerMetre, UNITS, viewTransform } from './plan-camera';
 import type { PlanView } from './plan-camera';
-import { planEvents } from './plan-events';
-import type { PlanActions } from './plan-events';
 import { PlanLayers } from './PlanLayers';
 import { FloorPatterns } from './shapes/FloorPatterns';
 import { SiteDrawing } from './SiteDrawing';
-interface Props extends PlanActions {
+interface Props {
   elements: Element[];
   selected: string;
   view: PlanView;
+  /** Boxes over the drawing, in pixels, that no text may cover, and what is selected. */
+  figures?: Box[] | undefined;
+  avoid?: Box[] | undefined;
 }
 export function PlanDrawing({
   elements,
   selected,
   view,
-  ...actions
+  figures,
+  avoid,
 }: Props): ReactElement {
   const { width, height } = view.size;
-  const { showLabels } = usePreferences();
+  const { names, dimensions } = usePlanText();
   const { building, elements: all, activeLevel } = useWorkspace();
-  const chosen = elements.find((e): boolean => e.id === selected);
   const prefix = useId();
   return (
     <svg
@@ -38,11 +44,7 @@ export function PlanDrawing({
       {...drawingScale(view)}
     >
       <FloorPatterns prefix={prefix} />
-      <g
-        data-model-space
-        transform={viewTransform(view)}
-        {...planEvents(elements, actions)}
-      >
+      <g data-model-space transform={viewTransform(view)}>
         {building && <SiteDrawing building={building} />}
         <ArrivalDrawing elements={all} level={activeLevel} building={building} />
         <PlanLayers
@@ -50,19 +52,12 @@ export function PlanDrawing({
           building={building}
           selected={selected}
           prefix={prefix}
-          interactive
+          format={usePreferences()}
         />
       </g>
       <g className="plan-annotations">
-        <PlanDimensions elements={elements} view={view} />
-        <PlanRoomLabels elements={elements} view={view} selected={selected} />
-        {showLabels && chosen && chosen.kind !== 'room' && (
-          <SelectionTag
-            element={chosen}
-            view={view}
-            houseTop={planBounds(elements).minY}
-          />
-        )}
+        {dimensions && <PlanDimensions elements={elements} view={view} avoid={figures} />}
+        {names && <PlanRoomLabels {...{ elements, view, selected, avoid }} />}
         <NorthArrow x={width - 30} y={42} />
         <ScaleBar view={view} />
       </g>

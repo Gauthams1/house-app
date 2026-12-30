@@ -1,0 +1,56 @@
+/* Measures of the selected element: white boxes on blue lines, in screen pixels. */
+.plan-figures,
+.plan-marks,
+.plan-figures > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.plan-figures > svg path {
+  fill: none;
+  stroke: var(--foam-line);
+  stroke-width: 1px;
+}
+.plan-figure {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 28px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--field);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px var(--foam-line),
+    2px 2px 0 var(--cast);
+  font: 600 13px / 18px var(--f-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  pointer-events: auto;
+}
+.plan-figure:hover {
+  box-shadow:
+    inset 0 0 0 2px var(--foam-line),
+    2px 2px 0 var(--cast);
+}
+.plan-figure:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+.plan-figure[aria-invalid='true'] {
+  background: var(--bad-wash);
+  box-shadow:
+    inset 0 0 0 2px var(--bad),
+    2px 2px 0 var(--cast);
+}
+span.plan-figure {
+  background: var(--tray);
+  box-shadow: inset 0 0 0 1px var(--foam-line);
+  pointer-events: none;
+}

@@ -1,8 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { useEditorSelection, useTimesShown } from '@house/editor-react';
-import type { Element } from '@house/editor-state';
-import { worldPoint } from '@house/project-model';
-import type { Point } from '@house/project-model';
+import { middle } from './geometry/footprint';
 import type { PlanCamera } from './usePlanCamera';
 /** Brings an element into view that was asked for by name: in Find, the model, the issues. */
 export function useReveal({ reveal }: Pick<PlanCamera, 'reveal'>): void {
@@ -29,10 +27,4 @@ function onceLaidOut(act: () => void): () => void {
   return (): void => {
     cancelAnimationFrame(frame);
   };
-}
-/** Furniture is placed by its centre, doors and windows by one jamb, the rest by a corner. */
-function middle(e: Element): Point {
-  if (e.kind === 'furniture') return { x: e.x, y: e.y };
-  const across = { x: e.width / 2, y: e.depth / 2 };
-  return worldPoint(e, e.opening ? { x: 0, y: e.width / 2 } : across);
 }

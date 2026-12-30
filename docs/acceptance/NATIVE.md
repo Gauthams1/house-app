@@ -27,7 +27,7 @@ skips the build step when the output is already fresh.
 
 | Scenario         | Asserts on the saved four-level house (`test mcp`)                                                                                                                     |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plan-gestures`  | Plain drag leaves the model alone; ⌘-drag shows the live readout and commits one undo entry; Undo restores exactly; Escape cancels; a room carries its hosted doorways |
+| `plan-gestures`  | Plain drag leaves the model alone; ⌘-drag shows the live figures and commits one undo entry; Undo restores exactly; Escape cancels; a room carries its hosted doorways |
 | `gestures-3d`    | Orbit does not edit; ⌘-drag of Car 1 shows the readout, commits one entry, Undo restores; Escape cancels                                                               |
 | `field-errors`   | Plot and object fields refuse bad input with the exact reason, restore the committed value, record nothing, move focus on; Escape restores text                        |
 | `keyboard-focus` | Keyboard-only Trash flow (menu → confirmation on Cancel → Escape returns focus, nothing deleted); ⌘] and ⌘[ change floor                                               |

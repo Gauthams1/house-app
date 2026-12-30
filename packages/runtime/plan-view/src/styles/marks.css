@@ -1,0 +1,48 @@
+/* Over the plan, in screen pixels: where the keyboard is, corners of a room, guides. */
+.plan-surface:focus {
+  outline: none;
+}
+.plan-surface:focus-visible:not([data-by='pointer'])::after {
+  content: '';
+  position: absolute;
+  inset: 5px 0 0 5px;
+  border: 2px solid var(--ink);
+  pointer-events: none;
+}
+.plan-surface[data-drag='pan'],
+.plan-surface[data-drag='pan'] .plan-element {
+  cursor: grabbing;
+}
+.plan-surface[data-drag='carry'],
+.plan-surface[data-drag='carry'] .plan-element {
+  cursor: move;
+}
+.plan-marks path {
+  fill: none;
+}
+.plan-marks .corners {
+  stroke: var(--plan-live-line, var(--foam-line));
+  stroke-width: 5px;
+}
+.plan-marks .guide {
+  stroke: var(--foam-line);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+}
+.plan-marks .refused {
+  fill: var(--bad);
+  fill-opacity: 0.18;
+  stroke: var(--bad);
+  stroke-width: 2px;
+}
+/* Two lines, light and dark: the ring shows on wood, on tiles and on blue foam. */
+.plan-marks .ring-edge {
+  stroke: var(--field);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.plan-marks .ring {
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}

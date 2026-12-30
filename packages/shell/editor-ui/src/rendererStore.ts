@@ -11,6 +11,7 @@ import {
   createEditorStore,
   themeChanged,
   gridChanged,
+  planTextChanged,
   preferencesChanged,
   projectFileOpened,
   workspacePolicyChanged,
@@ -28,7 +29,12 @@ function hydrate(store: EditorStore): void {
   try {
     const theme = localStorage.getItem('house-desktop-appearance');
     if (theme === 'light' || theme === 'dark') store.dispatch(themeChanged(theme));
-    store.dispatch(gridChanged(localStorage.getItem('house-desktop-grid') !== 'false'));
+    const isOn = (name: string): boolean =>
+      localStorage.getItem(`house-desktop-${name}`) !== 'false';
+    store.dispatch(gridChanged(isOn('grid')));
+    store.dispatch(
+      planTextChanged({ names: isOn('names'), dimensions: isOn('dimensions') }),
+    );
     store.dispatch(preferencesChanged(readPreferences()));
     hydrateProjects(store);
   } catch {
@@ -124,4 +130,6 @@ function persistPreferences(store: EditorStore): void {
   localStorage.setItem('house-preferences', JSON.stringify(state.preferences));
   localStorage.setItem('house-desktop-appearance', state.ui.theme);
   localStorage.setItem('house-desktop-grid', String(state.ui.showGrid));
+  localStorage.setItem('house-desktop-names', String(state.ui.planText.names));
+  localStorage.setItem('house-desktop-dimensions', String(state.ui.planText.dimensions));
 }

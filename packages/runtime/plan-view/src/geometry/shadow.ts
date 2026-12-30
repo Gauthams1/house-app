@@ -3,6 +3,7 @@ import { worldPoint } from '@house/project-model';
 import type { Point } from '@house/scene';
 import { UNITS } from '../plan-camera';
 import { planSymbol } from '../symbols/symbol-kind';
+import { footprint } from './footprint';
 import { objectHeight, shownHeight } from './object-height';
 import { outlinePoints } from './outline-points';
 /** One sun, from the top left: a metre of height throws this much shadow, right and down. */
@@ -21,6 +22,7 @@ export function castShadow(outline: Point[], height: number): string {
   });
   return [outline, ...swept].map(closedPath).join('');
 }
+export { footprint as cornersOf } from './footprint';
 export function closedPath(points: Point[]): string {
   return `M${points.map((p): string => `${units(p.x)} ${units(p.y)}`).join('L')}z`;
 }
@@ -44,16 +46,7 @@ export function symbolOutlines(e: Element, d: string): Point[][] {
 }
 /** Shadow of a post, a guard or a garden wall. */
 export function postShadow(e: Element): string {
-  return castShadow(cornersOf(e), shownHeight(e));
-}
-/** Corners of an element that is placed by its first corner, clockwise. */
-export function cornersOf(e: Element): Point[] {
-  return [
-    { x: 0, y: 0 },
-    { x: e.width, y: 0 },
-    { x: e.width, y: e.depth },
-    { x: 0, y: e.depth },
-  ].map((p) => worldPoint(e, p));
+  return castShadow(footprint(e), shownHeight(e));
 }
 /** Shadow of a tree, at its full height. */
 export function plantShadow(e: Element): string {

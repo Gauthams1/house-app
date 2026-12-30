@@ -12,6 +12,7 @@
 @import './home/shelf.css';
 @import './home/dialogs.css';
 @import './projects/file-controls.css';
+@import './canvas.css';
 @import '@house/plan-view/styles.css';
 @import '@house/project-browser/styles.css';
 @import '@house/properties-panel/styles.css';

@@ -16,6 +16,9 @@ export async function point(client, selector) {
   if (!found) throw new Error(`Missing element: ${selector}`);
   return found;
 }
+export function countOf(client, selector) {
+  return client.evaluate(`document.querySelectorAll(${json(selector)}).length`);
+}
 export async function clickSelector(client, selector, modifiers = 0) {
   await click(client, await point(client, selector), modifiers);
 }

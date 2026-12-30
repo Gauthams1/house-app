@@ -58,47 +58,18 @@
   display: grid;
   gap: 12px;
 }
-/* The drawings */
-.canvas {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-  background: var(--table);
-  overflow: hidden;
-}
-.plan-surface {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-}
-.plan-surface > .plan {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.drawing-strip :is(.selection-tools, .three-toolbar, .zoom, .building-view-control) {
+/* The 3D view */
+.drawing-strip :is(.three-toolbar, .building-view-control) {
   display: flex;
   flex: none;
   align-items: center;
   gap: 2px;
   white-space: nowrap;
 }
-.drawing-strip .selection-tools > span {
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.drawing-strip :is(.selection-tools, .three-toolbar, .zoom) button,
-.drawing-strip .fit-plot {
+.drawing-strip .three-toolbar button {
   padding: 0 8px;
 }
-.drawing-strip
-  :is(.selection-tools, .three-toolbar, .zoom)
-  button:not([aria-pressed='true']),
-.drawing-strip .fit-plot {
+.drawing-strip .three-toolbar button:not([aria-pressed='true']) {
   background: none;
 }
 .drawing-strip .building-view-control select {

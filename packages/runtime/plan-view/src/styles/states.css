@@ -2,11 +2,6 @@
 .plan-element:hover :is(.body, .frame, .leaf, .above, .below, .opening) {
   stroke: var(--plan-live-line);
 }
-.plan-element:focus-visible
-  :is(.body, .frame, .leaf, .above, .below, .opening, .surface, .floor) {
-  stroke: var(--focus);
-  stroke-width: 2.5px;
-}
 .plan-element.selected :is(.body, .frame, .below, .opening, .gate, .surface, .cut) {
   fill: var(--plan-live);
   stroke: var(--plan-live-line);

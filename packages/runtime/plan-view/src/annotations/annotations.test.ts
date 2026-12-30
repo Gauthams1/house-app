@@ -74,7 +74,7 @@ it('leaves out a measure that has no space for its text', () => {
 it('drops detail step by step as a room gets smaller on screen', () => {
   const bedroom = room('G2', 'Parents bedroom', [0, 0, 4, 3]);
   const at = (zoom: number): Label =>
-    roomLabel(bedroom, [bedroom], view({ zoom }), '12.0 m²');
+    roomLabel(bedroom, '12.0 m²', { elements: [bedroom], view: view({ zoom }) });
   expect(at(1)).toMatchObject({
     lines: ['Parents bedroom'],
     area: '12.0 m²',
@@ -94,7 +94,7 @@ it('never prints a name wider than the clear floor it stands on', () => {
   };
   for (const zoom of [0.5, 1, 2, 4]) {
     const v = view({ zoom });
-    const label = roomLabel(bath, [bath, wc], v, '4.8 m²');
+    const label = roomLabel(bath, '4.8 m²', { elements: [bath, wc], view: v });
     if (!label || label.mark) continue;
     expect(textSize(label).width).toBeLessThanOrEqual(2.4 * 61 * zoom);
   }

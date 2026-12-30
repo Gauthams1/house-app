@@ -44,6 +44,21 @@ export function clearFloor(room: Element, elements: Element[]): ClearFloor {
   cache.set(room, { objects, floor });
   return floor;
 }
+/** What stays free of these rectangles when other boxes are laid on them. */
+export function without(free: Box[], taken: Box[]): Box[] {
+  let left = free;
+  for (const box of taken) left = left.flatMap((b) => around(b, box));
+  return left;
+}
+function around(b: Box, box: Box): Box[] {
+  if (!overlaps(b, box)) return [b];
+  return [
+    { ...b, right: box.x },
+    { ...b, x: box.right },
+    { ...b, bottom: box.y },
+    { ...b, y: box.bottom },
+  ].filter((part): boolean => part.right > part.x && part.bottom > part.y);
+}
 /** Place for text of this size that is closest to the middle of the room, if any. */
 export function nearestSpot(room: Box, boxes: Box[], text: Size): Point | undefined {
   const middle = { x: (room.x + room.right) / 2, y: (room.y + room.bottom) / 2 };
@@ -63,7 +78,8 @@ export function nearestSpot(room: Box, boxes: Box[], text: Size): Point | undefi
 function within(target: number, low: number, high: number): number {
   return Math.min(high, Math.max(low, target));
 }
-function sameItems(a: Element[], b: Element[]): boolean {
+/** Lists of the very same objects: whatever was worked out from one holds for the other. */
+export function sameItems(a: Element[], b: Element[]): boolean {
   return a.length === b.length && a.every((e, i): boolean => e === b[i]);
 }
 function search(room: Element, area: Box, objects: Box[]): Box[] {
@@ -86,7 +102,7 @@ function contains(outer: Box, inner: Box): boolean {
 function inset(box: Box, by: number): Box {
   return { x: box.x + by, y: box.y + by, right: box.right - by, bottom: box.bottom - by };
 }
-function overlaps(a: Box, b: Box): boolean {
+export function overlaps(a: Box, b: Box): boolean {
   return a.right > b.x && a.x < b.right && a.bottom > b.y && a.y < b.bottom;
 }
 const solidKinds = ['furniture', 'stair', 'ramp', 'void', 'door'];

@@ -7,20 +7,21 @@ import { layerOf } from './shapes/plan-layer';
 import { isPlant } from './symbols/symbol-kind';
 interface Props extends ShapeProps {
   selected?: boolean;
-  /** Read-only drawings, such as project previews, leave out the button role. */
-  interactive?: boolean;
+  /** Name for people who hear the drawing. Drawings to look at only leave it out. */
+  label?: string | undefined;
 }
 /** One element in its own place. The drawing handles pointer and keyboard events for all. */
 export const PlanElement = memo(function PlanElement({
   selected = false,
-  interactive = false,
+  label,
   ...shape
 }: Props): ReactElement {
   const e = shape.element;
-  const button = interactive && {
+  // The arrow keys move the focus from element to element, not the Tab key.
+  const button = label && {
     role: 'button',
-    tabIndex: 0,
-    'aria-label': `Select ${e.id} ${e.name}`,
+    tabIndex: -1,
+    'aria-label': label,
     'aria-pressed': selected,
   };
   return (

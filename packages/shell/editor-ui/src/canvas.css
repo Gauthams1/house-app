@@ -1,0 +1,32 @@
+/* The plan fills the room above its strip and lies on the colour of the table. */
+.canvas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--table);
+  overflow: hidden;
+}
+.plan-surface {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.plan-surface > .plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.element-menu-name {
+  max-width: 320px;
+  color: var(--ink);
+  font: 600 13px/18px var(--f-name);
+}
+/* The other buttons stay where they are while the number changes. */
+.zoom-percent {
+  min-width: 52px;
+  padding-inline: 4px;
+  font-variant-numeric: tabular-nums;
+}

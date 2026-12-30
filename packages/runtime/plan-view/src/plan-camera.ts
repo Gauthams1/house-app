@@ -45,6 +45,12 @@ export function toScreen(view: PlanView, point: Pan): Pan {
     y: size.height / 2 + pan.y + (point.y - frame.minY - frame.depth / 2) * scale,
   };
 }
+/** The place in metres that is drawn at a screen position. */
+export function toPlot(view: PlanView, { x, y }: Pan): Pan {
+  const zero = toScreen(view, { x: 0, y: 0 });
+  const scale = pixelsPerMetre(view);
+  return { x: (x - zero.x) / scale, y: (y - zero.y) / scale };
+}
 export function viewTransform(view: PlanView): string {
   const { x, y } = toScreen(view, { x: 0, y: 0 });
   return `translate(${String(x)} ${String(y)}) scale(${String(viewScale(view))})`;

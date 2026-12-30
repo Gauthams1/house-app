@@ -2,6 +2,8 @@ import { META, drag, press } from '../input.mjs';
 import { changedIds, scenario } from '../scenario.mjs';
 import {
   activeProject,
+  clickSelector,
+  countOf,
   clickUndo,
   openProject,
   pageText,
@@ -10,8 +12,9 @@ import {
   undoSnapshots,
   viewState,
 } from '../ui.mjs';
-const car = 'g.plan-element[aria-label="Select F1 Car 1"]';
-const room = 'g.plan-element[aria-label="Select R5 Living and dining"]';
+const car = 'g.plan-element[data-id="F1"]';
+const room = 'g.plan-element[data-id="R5"]';
+const carried = 'Release to set it down. Escape puts it back.';
 async function openInPlan({ client, rec, memo }) {
   await openProject(client, 'test mcp');
   await showView(client, 'Plan');
@@ -19,6 +22,8 @@ async function openInPlan({ client, rec, memo }) {
     floor: 'Ground floor',
     threeD: false,
   });
+  // The cars stand in front of the house: show the whole plot.
+  await clickSelector(client, 'button[title="Fit plot"]');
   memo.start = await activeProject(client);
   rec.check('starts with no undo entries', await undoSnapshots(client), 0);
 }
@@ -35,20 +40,17 @@ async function plainDragNavigates({ client, rec, memo }) {
 async function modifierDragMoves({ client, rec, memo }) {
   const from = await point(client, car);
   const to = { x: from.x + 90, y: from.y + 50 };
-  const readout = () =>
-    pageText(client, 'Car 1 · X [\\d.-]+ / Y [\\d.-]+ m · Escape cancels');
   await drag(client, {
     from,
     to,
     modifiers: META,
     beforeRelease: async () => {
-      memo.readout = await readout();
+      memo.hint = await pageText(client, carried);
+      memo.figures = await countOf(client, '.plan-figure');
     },
   });
-  rec.truthy(
-    'shows the live move readout with Escape hint',
-    memo.readout.includes('Escape cancels'),
-  );
+  rec.check('says how to end the move while the car is carried', memo.hint, carried);
+  rec.truthy('shows its distances on the way', memo.figures > 0);
   const moved = (await activeProject(client)).elements.F1;
   rec.truthy('the car moved', moved.x !== memo.start.elements.F1.x);
   rec.check('the gesture is one undo entry', await undoSnapshots(client), 1);
@@ -77,10 +79,7 @@ async function escapeCancels({ client, rec, memo }) {
     memo.start.elements.F1,
   );
   rec.check('Escape records nothing', await undoSnapshots(client), 0);
-  rec.truthy(
-    'reports the cancelled move',
-    (await pageText(client, 'Move canceled.')).length > 0,
-  );
+  rec.check('the move is over', await pageText(client, carried), '');
 }
 async function roomCarriesOpenings({ client, rec, memo }) {
   const from = await point(client, room);

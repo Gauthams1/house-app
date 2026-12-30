@@ -1,9 +1,10 @@
 import { memo, useMemo } from 'react';
 import type { ReactElement } from 'react';
-import type { Element } from '@house/editor-state';
+import type { Element, Preferences } from '@house/editor-state';
 import { worldPoint } from '@house/project-model';
 import type { Building } from '@house/project-model';
 import { thicknessAt, wallRuns } from './geometry/wall-runs';
+import { elementLabel } from './keyboard/element-label';
 import { PlanElement } from './PlanElement';
 import { PlanWalls } from './PlanWalls';
 import { planLayers } from './shapes/plan-layer';
@@ -12,7 +13,8 @@ interface Props {
   elements: Element[];
   building: Building | undefined;
   selected?: string;
-  interactive?: boolean;
+  /** How measures are written in the names of the elements. Without it, they have none. */
+  format?: Preferences | undefined;
   prefix?: string;
 }
 /** The house itself, in model units. Panning and zooming never render this again. */
@@ -20,7 +22,7 @@ export const PlanLayers = memo(function PlanLayers({
   elements,
   building,
   selected = '',
-  interactive = false,
+  format,
   prefix = '',
 }: Props): ReactElement {
   const runs = useMemo(() => wallRuns(elements), [elements]);
@@ -32,7 +34,7 @@ export const PlanLayers = memo(function PlanLayers({
       building={building}
       prefix={prefix}
       selected={e.id === selected}
-      interactive={interactive}
+      label={format && elementLabel(e, format)}
       thickness={
         e.kind === 'window'
           ? thicknessAt(runs, worldPoint(e, { x: 0, y: e.width / 2 }))

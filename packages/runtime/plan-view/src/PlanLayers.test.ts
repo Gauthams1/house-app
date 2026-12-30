@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import { referenceVilla } from '@house/project-model';
+import { defaultPreferences, referenceVilla } from '@house/project-model';
 import { PlanLayers } from './PlanLayers';
 const file = referenceVilla('Villa');
 const ground = file.elements.filter((e) => (e.levelId ?? 'G') === 'G');
@@ -34,10 +34,12 @@ it('draws floors, then shadows, furniture, walls and doors on top of each other'
   expect(shades[1]).toBeGreaterThan(markup.lastIndexOf('plan-element room'));
   expect(shades[1]).toBeLessThan(at('plan-element furniture layer-object'));
 });
-it('offers elements as buttons only in the interactive drawing', () => {
+it('offers elements as buttons with name, kind and size only where they can be chosen', () => {
   expect(draw({})).not.toContain('role="button"');
-  const markup = draw({ interactive: true, selected: 'GL' });
+  const markup = draw({ format: defaultPreferences, selected: 'GL' });
   expect(markup.match(/role="button"/g)).toHaveLength(ground.length);
   expect(markup.match(/aria-pressed="true"/g)).toHaveLength(1);
+  expect(markup).toContain('aria-label="Bedroom 2 bed, furniture, 1.80 × 2.10 m"');
+  expect(markup).not.toContain('tabindex="0"');
   expect(markup).toContain('selected-outline');
 });

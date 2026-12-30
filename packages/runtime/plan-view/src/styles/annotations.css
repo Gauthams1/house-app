@@ -33,8 +33,7 @@
   font-variant-numeric: tabular-nums;
 }
 .plan-labels .name,
-.plan-labels .mark,
-.plan-annotations .selection-tag {
+.plan-labels .mark {
   font-size: 12px;
   font-weight: 600;
 }
@@ -47,9 +46,6 @@
 }
 .scale-bar text {
   text-anchor: end;
-}
-.plan-annotations .selection-tag {
-  fill: var(--plan-live-line);
 }
 .plan-dimensions .halo {
   fill: none;

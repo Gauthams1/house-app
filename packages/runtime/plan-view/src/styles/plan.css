@@ -3,6 +3,8 @@
 @import './states.css';
 @import './annotations.css';
 @import './model.css';
+@import './figures.css';
+@import './marks.css';
 /*
  * Colours of the drawing. The plan is a model cut open at 1.2 m and lit from the top left:
  * walls are the dark cut, floors and objects have the colour of what they are made of.

@@ -1,67 +1,53 @@
-import { CanvasFrame } from './CanvasFrame';
-import { useLevelName } from '@house/editor-react';
-import { CanvasOverlay } from './CanvasOverlay';
-import { useSelector } from 'react-redux';
-import type { RootState } from '@house/editor-state';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import type { ReactElement } from 'react';
-import { useVisibleWorkspace } from '@house/editor-react';
+import { useLevelName, useVisibleWorkspace } from '@house/editor-react';
 import {
-  PlanCanvasControls,
   PlanDrawing,
+  PlanFigures,
+  PlanMarks,
   usePlanCamera,
-  usePlanDrag,
-  usePlanPanWheel,
+  usePlanEditor,
   useReveal,
 } from '@house/plan-view';
-import { DrawingStrip } from '@house/workspace-shell';
+import { CanvasFrame } from './CanvasFrame';
+import { PlanStrip } from './PlanStrip';
 interface Props {
   selected: string;
   select: (id: string) => void;
 }
+/** The drawing is one stop for the Tab key; the arrow keys go on from there. */
+const drawing = {
+  role: 'application',
+  tabIndex: 0,
+  'aria-label':
+    'Drawing. Arrow keys go through the elements, Enter selects, Shift+F10 opens the menu.',
+};
 export function Canvas({ selected, select }: Props): ReactElement {
-  const drag = usePlanDrag(select);
-  const grid = useSelector((state: RootState): boolean => state.ui.showGrid);
-  const state = useVisibleWorkspace();
-  const [menu, setMenu] = useState(false);
   const surface = useRef<HTMLDivElement>(null);
-  const camera = usePlanCamera(surface, state);
+  const camera = usePlanCamera(surface, useVisibleWorkspace());
   useReveal(camera);
-  const panWheel = usePlanPanWheel(surface, camera);
-  function openMenu(id: string): void {
-    select(id);
-    setMenu(true);
-  }
+  const editor = usePlanEditor({ surface, camera, selected, select });
+  const { elements, figures, marked, held } = editor;
+  const shown = { elements, selected: editor.selected?.id ?? '', view: camera };
   return (
-    <CanvasFrame
-      grid={grid}
-      title={`${useLevelName()} canvas`}
-      open={menu}
-      change={setMenu}
-    >
-      <div
-        className="plan-surface"
-        ref={surface}
-        onPointerDown={panWheel.down}
-        onPointerMove={panWheel.move}
-        onPointerUp={panWheel.up}
-        onPointerCancel={panWheel.up}
+    <>
+      <CanvasFrame
+        title={`${useLevelName()} canvas`}
+        element={editor.selected}
+        turn={editor.turn}
       >
-        <PlanDrawing
-          elements={drag.preview ?? state.elements}
-          selected={selected}
-          select={select}
-          menu={openMenu}
-          view={camera}
-          drag={drag}
-        />
-      </div>
-      <DrawingStrip
-        lead={<CanvasOverlay selected={selected} menu={menu} setMenu={setMenu} />}
-        hint={drag.message}
-      >
-        <PlanCanvasControls camera={camera} />
-      </DrawingStrip>
-    </CanvasFrame>
+        <div className="plan-surface" ref={surface} {...drawing} {...editor.events}>
+          <PlanDrawing {...shown} figures={figures.boxes} avoid={editor.avoid} />
+          <PlanMarks view={camera} {...{ marked, held }} selected={editor.selected} />
+          <PlanFigures
+            figures={figures}
+            leave={(): void => {
+              surface.current?.focus({ preventScroll: true });
+            }}
+          />
+        </div>
+      </CanvasFrame>
+      <PlanStrip camera={camera} situation={editor.situation} />
+    </>
   );
 }

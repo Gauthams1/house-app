@@ -3,6 +3,7 @@ import { explicitWallParts, wallPoint, worldPoint } from '@house/project-model';
 import type { WallPart } from '@house/project-model';
 import { ownedWallParts } from '@house/scene';
 import type { Point } from '@house/scene';
+import { sameItems } from './clear-floor';
 /** A plan shows the building cut open at this height above the floor, in metres. */
 export const CUT_HEIGHT = 1.2;
 const EPSILON = 1e-4;
@@ -16,12 +17,25 @@ export interface WallRun {
   /** Height above the floor of what is left below the cut, in metres. */
   top: number;
 }
-/** Uses the same wall ownership and thickness as the 3D model, so both views agree. */
+const known = new WeakMap<Element, { parts: Element[]; runs: WallRun[] }>();
+/**
+ * Uses the same wall ownership and thickness as the 3D model, so both views agree.
+ * Returns the same list again while only furniture or the garden changes.
+ */
 export function wallRuns(elements: Element[]): WallRun[] {
-  return elements.flatMap((e): WallRun[] => {
-    if (e.kind === 'room') return roomRuns(e, elements);
-    return e.architecture?.type === 'wall' ? explicitRuns(e, elements) : [];
+  const parts = elements.filter(
+    (e): boolean => e.kind === 'room' || !!e.opening || e.architecture?.type === 'wall',
+  );
+  const [first] = parts;
+  if (!first) return [];
+  const last = known.get(first);
+  if (last && sameItems(last.parts, parts)) return last.runs;
+  const runs = parts.flatMap((e): WallRun[] => {
+    if (e.kind === 'room') return roomRuns(e, parts);
+    return e.architecture?.type === 'wall' ? explicitRuns(e, parts) : [];
   });
+  known.set(first, { parts, runs });
+  return runs;
 }
 function roomRuns(room: Element, elements: Element[]): WallRun[] {
   return cut(ownedWallParts(room, elements)).map((p): WallRun => {
