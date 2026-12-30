@@ -71,6 +71,15 @@ it('leaves basements in the ground when the house stands on its plot', () => {
   const levels = storeys(elements, building, { site: true });
   expect(levels.map((l) => l.id)).toEqual(['G', 'L1']);
 });
+it('keeps the doors and windows of all four sides without the plot', () => {
+  const ids = new Set(elements.filter((e) => e.opening).map((e) => e.id));
+  const openings = (site: boolean): string[] => {
+    const floors = storeys(elements, building, { site, floors: ['G', 'L1'] });
+    const shown = floors.flatMap((l) => l.pieces).map((p) => p.id ?? '');
+    return shown.filter((id) => ids.has(id)).sort();
+  };
+  expect(openings(false)).toEqual(openings(true));
+});
 it('leaves the garden behind when the house is shown alone', () => {
   const agave = { ...sofa, id: 'P1', assetId: 'LAND-AGAVE-001', levelId: 'G' };
   const terrace = { ...agave, x: 11, y: 9.5 };

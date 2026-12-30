@@ -88,15 +88,18 @@ function storey(
   };
 }
 /** Without its plot a model keeps what stands on the house's own floors and slabs. */
-function withoutPlot(own: Element[]): Element[] {
+export function withoutPlot(own: Element[]): Element[] {
   const house = houseFootprint(own);
   const rooms = own.filter((e) => e.kind === 'room').map(objectBox);
   const indoors = (box: Footprint): boolean => rooms.some((r) => touches(box, r, -0.3));
-  return own.filter((e) => {
+  const kept = own.filter((e) => {
     const box = objectBox(e);
     if (onPlot(e) || !touches(box, house, -0.01)) return false;
     return !isPlant(e) || indoors(box);
   });
+  // A door or a window goes where its wall goes, whichever side of the house that is.
+  const ids = new Set(kept.map((e) => e.id));
+  return own.filter((e) => ids.has(e.opening?.roomId ?? e.id));
 }
 /** Ground covered by the rooms and the slabs that join them. */
 export function houseFootprint(elements: Element[]): Footprint {
