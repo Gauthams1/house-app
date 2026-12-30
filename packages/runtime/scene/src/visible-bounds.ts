@@ -3,6 +3,8 @@ import type { Group } from 'three';
 import type { BuildingView } from './views';
 export function visibleBounds(model: Group, view?: BuildingView): Box3 {
   const bounds = new Box3();
+  // Before the first render the groups still carry identity world matrices.
+  model.updateWorldMatrix(true, true);
   for (const group of model.children) {
     if (
       !group.visible ||

@@ -18,7 +18,7 @@ export function mountScene(
 ): MountedScene {
   const ctx = createScene(canvas);
   updateScene(ctx, state(), actions);
-  fitScene(ctx);
+  fitScene(ctx, state().buildingView);
   const stopEnvironment = environmentLight(ctx);
   const stop = animateScene(ctx);
   const unbind = bindPointer(ctx, state, actions);
