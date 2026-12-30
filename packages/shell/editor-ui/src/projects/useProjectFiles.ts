@@ -33,8 +33,8 @@ export function useProjectFiles(onOpened?: () => void): {
   }
   function backup(): void {
     void downloadHouseProject(currentProject(store)).then(
-      () => {
-        setMessage('Copy saved');
+      (saved) => {
+        setMessage(saved && 'Copy saved');
       },
       () => {
         setMessage('Could not save a copy');

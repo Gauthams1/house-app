@@ -72,8 +72,17 @@ export function changeProjectTrash(
   );
   if (closes) store.dispatch(projectFileOpened(noProject));
 }
-export function downloadFile(name: string, content: BlobPart, type: string): void {
+/**
+ * Offers a file. Gives its name when it is on the disk, and nothing when someone chose no
+ * place for it. A browser shows that itself.
+ */
+export function downloadFile(
+  name: string,
+  content: BlobPart,
+  type: string,
+): Promise<string> {
   const url = URL.createObjectURL(new Blob([content], { type }));
+  const saved = savedName(url, name);
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
@@ -81,12 +90,25 @@ export function downloadFile(name: string, content: BlobPart, type: string): voi
   setTimeout((): void => {
     URL.revokeObjectURL(url);
   }, 1000);
+  return saved;
+}
+function savedName(url: string, offered: string): Promise<string> {
+  const listen = window.houseDesktop?.onDownload;
+  if (!listen) return Promise.resolve(offered);
+  return new Promise((resolve, reject) => {
+    const stop = listen((end): void => {
+      if (end.url !== url) return;
+      stop();
+      if (end.state === 'interrupted') reject(new Error('The file is not on the disk.'));
+      else resolve(end.state === 'completed' ? end.name : '');
+    });
+  });
 }
 
-export async function downloadHouseProject(file: ProjectFile): Promise<void> {
+export async function downloadHouseProject(file: ProjectFile): Promise<string> {
   const bytes = await encodeHouseFile(JSON.stringify(file));
   const name = file.name.replace(/[^a-zA-Z0-9 _-]/g, '_');
-  downloadFile(`${name}.house`, bytes, 'application/octet-stream');
+  return downloadFile(`${name}.house`, bytes, 'application/octet-stream');
 }
 let stopTracking: (() => void) | undefined;
 interface ViewTracker {

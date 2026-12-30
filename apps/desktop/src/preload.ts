@@ -9,6 +9,7 @@ import {
 } from '@house/desktop-bridge';
 import type {
   DesktopBridge,
+  DownloadEnd,
   ConnectionStatus,
   UpdateInfo,
   DocumentationId,
@@ -29,6 +30,15 @@ const bridge: DesktopBridge = Object.freeze({
   files: projectFiles,
   syncApplication: async (text: string): Promise<void> => {
     await ipcRenderer.invoke('house:app-sync', text);
+  },
+  onDownload: (callback: (end: DownloadEnd) => void): (() => void) => {
+    const listener = (_event: unknown, end: DownloadEnd): void => {
+      callback(end);
+    };
+    ipcRenderer.on('house:download-end', listener);
+    return (): void => {
+      ipcRenderer.removeListener('house:download-end', listener);
+    };
   },
   acknowledgeApplication: async (text: string): Promise<void> => {
     await ipcRenderer.invoke('house:app-ack', text);

@@ -47,7 +47,8 @@ export interface SettingsServices {
   /** Earlier versions of all projects on this device. */
   storedVersions: () => { versions: number; projects: number };
   clearRecovery: () => void;
-  download: (name: string, content: BlobPart, type: string) => void;
+  /** Gives the name of the file when it is on the disk, and nothing without a place for it. */
+  download: (name: string, content: BlobPart, type: string) => Promise<string>;
   projects: () => SettingsProjectRef[];
   subscribeProjects: (listener: () => void) => () => void;
   projectId: () => string;

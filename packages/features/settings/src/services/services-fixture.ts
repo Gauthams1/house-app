@@ -21,7 +21,7 @@ export function servicesFixture(): SettingsServices {
     checkpoints: () => [],
     storedVersions: () => ({ versions: 0, projects: 0 }),
     clearRecovery: nothing,
-    download: nothing,
+    download: () => Promise.resolve(''),
     projects: () => [],
     subscribeProjects: () => nothing,
     projectId: () => 'fixture',

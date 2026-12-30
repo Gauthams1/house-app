@@ -47,12 +47,10 @@ function Diagnostics(): ReactElement {
           role: preferences.role,
           platform: window.houseDesktop?.platform ?? 'browser',
         };
-        download(
-          'house-diagnostics.json',
-          JSON.stringify(facts, null, 2),
-          'application/json',
-        );
-        notice.say('Diagnostics exported');
+        const text = JSON.stringify(facts, null, 2);
+        void download('house-diagnostics.json', text, 'application/json').then((name) => {
+          if (name) notice.say('Diagnostics exported');
+        });
       }}
     >
       Export diagnostics

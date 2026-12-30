@@ -67,8 +67,7 @@ function saveHere(store: EditorStore): void {
 async function downloadCopy(store: EditorStore): Promise<void> {
   const file = currentProject(store);
   try {
-    await downloadHouseProject(file);
-    notify(`${file.name}.house saved as a copy.`);
+    if (await downloadHouseProject(file)) notify(`${file.name}.house saved as a copy.`);
   } catch {
     notify("Home can't save a copy of this project.");
   }

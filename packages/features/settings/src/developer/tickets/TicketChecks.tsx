@@ -93,7 +93,7 @@ function Actions({ ticket, state }: ActionsProps): ReactElement {
   const { download } = useSettingsServices();
   const { record, original, blocked, reset } = state;
   function save(name: string, text: string): void {
-    download(`${ticket.id}-${name}.json`, text, 'application/json');
+    void download(`${ticket.id}-${name}.json`, text, 'application/json');
   }
   return (
     <div className="settings-line">

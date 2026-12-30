@@ -41,7 +41,7 @@ function Unreadable({ text }: { text: string }): ReactElement {
       <Button
         variant="outline"
         onClick={(): void => {
-          downloadFile('home-unreadable-data.txt', text, 'text/plain');
+          void downloadFile('home-unreadable-data.txt', text, 'text/plain');
         }}
       >
         Save a copy of the data

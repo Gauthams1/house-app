@@ -15,9 +15,11 @@ import {
 import { environmentData } from './environment-assets';
 import { modelData } from './model-assets';
 import { checkUpdates, openRelease } from './update-service';
-import { ipcMain } from 'electron';
+import { ipcMain, session } from 'electron';
 import type { IpcMainInvokeEvent, Session } from 'electron';
+import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { DownloadEnd } from '@house/desktop-bridge';
 import {
   connectionStatus,
   startConnection,
@@ -38,7 +40,18 @@ function register(channel: string, handler: (value: unknown) => unknown): void {
     return handler(value);
   });
 }
+/** The page says that a file is exported when it is on the disk, not when it is offered. */
+function followDownloads(): void {
+  session.defaultSession.on('will-download', (_event, item, page): void => {
+    item.once('done', (_done, state): void => {
+      const name = basename(item.getSavePath());
+      const end: DownloadEnd = { url: item.getURL(), name, state };
+      if (!page.isDestroyed()) page.send('house:download-end', end);
+    });
+  });
+}
 export function installConnectionIpc(): void {
+  followDownloads();
   installExternalIpc();
   installProjectFileIpc(register);
   register('house:connection-status', connectionStatus);

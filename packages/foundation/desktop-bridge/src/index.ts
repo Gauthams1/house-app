@@ -24,8 +24,17 @@ export interface UpdateInfo {
   version: string;
   releaseURL: string;
 }
+/** What became of a file that the page made. */
+export interface DownloadEnd {
+  url: string;
+  /** What it is called on the disk. */
+  name: string;
+  state: 'completed' | 'cancelled' | 'interrupted';
+}
 export interface DesktopBridge {
   files?: ProjectFileBridge;
+  /** Tells when such a file is on the disk, and when someone chose no place for it. */
+  onDownload?: (callback: (end: DownloadEnd) => void) => () => void;
   syncApplication: (text: string) => Promise<void>;
   acknowledgeApplication: (text: string) => Promise<void>;
   onApplicationCommand: (callback: (text: string) => void) => () => void;

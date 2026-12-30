@@ -16,7 +16,7 @@ export function UnreadableRecoveryPanel(): ReactElement | null {
       <Button
         type="button"
         onClick={(): void => {
-          downloadFile('home-unreadable-data.txt', raw, 'text/plain');
+          void downloadFile('home-unreadable-data.txt', raw, 'text/plain');
         }}
       >
         Save a copy of the data
