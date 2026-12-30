@@ -146,3 +146,23 @@ it('gives a file to the last project that was saved to it', async () => {
   expect(await chooseProjectFile()).toMatchObject({ projectId: 'p2', text: second });
   expect(boundFile('p1')).toBeNull();
 });
+it('saves over a file that was changed outside only once someone knows', async () => {
+  const path = join(directory, 'House.house');
+  const save = (more = {}): ReturnType<typeof saveBoundProject> =>
+    saveBoundProject({ projectId: 'p1', text: first, mode: 'save', ...more });
+  dialogs.save.mockResolvedValue({ canceled: false, filePath: path });
+  await save();
+  await writeFile(path, second);
+  await expect(save()).rejects.toThrow('House.house was changed outside Home.');
+  expect(await readProjectFile(path)).toBe(second);
+  await save({ replace: true });
+  expect(await readProjectFile(path)).toBe(first);
+});
+it('writes a file again that was moved away, when someone saves', async () => {
+  const path = join(directory, 'House.house');
+  dialogs.save.mockResolvedValue({ canceled: false, filePath: path });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'saveAs' });
+  await rm(path);
+  await saveBoundProject({ projectId: 'p1', text: second, mode: 'save' });
+  expect(await readProjectFile(path)).toBe(second);
+});

@@ -13,8 +13,10 @@ export interface ProjectFileSave {
   text: string;
   /** Autosave never asks: it writes only to the file Home knows, and only if that is untouched. */
   mode: 'save' | 'saveAs' | 'export' | 'autosave';
+  /** Save writes over a file that was changed outside Home only after someone was told. */
+  replace?: boolean;
 }
-/** Ends the message of an autosave that would write over someone else's work. */
+/** Ends the message of a save that would write over someone else's work. */
 export const CHANGED_OUTSIDE = 'was changed outside Home.';
 export interface ProjectFileAge {
   projectId: string;

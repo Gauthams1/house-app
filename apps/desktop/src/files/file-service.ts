@@ -19,6 +19,7 @@ const saveSchema = z
     projectId: projectIdSchema,
     text: z.string().max(10_000_000),
     mode: z.enum(['save', 'saveAs', 'export', 'autosave']),
+    replace: z.boolean().optional(),
   })
   .strict();
 const bindSchema = z.object({ projectId: projectIdSchema, ticket: z.uuid() }).strict();
@@ -87,10 +88,24 @@ async function performSave(
   if (request.mode !== 'export') await retainLocation(request.projectId, info);
   return info;
 }
-function destinationOf(request: z.infer<typeof saveSchema>): Promise<string | null> {
+async function destinationOf(
+  request: z.infer<typeof saveSchema>,
+): Promise<string | null> {
   if (request.mode === 'autosave') return untouchedFile(request.projectId);
   const file = request.mode === 'save' ? houseFileOf(request.projectId) : undefined;
-  return file ? Promise.resolve(file.path) : chooseSavePath(request);
+  if (!file) return chooseSavePath(request);
+  if (!request.replace && (await isChangedOutside(file))) throw changedOutside(file);
+  return file.path;
+}
+const changedOutside = ({ name }: ProjectFileInfo): Error =>
+  new Error(`${name} ${CHANGED_OUTSIDE}`);
+/** Also when Home cannot read it any more. A file that is gone has nothing to lose. */
+async function isChangedOutside(file: ProjectFileInfo): Promise<boolean> {
+  try {
+    return fileInfo(file.path, await readProjectFile(file.path)).digest !== file.digest;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code !== 'ENOENT';
+  }
 }
 /** The project's file, when it is one that Save writes to without asking. */
 function houseFileOf(projectId: string): ProjectFileInfo | undefined {
@@ -101,7 +116,7 @@ async function untouchedFile(projectId: string): Promise<string> {
   const file = houseFileOf(projectId);
   if (!file) throw new Error('Save this project to a file first.');
   const { digest } = fileInfo(file.path, await readProjectFile(file.path));
-  if (digest !== file.digest) throw new Error(`${file.name} ${CHANGED_OUTSIDE}`);
+  if (digest !== file.digest) throw changedOutside(file);
   return file.path;
 }
 async function retainLocation(id: string, info: ProjectFileInfo): Promise<void> {

@@ -41,12 +41,18 @@ export async function writeNativeFile(
 function projectToWrite(
   store: EditorStore,
   mode: ProjectFileSave['mode'],
-): Pick<ProjectFileSave, 'projectId' | 'text'> {
+): Pick<ProjectFileSave, 'projectId' | 'text' | 'replace'> {
   if (mode === 'save' && store.getState().workspace.readOnly)
     throw new Error('Read-only project. Use Save as or Save a copy.');
   const projectId = activeProjectId();
   if (!projectId) throw new Error('Open a project before saving.');
-  return { projectId, text: fileSnapshot(store) };
+  const replace = mode === 'save' && isTold(projectId);
+  return { projectId, text: fileSnapshot(store), ...(replace ? { replace } : {}) };
+}
+/** The strip has said that Save replaces what was changed outside. "Save and open" has not. */
+function isTold(id: string): boolean {
+  const { problem, prompt } = fileSession();
+  return !prompt && problem?.projectId === id && problem.kind === 'changed';
 }
 function settle(projectId: string, info: ProjectFileInfo): void {
   rememberFileInfo(projectId, info);

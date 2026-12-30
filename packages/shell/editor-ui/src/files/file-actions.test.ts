@@ -1,6 +1,7 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { elementDeleted, preferencesChanged } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
+import { CHANGED_OUTSIDE } from '@house/desktop-bridge';
 import type { ProjectFileBridge, ProjectFileInfo } from '@house/desktop-bridge';
 import { createRendererStore } from '../rendererStore';
 import { MemoryStorage } from '../projects/storage-fixture';
@@ -154,4 +155,16 @@ it('takes a file away from the project that another one was saved over', async (
   vi.mocked(files.save).mockResolvedValue(info);
   await writeNativeFile(store, files, 'saveAs');
   expect(fileSession().files).toEqual({ [before]: null, [activeProjectId()]: info });
+});
+it('replaces a file that was changed outside only after saying so', async (): Promise<void> => {
+  const { store, files } = changedFile();
+  vi.mocked(files.save).mockRejectedValue(new Error(`House.house ${CHANGED_OUTSIDE}`));
+  await runFileOperation(store, 'save');
+  await runFileOperation(store, 'open');
+  await resolveFilePrompt(store, true);
+  expect(fileSession().message).toBe('House.house was changed outside Home.');
+  changeFileSession({ prompt: null });
+  await runFileOperation(store, 'save');
+  const requests = vi.mocked(files.save).mock.calls.map(([request]) => request.replace);
+  expect(requests).toEqual([undefined, undefined, true]);
 });
