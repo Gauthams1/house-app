@@ -2,20 +2,18 @@ import type { ReactElement, ReactNode, RefObject } from 'react';
 import { usePreferences, useEditorDispatch } from '@house/editor-react';
 import { preferencesChanged } from '@house/editor-state';
 import type { SpatialViewState } from '@house/scene';
-import type { Notice } from '../render-studio/useImageExport';
 import { ThreeEmpty, ThreeFault } from './ThreeMessage';
 import type { ThreeScene } from './useThreeScene';
 interface Props {
   host: RefObject<HTMLDivElement | null>;
   state: SpatialViewState;
   scene: ThreeScene;
-  notice: Notice;
   /** Lies over the picture. */
   children: ReactNode;
 }
 /** The picture, or why there is none, and what lies over it. */
 export function ThreeStage(props: Props): ReactElement {
-  const { host, state, scene, notice, children } = props;
+  const { host, state, scene, children } = props;
   const empty = emptiness(state);
   return (
     <div className="three-stage">
@@ -26,13 +24,6 @@ export function ThreeStage(props: Props): ReactElement {
         empty && <ThreeEmpty part={empty} />
       )}
       {children}
-      <p
-        className="three-notice"
-        role={notice.error ? 'alert' : 'status'}
-        data-shown={notice.text !== ''}
-      >
-        {notice.text}
-      </p>
     </div>
   );
 }

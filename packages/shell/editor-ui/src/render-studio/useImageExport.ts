@@ -1,22 +1,19 @@
 import { useState } from 'react';
+import { notify } from '@house/editor-react';
 import { downloadFile } from '../projects/project-transfer';
-export interface Notice {
-  text: string;
-  error?: boolean;
-}
 /** Saves the picture on screen as a PNG and says how it went. */
-export function useImageExport(
-  capture: () => Promise<Blob>,
-  say: (notice: Notice) => void,
-): { busy: boolean; run: (title: string) => void } {
+export function useImageExport(capture: () => Promise<Blob>): {
+  busy: boolean;
+  run: (title: string) => void;
+} {
   const [busy, setBusy] = useState(false);
   const save = async (title: string): Promise<void> => {
     const name = imageName(title);
     try {
       downloadFile(name, await capture(), 'image/png');
-      say({ text: `${name} exported.` });
+      notify(`${name} exported.`);
     } catch {
-      say({ text: "The image couldn't be exported. Try again.", error: true });
+      notify("The image couldn't be exported. Try again.");
     }
     setBusy(false);
   };
@@ -24,7 +21,7 @@ export function useImageExport(
     busy,
     run: (title): void => {
       setBusy(true);
-      say({ text: 'Exporting…' });
+      notify('Exporting…');
       void save(title);
     },
   };

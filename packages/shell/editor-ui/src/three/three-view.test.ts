@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import type { ContextType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
-import { defaultLayout, PanelContext } from '@house/panel-system';
+import { PanelContext } from '@house/panel-system';
 import type { BuildingView, CameraShot, SpatialViewState } from '@house/scene';
 import { imageName } from '../render-studio/useImageExport';
 import { namedViews } from './named-views';
@@ -14,13 +14,7 @@ import { emptiness } from './ThreeStage';
 import { neighbourView, ViewRow } from './ViewRow';
 /** The row as it is drawn. In full canvas there is none. */
 function row(value: BuildingView, plot = true, focused = false): string {
-  const panels = {
-    layout: defaultLayout,
-    dispatch: vi.fn(),
-    focused,
-    activeSide: null,
-    toggleFocus: vi.fn(),
-  } as unknown as ContextType<typeof PanelContext>;
+  const panels = { focused } as unknown as ContextType<typeof PanelContext>;
   const views = createElement(ViewRow, { value, plot, change: vi.fn(), fit: vi.fn() });
   return renderToStaticMarkup(
     createElement(PanelContext.Provider, { value: panels }, views),

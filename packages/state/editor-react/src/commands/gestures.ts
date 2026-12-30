@@ -56,6 +56,7 @@ const three: GestureGroup = {
     ['Orbit', 'Drag'],
     ['Pan', 'Right-drag'],
     ['Zoom', 'Scroll'],
+    ['Turn by keyboard', 'Arrow keys'],
     ['The eight views', '1 to 8'],
     ['Move an element', '⌘-drag'],
   ],

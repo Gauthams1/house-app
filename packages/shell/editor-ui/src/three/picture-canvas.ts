@@ -6,11 +6,8 @@ const steps: Record<string, Step> = {
   ArrowRight: { right: TURN },
   ArrowUp: { up: TURN },
   ArrowDown: { up: -TURN },
-  '+': { nearer: 1.15 },
-  '=': { nearer: 1.15 },
-  '-': { nearer: 1 / 1.15 },
 };
-/** A canvas for the 3D picture. With the focus on it, keys turn the house and zoom. */
+/** A canvas for the 3D picture. With the focus on it, the arrow keys turn the house. */
 export function pictureCanvas(step: (by: Step) => void): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.tabIndex = 0;

@@ -20,6 +20,8 @@ export interface ThreeScene {
   /** Starts again after a fault. */
   retry: () => void;
   fit: () => void;
+  /** More than 1 comes nearer. */
+  zoom: (nearer: number) => void;
   /** Shows render settings without keeping them. */
   live: (value: RenderSettings) => void;
   capture: () => Promise<Blob>;
@@ -84,10 +86,13 @@ function useLatest(
 }
 function useControls(
   scene: RefObject<MountedScene | undefined>,
-): Pick<ThreeScene, 'fit' | 'live' | 'capture'> {
+): Pick<ThreeScene, 'fit' | 'zoom' | 'live' | 'capture'> {
   const [controls] = useState(() => ({
     fit: (): void => {
       scene.current?.fit();
+    },
+    zoom: (nearer: number): void => {
+      scene.current?.step({ nearer });
     },
     live: (value: RenderSettings): void => {
       scene.current?.settings(value);

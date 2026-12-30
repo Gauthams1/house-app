@@ -1,7 +1,6 @@
 /* The house stands on the table; the views and the strip lie under it like tools. */
 .three {
   position: relative;
-  container: drawing / inline-size;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -55,25 +54,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.three-notice {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  z-index: 5;
-  max-width: calc(100% - 24px);
-  min-height: 40px;
-  margin: 0;
-  padding: 11px 14px;
-  border-radius: var(--r);
-  background: var(--ink);
-  color: var(--tray);
-  box-shadow: 4px 4px 0 var(--cast);
-  overflow-wrap: anywhere;
-  translate: -50% 0;
-}
-.three-notice[data-shown='false'] {
-  clip-path: inset(50%);
 }
 .view-row {
   position: relative;
