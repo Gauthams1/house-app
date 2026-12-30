@@ -5,6 +5,7 @@ import {
   CollapsibleContent,
 } from '../primitives/collapsible';
 import { Button } from '../primitives/button';
+import { Icon } from '@house/ui-icons';
 interface Props {
   summary: ReactNode;
   children: ReactNode;
@@ -22,9 +23,7 @@ export function Disclosure({
       <CollapsibleTrigger
         render={<Button variant="ghost" className="house-disclosure-trigger" />}
       >
-        <span aria-hidden="true" className="house-disclosure-chevron">
-          ›
-        </span>
+        <Icon name="chevron-right" className="house-disclosure-chevron" />
         {summary}
       </CollapsibleTrigger>
       <CollapsibleContent keepMounted>{children}</CollapsibleContent>

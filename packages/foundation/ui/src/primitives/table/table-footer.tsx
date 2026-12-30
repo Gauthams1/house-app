@@ -9,7 +9,10 @@ function TableFooter({
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn('border-t bg-muted/50 font-medium [&>tr]:last:border-b-0', className)}
+      className={cn(
+        'border-t border-border font-medium [&>tr]:last:border-b-0',
+        className,
+      )}
       {...props}
     />
   );

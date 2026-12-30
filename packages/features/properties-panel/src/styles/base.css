@@ -9,11 +9,7 @@
 }
 .scope {
   display: flex;
-  gap: 4px;
   margin-bottom: 20px;
-}
-.scope button {
-  flex: 1;
 }
 .fields {
   display: grid;

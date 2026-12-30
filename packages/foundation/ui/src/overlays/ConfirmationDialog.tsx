@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode, RefObject } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '../primitives/dialog';
-import { Button } from '../primitives/button';
+import { IconButton } from '../controls/IconButton';
 interface Props {
   initialFocus?: RefObject<HTMLElement | null>;
   title: string;
@@ -27,9 +27,7 @@ export function ConfirmationDialog({
       >
         <header>
           <DialogTitle>{title}</DialogTitle>
-          <Button variant="ghost" onClick={close} aria-label="Close dialog">
-            Close
-          </Button>
+          <IconButton icon="close" label="Close dialog" onClick={close} />
         </header>
         <div className="dialog-body">{children}</div>
       </DialogContent>

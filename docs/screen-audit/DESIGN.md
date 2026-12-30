@@ -33,7 +33,7 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 5. **One sun.** Hard shadows fall right and down, 0.22 m for each metre of height. Indoors everything is cut at
    1.2 m, the height of the plan.
 6. Both themes for everything. Text 4.5:1, control parts 3:1, no text under 11 px, no target under 28 px.
-7. Type: Archivo for the interface, National Park for names. Both are OFL-1.1 and will ship with the app.
+7. Type: Archivo for the interface, National Park for names. Both are OFL-1.1 and ship with the app.
 
 ## Frame
 
@@ -50,7 +50,7 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 | ------------------------------------------------------------ | ----- |
 | Plan in real materials with one sun and blue selection       | done  |
 | Isometric model of a house, from the same data as the plan   | done  |
-| Foundation: tokens, fonts, icons, buttons and fields         | next  |
+| Foundation: tokens, fonts, icons, buttons and fields         | done  |
 | Workspace frame: bar, trays, strip                           | open  |
 | Panels: Model, Build, Library, Selection, Issues, Assistant  | open  |
 | Editing and placing on the drawing, history with named steps | open  |
@@ -80,3 +80,14 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
   file), in the model and for the shadows in the plan. Until now a 5.5 m cactus threw the shadow of a 0.8 m box.
 - 40 mixed models build in 62 ms and appear 50 ms later in Chrome. The large villa on its plot takes 6 ms.
 - 1215 tests pass. Seen in light and dark for all six example projects. Stairs fill the cut height, not their real rise.
+
+## Third slice: evidence
+
+- One token block in `ui-tokens/src/theme.css`; every colour is `light-dark(light, dark)`. Names from before stay as
+  aliases until the last page has moved. The production build keeps `light-dark()`: checked in the four
+  combinations of system and app theme, and a dark box on a light page keeps its dark colours.
+- Archivo and National Park load from the built app opened as a file, under its content policy, with no network request.
+- 123 icons drawn for Home replace 56 raster masks. The tree shows each building part by its plan symbol.
+- All 32 examples in Settings, UI Components captured in both themes; axe finds no contrast error on 21 pages in
+  both themes. One known finding is left: "Move to Trash" is announced as "Delete project", fixed with Projects.
+- Not run: Electron and VoiceOver.

@@ -3,33 +3,41 @@
 @import './controls/controls.css';
 @import '@house/ui-icons/icons.css';
 
+/* One of a few: the chosen part is cut black. */
 .house-choice-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.house-choice-group button {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  min-height: 32px;
+  border-radius: var(--r);
+  background: var(--well);
+}
+.house-choice-group > button {
+  flex: 1 1 auto;
+  min-width: 44px;
+  height: auto;
+  min-height: 32px;
+  padding: 0 11px;
 }
 .house-empty-state {
+  margin: 0;
+  max-width: 46ch;
   color: var(--muted);
-  line-height: 1.6;
 }
 
 .house-disclosure-trigger {
   width: 100%;
   height: auto;
+  min-height: 32px;
   justify-content: flex-start;
   gap: 8px;
   white-space: normal;
   text-align: left;
 }
 .house-disclosure-chevron {
-  display: inline-block;
-  transition: transform 120ms;
+  transition: rotate var(--quick);
+}
+.house-disclosure-trigger[data-panel-open] {
+  background: none;
 }
 .house-disclosure-trigger[data-panel-open] .house-disclosure-chevron {
-  transform: rotate(90deg);
+  rotate: 90deg;
 }

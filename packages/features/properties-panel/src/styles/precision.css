@@ -10,16 +10,6 @@
 .inspector h3 {
   font-size: 14px;
 }
-.inspector .scope button {
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
-.inspector .scope button[aria-pressed='true'] {
-  border-bottom: 3px solid var(--ink);
-}
-
-.scope,
 .numeric-fields {
   gap: 10px;
 }

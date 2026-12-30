@@ -1,30 +1,56 @@
-button:not([data-slot]),
-input:not([data-slot]),
-select:not([data-slot]),
-textarea:not([data-slot]) {
-  font: inherit;
-  color: inherit;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 4px;
-  padding: 7px 12px;
-  min-height: 34px;
-}
-button:not([data-slot]) {
-  cursor: pointer;
-}
-button:not([data-slot]):hover {
-  background: var(--selected);
-}
-button:not([data-slot]):disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-button:not([data-slot])[aria-pressed='true'] {
-  background: var(--selected);
-  border-color: var(--accent);
+/* Browser defaults, below every other rule so that any class can set type or colour. */
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+  button,
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select,
+  textarea {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+  }
+  button {
+    text-align: left;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
 }
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+:is(input, select, textarea):focus-visible {
+  outline-offset: 0;
+}
+/* The arrow is drawn: it takes the text colour in both themes. */
+[data-slot='native-select'] {
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-position:
+    right 13px center,
+    right 9px center;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--field);
+  font: 500 11px/16px var(--f-ui);
 }

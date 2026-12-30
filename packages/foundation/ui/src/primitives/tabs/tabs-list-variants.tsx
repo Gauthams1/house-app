@@ -1,17 +1,14 @@
 import { cva } from 'class-variance-authority';
-
-const tabsListVariants = cva(
-  'group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none',
-  {
-    variants: {
-      variant: {
-        default: 'bg-muted',
-        line: 'gap-1 bg-transparent',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+/** `line` heads a panel; `default` is a segmented choice of a few. */
+const tabsListVariants = cva('group/tabs-list flex', {
+  variants: {
+    variant: {
+      default: 'h-8 w-fit rounded-sm bg-secondary',
+      line: 'h-10 w-full shadow-[inset_0_-1px_0_var(--rule)]',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+  },
+});
 export { tabsListVariants };

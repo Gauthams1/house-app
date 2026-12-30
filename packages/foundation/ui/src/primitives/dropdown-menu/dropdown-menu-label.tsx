@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cn } from '../../lib/cn';
+import { menuNote } from '../surfaces';
 
 function DropdownMenuLabel({
   className,
@@ -13,10 +14,7 @@ function DropdownMenuLabel({
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn(
-        'px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7',
-        className,
-      )}
+      className={cn(menuNote, className)}
       {...props}
     />
   );

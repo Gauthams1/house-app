@@ -76,7 +76,7 @@ export function CommitNumber({
 }: Props): ReactElement {
   const field = useCommitField({ label, shown, commit });
   return (
-    <div className="grid min-w-0 gap-1.5">
+    <div className="grid min-w-0 gap-1">
       <label>
         {label}
         <Input
@@ -91,7 +91,7 @@ export function CommitNumber({
         <p
           role="alert"
           id={field.errorId}
-          className="text-[11px] leading-snug text-destructive"
+          className="m-0 text-xs font-medium text-destructive"
         >
           {field.error}
         </p>

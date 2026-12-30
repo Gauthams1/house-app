@@ -54,9 +54,6 @@
   overflow-wrap: anywhere;
   line-height: 1.5;
 }
-.tree-list button[aria-pressed='true'] .entity-id {
-  color: var(--fg);
-}
 .entity-id {
   font-size: 10px;
   color: var(--muted);

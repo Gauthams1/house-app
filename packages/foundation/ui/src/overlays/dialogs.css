@@ -1,35 +1,28 @@
-.project-dialog {
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  width: min(620px, 90vw);
-  max-height: 85vh;
-  background: var(--surface);
-  color: var(--fg);
-}
 .project-dialog header {
   display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--line);
+  align-items: center;
+  gap: 12px;
 }
-.project-dialog h2 {
-  margin: 0;
+.project-dialog header > h2 {
+  flex: 1;
 }
 .dialog-body {
-  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+.dialog-body > p {
+  margin: 0;
+  max-width: 62ch;
 }
 .dialog-body .settings-control {
-  padding: 0;
-  border: 0;
+  margin: 0;
 }
 .dialog-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-}
-.dialog-actions {
   justify-content: flex-end;
-  margin-top: 22px;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 14px 20px 0;
+  border-top: 1px solid var(--rule);
 }
