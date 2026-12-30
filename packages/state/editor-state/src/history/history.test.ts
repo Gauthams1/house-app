@@ -10,6 +10,7 @@ import {
   elementDeleted,
   historyStepChosen,
   historySteps,
+  pieceSetDown,
   projectFileOpened,
   versionRestored,
   workspacePolicyChanged,
@@ -122,6 +123,16 @@ it('names what was added and deleted', () => {
   expect(names()[0]).toBe('Bedroom 2 bed deleted');
   store.dispatch(elementDeleted('G2'));
   expect(names()[0]).toBe('Bedroom 2 deleted');
+});
+it('names a room that makes the house larger, not the house', () => {
+  const before = workspace().building?.footprint;
+  if (!before) throw new Error('No house');
+  const place = { x: before.x + before.width - 1, y: before.y, width: 3, depth: 3 };
+  const piece = { kind: 'room' as const, material: 'MAT-005', ...place };
+  store.dispatch(pieceSetDown({ revision: workspace().revision, piece }));
+  expect(workspace().commandError).toBe('');
+  expect(workspace().building?.footprint.width).toBeGreaterThan(before.width);
+  expect(names()[0]).toBe(`${workspace().elements.at(-1)?.name ?? ''} added`);
 });
 it.each<[string, Partial<Element>, string]>([
   ['I5', { x: 5.5, y: 13.1 }, 'Bedroom 2 bed moved'],

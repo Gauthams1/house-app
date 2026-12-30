@@ -41,13 +41,20 @@ export function stepName(before: WorkspaceContents, after: WorkspaceSnapshot): s
   if (after.step) return after.step;
   const names = namesIn(before, after);
   const nameOf: NameOf = (id) => names.get(id) ?? id;
+  const elements = elementsStep(before.elements, after.elements, nameOf);
+  if (onlyAdds(before, after)) return elements;
   const house = after.building
     ? before.building
       ? buildingStep(before.building, after.building)
       : 'Plot and floors added'
     : '';
+  return house || elements || 'Project changed';
+}
+/** The house grows with a room that is drawn beside it. That step is the room. */
+function onlyAdds(before: WorkspaceContents, after: WorkspaceContents): boolean {
   return (
-    house || elementsStep(before.elements, after.elements, nameOf) || 'Project changed'
+    after.elements.length > before.elements.length &&
+    after.building?.levels.length === before.building?.levels.length
   );
 }
 function namesIn(...states: WorkspaceContents[]): Map<string, string> {
