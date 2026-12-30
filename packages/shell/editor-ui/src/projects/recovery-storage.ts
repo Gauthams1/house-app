@@ -1,4 +1,4 @@
-import { UnreadableRecovery, unreadable } from './unreadable-recovery';
+import { UnreadableRecovery, unreadable, unreadableData } from './unreadable-recovery';
 import { Observable } from '@house/editor-react';
 import { parseProject } from '@house/editor-state';
 import type { ProjectFile } from '@house/editor-state';
@@ -7,6 +7,10 @@ import { parseVersions, withVersion } from './versions';
 import type { Version } from './versions';
 const FULL =
   'Storage on this device is full or unavailable. Save a copy of your project.';
+const UNAVAILABLE =
+  'Storage on this device is unavailable. Save a copy of your project; settings may be lost too.';
+const UNREADABLE =
+  'Saved data can’t be read. Home has kept the unreadable data. Open a project file or start a new project to save again.';
 
 /** Crash-recovery copy and earlier versions, scoped per project, with the last storage error. */
 export class RecoveryStorage {
@@ -84,9 +88,7 @@ export class RecoveryStorage {
       return file;
     } catch {
       this.unreadable.block();
-      this.error.set(
-        'Saved data can’t be read. Home has kept the unreadable data. Open a project file or start a new project to save again.',
-      );
+      this.error.set(UNREADABLE);
       return undefined;
     }
   }
@@ -98,9 +100,7 @@ export class RecoveryStorage {
     this.clearScoped(storage);
   }
   reportUnavailable(): void {
-    this.error.set(
-      'Storage on this device is unavailable. Save a copy of your project; settings may be lost too.',
-    );
+    this.error.set(unreadableData() ? UNREADABLE : UNAVAILABLE);
   }
   clearError(): void {
     if (!this.unreadable.isBlocked()) this.error.set('');

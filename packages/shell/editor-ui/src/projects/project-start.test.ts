@@ -59,3 +59,8 @@ it('keeps the project when there is no room for the settings', (): void => {
   expect(storageError()).toContain('settings may be lost');
   expect(currentProject(createRendererStore())).toEqual(currentProject(store));
 });
+it('says why nothing is saved while the list cannot be read', (): void => {
+  localStorage.setItem(libraryKey, '{unreadable');
+  createRendererStore();
+  expect(storageError()).toMatch(/^Saved data can’t be read/);
+});
