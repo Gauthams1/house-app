@@ -1,8 +1,9 @@
 import { Observable } from '@house/editor-react';
 import { projectFileSchema } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
-import { readLibrary, savedProject, writeLibrary } from './project-library-storage';
+import { readLibrary, savedProject } from './project-library-storage';
 import type { ProjectLibrary, SavedProject } from './project-library-storage';
+import { SharedList } from './shared-list';
 import { libraryTracker, unreadableLibrary } from './unreadable-recovery';
 import type { UnreadableRecovery } from './unreadable-recovery';
 const sameLibrary = (a: ProjectLibrary, b: ProjectLibrary): boolean =>
@@ -22,6 +23,7 @@ export class ProjectLibraryService {
   private readonly now: () => number;
   private readonly unreadable: UnreadableRecovery;
   private readonly dirty = new Observable(true);
+  private readonly shared = new SharedList();
   private lastDocument: ProjectFile | undefined;
   private lastId = '';
   readonly subscribe = this.state.subscribe;
@@ -52,7 +54,9 @@ export class ProjectLibraryService {
   }
   private load(file: ProjectFile): ProjectLibrary {
     try {
+      this.shared.seen([]);
       this.state.reset(readLibrary(file));
+      this.shared.seen(this.projects());
     } catch (error) {
       this.unreadable.block();
       const active = savedProject(file);
@@ -62,6 +66,7 @@ export class ProjectLibraryService {
     return this.state.get();
   }
   save(file: ProjectFile, persistent: boolean): void {
+    this.pull(file, persistent);
     const library = this.state.get();
     if (!library.activeId) return;
     const projects = this.unchanged(file) ? library.projects : this.withCurrent(file);
@@ -69,7 +74,8 @@ export class ProjectLibraryService {
     this.lastDocument = file;
     this.lastId = library.activeId;
   }
-  open(id: string, current: ProjectFile, persistent: boolean): ProjectFile {
+  open(id: string, here: ProjectFile, persistent: boolean): ProjectFile {
+    const current = this.pull(here, persistent);
     const target = this.state.get().projects.find((p) => p.id === id && !p.deletedAt);
     if (!target) throw missing();
     this.commit(
@@ -78,7 +84,8 @@ export class ProjectLibraryService {
     );
     return structuredClone(target.file);
   }
-  create(file: ProjectFile, current: ProjectFile, persistent: boolean): ProjectFile {
+  create(file: ProjectFile, here: ProjectFile, persistent: boolean): ProjectFile {
+    const current = this.pull(here, persistent);
     if (this.projects().length >= 100)
       throw new LibraryError(
         'Home keeps up to 100 projects on this device, with those in Trash.',
@@ -88,12 +95,8 @@ export class ProjectLibraryService {
     this.commit({ ...this.state.get(), activeId: project.id, projects }, persistent);
     return structuredClone(project.file);
   }
-  setTrashed(
-    id: string,
-    trashed: boolean,
-    current: ProjectFile,
-    persistent: boolean,
-  ): void {
+  setTrashed(id: string, trashed: boolean, here: ProjectFile, persistent: boolean): void {
+    const current = this.pull(here, persistent);
     const library = this.state.get();
     const target = library.projects.find((p): boolean => p.id === id);
     if (!target || Boolean(target.deletedAt) === trashed)
@@ -108,8 +111,9 @@ export class ProjectLibraryService {
     this.commit({ ...library, projects, activeId }, persistent);
     this.lastDocument = undefined;
   }
-  rename(id: string, name: string, current: ProjectFile, persistent: boolean): void {
+  rename(id: string, name: string, here: ProjectFile, persistent: boolean): void {
     const parsed = projectFileSchema.shape.name.parse(name.trim());
+    const current = this.pull(here, persistent);
     if (!this.live(id)) throw missing();
     const projects = this.withCurrent(current).map((p) =>
       p.id === id
@@ -122,9 +126,10 @@ export class ProjectLibraryService {
   replaceFile(
     id: string,
     file: ProjectFile,
-    current: ProjectFile,
+    here: ProjectFile,
     persistent: boolean,
   ): void {
+    const current = this.pull(here, persistent);
     if (!this.live(id)) throw missing();
     const parsed = projectFileSchema.parse(file);
     const projects = this.withCurrent(current).map((p) =>
@@ -136,12 +141,24 @@ export class ProjectLibraryService {
   private live(id: string): boolean {
     return this.projects().some((p) => p.id === id && !p.deletedAt);
   }
+  private openFile(): ProjectFile | undefined {
+    return this.projects().find(({ id }) => id === this.activeId())?.file;
+  }
+  /**
+   * Takes over what another window did to the list. Returns the open project: as it is in
+   * the list, unless it was changed here.
+   */
+  private pull(here: ProjectFile, persistent: boolean): ProjectFile {
+    if (persistent && !this.unreadable.isBlocked())
+      this.state.set(this.shared.withOthers(this.state.get()));
+    return this.unchanged(here) ? (this.openFile() ?? here) : here;
+  }
   private commit(next: ProjectLibrary, persistent: boolean): void {
     const changed = !sameLibrary(this.state.get(), next);
     if (persistent && this.unreadable.isBlocked())
       throw new Error('Saved project storage is invalid; original data is preserved.');
     const pending = changed || this.dirty.get();
-    if (persistent && pending) writeLibrary(next);
+    if (persistent && pending) this.shared.write(next);
     this.state.set(next);
     this.dirty.set(!persistent && pending);
   }
