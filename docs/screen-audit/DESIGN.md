@@ -58,5 +58,7 @@ every rendered page in both themes confirmed B. **B is the base**, with these pa
 | Projects page and dialogs                                    | done  |
 | Settings pages                                               | done  |
 | Exported sheet drawn by the plan renderer (S07)              | done  |
+| Review of the finished pages by Astra: 39 of 44 remarks in   | done  |
+| The mark on the app icon and the favicon                     | done  |
 
 What was checked for each slice, with numbers and limits, is in [the evidence](EVIDENCE.md).

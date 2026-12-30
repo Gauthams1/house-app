@@ -9,17 +9,17 @@ the repo tree. Search inside map files with grep, not by re-reading.
 | Node            | Role                                                                          | Imports                                                      |
 | --------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | ui              | design-system primitives: controls, fields, icons, overlays, tokens           | —                                                            |
-| panel-system    | panel infrastructure: contracts, frames, layout, state, a11y                  | ui                                                           |
+| panel-system    | trays with tabs: contracts, frames, layout, state, a11y                       | ui                                                           |
 | project-model   | document + building model: schema, validation, relationships, assets          | —                                                            |
 | editor-state    | Redux document state, commands, undo/redo, preferences, selection             | project-model                                                |
 | editor-react    | React/session layer: hooks, store, levels, selection, preferences             | editor-state, project-model                                  |
 | scene           | 3D view runtime: three meshes, gestures, fit/capture/render settings, pan     | editor-state, project-model                                  |
 | plan-view       | 2D plan: camera, walls, symbols, shadows, names; isometric model; sheet (SVG) | editor-react, editor-state, project-model, scene, ui         |
-| workspace-shell | app shell: toolbar, bottom bar, layout composition                            | panel-system, ui                                             |
+| workspace-shell | app shell: two trays around the drawing, the strip under it, gesture sheet    | panel-system, ui                                             |
 | features (each) | building-controls, asset-library, project-browser, settings, properties-panel | editor-react, editor-state, ui (+ project-model where noted) |
-| editor-ui       | screens; projects/ library/recovery, drawings/ exports, home/ page, bar/      | everything (root composition)                                |
+| editor-ui       | screens; projects/ library/versions, files/, drawings/, home/, bar/, three/   | everything (root composition)                                |
 | desktop-bridge  | renderer→main bridge: client setup, permissions, connection checks            | —                                                            |
-| apps/desktop    | Electron main: IPC channels, MCP servers, project storage, dialogs, updates   | desktop-bridge, editor-state, project-model                  |
+| apps/desktop    | Electron main: IPC, MCP servers, project files, menu, closing, updates        | desktop-bridge, editor-state, project-model                  |
 
 Data flow: ui/panel-system render; project-model holds truth; editor-state holds
 commands + undo; editor-react binds state to React; feature packages edit through

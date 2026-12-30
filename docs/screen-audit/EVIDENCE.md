@@ -150,3 +150,34 @@ The design is in [DESIGN.md](DESIGN.md), the findings it answers are in [AUDIT.m
 - Differs from the design: in a narrow window a selection no longer swaps the trays, because the drawing jumped 288 px
   after every piece that was set down.
 - Not run: the desktop app, VoiceOver.
+
+## Twelfth slice: evidence (the whole app)
+
+This replaces every "Not run: the desktop app" above.
+
+- **Saving**, reviewed from the start with 17,000 random edits: 29 faults, each fixed with a test that failed before.
+  17 of them lost work: an old copy over a newer file, two windows that undid each other's projects, another program's
+  change replaced, versions that vanished. A house that is replaced or restored, and work that was not saved when Home
+  closes, is now an earlier version.
+- **The desktop app**, unpackaged and packaged, on temporary profiles, led to nine fixes. The worst faults: closing or
+  quitting within a second of a change left the project's file behind, and a save replaced a file that was marked as
+  read only. What was tried and what was not: [desktop evidence](../desktop/VERIFICATION.md).
+- **Astra looked at the finished pages**: 44 remarks, 39 are in, one was in already, four were rejected, for example
+  that a menu may never cover a figure and that a list may never end in half a row. It has not seen the pages since.
+- **3D**: a selected room is its floor and one outline around its space; the outline used to follow the walls it owned,
+  with notches and stray boxes. The slabs of the Henderson sample no longer cover its floors.
+- **Random work**: more than 3,000 actions in the workspace, Projects and Settings, no fault. Undoing all of it gives the
+  first house, redoing it the last one.
+- **By script**: 92 acceptance checks in the desktop app, 66 of them also in Chrome; every tip by keyboard at three sizes
+  and in 3D; 64 views of the production build in both themes without an error or a request to the outside.
+- axe finds nothing on the pages; for an open menu it advises a landmark, which menus do not have.
+- Full check: 1874 tests in 270 files, types, lint, format and build. Production build in Chrome, villa: 3D shows its
+  first picture after 0.5 s and rests after 1.5 s; eight views at 60 frames a second, 59 to 60 at Retina resolution.
+  The Mac app needs longer for a bigger house: 3.5 s and 5.8 s with the 139 elements of Henderson.
+
+Limits:
+
+- The same project in two browser tabs: the last change wins; versions limit the loss to about five minutes.
+- When the browser's storage is full, Home says so and saves nothing more. It does not delete versions by itself.
+- A line of a figure can cross the name of a room when no free place is left.
+- Not run: VoiceOver, a signed and notarized build, print, CAD programs.

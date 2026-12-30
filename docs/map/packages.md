@@ -111,6 +111,7 @@ stay independent; BIM mutations use commands and no renderer filesystem APIs.
 
 Bridge exposes IPC client, permissions and docs to the renderer. Electron main
 owns IPC channels, MCP servers and policy (mcp-*, connection-, document-command-),
-project storage/dialogs, environment/model assets wiring, update service.
+project storage/dialogs, environment/model assets wiring, update service. app-menu and
+window-theme follow the state that the page sends; window-closing asks the page before every quit.
 Gotcha: renderer must not import Node/Electron/filesystem; scope native asset
 access to validated catalog identifiers; validate IPC/MCP/storage boundaries.
