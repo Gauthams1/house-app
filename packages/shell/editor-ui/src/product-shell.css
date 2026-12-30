@@ -1,55 +1,3 @@
-.app-navigation {
-  height: 58px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  padding: 0 22px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-.app-navigation .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 0;
-  background: none;
-  padding: 0;
-}
-.brand .brand-logo {
-  width: 138px;
-  height: 38px;
-}
-[data-theme='dark'] .brand-logo {
-  filter: brightness(0) invert(0.94);
-}
-.app-navigation nav {
-  display: flex;
-  height: 100%;
-  gap: 4px;
-}
-.app-navigation nav button {
-  padding: 0 15px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: transparent;
-}
-.app-navigation nav button[aria-current='page'] {
-  border-bottom-color: var(--ink);
-  font-weight: 600;
-}
-.office-name {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 12px;
-}
-.author-avatar {
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 5px 8px;
-  font: 12px var(--mono);
-}
 .project-toolbar {
   display: flex;
   align-items: center;
@@ -118,10 +66,6 @@
   width: 100%;
 }
 @media (max-width: 1100px) {
-  .app-navigation {
-    padding: 0 12px;
-    gap: 18px;
-  }
   .project-toolbar {
     gap: 5px;
   }

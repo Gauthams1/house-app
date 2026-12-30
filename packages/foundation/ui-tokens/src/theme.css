@@ -34,6 +34,8 @@
   --f-name: 'National Park Variable', 'Archivo Variable', 'Helvetica Neue', sans-serif;
   --f-code: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --r: 2px;
+  /* Height of the app bar, the same on every page. */
+  --bar: 48px;
   --quick: 0.09s;
   --move: 0.16s cubic-bezier(0.2, 0.7, 0.3, 1);
   /* Earlier names, still used by pages that have not moved to the names above. */

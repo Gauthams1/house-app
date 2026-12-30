@@ -24,7 +24,7 @@ const ROOM = { levelId: 'G' };
 const elementsOf = async (client) => (await activeProject(client)).elements;
 
 async function createProject({ client, rec }) {
-  await goTo(client, 'Home');
+  await goTo(client, 'Projects');
   await clickText(client, 'button', 'New project', true);
   await click(client, await point(client, '[role=dialog] input'));
   await client.evaluate('document.activeElement.select()');

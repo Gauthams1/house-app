@@ -13,7 +13,7 @@ import {
 } from '../ui.mjs';
 const BUILD = '#house-panel-build';
 async function createProject({ client, rec, memo }) {
-  await goTo(client, 'Home');
+  await goTo(client, 'Projects');
   await clickText(client, 'button', 'New project', true);
   await click(client, await point(client, '[role=dialog] input'));
   await client.evaluate('document.activeElement.select()');

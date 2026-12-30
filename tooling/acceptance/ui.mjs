@@ -48,7 +48,7 @@ export async function goTo(client, page) {
   await sleep(900);
 }
 export async function openProject(client, name) {
-  await goTo(client, 'Home');
+  await goTo(client, 'Projects');
   const label = (verb) => `button[aria-label="${verb} ${name}"]`;
   await clickSelector(client, `${label('Open')}, ${label('Continue')}`);
   await sleep(900);

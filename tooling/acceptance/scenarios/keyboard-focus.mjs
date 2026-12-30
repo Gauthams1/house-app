@@ -7,7 +7,7 @@ const exists = (client, selector) =>
   client.evaluate(`document.querySelector(${JSON.stringify(selector)}) !== null`);
 async function menuOpensWithKeyboard({ client, rec }) {
   await openProject(client, 'test mcp');
-  await goTo(client, 'Home');
+  await goTo(client, 'Projects');
   await client.evaluate(`document.querySelector(${JSON.stringify(trigger)}).focus()`);
   await press(client, 'Enter');
   rec.check(

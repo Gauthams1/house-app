@@ -19,6 +19,7 @@
 @import '@house/plan-view/styles.css';
 @import '@house/project-browser/styles.css';
 @import '@house/properties-panel/styles.css';
+@import './bar/app-bar.css';
 @import './product-shell.css';
 @import './product-workspace.css';
 @import './spatial.css';
@@ -94,7 +95,7 @@ footer {
 .design-page {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 58px);
+  height: calc(100vh - var(--bar));
   min-height: 0;
 }
 [hidden] {

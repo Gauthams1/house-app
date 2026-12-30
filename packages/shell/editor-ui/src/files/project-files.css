@@ -62,14 +62,6 @@
   .project-save-status {
     max-width: 190px;
   }
-  .app-navigation {
-    gap: 12px;
-    padding-inline: 14px;
-  }
-  .office-name {
-    max-width: 160px;
-    overflow-wrap: anywhere;
-  }
   .project-toolbar {
     flex-wrap: wrap;
   }
