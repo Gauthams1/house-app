@@ -15,11 +15,12 @@ import {
   createProject,
   goTo,
   openPanel,
-  pageText,
+  textPoint,
   undoSnapshots,
 } from '../ui.mjs';
 
 const ROOM = { levelId: 'G' };
+const listed = '#house-panel-model [role=treeitem]';
 const elementsOf = async (client) => (await activeProject(client)).elements;
 
 async function createAgentProject({ client, rec }) {
@@ -55,8 +56,7 @@ async function roomIsVisible({ client, rec, memo }) {
   rec.truthy('the model shows the new room', created in shown);
   await openPanel(client, 'model');
   await sleep(600);
-  const listed = await pageText(client, `${created} · room`);
-  rec.check('the Model browser lists the new room', listed, `${created} · room`);
+  rec.truthy('Model lists the new room', await textPoint(client, listed, 'New room'));
 }
 async function agentWritesARoom({ client, rec, memo }) {
   const { before, mcp } = memo;
