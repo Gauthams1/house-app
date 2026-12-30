@@ -34,7 +34,9 @@ export function loadProject(store: EditorStore, text: string): void {
   store.dispatch(projectFileOpened(file));
   changeAppSession({ selected: '' });
 }
+/** Opens a project of the list. The open one goes on as it is, with its undo steps. */
 export function openSavedProject(store: EditorStore, id: string): void {
+  if (id === activeProjectId()) return;
   const file = openLibraryProject(
     id,
     currentProject(store),

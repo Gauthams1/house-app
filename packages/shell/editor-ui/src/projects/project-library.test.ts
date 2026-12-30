@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { EditorStore, ProjectFile } from '@house/editor-state';
-import { elementChanged, parseProject, preferencesChanged } from '@house/editor-state';
+import {
+  editUndone,
+  elementChanged,
+  parseProject,
+  preferencesChanged,
+} from '@house/editor-state';
 import { createRendererStore } from '../rendererStore';
 import { currentProject, loadProject, openSavedProject } from './project-transfer';
 import { activeProjectId, libraryProjects } from './project-library';
@@ -136,4 +141,17 @@ it('keeps autosave-off edits in memory until an explicit project switch', (): vo
   loadProject(store, JSON.stringify({ version: 1, name: 'Another house', elements: [] }));
   openSavedProject(createRendererStore(), id);
   expect(libraryProjects().find((p): boolean => p.id === id)?.file).toEqual(edited);
+});
+it('goes on with the open project as it is, with its steps to undo', (): void => {
+  const store = createRendererStore();
+  const before = currentProject(store);
+  const full = vi.spyOn(localStorage, 'setItem').mockImplementation((): never => {
+    throw new Error('Full');
+  });
+  const edited = editFixtureRoom(store);
+  full.mockRestore();
+  openSavedProject(store, activeProjectId());
+  expect(currentProject(store)).toEqual(edited);
+  store.dispatch(editUndone());
+  expect(currentProject(store)).toEqual(before);
 });
