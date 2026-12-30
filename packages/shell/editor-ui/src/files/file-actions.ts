@@ -6,7 +6,7 @@ import type {
   ProjectFileInfo,
   ProjectFileSave,
 } from '@house/desktop-bridge';
-import { changeAppSession } from '@house/editor-react';
+import { changeAppSession, notify } from '@house/editor-react';
 import { loadProject } from '../projects/project-transfer';
 import {
   activeProjectId,
@@ -14,38 +14,60 @@ import {
   openLibraryFile,
 } from '../projects/project-library';
 import { currentProject } from '../projects/project-transfer';
+import { keepSavedVersion } from '../projects/useProjectFiles';
 import { fileSnapshot } from './file-snapshot';
-import { changeFileSession, rememberFileInfo } from './file-session';
+import { changeFileSession, fileSession, rememberFileInfo } from './file-session';
 import type { FileAction } from './file-session';
+/** Writes the project to a file. False when nobody chose one, or when newer edits wait. */
 export async function writeNativeFile(
   store: EditorStore,
   bridge: ProjectFileBridge,
-  mode: 'save' | 'saveAs' | 'export',
+  mode: ProjectFileSave['mode'],
 ): Promise<boolean> {
-  if (mode === 'save' && store.getState().workspace.readOnly)
-    throw new Error('Read-only project: use Save As or Export copy.');
-  const id = activeProjectId(),
-    text = fileSnapshot(store);
-  if (!id) throw new Error('Open a project before saving.');
-  const info = await bridge.save({ projectId: id, text, mode });
+  const request = { ...projectToWrite(store, mode), mode };
+  const info = await bridge.save(request);
   if (!info) {
     changeFileSession({ message: 'Save canceled' });
     return false;
   }
-  return completeWrite(store, info, { projectId: id, text, mode });
-}
-function completeWrite(
-  store: EditorStore,
-  info: ProjectFileInfo,
-  request: ProjectFileSave,
-): boolean {
-  if (request.mode !== 'export') rememberFileInfo(request.projectId, info);
   const unchanged =
     request.projectId === activeProjectId() && request.text === fileSnapshot(store);
-  changeFileSession({
-    message: `${request.mode === 'export' ? 'Exported' : 'Saved'} ${info.name}${unchanged ? '' : '. Newer edits still need saving.'}`,
-  });
+  if (mode !== 'export') settle(request.projectId, info);
+  if (mode !== 'autosave') sayWritten(store, { info, mode, unchanged });
   return unchanged;
+}
+function projectToWrite(
+  store: EditorStore,
+  mode: ProjectFileSave['mode'],
+): Pick<ProjectFileSave, 'projectId' | 'text'> {
+  if (mode === 'save' && store.getState().workspace.readOnly)
+    throw new Error('Read-only project. Use Save as or Save a copy.');
+  const projectId = activeProjectId();
+  if (!projectId) throw new Error('Open a project before saving.');
+  return { projectId, text: fileSnapshot(store) };
+}
+function settle(projectId: string, info: ProjectFileInfo): void {
+  rememberFileInfo(projectId, info);
+  if (fileSession().problem?.projectId === projectId)
+    changeFileSession({ problem: null });
+}
+interface Written {
+  info: ProjectFileInfo;
+  mode: 'save' | 'saveAs' | 'export';
+  unchanged: boolean;
+}
+function sayWritten(store: EditorStore, { info, mode, unchanged }: Written): void {
+  if (mode !== 'export') keepSavedVersion(store);
+  const done = {
+    save: 'Saved.',
+    saveAs: `Saved as ${info.name}.`,
+    export: `${info.name} saved as a copy.`,
+  }[mode];
+  say(unchanged ? done : `${done} Newer edits still need saving.`);
+}
+function say(message: string): void {
+  changeFileSession({ message });
+  notify(message);
 }
 
 export async function readNativeFile(
@@ -55,6 +77,7 @@ export async function readNativeFile(
 ): Promise<void> {
   const choice = await chooseUnchangedFile(store, bridge);
   if (!choice) return;
+  const before = activeProjectId() && currentProject(store).name;
   acceptFile(store, choice, action);
   const current = activeProjectId();
   if (action === 'open')
@@ -62,10 +85,14 @@ export async function readNativeFile(
       current,
       await bridge.bind({ projectId: current, ticket: choice.ticket }),
     );
-  changeFileSession({
-    message: `${action === 'import' ? 'Imported copy of' : 'Opened'} ${choice.name}`,
-  });
+  const { name } = currentProject(store);
+  say(action === 'open' ? `${name} opened.` : importedText(name, before));
   changeAppSession({ page: 'design' });
+}
+/** Says that an import adds a project and leaves the open one alone. */
+export function importedText(name: string, before: string): string {
+  const added = `${name} imported as a new project.`;
+  return before ? `${added} ${before} is unchanged.` : added;
 }
 async function chooseUnchangedFile(
   store: EditorStore,

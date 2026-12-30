@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react';
 import { Button } from '@house/ui';
-import { ProjectFileMenu } from '../files/ProjectFileMenu';
 import { BrandMark } from './BrandMark';
 import { ThemeSwitch } from './ThemeSwitch';
 export type AppPage = 'home' | 'design' | 'settings';
@@ -39,7 +38,6 @@ export function AppBar({ page, navigate, slot }: Props): ReactElement {
         ))}
       </nav>
       <div className="app-bar-slot" ref={slot} />
-      {window.houseDesktop?.files && <ProjectFileMenu />}
       <ThemeSwitch />
     </header>
   );

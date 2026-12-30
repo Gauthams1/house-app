@@ -6,6 +6,11 @@ export interface FilePrompt {
   projectId: string;
   text: string;
 }
+/** Why a project's file is behind: it can't be written, or someone else changed it. */
+export interface FileProblem {
+  projectId: string;
+  kind: 'write' | 'changed';
+}
 interface FileSession {
   busy: boolean;
   message: string;
@@ -13,13 +18,25 @@ interface FileSession {
   failed: boolean;
   files: Readonly<Record<string, ProjectFileInfo | null>>;
   prompt: FilePrompt | null;
+  /** The open project differs from its file. */
+  dirty: boolean;
+  /** Stays until a save works. */
+  problem: FileProblem | null;
 }
 const never = (): boolean => false;
 
 /** Native file-flow state; every change publishes a fresh snapshot, as before. */
 export class FileSessionStore {
   private readonly state = new Observable<FileSession>(
-    { busy: false, message: '', failed: false, files: {}, prompt: null },
+    {
+      busy: false,
+      message: '',
+      failed: false,
+      files: {},
+      prompt: null,
+      dirty: false,
+      problem: null,
+    },
     never,
   );
   readonly get = this.state.get;

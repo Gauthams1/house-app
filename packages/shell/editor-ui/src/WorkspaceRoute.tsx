@@ -5,15 +5,14 @@ const Workspace = lazy(async () => ({
 }));
 interface Props {
   hidden: boolean;
-  openSettings: () => void;
 }
-export function WorkspaceRoute({ hidden, openSettings }: Props): ReactElement | null {
+export function WorkspaceRoute({ hidden }: Props): ReactElement | null {
   const [visited, setVisited] = useState(!hidden);
   if (!hidden && !visited) setVisited(true);
   if (hidden && !visited) return null;
   return (
     <Suspense fallback={<p role="status">Loading workspace…</p>}>
-      <Workspace hidden={hidden} openSettings={openSettings} />
+      <Workspace hidden={hidden} />
     </Suspense>
   );
 }

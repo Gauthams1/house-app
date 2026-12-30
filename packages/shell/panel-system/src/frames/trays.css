@@ -1,0 +1,108 @@
+.tray {
+  --tray-rail: 48px;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: none;
+  min-height: 0;
+  background: var(--tray);
+}
+.tray[data-side='right'] {
+  flex-direction: row-reverse;
+}
+/* The names of the floors need more room than icons. */
+.tray[data-side='left'][data-narrow='true'] {
+  --tray-rail: 64px;
+}
+.tray-box {
+  display: flex;
+  flex-direction: column;
+  width: var(--tray-width);
+  min-height: 0;
+}
+.tray-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.tray-body > div {
+  display: contents;
+}
+.tray-panel {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+/* A line between the rail and the open tray. */
+.tray-rail + .tray-box {
+  box-shadow: inset 1px 0 0 var(--rule);
+}
+.tray[data-side='right'] .tray-rail + .tray-box {
+  box-shadow: inset -1px 0 0 var(--rule);
+}
+.tray[data-float='true'] {
+  position: absolute;
+  top: 12px;
+  bottom: 48px;
+  z-index: 5;
+  border: 1px solid var(--edge);
+  box-shadow: 6px 6px 0 var(--cast);
+}
+.tray[data-float='true'][data-side='left'] {
+  left: 12px;
+}
+.tray[data-float='true'][data-side='right'] {
+  right: 12px;
+}
+.tray-head {
+  display: flex;
+  flex: none;
+  height: 40px;
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+.tray-head > button {
+  margin: 4px 4px 0 0;
+}
+.tray-tabs {
+  flex: 1;
+  min-width: 0;
+}
+.tray-tabs [role='tablist'] {
+  overflow: hidden;
+  padding-left: 4px;
+  box-shadow: none;
+}
+.tray-tabs [role='tab'] {
+  flex: 1 1 auto;
+  padding: 0 6px;
+}
+.tray-tabs [role='tab'] > svg {
+  display: none;
+}
+/* Names without room turn into icons. The chosen tab keeps its name as long as it fits. */
+.tray-tabs [data-fit]:not([data-fit='names']) [role='tab'] {
+  gap: 5px;
+  padding: 0 4px;
+}
+.tray-tabs [data-fit]:not([data-fit='names']) [role='tab'] > svg {
+  display: block;
+}
+.tray-tabs [data-fit='icons'] [aria-selected='false'] .tab-name,
+.tray-tabs [data-fit='bare'] .tab-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tray-count {
+  padding: 0 4px;
+  border-radius: var(--r);
+  background: var(--well);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}

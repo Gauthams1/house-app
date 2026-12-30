@@ -1,13 +1,23 @@
 export * from './commands/useBuildingCommand';
-export * from './commands/useEditorShortcuts';
+export { gestureGroups } from './commands/gestures';
+export type { GestureGroup, ShortcutKeys } from './commands/gestures';
+export { useDocumentShortcuts } from './commands/useDocumentShortcuts';
+export { isFreeKey, shortcutOf } from './commands/shortcuts';
+export { useShortcuts } from './commands/useShortcuts';
+export type { Shortcuts } from './commands/useShortcuts';
+export { floorBeside, sortedFloors } from './levels/floors';
+export type { Floor } from './levels/floors';
 export * from './levels/useLevelName';
 export * from './preferences/units';
 export * from './preferences/useIsDark';
 export * from './preferences/usePreferences';
 export * from './store/useWorkspace';
 export { useEditorSelection } from './selection/useEditorSelection';
+export { useShowElement } from './selection/useShowElement';
 
 export { useEditorStore } from './store/useWorkspace';
 export * from './app-session';
 export * from './observable';
 export * from './hand/hand';
+export { dismissNotice, notify, useNotice } from './notices/notices';
+export type { Notice } from './notices/notices';

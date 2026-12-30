@@ -1,0 +1,100 @@
+/* Looks like the field it opens. */
+.find-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 210px;
+  height: 32px;
+  padding: 0 7px 0 9px;
+  border-radius: var(--r);
+  color: var(--muted);
+  background: var(--field);
+  box-shadow: inset 0 -1px 0 var(--edge);
+}
+.find-button:hover,
+.find-button[data-popup-open] {
+  box-shadow: inset 0 -2px 0 var(--edge);
+}
+.find-button > span {
+  flex: 1;
+}
+.find-sheet[data-slot] {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(460px, calc(100vh - 60px));
+  gap: 0;
+  padding: 5px;
+}
+.find-field {
+  position: relative;
+  display: block;
+  flex: none;
+  margin: 3px 3px 6px;
+}
+.find-field > .house-icon {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.find-field > input {
+  width: 100%;
+  height: 32px;
+  padding: 0 9px 0 30px;
+  border-radius: var(--r) var(--r) 0 0;
+  background: var(--field);
+  box-shadow: inset 0 -1px 0 var(--edge);
+}
+.find-sheet p {
+  margin: 0;
+  padding: 5px 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.find-results {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.find-results [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 9px;
+  border-radius: var(--r);
+  line-height: 17px;
+  cursor: default;
+}
+.find-results [role='option'][aria-selected='true'] {
+  background: var(--well);
+}
+.find-results [role='option'] > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.find-results small {
+  color: var(--muted);
+  font-size: 12px;
+}
+/* Below this width the field is only its icon. */
+@media (max-width: 1179px) {
+  .find-button {
+    width: 32px;
+    padding: 0 8px;
+    color: inherit;
+    background: none;
+    box-shadow: none;
+  }
+  .find-button:hover,
+  .find-button[data-popup-open] {
+    background: var(--well);
+    box-shadow: none;
+  }
+  .find-button > :is(span, kbd) {
+    display: none;
+  }
+}

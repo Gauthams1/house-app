@@ -1,0 +1,31 @@
+.gesture-sheet {
+  width: min(860px, calc(100vw - 32px));
+  background: var(--field);
+}
+.gesture-columns {
+  columns: 3 230px;
+  column-gap: 32px;
+}
+.gesture-columns section {
+  padding-top: 16px;
+  break-inside: avoid;
+}
+.gesture-columns h3 {
+  margin: 0;
+  font: 600 14px/18px var(--f-name);
+}
+.gesture-columns dl {
+  margin: 5px 0 0;
+}
+.gesture-columns dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+}
+.gesture-columns dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}

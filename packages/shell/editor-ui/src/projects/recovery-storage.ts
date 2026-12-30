@@ -1,11 +1,20 @@
 import { UnreadableRecovery, unreadable } from './unreadable-recovery';
+import { Observable } from '@house/editor-react';
 import { parseProject } from '@house/editor-state';
 import type { ProjectFile } from '@house/editor-state';
 import { activeProjectId } from './project-library';
+import { parseVersions, withVersion } from './versions';
+import type { Version } from './versions';
 
-/** Crash-recovery copy and checkpoints, scoped per project, with the last storage error. */
+/** Crash-recovery copy and earlier versions, scoped per project, with the last storage error. */
 export class RecoveryStorage {
-  private error = '';
+  private readonly error = new Observable('');
+  readonly subscribe = this.error.subscribe;
+  private stored: { text: string | null; versions: Version[] } = {
+    text: null,
+    versions: [],
+  };
+  private openedId = '';
   private readonly storage: () => Storage;
   private readonly scope: () => string;
   private readonly unreadable: UnreadableRecovery;
@@ -16,34 +25,36 @@ export class RecoveryStorage {
     this.unreadable = tracker;
   }
   lastError(): string {
-    return this.error;
+    return this.error.get();
   }
+  /** The texts of the earlier versions, newest first. */
   checkpoints(): string[] {
-    try {
-      const value: unknown = JSON.parse(
-        this.storage().getItem(this.key('house-checkpoints')) ?? '[]',
-      );
-      return Array.isArray(value)
-        ? value.filter((item: unknown): item is string => typeof item === 'string')
-        : [];
-    } catch {
-      return [];
-    }
+    return this.versions().map((version) => version.text);
   }
-  write(file: ProjectFile, count: number): void {
+  versions(): Version[] {
+    const text = this.storage().getItem(this.key('house-checkpoints'));
+    if (this.stored.text !== text) this.stored = { text, versions: parseVersions(text) };
+    return this.stored.versions;
+  }
+  /** Keeps a project as it was opened, before anything changes in it. */
+  opened(file: ProjectFile, count: number): void {
+    const id = this.scope();
+    if (id === this.openedId) return;
+    this.openedId = id;
+    if (id) this.write(file, count, 'opened');
+  }
+  write(file: ProjectFile, count: number, kind: Version['kind'] = 'autosaved'): void {
     if (this.unreadable.isBlocked()) return;
     try {
       const text = JSON.stringify(file);
-      const prior = this.storage().getItem(this.key('house-project'));
-      if (text === prior) return;
-      const history = prior
-        ? [prior, ...this.checkpoints()].slice(0, count)
-        : this.checkpoints();
-      this.persist(text, history);
-      this.error = '';
+      const known = this.versions();
+      const versions = withVersion(known, { at: Date.now(), kind, text }, count);
+      this.persist(text, versions === known ? undefined : versions);
+      this.error.set('');
     } catch {
-      this.error =
-        'Storage on this device is full or unavailable. Save a copy of your project.';
+      this.error.set(
+        'Storage on this device is full or unavailable. Save a copy of your project.',
+      );
     }
   }
   recovered(): ProjectFile | undefined {
@@ -54,8 +65,9 @@ export class RecoveryStorage {
       return file;
     } catch {
       this.unreadable.block();
-      this.error =
-        'Saved data can’t be read. Home has kept the unreadable data. Open a project file or start a new project to save again.';
+      this.error.set(
+        'Saved data can’t be read. Home has kept the unreadable data. Open a project file or start a new project to save again.',
+      );
       return undefined;
     }
   }
@@ -67,11 +79,12 @@ export class RecoveryStorage {
     this.clearScoped(storage);
   }
   reportUnavailable(): void {
-    this.error =
-      'Storage on this device is unavailable. Save a copy of your project; settings may be lost too.';
+    this.error.set(
+      'Storage on this device is unavailable. Save a copy of your project; settings may be lost too.',
+    );
   }
   clearError(): void {
-    if (!this.unreadable.isBlocked()) this.error = '';
+    if (!this.unreadable.isBlocked()) this.error.set('');
   }
   private key(base: string): string {
     const id = this.scope();
@@ -86,11 +99,14 @@ export class RecoveryStorage {
       if (key.startsWith('house-project:') || key.startsWith('house-checkpoints:'))
         storage.removeItem(key);
   }
-  private persist(text: string, history: string[]): void {
+  private persist(text: string, versions: Version[] | undefined): void {
     const storage = this.storage();
-    storage.setItem(this.key('house-checkpoints'), JSON.stringify(history));
-    storage.setItem(this.key('house-project'), text);
-    storage.setItem('house-project', text);
+    if (text !== storage.getItem(this.key('house-project'))) {
+      storage.setItem(this.key('house-project'), text);
+      storage.setItem('house-project', text);
+    }
+    if (versions)
+      storage.setItem(this.key('house-checkpoints'), JSON.stringify(versions));
   }
 }
 const recovery = new RecoveryStorage(
@@ -99,7 +115,10 @@ const recovery = new RecoveryStorage(
   unreadable,
 );
 export const storageError = recovery.lastError.bind(recovery);
+export const subscribeStorage = recovery.subscribe;
 export const checkpoints = recovery.checkpoints.bind(recovery);
+export const earlierVersions = recovery.versions.bind(recovery);
+export const keepOpened = recovery.opened.bind(recovery);
 export const writeRecovery = recovery.write.bind(recovery);
 export const recoveredProject = recovery.recovered.bind(recovery);
 export const clearRecovery = recovery.clear.bind(recovery);

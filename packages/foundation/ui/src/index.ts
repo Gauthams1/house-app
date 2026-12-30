@@ -1,6 +1,7 @@
 export { CommitNumber } from './fields/CommitNumber';
 export * from './overlays/ConfirmAction';
 export * from './overlays/ConfirmationDialog';
+export { RenameDialog } from './overlays/RenameDialog';
 export { Icon } from '@house/ui-icons';
 export { IconButton } from './controls/IconButton';
 export type { IconName } from '@house/ui-icons';

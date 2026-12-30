@@ -1,0 +1,118 @@
+import type {
+  LayoutAction,
+  PanelDefinition,
+  PanelSide,
+  TrayLayout,
+  TrayMode,
+  TrayState,
+} from '../contracts/panels';
+import { clampWidth, trayWidth } from '../layout/tray-metrics';
+export const sides = ['left', 'right'] as const;
+const other = { left: 'right', right: 'left' } as const;
+const modes = { show: 'dock', dock: 'dock', float: 'float', hide: 'hidden' } as const;
+export function defaultLayout(panels: PanelDefinition[]): TrayLayout {
+  const tray = (side: PanelSide): TrayState => {
+    const tabs = panels.filter((p) => p.side === side).map((p) => p.id);
+    return { tabs, active: tabs[0] ?? '', width: trayWidth.usual, mode: 'dock' };
+  };
+  return { version: 2, left: tray('left'), right: tray('right'), open: 'right' };
+}
+export function sideOf(layout: TrayLayout, id: string): PanelSide | undefined {
+  return sides.find((side) => layout[side].tabs.includes(id));
+}
+export function trayOpen(layout: TrayLayout, side: PanelSide, narrow: boolean): boolean {
+  return narrow ? layout.open === side : layout[side].mode !== 'hidden';
+}
+/** The panel is the front one of an open tray. */
+export function panelShown(layout: TrayLayout, id: string, narrow: boolean): boolean {
+  const side = sideOf(layout, id);
+  return (
+    side !== undefined && layout[side].active === id && trayOpen(layout, side, narrow)
+  );
+}
+/** What an action makes of the trays, in a narrow window or a wide one. */
+export function layoutAfter(
+  layout: TrayLayout,
+  action: LayoutAction,
+  narrow: boolean,
+): TrayLayout {
+  switch (action.type) {
+    case 'move':
+      return moved(layout, action, narrow);
+    case 'resize':
+      return changed(layout, action.side, { width: clampWidth(action.width) });
+    case 'follow':
+      return followed(layout, action, narrow);
+    case 'open':
+    case 'toggle':
+    case 'leave':
+      return turned(layout, action, narrow);
+    default:
+      return placed(layout, action.side, modes[action.type], narrow);
+  }
+}
+function changed(
+  layout: TrayLayout,
+  side: PanelSide,
+  change: Partial<TrayState>,
+): TrayLayout {
+  return { ...layout, [side]: { ...layout[side], ...change } };
+}
+function placed(
+  layout: TrayLayout,
+  side: PanelSide,
+  mode: TrayMode,
+  narrow: boolean,
+): TrayLayout {
+  if (!narrow) return changed(layout, side, { mode });
+  return { ...layout, open: mode === 'hidden' ? null : side };
+}
+function followed(
+  layout: TrayLayout,
+  { id, unless }: Extract<LayoutAction, { type: 'follow' }>,
+  narrow: boolean,
+): TrayLayout {
+  const side = sideOf(layout, id);
+  if (!side) return layout;
+  const stays = layout[side].active === unless;
+  const front = stays ? layout : changed(layout, side, { active: id });
+  return narrow && layout.open ? { ...front, open: side } : front;
+}
+function turned(
+  layout: TrayLayout,
+  { type, id }: Extract<LayoutAction, { type: 'open' | 'toggle' | 'leave' }>,
+  narrow: boolean,
+): TrayLayout {
+  const side = sideOf(layout, id);
+  if (!side) return layout;
+  if (type === 'leave') return left(layout, side, narrow);
+  if (type === 'toggle' && narrow && panelShown(layout, id, narrow))
+    return { ...layout, open: null };
+  return revealed(changed(layout, side, { active: id }), side, narrow);
+}
+/** The tray turns to its first other panel. In a narrow window the other tray opens. */
+function left(layout: TrayLayout, side: PanelSide, narrow: boolean): TrayLayout {
+  const { tabs, active } = layout[side];
+  const next = changed(layout, side, {
+    active: tabs.find((t) => t !== active) ?? active,
+  });
+  return narrow ? { ...next, open: other[side] } : next;
+}
+function revealed(layout: TrayLayout, side: PanelSide, narrow: boolean): TrayLayout {
+  if (!narrow && layout[side].mode !== 'hidden') return layout;
+  return placed(layout, side, 'dock', narrow);
+}
+function moved(
+  layout: TrayLayout,
+  { id, side }: { id: string; side: PanelSide },
+  narrow: boolean,
+): TrayLayout {
+  const from = sideOf(layout, id);
+  // The last panel stays: an empty tray would have nothing to bring it back with.
+  if (!from || from === side || layout[from].tabs.length < 2) return layout;
+  const tabs = layout[from].tabs.filter((tab) => tab !== id);
+  const active = layout[from].active === id ? (tabs[0] ?? '') : layout[from].active;
+  const taken = changed(layout, from, { tabs, active });
+  const put = { tabs: [...taken[side].tabs, id], active: id };
+  return revealed(changed(taken, side, put), side, narrow);
+}

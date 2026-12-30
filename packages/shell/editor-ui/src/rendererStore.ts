@@ -20,6 +20,7 @@ import {
   recoveredProject,
   writeRecovery,
   clearRecovery,
+  keepOpened,
   reportStorageError,
   clearStorageError,
 } from './projects/recovery-storage';
@@ -43,23 +44,23 @@ function hydrateProjects(store: EditorStore): void {
   store.dispatch(projectFileOpened(file));
 }
 function persist(store: EditorStore): void {
-  const state = store.getState();
-  const preferences = state.preferences;
   syncNative(store);
   try {
     persistPreferences(store);
     clearStorageError();
-    saveActiveProject(
-      currentProject(store),
-      preferences.localRecovery && preferences.autosave,
-    );
-    if (!activeProjectId()) return;
-    if (!preferences.localRecovery) clearRecovery();
-    else if (preferences.autosave)
-      writeRecovery(currentProject(store), preferences.recoveryCount);
+    keepProject(store);
   } catch {
     reportStorageError();
   }
+}
+function keepProject(store: EditorStore): void {
+  const { localRecovery, autosave, recoveryCount } = store.getState().preferences;
+  const file = currentProject(store);
+  if (localRecovery) keepOpened(file, recoveryCount);
+  saveActiveProject(file, localRecovery && autosave);
+  if (!activeProjectId()) return;
+  if (!localRecovery) clearRecovery();
+  else if (autosave) writeRecovery(file, recoveryCount);
 }
 function enforcePolicy(store: EditorStore): void {
   const { preferences, workspace } = store.getState();

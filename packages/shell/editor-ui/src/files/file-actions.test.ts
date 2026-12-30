@@ -1,6 +1,6 @@
-import { baselineDigest } from './file-baselines';
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
-import { elementDeleted } from '@house/editor-state';
+import { elementDeleted, preferencesChanged } from '@house/editor-state';
+import type { EditorStore } from '@house/editor-state';
 import type { ProjectFileBridge, ProjectFileInfo } from '@house/desktop-bridge';
 import { createRendererStore } from '../rendererStore';
 import { MemoryStorage } from '../projects/storage-fixture';
@@ -9,7 +9,7 @@ import { clearStorageError } from '../projects/recovery-storage';
 import { fileSnapshot, fileDigest } from './file-snapshot';
 import { readNativeFile, writeNativeFile } from './file-actions';
 import { changeFileSession, fileSession } from './file-session';
-import { runFileOperation, resolveFilePrompt } from './file-operations';
+import { autosaveFile, runFileOperation, resolveFilePrompt } from './file-operations';
 const info: ProjectFileInfo = {
   name: 'House.house',
   path: '/chosen/House.house',
@@ -18,11 +18,26 @@ const info: ProjectFileInfo = {
 function bridge(): ProjectFileBridge {
   return { choose: vi.fn(), save: vi.fn(), bind: vi.fn(), info: vi.fn() };
 }
+function setAutosave(store: EditorStore, autosave: boolean): void {
+  store.dispatch(preferencesChanged({ ...store.getState().preferences, autosave }));
+}
+/** A desktop app where the open project has a file, and one change since. */
+function changedFile(): { store: EditorStore; files: ProjectFileBridge } {
+  const store = createRendererStore(),
+    files = bridge();
+  changeFileSession({ files: { [activeProjectId()]: info } });
+  store.dispatch(elementDeleted('F01'));
+  vi.stubGlobal('window', { houseDesktop: { files } });
+  return { store, files };
+}
 beforeEach((): void => {
   vi.stubGlobal('localStorage', new MemoryStorage());
   vi.stubGlobal('window', {});
   clearStorageError();
-  changeFileSession({ busy: false, message: '', files: {}, prompt: null });
+  changeFileSession({
+    ...{ busy: false, message: '', failed: false, files: {} },
+    ...{ prompt: null, problem: null, dirty: false },
+  });
 });
 afterEach((): void => {
   vi.unstubAllGlobals();
@@ -55,7 +70,7 @@ it('does not load files chosen against a project that changed during the picker'
 it('blocks open after canceled Save and after newer edits; export never changes binding', async (): Promise<void> => {
   const store = createRendererStore(),
     files = bridge();
-  await baselineDigest(activeProjectId(), fileSnapshot(store));
+  setAutosave(store, false);
   store.dispatch(elementDeleted('F01'));
   vi.stubGlobal('window', { houseDesktop: { files } });
   await runFileOperation(store, 'open');
@@ -91,4 +106,42 @@ it('reopens linked files without duplicating the local project', async (): Promi
   expect(activeProjectId()).toBe(id);
   expect(libraryProjects()).toHaveLength(count);
   expect(await fileDigest(fileSnapshot(store))).toMatch(/^[a-f0-9]{64}$/);
+});
+it('opens at once when this device or the file has the last change', async (): Promise<void> => {
+  const { store, files } = changedFile();
+  vi.mocked(files.choose).mockResolvedValue(null);
+  vi.mocked(files.save).mockResolvedValue(info);
+  await runFileOperation(store, 'open');
+  expect(vi.mocked(files.save).mock.calls[0]?.[0].mode).toBe('autosave');
+  changeFileSession({ files: {} });
+  await runFileOperation(store, 'open');
+  expect(files.choose).toHaveBeenCalledTimes(2);
+  expect(fileSession().prompt).toBeNull();
+});
+it('asks before opening when the last change could not be written', async (): Promise<void> => {
+  const { store, files } = changedFile();
+  vi.mocked(files.save).mockRejectedValue(
+    new Error('House.house was changed outside Home.'),
+  );
+  await runFileOperation(store, 'open');
+  expect(fileSession().problem).toEqual({
+    projectId: activeProjectId(),
+    kind: 'changed',
+  });
+  expect(fileSession().prompt?.action).toBe('open');
+});
+it('keeps a failed save in sight until one works', async (): Promise<void> => {
+  const { store, files } = changedFile();
+  vi.mocked(files.save).mockRejectedValue(new Error('EACCES'));
+  await autosaveFile(store);
+  expect(fileSession().problem?.kind).toBe('write');
+  await runFileOperation(store, 'save');
+  expect(fileSession()).toMatchObject({ failed: true, problem: { kind: 'write' } });
+  vi.mocked(files.save).mockResolvedValue(info);
+  await runFileOperation(store, 'save');
+  expect(fileSession()).toMatchObject({
+    failed: false,
+    problem: null,
+    message: 'Saved.',
+  });
 });

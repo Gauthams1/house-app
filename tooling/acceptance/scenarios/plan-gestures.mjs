@@ -2,11 +2,11 @@ import { META, drag, press } from '../input.mjs';
 import { changedIds, scenario } from '../scenario.mjs';
 import {
   activeProject,
-  clickText,
   clickUndo,
   openProject,
   pageText,
   point,
+  showView,
   undoSnapshots,
   viewState,
 } from '../ui.mjs';
@@ -14,9 +14,9 @@ const car = 'g.plan-element[aria-label="Select F1 Car 1"]';
 const room = 'g.plan-element[aria-label="Select R5 Living and dining"]';
 async function openInPlan({ client, rec, memo }) {
   await openProject(client, 'test mcp');
-  if ((await viewState(client)).threeD) await clickText(client, 'button', '2D Plan');
+  await showView(client, 'Plan');
   rec.check('opens on the ground floor in the plan', await viewState(client), {
-    context: 'Option A / Ground floor',
+    floor: 'Ground floor',
     threeD: false,
   });
   memo.start = await activeProject(client);

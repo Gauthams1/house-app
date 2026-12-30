@@ -1,13 +1,13 @@
 import { META, press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
-import { clickText, goTo, openProject, undoSnapshots, viewState } from '../ui.mjs';
-const floorOne = { context: 'Option A / Floor 1', threeD: true };
-const groundPlan = { context: 'Option A / Ground floor', threeD: false };
+import { goTo, openProject, showView, undoSnapshots, viewState } from '../ui.mjs';
+const floorOne = { floor: 'Floor 1', threeD: true };
+const groundPlan = { floor: 'Ground floor', threeD: false };
 async function setFloorAndView({ client, rec }) {
   await openProject(client, 'test mcp');
-  if ((await viewState(client)).threeD) await clickText(client, 'button', '2D Plan');
+  await showView(client, 'Plan');
   await press(client, ']', META);
-  await clickText(client, 'button', 'Whole house 3D', true);
+  await showView(client, '3D');
   rec.check('Floor 1 in 3D before quitting', await viewState(client), floorOne);
 }
 async function restartRestoresIt(context) {
@@ -36,7 +36,7 @@ async function otherProjectDoesNotLeak({ client, rec }) {
   );
 }
 async function resetForNextScenario({ client }) {
-  await clickText(client, 'button', '2D Plan');
+  await showView(client, 'Plan');
   await press(client, '[', META);
 }
 export const viewMemory = scenario('view-memory', [

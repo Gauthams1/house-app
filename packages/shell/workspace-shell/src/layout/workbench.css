@@ -1,63 +1,30 @@
-.house-workbench {
+.workbench {
+  position: relative;
   display: flex;
   flex: 1;
   min-height: 0;
-  min-width: 0;
-  position: relative;
   overflow: hidden;
 }
-.house-drawing-stage {
-  order: 2;
+.workbench[data-full='true'] > .tray {
+  display: none;
+}
+/* The room between the trays. Parts over the drawing measure themselves against it. */
+.drawing-stage {
+  position: relative;
+  container: drawing / inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   min-width: 0;
   min-height: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background: var(--canvas);
+  outline: 0;
 }
-.house-drawing-stage .canvas-column {
-  min-height: 0;
-}
-.house-drawing-stage .canvas {
-  min-height: 0;
-}
-.house-layout-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-bottom: 1px solid var(--line);
-  min-height: 36px;
-  background: var(--surface);
-  font-size: 11px;
-}
-.house-layout-toolbar span {
-  margin-right: auto;
-  color: var(--muted);
-}
-.house-layout-toolbar small {
-  font-size: 10px;
-}
-.house-layout-toolbar button {
-  display: grid;
-  place-items: center;
-  padding: 4px 6px;
-  border: 0;
-  min-height: 26px;
-}
-.house-layout-status {
-  font-size: 11px;
-  color: var(--warn);
-  padding: 5px 12px;
-  margin: 0;
-}
-.design-page > .viewbar button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-@media (max-width: 1100px) {
-  .design-page > .viewbar > span {
-    display: none;
-  }
+/* The bar and the left tray lie on the table: their hard shadow falls on the drawing. */
+.drawing-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow: inset 5px 5px 0 var(--shade);
+  pointer-events: none;
 }

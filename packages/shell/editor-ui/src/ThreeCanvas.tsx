@@ -7,6 +7,7 @@ import type { ReactElement } from 'react';
 import { useThreeState, useSceneActions } from './useThreeState';
 import { useThreeScene } from './useThreeScene';
 import { useViewKey } from '@house/plan-view';
+import { DrawingStrip } from '@house/workspace-shell';
 export function ThreeCanvas({
   selected,
   select,
@@ -26,8 +27,6 @@ export function ThreeCanvas({
   useViewKey('f', runtime.fit);
   return (
     <section className="three-view" aria-label="3D design view">
-      <ThreeToolbar mode={mode} setMode={setMode} fit={runtime.fit} />
-      <BuildingViewControls value={buildingView} change={setBuildingView} />
       <RenderStudio view={buildingView} capture={runtime.capture}>
         {runtime.error ? (
           <p role="alert">{runtime.error}</p>
@@ -38,13 +37,12 @@ export function ThreeCanvas({
           />
         )}
       </RenderStudio>
-      <p className="three-status" role="status">
-        {runtime.error || message}
-      </p>
-      <small>
-        Cutaway walls · hosted door openings · local GLB models; missing models use
-        measured proxies.
-      </small>
+      <DrawingStrip
+        lead={<BuildingViewControls value={buildingView} change={setBuildingView} />}
+        hint={message}
+      >
+        <ThreeToolbar mode={mode} setMode={setMode} fit={runtime.fit} />
+      </DrawingStrip>
     </section>
   );
 }

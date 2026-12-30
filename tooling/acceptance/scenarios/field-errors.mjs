@@ -9,9 +9,9 @@ import {
   openPanel,
   openPlotFields,
   openProject,
+  showView,
   typeInField,
   undoSnapshots,
-  viewState,
 } from '../ui.mjs';
 const BUILD = '#house-panel-build';
 const PROPS = '#house-panel-properties';
@@ -28,7 +28,7 @@ async function refuse(context, panel, [label, text, message, value]) {
 }
 async function openHouse({ client, rec, memo }) {
   await openProject(client, 'test mcp');
-  if ((await viewState(client)).threeD) await clickText(client, 'button', '2D Plan');
+  await showView(client, 'Plan');
   memo.start = await activeProject(client);
   rec.check('starts with no undo entries', await undoSnapshots(client), 0);
 }

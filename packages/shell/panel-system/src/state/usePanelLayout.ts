@@ -1,34 +1,28 @@
-import { useReducer, useState } from 'react';
-import type { PanelDefinition, PanelAction, PanelSide } from '../contracts/panels';
+import { useMemo, useState, useSyncExternalStore } from 'react';
+import type { PanelDefinition } from '../contracts/panels';
+import { isNarrow, widestTray } from '../layout/tray-metrics';
+import { useWindow } from '../layout/useWindow';
+import { LayoutStore } from './LayoutStore';
 import type { PanelController } from './PanelContext';
-import { layoutReducer } from './layout-reducer';
-import { readLayout, saveLayout } from './layout-storage';
 export function usePanelLayout(panels: PanelDefinition[]): PanelController {
-  const [layout, dispatch] = useReducer(layoutReducer, panels, readLayout);
-  const [focused, setFocused] = useState(false);
-  const [activeSide, setActiveSide] = useState<PanelSide | null>(
-    layout.left ? 'left' : layout.right ? 'right' : null,
+  const [store] = useState(
+    () => new LayoutStore(panels, () => isNarrow(window.innerWidth)),
   );
-  const [message, setMessage] = useState('');
-  function update(action: PanelAction): void {
-    setFocused(false);
-    if (action.type === 'hide') setActiveSide(null);
-    if ('id' in action)
-      setActiveSide(
-        action.type === 'move' ? action.side : (layout.placement[action.id] ?? null),
-      );
-    if (action.type === 'reset') setActiveSide('left');
-    setMessage(saveLayout(layoutReducer(layout, action)));
-    dispatch(action);
-  }
-  return {
-    layout,
-    activeSide,
-    dispatch: update,
-    focused,
-    toggleFocus: (): void => {
-      setFocused(!focused);
-    },
-    message,
-  };
+  const state = useSyncExternalStore(store.subscribe, store.get);
+  const narrow = useWindow(isNarrow);
+  const widest = useWindow(widestTray);
+  const [left, setLeft] = useState<HTMLElement | null>(null);
+  const [right, setRight] = useState<HTMLElement | null>(null);
+  return useMemo(
+    () => ({
+      ...state,
+      dispatch: store.dispatch,
+      toggleFocus: store.toggleFocus,
+      narrow,
+      widest,
+      bodies: { left, right },
+      setBody: { left: setLeft, right: setRight },
+    }),
+    [state, store, narrow, widest, left, right],
+  );
 }

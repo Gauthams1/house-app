@@ -13,6 +13,7 @@ import {
   usePlanDrag,
   usePlanPanWheel,
 } from '@house/plan-view';
+import { DrawingStrip } from '@house/workspace-shell';
 interface Props {
   selected: string;
   select: (id: string) => void;
@@ -52,14 +53,13 @@ export function Canvas({ selected, select }: Props): ReactElement {
           view={camera}
           drag={drag}
         />
-        <small className="drag-status" role="status">
-          {drag.message}
-        </small>
       </div>
-      <div className="plan-control-band" aria-label="Drawing actions">
-        <CanvasOverlay selected={selected} menu={menu} setMenu={setMenu} />
+      <DrawingStrip
+        lead={<CanvasOverlay selected={selected} menu={menu} setMenu={setMenu} />}
+        hint={drag.message}
+      >
         <PlanCanvasControls camera={camera} />
-      </div>
+      </DrawingStrip>
     </CanvasFrame>
   );
 }

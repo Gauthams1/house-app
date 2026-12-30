@@ -7,6 +7,8 @@ interface Choice<T> {
   id: T;
   label: string;
   icon?: IconName;
+  title?: string;
+  disabled?: boolean;
 }
 interface Props<T> {
   label: string;
@@ -29,6 +31,8 @@ export function ChoiceGroup<T extends string>({
           type="button"
           key={option.id}
           aria-pressed={value === option.id}
+          title={option.title}
+          disabled={option.disabled}
           onClick={(): void => {
             change(option.id);
           }}

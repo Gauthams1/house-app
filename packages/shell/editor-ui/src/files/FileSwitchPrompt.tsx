@@ -23,20 +23,10 @@ export function FileSwitchPrompt({ files }: { files: NativeFilesState }): ReactE
       });
   };
   return (
-    <ConfirmationDialog
-      title="Save before opening another project?"
-      close={close}
-      initialFocus={cancel}
-    >
-      <p>
-        Current project has unsaved changes. Save first, continue without saving, or
-        cancel.
-      </p>
-      <p>
-        Canceling or choosing an invalid file keeps the current drawing. Import creates a
-        separate project.
-      </p>
-      <div className="project-file-prompt-actions">
+    <ConfirmationDialog title="Save changes first?" close={close} initialFocus={cancel}>
+      <p>This project has unsaved changes.</p>
+      <p role="status">{files.busy ? 'Working…' : files.message}</p>
+      <div className="dialog-actions">
         <Button ref={cancel} disabled={files.busy} onClick={close}>
           Cancel
         </Button>
@@ -46,7 +36,7 @@ export function FileSwitchPrompt({ files }: { files: NativeFilesState }): ReactE
             void resolveFilePrompt(store, false);
           }}
         >
-          Continue without saving
+          Open without saving
         </Button>
         <Button
           variant="default"
@@ -55,10 +45,9 @@ export function FileSwitchPrompt({ files }: { files: NativeFilesState }): ReactE
             void resolveFilePrompt(store, true);
           }}
         >
-          Save first
+          Save and open
         </Button>
       </div>
-      <p role="status">{files.busy ? 'Working…' : files.message}</p>
     </ConfirmationDialog>
   );
 }

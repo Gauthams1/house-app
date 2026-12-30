@@ -7,6 +7,7 @@ import {
   clickUndo,
   openProject,
   pageText,
+  showView,
   undoSnapshots,
   waitForText,
 } from '../ui.mjs';
@@ -22,7 +23,7 @@ async function fitAndSettle(client) {
 }
 async function switchTo3D({ client, rec, memo }) {
   await openProject(client, 'test mcp');
-  await clickText(client, 'button', 'Whole house 3D', true);
+  await showView(client, '3D');
   await fitAndSettle(client);
   await sleep(1000);
   memo.car = await settledColor(client, await canvasBox(client), BLUE_CAR);

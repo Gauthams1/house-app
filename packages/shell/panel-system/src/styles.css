@@ -1,3 +1,2 @@
-@import './frames/rails.css';
-@import './frames/windows.css';
-@import './layout/splitters.css';
+@import './frames/trays.css';
+@import './frames/rail.css';

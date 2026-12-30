@@ -1,0 +1,134 @@
+/* In full canvas the bar is away, on this page only. */
+.app:has(.design-page:not([hidden]) > .workbench[data-full='true']) {
+  --bar: 0px;
+}
+.app:has(.design-page:not([hidden]) > .workbench[data-full='true']) > .app-bar {
+  display: none;
+}
+/* The project's name is the heading of the page and opens its menu. */
+.project-name {
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+}
+.project-name > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 230px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--r);
+  font: 600 15px/18px var(--f-name);
+}
+.project-name > button:hover,
+.project-name > button[data-popup-open] {
+  background: var(--well);
+}
+.project-name > button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-gap {
+  flex: 1;
+}
+.bar-edits {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.save-state {
+  min-width: 54px;
+  padding: 0 6px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.view-only {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Lists behind the bar: a name that is too long goes on in the next line. */
+.project-menu[data-slot] {
+  max-width: 320px;
+}
+.project-menu [role='menuitem'] > kbd {
+  margin-left: auto;
+}
+:is(.project-menu, .history-menu) [data-slot='dropdown-menu-label'] {
+  display: grid;
+  padding: 6px 9px 4px;
+  overflow-wrap: anywhere;
+}
+:is(.project-menu, .history-menu) b {
+  color: var(--ink);
+  font: 600 13px/18px var(--f-name);
+}
+.history-menu[data-slot] {
+  width: 276px;
+  max-height: min(460px, var(--available-height));
+}
+.history-menu [role='menuitem'] {
+  padding-block: 5px;
+  line-height: 17px;
+}
+.history-menu [role='menuitem'] > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-menu :is(small, p) {
+  color: var(--muted);
+  font-size: 12px;
+}
+.history-menu p {
+  margin: 0;
+  padding: 5px 9px;
+  line-height: 16px;
+}
+.history-menu [data-when='undone'] {
+  color: var(--muted);
+}
+.history-menu [data-when='now'] {
+  background: var(--ink);
+  color: var(--tray);
+}
+.history-menu [data-when='now'] > small {
+  color: inherit;
+}
+.history-menu [data-when='now'][data-highlighted] {
+  outline: 2px solid var(--foam);
+  outline-offset: -2px;
+}
+/* The bar never wraps: names get shorter first, then words go. */
+@media (max-width: 1179px) {
+  .project-name > button {
+    max-width: 170px;
+  }
+  .app-bar[data-page='design'] nav {
+    margin-left: 0;
+  }
+  .app-bar[data-page='design'] nav button {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 939px) {
+  .project-name > button {
+    max-width: 130px;
+  }
+  .app-bar[data-page='design'],
+  .app-bar[data-page='design'] .app-bar-slot {
+    gap: 6px;
+  }
+  .app-bar[data-page='design'] .app-brand > b,
+  .save-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

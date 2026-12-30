@@ -21,10 +21,13 @@ export class ProjectLibraryService {
   );
   private readonly now: () => number;
   private readonly unreadable: UnreadableRecovery;
-  private dirty = true;
+  private readonly dirty = new Observable(true);
   private lastDocument: ProjectFile | undefined;
   private lastId = '';
   readonly subscribe = this.state.subscribe;
+  /** Whether something is only in memory, not on this device. */
+  readonly unsaved = this.dirty.get;
+  readonly subscribeUnsaved = this.dirty.subscribe;
 
   constructor(now: () => number = Date.now, unreadable = libraryTracker()) {
     this.now = now;
@@ -38,7 +41,7 @@ export class ProjectLibraryService {
   }
   initialize(file: ProjectFile, persistent: boolean): ProjectFile {
     this.unreadable.release();
-    this.dirty = true;
+    this.dirty.reset(true);
     this.lastDocument = undefined;
     this.lastId = '';
     const library = this.load(file);
@@ -137,9 +140,10 @@ export class ProjectLibraryService {
     const changed = !sameLibrary(this.state.get(), next);
     if (persistent && this.unreadable.isBlocked())
       throw new Error('Saved project storage is invalid; original data is preserved.');
-    if (persistent && (changed || this.dirty)) writeLibrary(next);
-    this.dirty = !persistent && (changed || this.dirty);
+    const pending = changed || this.dirty.get();
+    if (persistent && pending) writeLibrary(next);
     this.state.set(next);
+    this.dirty.set(!persistent && pending);
   }
   private withCurrent(file: ProjectFile): SavedProject[] {
     const parsed = projectFileSchema.parse(file);
@@ -163,6 +167,8 @@ export class ProjectLibraryService {
 }
 const library = new ProjectLibraryService(Date.now, unreadableLibrary);
 export const subscribeProjects = library.subscribe;
+export const projectsUnsaved = library.unsaved;
+export const subscribeUnsaved = library.subscribeUnsaved;
 export const libraryProjects = library.projects.bind(library);
 export const activeProjectId = library.activeId.bind(library);
 export const initializeProjectLibrary = library.initialize.bind(library);

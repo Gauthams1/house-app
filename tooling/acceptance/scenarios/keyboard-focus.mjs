@@ -1,11 +1,11 @@
 import { META, press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
 import {
-  clickText,
   focusedLabel,
   goTo,
   hasProject,
   openProject,
+  showView,
   viewState,
 } from '../ui.mjs';
 const trigger = 'button[aria-label="Project actions for test mcp"]';
@@ -41,19 +41,11 @@ async function escapeReturnsFocus({ client, rec }) {
 }
 async function floorShortcutsChangeFloor({ client, rec }) {
   await openProject(client, 'test mcp');
-  if ((await viewState(client)).threeD) await clickText(client, 'button', '2D Plan');
+  await showView(client, 'Plan');
   await press(client, ']', META);
-  rec.check(
-    'Command+] goes up one floor',
-    (await viewState(client)).context,
-    'Option A / Floor 1',
-  );
+  rec.check('Command+] goes up one floor', (await viewState(client)).floor, 'Floor 1');
   await press(client, '[', META);
-  rec.check(
-    'Command+[ goes back down',
-    (await viewState(client)).context,
-    'Option A / Ground floor',
-  );
+  rec.check('Command+[ goes back down', (await viewState(client)).floor, 'Ground floor');
 }
 export const keyboardFocus = scenario('keyboard-focus', [
   menuOpensWithKeyboard,

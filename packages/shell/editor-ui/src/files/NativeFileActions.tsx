@@ -2,24 +2,32 @@ import type { ReactElement } from 'react';
 import { Icon, Button, Input } from '@house/ui';
 import { useWorkspace } from '@house/editor-react';
 import { useNativeFiles } from './useNativeFiles';
-import { fileMenuItems } from './file-menu-items';
+import type { IconName } from '@house/ui';
+import type { FileAction } from './file-session';
+const items: { action: FileAction; label: string; icon: IconName }[] = [
+  { action: 'open', label: 'Open project…', icon: 'open' },
+  { action: 'save', label: 'Save', icon: 'save' },
+  { action: 'saveAs', label: 'Save as…', icon: 'save-as' },
+  { action: 'import', label: 'Import project…', icon: 'import' },
+  { action: 'export', label: 'Save a copy…', icon: 'export' },
+];
 export function NativeFileActions(): ReactElement {
   const files = useNativeFiles();
   const readOnly = useWorkspace().readOnly;
   return (
     <div className="native-file-actions">
       <label>
-        Current project file
+        Project file
         <Input
           readOnly
-          value={files.info?.path ?? 'Not saved to file'}
+          value={files.info?.path ?? 'Not saved to a file'}
           onFocus={(event): void => {
             event.currentTarget.select();
           }}
         />
       </label>
       <div className="native-file-buttons">
-        {fileMenuItems.map((item) => (
+        {items.map((item) => (
           <Button
             key={item.action}
             disabled={
@@ -38,10 +46,9 @@ export function NativeFileActions(): ReactElement {
       </div>
       <p role="status">{files.message}</p>
       <small>
-        Save keeps this destination. Save as chooses another folder. Import makes a
-        separate project; Export copy keeps this destination.
+        Import adds a new project. A copy leaves this project with the file it has.
       </small>
-      {readOnly && <small>Read-only project: use Save as or Export copy.</small>}
+      {readOnly && <small>Reviewers can save a copy, but not this file.</small>}
     </div>
   );
 }

@@ -85,9 +85,10 @@ export function activeProject(client) {
     };
   })()`);
 }
+/** Steps that Undo can take back. -1 while the design is not on screen. */
 export function undoSnapshots(client) {
   return client.evaluate(
-    `Number((document.body.innerText.match(/(\\d+) undo snapshots?/) || [])[1] ?? -1)`,
+    `Number(document.querySelector('[data-undo-steps]')?.dataset.undoSteps ?? -1)`,
   );
 }
 export function pageText(client, pattern) {
@@ -96,17 +97,20 @@ export function pageText(client, pattern) {
   );
 }
 export async function clickUndo(client) {
-  await clickText(client, 'button', 'Undo', true);
+  await clickSelector(client, 'button[aria-label="Undo"]');
   await sleep(500);
 }
-/** Floor context ("Option A / Floor 1") and whether the 3D view is the pressed mode. */
+const CHOSEN_VIEW = '[role=group][aria-label="Drawing"] button[aria-pressed=true]';
+/** The floor on screen, by name, and whether it is seen in 3D. */
 export function viewState(client) {
   return client.evaluate(`({
-    context: (document.body.innerText.match(/Option A \\/ [^\\n]+/) || [''])[0],
-    threeD: [...document.querySelectorAll('button')]
-      .filter((b) => b.textContent.trim() === 'Whole house 3D')
-      .map((b) => b.getAttribute('aria-pressed') === 'true')[0] ?? false,
+    floor: document.querySelector('[data-floor][aria-pressed=true]')?.dataset.floor ?? '',
+    threeD: document.querySelector(${json(CHOSEN_VIEW)})?.textContent.trim() === '3D',
   })`);
+}
+/** Shows 'Plan' or '3D'. */
+export async function showView(client, name) {
+  await clickText(client, '[role=group][aria-label="Drawing"] button', name, true);
 }
 function fieldScript(panel, label, body) {
   return `(() => {
@@ -159,11 +163,15 @@ async function expandDisclosure(client, panel, text) {
   if (trigger) await click(client, trigger);
   await sleep(300);
 }
+/** Brings a panel to the front: by its tab, or by its icon while the tray is put away. */
 export async function openPanel(client, name) {
-  const open = await client.evaluate(
-    `document.getElementById('house-rail-${name}').getAttribute('aria-expanded')`,
-  );
-  if (open !== 'true') await clickSelector(client, `#house-rail-${name}`);
+  const selector = await client.evaluate(`(() => {
+    const [tab, icon] = ['tab', 'rail'].map((part) => '#house-' + part + '-${name}');
+    const element = document.querySelector(tab);
+    const open = element?.checkVisibility() && element.getAttribute('aria-selected') === 'true';
+    return open ? '' : element?.checkVisibility() ? tab : icon;
+  })()`);
+  if (selector) await clickSelector(client, selector);
   await sleep(500);
 }
 export async function openPlotFields(client) {

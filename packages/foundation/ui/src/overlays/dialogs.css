@@ -27,3 +27,19 @@
   padding: 14px 20px 0;
   border-top: 1px solid var(--rule);
 }
+.dialog-body > form {
+  display: grid;
+  gap: 14px;
+}
+.dialog-field {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.dialog-field > * {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
+}

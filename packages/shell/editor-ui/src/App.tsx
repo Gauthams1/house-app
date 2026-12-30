@@ -42,15 +42,7 @@ export function App(): ReactElement {
           />
         )}
         {page === 'settings' && <AppSettings />}
-        {projectId && (
-          <WorkspaceRoute
-            key={projectId}
-            hidden={page !== 'design'}
-            openSettings={(): void => {
-              setPage('settings');
-            }}
-          />
-        )}
+        {projectId && <WorkspaceRoute key={projectId} hidden={page !== 'design'} />}
       </BarSlotContext>
     </div>
   );

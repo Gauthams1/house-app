@@ -1,23 +1,46 @@
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
+import { shortcutOf } from '@house/editor-react';
 import type { EditorStore } from '@house/editor-state';
 import { runFileOperation } from './file-operations';
 import type { NativeFilesState } from './useNativeFiles';
 import { changeFileSession } from './file-session';
+const ON_TOP = '[role=dialog][data-open],[role=alertdialog][data-open]';
+/** Takes the value that someone is typing. Not while a dialog waits for an answer. */
+function isReady(): boolean {
+  if (document.querySelector(ON_TOP)) return false;
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  return true;
+}
+/** What the menu of the desktop app asks for, by mouse or by key. */
 export function useFileMenuEvents(store: EditorStore): void {
   useEffect(
     () =>
       window.houseDesktop?.files?.onAction?.((action): void => {
-        if (
-          document.querySelector('[role=dialog][data-open],[role=alertdialog][data-open]')
-        )
-          return;
-        const focused = document.activeElement;
-        if (focused instanceof HTMLElement) focused.blur();
-        void runFileOperation(store, action);
+        if (isReady()) void runFileOperation(store, action);
       }),
     [store],
   );
 }
+/** The same keys in a browser, which has no menu for them. They work while someone types. */
+export function useFileKeys(actions: Record<string, () => void>): void {
+  const press = useEffectEvent((event: KeyboardEvent): void => {
+    const action = event.defaultPrevented ? undefined : actions[shortcutOf(event)];
+    if (!action) return;
+    event.preventDefault();
+    if (isReady()) action();
+  });
+  useEffect(() => {
+    if (window.houseDesktop?.files) return;
+    const listen = (event: KeyboardEvent): void => {
+      press(event);
+    };
+    window.addEventListener('keydown', listen);
+    return (): void => {
+      window.removeEventListener('keydown', listen);
+    };
+  }, []);
+}
+/** A file that was opened in the Finder, once Home can take it. */
 export function usePendingFiles(store: EditorStore, files: NativeFilesState): void {
   useEffect(() => {
     if (files.busy || files.prompt) return;

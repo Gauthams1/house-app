@@ -1,0 +1,66 @@
+.tray-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: var(--tray-rail);
+  padding: 6px 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.tray-rail hr {
+  flex: none;
+  width: 32px;
+  height: 1px;
+  margin: 4px 0;
+  border: 0;
+  background: var(--rule);
+}
+.tray-rail button {
+  flex: none;
+}
+.rail-panel {
+  position: relative;
+  flex: none;
+}
+.rail-panel > button,
+.tray-rail > button {
+  width: 40px;
+  height: 36px;
+}
+.rail-panel > .tray-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+/* The edge between a tray and the drawing. It lies on the seam and shows when it is meant. */
+.tray-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 7px;
+  height: 100%;
+  appearance: none;
+  background: none;
+  cursor: col-resize;
+  touch-action: none;
+}
+.tray[data-side='left'] > .tray-edge {
+  right: -3px;
+}
+.tray[data-side='right'] > .tray-edge {
+  left: -3px;
+}
+.tray-edge:hover,
+.tray-edge:focus-visible {
+  outline: 0;
+  background: var(--edge);
+}
+.tray-edge::-webkit-slider-thumb {
+  appearance: none;
+  width: 0;
+  height: 0;
+}

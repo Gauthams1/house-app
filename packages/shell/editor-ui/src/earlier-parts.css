@@ -1,0 +1,124 @@
+/*
+ * Parts of the workspace that do not have their new form yet. A block goes away together
+ * with the component that it dresses.
+ */
+/* Panels: they were drawn for a window of their own and now fill a tray. */
+.tray-panel > :is(.tree, .inspector, .asset-library, .house-build-panel, .assistant) {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  background: none;
+}
+.tray-panel > .spatial-warnings {
+  padding: 10px 14px;
+}
+.tray-panel :is(input, select) {
+  max-width: 100%;
+  min-width: 0;
+}
+.tray-panel :is(.inspector, .house-build-panel, .assistant) label {
+  display: grid;
+  gap: 4px;
+}
+.tray-panel label:has([role='checkbox']) {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.tray-panel fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.tray-panel .inspector h2 {
+  display: none;
+}
+.tray-panel .inspector-heading {
+  margin-top: 0;
+}
+.tray-panel .library-heading {
+  display: grid;
+}
+.tray-panel .library-heading input[type='search'] {
+  width: 100%;
+}
+.tray-panel .asset-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-height: none;
+  overflow: visible;
+}
+.tray-panel .house-build-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.assistant {
+  display: grid;
+  gap: 12px;
+}
+/* The drawings */
+.canvas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--table);
+  overflow: hidden;
+}
+.plan-surface {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.plan-surface > .plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.drawing-strip :is(.selection-tools, .three-toolbar, .zoom, .building-view-control) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.drawing-strip .selection-tools > span {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.drawing-strip :is(.selection-tools, .three-toolbar, .zoom) button,
+.drawing-strip .fit-plot {
+  padding: 0 8px;
+}
+.drawing-strip
+  :is(.selection-tools, .three-toolbar, .zoom)
+  button:not([aria-pressed='true']),
+.drawing-strip .fit-plot {
+  background: none;
+}
+.drawing-strip .building-view-control select {
+  height: 28px;
+}
+.three-view {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--table);
+}
+.three-view canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  touch-action: none;
+}
+.render-check {
+  min-height: 44px;
+  cursor: pointer;
+}

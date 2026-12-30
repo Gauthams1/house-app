@@ -61,8 +61,13 @@ async function projectText(file: File): Promise<string> {
   return decodeHouseFile(new Uint8Array(await file.arrayBuffer()));
 }
 
-function saveProjectOnDevice(store: EditorStore): string {
+/** Saves the open project on this device now, and keeps it as an earlier version. */
+export function saveProjectOnDevice(store: EditorStore): string {
   saveActiveProject(currentProject(store), store.getState().preferences.localRecovery);
-  writeRecovery(currentProject(store), store.getState().preferences.recoveryCount);
+  keepSavedVersion(store);
   return storageError() || 'Saved on this device';
+}
+export function keepSavedVersion(store: EditorStore): void {
+  const { localRecovery, recoveryCount } = store.getState().preferences;
+  if (localRecovery) writeRecovery(currentProject(store), recoveryCount, 'saved');
 }

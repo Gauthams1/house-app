@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { EditorStore, ProjectFile } from '@house/editor-state';
-import { elementChanged, preferencesChanged } from '@house/editor-state';
+import { elementChanged, parseProject, preferencesChanged } from '@house/editor-state';
 import { createRendererStore } from '../rendererStore';
 import { currentProject, loadProject, openSavedProject } from './project-transfer';
 import { activeProjectId, libraryProjects } from './project-library';
@@ -60,7 +60,7 @@ it('keeps recovery history scoped to the current project', (): void => {
   const store = createRendererStore();
   const id = activeProjectId();
   loadProject(store, JSON.stringify({ version: 1, name: 'Second house', elements: [] }));
-  expect(checkpoints()).toHaveLength(0);
+  expect(checkpoints().map((text) => parseProject(text).name)).toEqual(['Second house']);
   openSavedProject(store, id);
   expect(currentProject(store).name).not.toBe('Second house');
 });
