@@ -60,18 +60,18 @@ export class RecoveryStorage {
       this.error.set(FULL);
     }
   }
-  /** Keeps the state of a project that something is about to replace. */
-  replaced(id: string, file: ProjectFile, count: number): void {
+  /** Keeps a state of any project: one that something is about to replace, or was saved. */
+  keep(
+    id: string,
+    file: ProjectFile,
+    count: number,
+    kind: Version['kind'] = 'replaced',
+  ): void {
     const key = `house-checkpoints:${id}`;
     try {
       const known = parseVersions(this.storage().getItem(key));
-      const text = JSON.stringify(file);
-      const versions = withVersion(
-        known,
-        { at: Date.now(), kind: 'replaced', text },
-        count,
-      );
-      this.storage().setItem(key, JSON.stringify(versions));
+      const next = { at: Date.now(), kind, text: JSON.stringify(file) };
+      this.storage().setItem(key, JSON.stringify(withVersion(known, next, count)));
     } catch {
       this.error.set(FULL);
     }
@@ -144,7 +144,7 @@ export const checkpoints = recovery.checkpoints.bind(recovery);
 export const earlierVersions = recovery.versions.bind(recovery);
 export const keepOpened = recovery.opened.bind(recovery);
 export const writeRecovery = recovery.write.bind(recovery);
-export const keepReplaced = recovery.replaced.bind(recovery);
+export const keepVersion = recovery.keep.bind(recovery);
 export const recoveredProject = recovery.recovered.bind(recovery);
 export const clearRecovery = recovery.clear.bind(recovery);
 export const reportStorageError = recovery.reportUnavailable.bind(recovery);

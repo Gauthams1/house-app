@@ -15,7 +15,7 @@ import {
 } from '../projects/project-library';
 import type { SavedProject } from '../projects/project-library-storage';
 import { currentProject } from '../projects/project-transfer';
-import { keepReplaced } from '../projects/recovery-storage';
+import { keepVersion } from '../projects/recovery-storage';
 import { keepSavedVersion } from '../projects/useProjectFiles';
 import { fileSnapshot } from './file-snapshot';
 import { changeFileSession, fileSession, rememberFileInfo } from './file-session';
@@ -35,8 +35,20 @@ export async function writeNativeFile(
   const unchanged =
     request.projectId === activeProjectId() && request.text === fileSnapshot(store);
   if (mode !== 'export') settle(request.projectId, info);
-  if (mode !== 'autosave') sayWritten(store, { info, mode, unchanged });
+  if (mode !== 'export' && mode !== 'autosave') keepSaved(store, request, unchanged);
+  if (mode !== 'autosave') sayWritten({ info, mode, unchanged });
   return unchanged;
+}
+/** The version is what went into the file, whatever happened while that was written. */
+function keepSaved(
+  store: EditorStore,
+  { projectId, text }: Pick<ProjectFileSave, 'projectId' | 'text'>,
+  unchanged: boolean,
+): void {
+  const { localRecovery, recoveryCount } = store.getState().preferences;
+  if (unchanged) keepSavedVersion(store);
+  else if (localRecovery)
+    keepVersion(projectId, parseProject(text), recoveryCount, 'saved');
 }
 function projectToWrite(
   store: EditorStore,
@@ -64,8 +76,7 @@ interface Written {
   mode: 'save' | 'saveAs' | 'export';
   unchanged: boolean;
 }
-function sayWritten(store: EditorStore, { info, mode, unchanged }: Written): void {
-  if (mode !== 'export') keepSavedVersion(store);
+function sayWritten({ info, mode, unchanged }: Written): void {
   const done = {
     save: 'Saved.',
     saveAs: `Saved as ${info.name}.`,
@@ -156,7 +167,7 @@ function keepBefore(store: EditorStore, linked: SavedProject, after: ProjectFile
   const { localRecovery, recoveryCount } = store.getState().preferences;
   const before = linked.id === activeProjectId() ? currentProject(store) : linked.file;
   if (localRecovery && JSON.stringify(before) !== JSON.stringify(after))
-    keepReplaced(linked.id, before, recoveryCount);
+    keepVersion(linked.id, before, recoveryCount);
 }
 export async function performFileAction(
   store: EditorStore,

@@ -2,7 +2,7 @@ import { parseProject, versionRestored } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
 import { activeProjectId } from './project-library';
 import { currentProject } from './project-transfer';
-import { keepReplaced } from './recovery-storage';
+import { keepVersion } from './recovery-storage';
 import { versionName } from './versions';
 import type { Version } from './versions';
 interface Outcome {
@@ -29,6 +29,5 @@ export function restoreVersion(store: EditorStore, version: Version): Outcome {
 }
 function keepCurrent(store: EditorStore): void {
   const { localRecovery, recoveryCount } = store.getState().preferences;
-  if (localRecovery)
-    keepReplaced(activeProjectId(), currentProject(store), recoveryCount);
+  if (localRecovery) keepVersion(activeProjectId(), currentProject(store), recoveryCount);
 }

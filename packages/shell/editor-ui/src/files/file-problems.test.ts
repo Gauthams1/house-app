@@ -1,11 +1,13 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
-import { elementDeleted, preferencesChanged } from '@house/editor-state';
+import { elementDeleted, preferencesChanged, roomAdded } from '@house/editor-state';
 import type { EditorStore } from '@house/editor-state';
 import type { ProjectFileBridge, ProjectFileInfo } from '@house/desktop-bridge';
 import { createRendererStore } from '../rendererStore';
 import { activeProjectId } from '../projects/project-library';
 import { MemoryStorage } from '../projects/storage-fixture';
+import { earlierVersions } from '../projects/recovery-storage';
 import { changeFileSession, fileSession } from './file-session';
+import { fileSnapshot } from './file-snapshot';
 import { resolveFilePrompt, runFileOperation } from './file-operations';
 const info: ProjectFileInfo = {
   name: 'House.house',
@@ -26,7 +28,9 @@ function desktop(role: 'architect' | 'reviewer'): {
   const { preferences } = store.getState();
   store.dispatch(preferencesChanged({ ...preferences, autosave: false, role }));
   changeFileSession({ files: { [activeProjectId()]: info } });
-  vi.stubGlobal('window', { houseDesktop: { files } });
+  const done = (): Promise<void> => Promise.resolve();
+  const sync = { syncWorkspace: done, syncProject: done };
+  vi.stubGlobal('window', { houseDesktop: { files, ...sync } });
   return { store, files };
 }
 beforeEach((): void => {
@@ -68,4 +72,16 @@ it('says that this device is full, not that the file is damaged', async (): Prom
   await resolveFilePrompt(store, false);
   full.mockRestore();
   expect(fileSession().message).toBe('Storage on this device is full or unavailable.');
+});
+it('keeps as saved what went into the file, not what came after', async (): Promise<void> => {
+  const { store, files } = desktop('architect');
+  const written = fileSnapshot(store);
+  vi.mocked(files.save).mockImplementation(() => {
+    store.dispatch(roomAdded());
+    return Promise.resolve(info);
+  });
+  await runFileOperation(store, 'save');
+  expect(fileSession().message).toBe('Saved. Newer edits still need saving.');
+  const saved = earlierVersions().filter(({ kind }) => kind === 'saved');
+  expect(saved.map(({ text }) => text)).toEqual([written]);
 });
