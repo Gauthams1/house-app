@@ -1,8 +1,9 @@
 # Today — delivery planning and commits
 
-## 2026-12-30 — Screen audit and redesign (completed, on its branch)
+## 2026-12-30 — Screen audit and redesign (completed)
 
-- Audit, fixes, evidence and limits: [screen audit](../screen-audit/AUDIT.md). Branch screen-audit-2026-12.
+- Audit, fixes, evidence and limits: [screen audit](../screen-audit/AUDIT.md). On master since 30 December.
+  31 December, branch screen-audit-2026-12: first 3D sooner; version, days and scroll bars right.
 - Done: defect slice; plan drawing; isometric model; tokens, type, icons, controls; app bar; Projects page; exported sheet; Settings; workspace frame; plan editing; side panels; 3D; Build, Library and placing; saving review; Astra's review of the finished pages; desktop app; app icon, README. Direction from Astra + Claude, built by slice: [design](../screen-audit/DESIGN.md).
 
 ## 2026-12-15 — Realistic residential assets

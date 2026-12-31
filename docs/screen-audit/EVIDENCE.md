@@ -162,16 +162,18 @@ This replaces every "Not run: the desktop app" above.
 - **The desktop app**, unpackaged and packaged, on temporary profiles, led to nine fixes. The worst faults: closing or
   quitting within a second of a change left the project's file behind, and a save replaced a file that was marked as
   read only. What was tried and what was not: [desktop evidence](../desktop/VERIFICATION.md).
+- **Small things that only the real app showed**: About and the answer to assistants said version 0.0.0, days were
+  written in two ways, and scroll bars that are always shown had white tracks in the light theme. All three are fixed.
 - **Astra looked at the finished pages**: 44 remarks, 39 are in, one was in already, four were rejected, for example
   that a menu may never cover a figure and that a list may never end in half a row. It has not seen the pages since.
 - **3D**: a selected room is its floor and one outline around its space; the outline used to follow the walls it owned,
   with notches and stray boxes. The slabs of the Henderson sample no longer cover its floors.
 - **Random work**: more than 3,000 actions in the workspace, Projects and Settings, no fault. Undoing all of it gives the
   first house, redoing it the last one.
-- **By script**: 92 acceptance checks in the desktop app, 66 of them also in Chrome; every tip by keyboard at three sizes
+- **By script**: 94 acceptance checks in the desktop app, 66 of them also in Chrome; every tip by keyboard at three sizes
   and in 3D; 64 views of the production build in both themes without an error or a request to the outside.
 - axe finds nothing on the pages; for an open menu it advises a landmark, which menus do not have.
-- Full check: 1875 tests in 271 files, types, lint, format and build. Production build in Chrome, villa: 3D shows its
+- Full check: 1879 tests in 271 files, types, lint, format and build. Production build in Chrome, villa: 3D shows its
   first picture after 0.5 s and rests after 1.5 s; eight views at 60 frames a second, 59 to 60 at Retina resolution.
   The Mac app is nearly as quick. Only the very first 3D on a Mac takes 3 s, it was 4.5 s: macOS translates the shaders
   then ([figures](../desktop/VERIFICATION.md#how-long-3d-takes-to-open)).
