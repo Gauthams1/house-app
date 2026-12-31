@@ -24,19 +24,19 @@ Options: `--scenario a,b` runs a subset, `--list` prints names, `--keep-profile`
 profile for inspection, `--report-dir path` moves the output. `node tooling/acceptance/run.mjs`
 skips the build step when the output is already fresh.
 
-## Scenarios (92 checks)
+## Scenarios (94 checks)
 
-| Scenario         | Asserts on the saved four-level house (`test mcp`)                                                                                                                                                                  |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plan-gestures`  | Plain drag leaves the model alone; ⌘-drag shows the live figures and commits one undo entry; Undo restores exactly; Escape cancels; a room carries its hosted doorways                                              |
-| `gestures-3d`    | Orbit does not edit; ⌘-drag of Car 1 shows the readout, commits one entry, Undo restores; Escape cancels                                                                                                            |
-| `field-errors`   | Plot and object fields refuse bad input with the exact reason, restore the committed value, record nothing, move focus on; Escape restores text                                                                     |
-| `keyboard-focus` | Keyboard-only Trash flow (menu → confirmation on Cancel → Escape returns focus, nothing deleted); ⌘] and ⌘[ change floor; / puts the cursor into Find before the next letter                                        |
-| `view-memory`    | A real restart restores Floor 1 in 3D with no history; another project opens on its own floor and view; returning restores                                                                                          |
-| `plot-boundary`  | New project; a 24 × 30 m plot is 720 m²; zero and negative refused; one Undo; the plot survives a restart                                                                                                           |
-| `mcp-agent`      | An assistant with the token reads the open project; its new room is one undo entry and stands in Model; Undo restores exactly; an old revision and a revoked grant are refused and record nothing; the server stops |
-| `quit`           | A quit right after a move, before autosave has written: no question, the change is in the project's file, and the next start has it                                                                                 |
-| `crash`          | SIGKILL after the bar said Saved: the next start has every change, and the file is not taken back                                                                                                                   |
+| Scenario         | Asserts on the saved four-level house (`test mcp`)                                                                                                                                                               |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plan-gestures`  | Plain drag leaves the model alone; ⌘-drag shows the live figures and commits one undo entry; Undo restores exactly; Escape cancels; a room carries its hosted doorways                                           |
+| `gestures-3d`    | Orbit does not edit; ⌘-drag of Car 1 shows the readout, commits one entry, Undo restores; Escape cancels                                                                                                         |
+| `field-errors`   | Plot and object fields refuse bad input with the exact reason, restore the committed value, record nothing, move focus on; Escape restores text                                                                  |
+| `keyboard-focus` | Keyboard-only Trash flow (menu → confirmation on Cancel → Escape returns focus, nothing deleted); ⌘] and ⌘[ change floor; / puts the cursor into Find before the next letter                                     |
+| `view-memory`    | A real restart restores Floor 1 in 3D with no history; another project opens on its own floor and view; returning restores                                                                                       |
+| `plot-boundary`  | New project; a 24 × 30 m plot is 720 m²; zero and negative refused; one Undo; the plot survives a restart                                                                                                        |
+| `mcp-agent`      | An assistant hears the version in About and reads the project; its new room is one undo entry in Model; Undo restores exactly; an old revision and a revoked grant are refused, record nothing; the server stops |
+| `quit`           | A quit right after a move, before autosave has written: no question, the change is in the project's file, and the next start has it                                                                              |
+| `crash`          | SIGKILL after the bar said Saved: the next start has every change, and the file is not taken back                                                                                                                |
 
 ## Layout
 
@@ -72,6 +72,8 @@ left. `openProject()` leaves nothing selected; `createProject()` makes a project
 30 December 2026, after the redesign: 9 scenarios, 92 checks, all passing, also in a packaged
 Home.app (see ../desktop/VERIFICATION.md). `quit` and `crash` came with the faults they
 guard against: a quit lost the last change, and a crash lost what the bar had called saved.
+31 December: 94 checks with the two about the version, all passing, unpackaged. A run
+stands still while the Mac sleeps or its lid is closed.
 
 First full run on the compiled app: 6 scenarios, 65 checks, all passing. Building it exposed a
 defect: the first ⌘-drag of a 3D object that was not already selected cancelled itself

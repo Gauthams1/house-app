@@ -4,6 +4,7 @@ const nothing = (): void => undefined;
 /** Services that name what the app would draw in each place. For tests. */
 export function servicesFixture(): SettingsServices {
   return {
+    version: '4.5.6',
     draw: {
       mark: drawing('mark'),
       plan: drawing('plan'),

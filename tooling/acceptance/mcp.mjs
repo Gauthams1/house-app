@@ -34,18 +34,28 @@ export function parseReply(status, body) {
     text: result.content?.[0]?.text ?? body.error?.message ?? '',
   };
 }
-/** One authenticated tools/call over HTTP with the bearer token, as an MCP client sends it. */
-export async function callTool(connection, name, args = {}, send = fetch) {
-  const response = await send(connection.endpoint, {
+/** Sends with the bearer token over HTTP, as an MCP client does. */
+function post(connection, body, send) {
+  return send(connection.endpoint, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${connection.token}`,
       Accept: 'application/json, text/event-stream',
       'Content-Type': 'application/json',
     },
-    body: rpcBody(name, args),
+    body,
   });
+}
+/** One authenticated tools/call. */
+export async function callTool(connection, name, args = {}, send = fetch) {
+  const response = await post(connection, rpcBody(name, args), send);
   return parseReply(response.status, await response.json());
+}
+/** What the app says about itself when a client connects. */
+export async function serverInfo(connection, send = fetch) {
+  const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+  const response = await post(connection, body, send);
+  return (await response.json()).result.serverInfo;
 }
 /** Starts the app's MCP server through the renderer bridge; returns endpoint and token. */
 export async function startMcp(client, port) {

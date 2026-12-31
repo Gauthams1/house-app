@@ -5,6 +5,7 @@ import { Button } from '@house/ui';
 import { usePreferences } from '@house/editor-react';
 import { Preference } from '../fields/Preference';
 import { Hint } from '../layout/Section';
+import { useSettingsServices } from '../services/SettingsServices';
 interface Check {
   message: string;
   /** The release to open, when there is one. */
@@ -13,8 +14,9 @@ interface Check {
   open: () => Promise<void>;
 }
 /** Asks the publisher's address for the latest version. Nothing is installed from here. */
-function useUpdateCheck(version: string): Check {
+function useUpdateCheck(): Check {
   const { updateFeed } = usePreferences();
+  const { version } = useSettingsServices();
   const [found, setFound] = useState<Pick<Check, 'message' | 'info'>>({ message: '' });
   const bridge = window.houseDesktop;
   return {
@@ -43,9 +45,9 @@ const updateText = (info: UpdateInfo, version: string): string =>
     : `Release ${info.version} is available`;
 const reason = (error: unknown, otherwise: string): string =>
   error instanceof Error ? error.message : otherwise;
-export function UpdateCheck({ version }: { version: string }): ReactElement {
+export function UpdateCheck(): ReactElement {
   const { updateFeed } = usePreferences();
-  const { message, info, run, open } = useUpdateCheck(version);
+  const { message, info, run, open } = useUpdateCheck();
   return (
     <>
       <Preference name="updateFeed" />

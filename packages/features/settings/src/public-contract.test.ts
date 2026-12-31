@@ -59,6 +59,9 @@ it('lets a reviewer read the project name but not change it', () => {
   expect(render('general', { role: 'reviewer' })).toMatch(/<input[^>]* disabled=""/);
   expect(render('general')).not.toMatch(/<input[^>]* disabled=""/);
 });
+it('says the version of the app that it is given', () => {
+  expect(render('about')).toContain('Version 4.5.6');
+});
 it('previews the file that Export makes', () => {
   expect(render('exchange')).toContain('First 2000 characters');
   expect(render('exchange', { exportFormat: 'svg' })).toContain('drawing:sheet');

@@ -11,7 +11,6 @@ import { Hint, Section } from '../layout/Section';
 import { notice } from '../services/notice';
 import { useSettingsServices } from '../services/SettingsServices';
 import { UpdateCheck } from './UpdateCheck';
-const VERSION = '0.0.0';
 export function AboutPage(): ReactElement {
   return (
     <Page id="about" result={<AboutHome />}>
@@ -23,7 +22,7 @@ export function AboutPage(): ReactElement {
         </Hint>
       </Section>
       <Section title="Updates">
-        <UpdateCheck version={VERSION} />
+        <UpdateCheck />
       </Section>
       <Section title="Developer tools">
         <Preference name="developerMode" />
@@ -34,14 +33,14 @@ export function AboutPage(): ReactElement {
 }
 function Diagnostics(): ReactElement {
   const store = useStore<RootState>();
-  const { download } = useSettingsServices();
+  const { download, version } = useSettingsServices();
   return (
     <Button
       type="button"
       onClick={(): void => {
         const { workspace, preferences } = store.getState();
         const facts = {
-          version: VERSION,
+          version,
           elements: workspace.elements.length,
           history: workspace.past.length,
           role: preferences.role,
@@ -65,12 +64,13 @@ function Diagnostics(): ReactElement {
   );
 }
 function AboutHome(): ReactElement {
+  const { draw, version } = useSettingsServices();
   return (
     <Result title="About Home">
       <Plate>
         <PlateSection>
-          {useSettingsServices().draw.mark()}
-          {VERSION} development build
+          {draw.mark()}
+          Version {version}
         </PlateSection>
         <PlateSection title="Licences">
           <Facts

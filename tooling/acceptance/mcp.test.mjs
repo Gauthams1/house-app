@@ -1,5 +1,13 @@
 import { expect, it } from 'vitest';
-import { callTool, freePort, parseReply, rpcBody, startMcp, waitFor } from './mcp.mjs';
+import {
+  callTool,
+  freePort,
+  parseReply,
+  rpcBody,
+  serverInfo,
+  startMcp,
+  waitFor,
+} from './mcp.mjs';
 
 const connection = { endpoint: 'http://127.0.0.1:1234/mcp', token: 'tok' };
 const reply =
@@ -27,6 +35,11 @@ it('sends the bearer token and the MCP content negotiation headers', async () =>
   expect(seen[0].init.headers.Authorization).toBe('Bearer tok');
   expect(seen[0].init.headers.Accept).toContain('text/event-stream');
   expect(out).toMatchObject({ status: 200, isError: false, data: { ok: true } });
+});
+it('reads what the app says about itself', async () => {
+  const info = { name: 'Home', version: '4.5.6' };
+  const send = reply({ result: { serverInfo: info } });
+  expect(await serverInfo(connection, send)).toEqual(info);
 });
 it('reads a typed tool error and a JSON-RPC error', () => {
   const typed = parseReply(200, {

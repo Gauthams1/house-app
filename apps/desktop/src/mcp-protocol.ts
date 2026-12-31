@@ -75,7 +75,7 @@ function rpcResult(rpc: RpcRequest, file: ProjectFile | undefined): object {
     observeClient(rpc.params);
     return {
       protocolVersion: negotiateMcpVersion(rpc.params?.protocolVersion),
-      serverInfo: { name: 'Home', version: '0.0.0' },
+      serverInfo: { name: 'Home', version: process.env['HOME_VERSION'] ?? 'unknown' },
       capabilities: { tools: {} },
       instructions: serverInstructions,
     };

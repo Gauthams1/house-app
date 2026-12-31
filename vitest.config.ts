@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { version } from './package.json';
 import { packageEntry, workspacePackages } from './tooling/workspace/packages.mjs';
 
 const absolute = (path: string): string => new URL(`./${path}`, import.meta.url).pathname;
@@ -12,6 +13,7 @@ const packageAliases = Object.fromEntries(
 
 export default defineConfig({
   test: {
+    env: { HOME_VERSION: version },
     include: ['packages/**/*.test.ts', 'apps/**/*.test.ts', 'tooling/**/*.test.mjs'],
   },
   resolve: {

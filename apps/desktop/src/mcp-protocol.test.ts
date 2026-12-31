@@ -33,6 +33,13 @@ it('supports initialization, tool discovery and notification acknowledgment', ()
     mcpReply({ jsonrpc: '2.0', method: 'notifications/initialized' }, undefined),
   ).toBeUndefined();
 });
+it('tells an assistant the version that the build hands in', (): void => {
+  const version = process.env['HOME_VERSION'];
+  expect(version).toMatch(/^\d+\.\d+\.\d+/);
+  expect(
+    mcpReply({ jsonrpc: '2.0', id: 1, method: 'initialize' }, undefined),
+  ).toHaveProperty('result.serverInfo', { name: 'Home', version });
+});
 it('reads active geometry and refuses nonexistent or write tools', (): void => {
   const file = { version: 1 as const, name: 'Fixture', elements: [] };
   expect(

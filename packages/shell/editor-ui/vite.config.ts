@@ -1,6 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+
+/** The whole app has one version, in the package at the top. */
+const app = JSON.parse(
+  readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),
+) as { version: string };
 
 /*
  * light-dark() must reach the browser unchanged. Lightning CSS rewrites it for older
@@ -11,5 +17,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react(), tailwindcss({ optimize: false })],
   base: './',
+  define: { 'import.meta.env.HOME_VERSION': JSON.stringify(app.version) },
   build: { cssTarget: ['chrome123', 'safari17.5', 'firefox120'] },
 });

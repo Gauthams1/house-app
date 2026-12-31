@@ -10,10 +10,11 @@ Silicon Mac, macOS 13 or newer. No developer checkout, Node, pnpm or local web s
 - `pnpm release:mac`: all checks, Developer ID signing and Apple notarization.
 
 Outputs: `release/Home-0.1.0-arm64.dmg`, `release/Home-0.1.0-arm64.zip` and
-`release/mac-arm64/Home.app`. Version comes from root package.json. DMG opens with
-Home and an Applications link: drag Home into Applications, then launch it there.
-ZIP contains the complete Home.app; share that ZIP rather than the inner Mach-O
-executable, which cannot run independently of its frameworks and resources.
+`release/mac-arm64/Home.app`. Version comes from root package.json; About and the
+connection for assistants say it too. DMG opens with Home and an Applications link: drag
+Home into Applications, then launch it there. ZIP contains the complete Home.app; share
+that ZIP rather than the inner Mach-O executable, which cannot run independently of its
+frameworks and resources.
 
 ## Signed friend release
 

@@ -37,6 +37,8 @@ export type SettingsControl =
   | 'export-drawing'
   | 'export-walls';
 export interface SettingsServices {
+  /** The version of Home, as its download is called. */
+  version: string;
   draw: SettingsDrawings;
   control: (name: SettingsControl) => ReactNode;
   /** Shows content in the app bar, where messages stand on every page. */

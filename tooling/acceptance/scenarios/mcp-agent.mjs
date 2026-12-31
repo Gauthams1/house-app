@@ -1,9 +1,11 @@
+import app from '../../../package.json' with { type: 'json' };
 import { sleep } from '../input.mjs';
 import {
   callTool,
   freePort,
   grantProject,
   revokeGrant,
+  serverInfo,
   startMcp,
   stopMcp,
   waitFor,
@@ -11,10 +13,12 @@ import {
 import { scenario } from '../scenario.mjs';
 import {
   activeProject,
+  clickText,
   clickUndo,
   createProject,
   goTo,
   openPanel,
+  pageText,
   textPoint,
   undoSnapshots,
 } from '../ui.mjs';
@@ -138,9 +142,21 @@ async function revokedGrantBlocksWrites({ client, rec, memo }) {
   );
   rec.check('stopping the server leaves it off', (await stopMcp(client)).running, false);
 }
+/** The build writes the version into both halves of the app; here both are asked for it. */
+async function versionIsTold({ client, rec, memo }) {
+  const { version } = await serverInfo(memo.mcp);
+  rec.check('an agent is told the version of the app', version, app.version);
+  await goTo(client, 'Settings');
+  await clickText(client, '.settings-nav button', 'About & updates');
+  await sleep(300);
+  const shown = await pageText(client, 'Version \\S+');
+  rec.check('About shows the same version', shown, `Version ${app.version}`);
+  await goTo(client, 'Design');
+}
 export const mcpAgent = scenario('mcp-agent', [
   createAgentProject,
   startAndGrant,
+  versionIsTold,
   agentWritesARoom,
   oneUndoReverts,
   staleRevisionIsNamed,

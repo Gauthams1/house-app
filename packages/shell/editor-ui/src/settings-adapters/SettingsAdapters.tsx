@@ -15,6 +15,12 @@ import { RestoreVersion } from '../projects/RestoreVersion';
 import { SaveCopyButton } from '../projects/SaveCopyButton';
 import { settingsDrawings } from './settings-drawings';
 import { storedVersions } from './stored-versions';
+declare global {
+  interface ImportMetaEnv {
+    /** Handed in by the build, from the package at the top. */
+    readonly HOME_VERSION: string;
+  }
+}
 const controls: Record<SettingsControl, () => ReactElement> = {
   'new-project': NewProject,
   'project-file': ProjectFiles,
@@ -25,6 +31,7 @@ const controls: Record<SettingsControl, () => ReactElement> = {
   'export-walls': ExportWalls,
 };
 export const settingsServices: SettingsServices = {
+  version: import.meta.env.HOME_VERSION,
   draw: settingsDrawings,
   control: (name) => {
     const Control = controls[name];
