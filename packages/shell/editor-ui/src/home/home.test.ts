@@ -6,7 +6,15 @@ import { exampleProjects } from '../projects/example-projects';
 import { readLibrary } from '../projects/project-library-storage';
 import { currentProject } from '../projects/project-transfer';
 import { longestName, startingProject } from '../projects/starting-project';
-import { fitsCorner, floorLabel, isSample, plotLabel, sizeLabel } from './project-facts';
+import {
+  dayOf,
+  fitsCorner,
+  floorLabel,
+  isSample,
+  plotLabel,
+  sizeLabel,
+  timeOf,
+} from './project-facts';
 import { shelfSize } from './shelf-scale';
 import { startingModels } from './starting-models';
 import { namedLike } from './useSavedProjects';
@@ -27,6 +35,11 @@ it('describes a project by its floors and its plot', (): void => {
   ]);
   const old: ProjectFile = { version: 1, name: 'House', elements: [] };
   expect([floorLabel(old), plotLabel(old, 'm')]).toEqual(['1 floor', '']);
+});
+it('writes a day like the rest of the app, whatever the language of the Mac', (): void => {
+  const time = new Date(2026, 11, 30, 14, 5).getTime();
+  expect(dayOf(time)).toBe('30 Dec 2026');
+  expect(timeOf(time)).toBe('30 December 2026 at 14:05');
 });
 it('takes a name that is as long as the name of a project can be', (): void => {
   const named = (name: string): ProjectFile =>

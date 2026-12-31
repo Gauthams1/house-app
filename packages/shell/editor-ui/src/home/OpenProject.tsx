@@ -3,7 +3,14 @@ import { usePreferences } from '@house/editor-react';
 import { Button, Icon } from '@house/ui';
 import type { SavedProject } from '../projects/project-library-storage';
 import type { ShowDialog } from './home-dialog';
-import { dayOf, fitsCorner, floorLabel, isSample, plotLabel } from './project-facts';
+import {
+  dayOf,
+  fitsCorner,
+  floorLabel,
+  isSample,
+  plotLabel,
+  timeOf,
+} from './project-facts';
 import { ProjectMenu } from './ProjectMenu';
 import { ProjectModel } from './ProjectModel';
 import { useProjectMenu } from './useProjectMenu';
@@ -37,9 +44,7 @@ export function OpenProject({ project, open, show }: Props): ReactElement {
       </button>
       <div className="home-title" data-nested={fitsCorner(file)}>
         <h2 title={file.name}>{file.name}</h2>
-        <p title={new Date(updatedAt).toLocaleString()}>
-          {facts.filter(Boolean).join(' · ')}
-        </p>
+        <p title={timeOf(updatedAt)}>{facts.filter(Boolean).join(' · ')}</p>
         <div>
           <Button variant="default" size="lg" onKeyDown={onKeyDown} onClick={proceed}>
             {sample ? 'Open' : 'Continue'}

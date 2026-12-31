@@ -37,9 +37,16 @@ export function fitsCorner({ name, building }: ProjectFile): boolean {
   return name.length * 1.35 < (depth / (width + depth)) * 52 - 3;
 }
 export function dayOf(timestamp: number): string {
-  return new Date(timestamp).toLocaleDateString(undefined, {
+  return new Date(timestamp).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
+  });
+}
+/** The same day in full, with its time. */
+export function timeOf(timestamp: number): string {
+  return new Date(timestamp).toLocaleString('en-GB', {
+    dateStyle: 'long',
+    timeStyle: 'short',
   });
 }
