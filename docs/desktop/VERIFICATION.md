@@ -28,6 +28,12 @@ restart (only `terminate:`, which macOS calls then); Developer ID signing, notar
 and Gatekeeper on a downloaded copy; the DMG and the ZIP; VoiceOver; a second Mac; the
 check for updates.
 
+Known, and not changed yet: the menu has no New project and no Settings…, and its Undo and
+Redo are never grey; File items do nothing while a dialog of the page is open; the window
+always opens at 1280 × 850, not where it was left; an export is called `house-project` or
+`house-wall-quantities`, not after its project; ⌘Q with a save panel of macOS open takes
+about 6 s; at a width of 1280 Render settings covers much of the house.
+
 ### How long 3D takes to open
 
 Packaged app on an M1 Pro, 1440 × 900, medians of three runs, from the click on 3D until
