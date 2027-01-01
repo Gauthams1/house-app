@@ -31,8 +31,8 @@
       "reason": "Reviewed the plan at 124 sources and 9400 lines. 79 draw it for the canvas, thumbnails, sheets, previews and the model picture; 24 let you edit it in place: figures, moving, keyboard, marks and grid; 21 carry a piece over it and snap it until it is set down. All share one camera and one floor geometry, in folders of at most 26 files. No new dependency edge."
     },
     "apps/desktop": {
-      "maxFiles": 81,
-      "reason": "Reviewed Electron main ownership at 81 sources and 5687 lines. 37 modules form the MCP server (auth, policy, proposals, receipts, clients, batch budget); the rest are IPC channels, project storage, documentation and update services. All stay in the main process behind desktop-bridge. New this slice: document-command-guards and mcp-receipt-ledger. No new public API or dependency edge."
+      "maxFiles": 82,
+      "reason": "Reviewed Electron main ownership at 82 sources and 6100 lines. 37 modules form the MCP server (auth, policy, proposals, receipts, clients, batch budget); the rest are IPC channels, project storage, documentation and update services. All stay in the main process behind desktop-bridge. Raised 81 to 82: window-place keeps where the window was left. No new public API or dependency edge."
     }
   }
 }

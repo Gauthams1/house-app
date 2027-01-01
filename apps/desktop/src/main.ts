@@ -5,6 +5,7 @@ import { initializeProjectFiles } from './files/file-bindings';
 import { setCommandAccess } from './document-command-channel';
 import { initializeMcpPolicy } from './mcp-policy-service';
 import { guardClosing } from './window-closing';
+import { keepPlace, leastWindow, openingPlace } from './window-place';
 import { initializeWindowTheme, windowColour } from './window-theme';
 import { join } from 'node:path';
 import { installConnectionIpc } from './connection-ipc';
@@ -12,13 +13,15 @@ import { stopConnection } from './connections';
 import { app, BrowserWindow } from 'electron';
 import { fileURLToPath } from 'node:url';
 
-function createWindow(): void {
+/** A window where the last one was, with nothing in it yet. */
+function placedWindow(): BrowserWindow {
+  const file = join(app.getPath('userData'), 'window-place.json');
+  const { maximized, ...place } = openingPlace(file);
   const window = new BrowserWindow({
     title: 'Home',
-    width: 1280,
-    height: 850,
-    minWidth: 800,
-    minHeight: 600,
+    ...place,
+    ...{ minWidth: leastWindow.width, minHeight: leastWindow.height },
+    show: !maximized,
     backgroundColor: windowColour(),
     webPreferences: {
       contextIsolation: true,
@@ -27,6 +30,16 @@ function createWindow(): void {
       preload: fileURLToPath(new URL('./preload.cjs', import.meta.url)),
     },
   });
+  // Shown before it was large, it would be seen growing.
+  if (maximized) {
+    window.maximize();
+    window.show();
+  }
+  keepPlace(window, file);
+  return window;
+}
+function createWindow(): void {
+  const window = placedWindow();
   window.webContents.on('did-start-loading', (): void => {
     setCommandAccess(false);
   });
