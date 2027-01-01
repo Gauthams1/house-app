@@ -59,8 +59,9 @@ export function useStagedText(
     text: live?.text ?? shown,
     problem: draft && !live ? changedElsewhere(shown) : (live?.problem ?? ''),
     open: draft !== null,
+    // Back at what it was, by hand or by Undo, there is nothing left to use.
     change: (text): void => {
-      replace({ base: shown, text, problem: '' });
+      replace(text === shown ? null : { base: shown, text, problem: '' });
     },
     settle: (again = false): boolean => {
       if (again) refused.current = null;
