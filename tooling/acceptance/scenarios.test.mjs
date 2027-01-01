@@ -10,9 +10,11 @@ it('registers uniquely named scenarios that can run', () => {
     'gestures-3d',
     'field-errors',
     'keyboard-focus',
+    'menu',
     'view-memory',
     'plot-boundary',
     'mcp-agent',
+    'window-place',
     'quit',
     'crash',
   ]);

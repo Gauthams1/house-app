@@ -88,10 +88,31 @@ async function escapeCancels({ client, rec, memo }) {
   );
   rec.check('Escape records nothing', await undoSnapshots(client), 0);
 }
+/** Where the settings stand, and what has the focus. */
+const settings = `(() => {
+  const panel = document.querySelector('#render-settings')?.getBoundingClientRect();
+  const picture = document.querySelector('.three-host > canvas').getBoundingClientRect();
+  return panel ? (panel.left >= picture.right ? 'beside the picture' : 'over it') : 'closed';
+})()`;
+/** Twice: the second time the focus came from the keyboard, and the tip of Close is open. */
+async function settingsStandBeside({ client, rec }) {
+  for (const time of ['', ' again']) {
+    await clickText(client, '.drawing-strip button', 'Render settings');
+    await sleep(500);
+    rec.check(
+      `Render settings opens${time}`,
+      await client.evaluate(settings),
+      'beside the picture',
+    );
+    await press(client, 'Escape');
+    rec.check(`one Escape closes it${time}`, await client.evaluate(settings), 'closed');
+  }
+}
 export const gestures3d = scenario('gestures-3d', [
   switchTo3D,
   orbitDoesNotEdit,
   modifierDragMoves,
   undoRestores,
   escapeCancels,
+  settingsStandBeside,
 ]);

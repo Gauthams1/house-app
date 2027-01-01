@@ -45,7 +45,8 @@ Source `../assets/` remains untouched. No dependencies are installed on recipien
 
 The menu at the project's name and the File menu of the Mac offer the same actions: Open
 project (Cmd O), Save (Cmd S), Save as (Shift Cmd S), Import project and Save a copy.
-Settings → Files & recovery has them too, with the full path of the file.
+Settings → Files & recovery has them too, with the full path of the file. The menu also has
+New project (Cmd N) and Settings (Cmd ,). What can't be done at the moment is grey.
 
 - Save: the first save asks for a folder and a name; later saves go to that file.
 - Save as: choose a new file. From then on the project is saved there.
@@ -79,7 +80,8 @@ opened from the file. A file that is marked as read only is left alone. A save k
 may open the file; a new one can be opened by its owner only.
 
 Exports (drawing, schedule, project file, wall quantities, diagnostics, 3D image) ask for
-a place, and are called exported when they are on the disk.
+a place. Their name begins with the project's, like `Villa, Ground floor.svg`; only the
+diagnostics have one of their own. They are called exported when they are on the disk.
 
 Renderer cannot send arbitrary write paths. Native picker issues one-use binding
 tickets; main validates schemas, serializes file operations, bounds document sizes,
@@ -98,7 +100,8 @@ and a restart of the Mac. Home first writes the last change to the project's fil
 "Save changes first?" only when something would be lost: autosave is off and there are
 changes, the file was changed outside Home, or the file can't be written. Cancel also
 stops the quit. A page that does not answer for 3 seconds is closed; what it had stored is
-on the disk by then, and the next start writes it to the file.
+on the disk by then, and the next start writes it to the file. The next window opens where
+this one was left.
 
 Packaging uses electron-builder 26.15.3 and bundled Electron. Root tslib pins a
 missing runtime helper in the builder's dependency tree under strict pnpm. The Dock and
