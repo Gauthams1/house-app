@@ -1,5 +1,6 @@
 import type {
   LayoutAction,
+  PanelAction,
   PanelDefinition,
   PanelSide,
   TrayLayout,
@@ -29,6 +30,22 @@ export function panelShown(layout: TrayLayout, id: string, narrow: boolean): boo
   return (
     side !== undefined && layout[side].active === id && trayOpen(layout, side, narrow)
   );
+}
+/** The trays on screen with a guest: the right one is open, and no panel is in front of it. */
+export function withGuest(layout: TrayLayout, narrow: boolean): TrayLayout {
+  const open = trayOpen(layout, 'right', narrow);
+  const lent = open ? layout : placed(layout, 'right', 'dock', narrow);
+  return changed(lent, 'right', { active: '' });
+}
+/** Whether an action needs the tray of a guest. A narrow window has room for one tray only. */
+export function needsGuestTray(
+  layout: TrayLayout,
+  action: PanelAction,
+  narrow: boolean,
+): boolean {
+  if (narrow || action.type === 'reset') return true;
+  const side = 'side' in action ? action.side : sideOf(layout, action.id);
+  return side === 'right';
 }
 /** What an action makes of the trays, in a narrow window or a wide one. */
 export function layoutAfter(

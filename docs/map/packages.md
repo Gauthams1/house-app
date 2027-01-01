@@ -74,9 +74,10 @@ Placing: `PlacingOverlay` carries the piece in hand; placing/snap-* decide where
 ## panel-system, workspace-shell (`packages/shell/panel-system`, `packages/shell/workspace-shell`)
 
 Two trays with tabs around the drawing: contracts/, frames/ (Tray, TrayTabs, TrayMenu, TrayEdge, TrayRail),
-layout/ (tray-metrics, never less than 336 px of drawing), state/, accessibility/. workspace-shell places them;
-strip/ `DrawingStrip` is the row of controls under a drawing. Both leaf-ward above ui; feature packages mount
-in editor-ui's workspace/composition/PanelContents.
+layout/ (tray-metrics, never less than 336 px of drawing), state/, accessibility/. A guest (Render settings) stands
+in the right tray for a while in place of its panels: `setGuest`, and `layout` is then what is on screen, not what is kept.
+workspace-shell places the trays; strip/ `DrawingStrip` is the row of controls under a drawing. Both leaf-ward above ui;
+feature packages mount in editor-ui's workspace/composition/PanelContents.
 
 ## Feature packages (`packages/{building-controls,asset-library,project-browser,settings,properties-panel}`)
 

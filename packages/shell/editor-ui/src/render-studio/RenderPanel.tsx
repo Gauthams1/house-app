@@ -21,23 +21,18 @@ const qualities = [
   { id: 'balanced' as const, label: 'Balanced' },
   { id: 'presentation' as const, label: 'Presentation' },
 ];
-/** Light, camera and quality of the 3D picture, beside the picture they change. */
+/** Light, camera and quality of the 3D picture, in the tray beside it. */
 export function RenderPanel({ view, host, live, close }: Props): ReactElement {
   const { reset, ...settings } = useRenderSettings(live);
   const size = useImageSize(host);
-  const panel = useRef<HTMLElement>(null);
+  const head = useRef<HTMLDivElement>(null);
   useEffect((): void => {
-    panel.current?.querySelector<HTMLElement>('.render-head button')?.focus();
+    head.current?.querySelector('button')?.focus();
   }, []);
   return (
-    <section
-      className="render-panel"
-      id="render-settings"
-      aria-labelledby="render-title"
-      ref={panel}
-    >
-      <div className="render-head">
-        <h2 id="render-title">Render settings</h2>
+    <div className="render-panel" id="render-settings">
+      <div className="tray-head" ref={head}>
+        <h2>Render settings</h2>
         <IconButton icon="close" label="Close" onClick={close} />
       </div>
       <div className="render-controls">
@@ -53,7 +48,7 @@ export function RenderPanel({ view, host, live, close }: Props): ReactElement {
       <div className="render-foot">
         <Button onClick={reset}>Reset render settings</Button>
       </div>
-    </section>
+    </div>
   );
 }
 function Quality({ value, show, keep }: RangeProps): ReactElement {

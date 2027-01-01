@@ -1,40 +1,12 @@
-/* Lies on the drawing at the right, beside a tray that floats there. */
 .render-panel {
-  position: absolute;
-  top: 12px;
-  right: calc(12px + var(--float-right, 0px));
-  z-index: 4;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  width: 288px;
-  max-width: calc(100% - 24px - var(--float-right, 0px));
-  max-height: calc(100% - 24px);
-  border: 1px solid var(--edge);
-  border-radius: var(--r);
-  background: var(--tray);
-  box-shadow: 6px 6px 0 var(--cast);
+  min-height: 0;
 }
-/* In a narrow window it stands where the tray was, and the picture ends beside it. */
-@media (max-width: 1179px) {
-  .render-panel {
-    inset: 0 0 0 auto;
-    max-width: none;
-    max-height: none;
-    border-width: 0 0 0 1px;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .three-stage:has(> .render-panel) > .three-host {
-    width: calc(100% - 288px);
-  }
-}
-.render-panel h2,
 .render-panel h3,
 .render-panel p {
   margin: 0;
-}
-.render-panel h2 {
-  font: 600 16px/20px var(--f-name);
 }
 .render-panel h3 {
   font: 600 14px/18px var(--f-name);
@@ -45,13 +17,6 @@
   line-height: 16px;
   font-variant-numeric: tabular-nums;
 }
-.render-head {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 8px 8px 14px;
-}
 .render-foot {
   flex: none;
   padding: 8px 14px;
@@ -60,7 +25,7 @@
 .render-controls {
   flex: 1;
   min-height: 0;
-  padding: 0 14px 10px;
+  padding: 10px 14px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--edge) transparent;
