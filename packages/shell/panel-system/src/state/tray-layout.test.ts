@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { LayoutAction, TrayLayout } from '../contracts/panels';
-import { defaultLayout, layoutAfter, panelShown, sideOf, trayOpen } from './tray-layout';
+import {
+  defaultLayout,
+  layoutAfter,
+  panelShown,
+  sideOf,
+  trayOpen,
+  withGuest,
+} from './tray-layout';
 import { panels } from './tray.test-support';
 const start = defaultLayout(panels);
 /** The trays after some actions, one after the other. */
@@ -112,5 +119,22 @@ describe('trays in a narrow window', () => {
     ]);
     const back = after([open('model'), { type: 'hide', side: 'left' }], true, wide);
     expect([back.left.mode, back.right.mode]).toEqual(['hidden', 'float']);
+  });
+});
+describe('a guest in the right tray', () => {
+  it('has an open tray, and no panel is in front of it', () => {
+    const hidden = after([{ type: 'hide', side: 'right' }]);
+    const float = after([{ type: 'float', side: 'right' }]);
+    expect(withGuest(hidden, false).right.mode).toBe('dock');
+    expect(withGuest(float, false).right.mode).toBe('float');
+    for (const { id } of panels.slice(3))
+      expect(panelShown(withGuest(start, false), id, false)).toBe(false);
+  });
+  it('takes the place of the other tray in a narrow window', () => {
+    const left = after([open('assets')], true);
+    expect(withGuest(left, true)).toMatchObject({ open: 'right', left: left.left });
+    expect(withGuest(after([{ type: 'hide', side: 'left' }], true), true).open).toBe(
+      'right',
+    );
   });
 });

@@ -3,20 +3,27 @@ import type { RefObject } from 'react';
 import { usePreferences, useEditorDispatch } from '@house/editor-react';
 import { preferencesChanged } from '@house/editor-state';
 import { usePanelController } from '@house/panel-system';
-import type { PanelSide } from '@house/panel-system';
 import { defaultRenderSettings, renderSettingsSchema } from '@house/project-model';
 import type { RenderSettings } from '@house/project-model';
-interface OverlayPanel {
+interface TrayGuest {
   open: boolean;
+  /** Where it is drawn, once the tray has made room. */
+  place: HTMLElement | null;
   close: () => void;
   toggle: () => void;
 }
-/** A panel over the drawing. Escape closes it, and the focus returns to its button. */
-export function useOverlayPanel(): [OverlayPanel, RefObject<HTMLButtonElement | null>] {
-  const [open, setOpen] = useTrayPlace();
+/**
+ * Something that a button under the drawing puts into the right tray for a while, in place
+ * of its panels. Escape takes it away, and the focus returns to the button.
+ */
+export function useTrayGuest(
+  name: string,
+): [TrayGuest, RefObject<HTMLButtonElement | null>] {
+  const { guest, setGuest, bodies } = usePanelController();
+  const open = guest === name;
   const trigger = useRef<HTMLButtonElement>(null);
   const close = (): void => {
-    setOpen(false);
+    setGuest('');
     trigger.current?.focus();
   };
   const escape = useEffectEvent((event: KeyboardEvent): void => {
@@ -32,43 +39,36 @@ export function useOverlayPanel(): [OverlayPanel, RefObject<HTMLButtonElement | 
       stop.abort();
     };
   }, [open]);
+  useEffect(
+    () => (): void => {
+      // It belongs to this drawing and goes with it.
+      setGuest('');
+    },
+    [setGuest],
+  );
   const toggle = (): void => {
     if (open) close();
-    else setOpen(true);
+    else setGuest(name);
   };
-  return [{ open, close, toggle }, trigger];
+  return [{ open, place: open ? bodies.guest : null, close, toggle }, trigger];
 }
 /**
- * Whether the panel is open. A narrow window has room for one thing beside the drawing: the
- * panel takes the place of the open tray and gives it back, and a tray that opens closes it.
+ * Tells the picture that it has another place, where its size alone can't tell: beside a
+ * guest, and in a narrow window where one tray gives way to the other.
  */
-function useTrayPlace(): [boolean, (open: boolean) => void] {
-  const { layout, narrow, focused, dispatch } = usePanelController();
-  const [open, setOpen] = useState(false);
-  const [taken, setTaken] = useState<PanelSide | null>(null);
-  const tray = narrow && !focused ? layout.open : null;
-  if (open && tray) setOpen(false);
-  const turn = (next: boolean): void => {
-    if (next && tray) dispatch({ type: 'hide', side: tray });
-    if (!next && taken && narrow && !focused) dispatch({ type: 'show', side: taken });
-    setTaken(next ? tray : null);
-    setOpen(next);
-  };
-  const leave = useEffectEvent((): void => {
-    if (open) turn(false);
-  });
-  useEffect(() => leave, []);
-  return [open, turn];
-}
-/** Tells the picture that the panel came or went: in a narrow window it has another place. */
-export function usePictureMoved(open: boolean, moved: () => void): void {
-  const { narrow } = usePanelController();
+export function usePictureMoved(moved: () => void): void {
+  const { guest, layout, narrow } = usePanelController();
+  const tray = narrow ? layout.open : null;
+  const before = useRef({ guest, tray });
   const tell = useEffectEvent((): void => {
-    if (narrow) moved();
+    const was = before.current;
+    before.current = { guest, tray };
+    const swapped = tray !== null && was.tray !== null && tray !== was.tray;
+    if (guest !== was.guest || swapped) moved();
   });
   useEffect((): void => {
     tell();
-  }, [open]);
+  }, [guest, tray]);
 }
 interface Settings {
   value: RenderSettings;

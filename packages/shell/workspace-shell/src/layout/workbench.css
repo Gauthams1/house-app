@@ -5,7 +5,9 @@
   min-height: 0;
   overflow: hidden;
 }
-.workbench[data-full='true'] > .tray {
+/* Full canvas leaves the drawing, and beside it only what was asked for from its strip. */
+.workbench[data-full='true'] > .tray:not([data-guest='true']),
+.workbench[data-full='true'] > .tray > .tray-rail {
   display: none;
 }
 /* The room between the trays. Parts over the drawing measure themselves against it. */

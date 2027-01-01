@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { layoutStorageKey } from './layout-storage';
 import { LayoutStore } from './LayoutStore';
 import { defaultLayout } from './tray-layout';
 import { panels } from './tray.test-support';
 const kept = new Map<string, string>();
-const open = (): LayoutStore => new LayoutStore(panels, () => false);
+const open = (narrow = false): LayoutStore => new LayoutStore(panels, () => narrow);
 beforeEach(() => {
   kept.clear();
   vi.stubGlobal('localStorage', {
@@ -79,4 +79,54 @@ it('puts the usual trays back on request', () => {
   store.dispatch({ type: 'hide', side: 'right' });
   store.dispatch({ type: 'reset' });
   expect(store.get().layout).toEqual(defaultLayout(panels));
+});
+describe('a guest', () => {
+  const settings = 'Render settings';
+  it('leaves the trays as they are, also for next time', () => {
+    const store = open();
+    store.dispatch({ type: 'hide', side: 'right' });
+    const before = store.get().layout;
+    store.setGuest(settings);
+    expect(store.get()).toMatchObject({ guest: settings, layout: before });
+    store.dispatch({ type: 'resize', side: 'right', width: 320 });
+    store.setGuest('');
+    expect(store.get().layout.right).toEqual({ ...before.right, width: 320 });
+    expect(open().get()).toMatchObject({ guest: '', layout: store.get().layout });
+  });
+  it('stays for a new selection and for the other tray', () => {
+    const store = open();
+    store.setGuest(settings);
+    store.dispatch({ type: 'follow', id: 'properties' });
+    store.dispatch({ type: 'open', id: 'assets' });
+    expect(store.get().guest).toBe(settings);
+  });
+  it('goes when somebody needs its tray', () => {
+    for (const action of [
+      { type: 'open', id: 'issues' },
+      { type: 'hide', side: 'right' },
+      { type: 'reset' },
+    ] as const) {
+      const store = open();
+      store.setGuest(settings);
+      store.dispatch(action);
+      expect(store.get().guest, action.type).toBe('');
+    }
+  });
+  it('gives way to any tray in a narrow window, and to the panel it stood on', () => {
+    const store = open(true);
+    store.dispatch({ type: 'open', id: 'properties' });
+    store.setGuest(settings);
+    store.dispatch({ type: 'toggle', id: 'properties' });
+    expect(store.get()).toMatchObject({ guest: '', layout: { open: 'right' } });
+    store.setGuest(settings);
+    store.dispatch({ type: 'toggle', id: 'build' });
+    expect(store.get()).toMatchObject({ guest: '', layout: { open: 'left' } });
+  });
+  it('stays in full canvas while its width changes', () => {
+    const store = open();
+    store.toggleFocus();
+    store.setGuest(settings);
+    store.dispatch({ type: 'resize', side: 'right', width: 300 });
+    expect(store.get()).toMatchObject({ focused: true, guest: settings });
+  });
 });

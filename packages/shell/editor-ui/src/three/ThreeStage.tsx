@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode, RefObject } from 'react';
+import type { ReactElement, RefObject } from 'react';
 import { usePreferences, useEditorDispatch } from '@house/editor-react';
 import { preferencesChanged } from '@house/editor-state';
 import type { SpatialViewState } from '@house/scene';
@@ -8,12 +8,9 @@ interface Props {
   host: RefObject<HTMLDivElement | null>;
   state: SpatialViewState;
   scene: ThreeScene;
-  /** Lies over the picture. */
-  children: ReactNode;
 }
-/** The picture, or why there is none, and what lies over it. */
-export function ThreeStage(props: Props): ReactElement {
-  const { host, state, scene, children } = props;
+/** The picture, or why there is none. */
+export function ThreeStage({ host, state, scene }: Props): ReactElement {
   const empty = emptiness(state);
   return (
     <div className="three-stage">
@@ -23,7 +20,6 @@ export function ThreeStage(props: Props): ReactElement {
       ) : (
         empty && <ThreeEmpty part={empty} />
       )}
-      {children}
     </div>
   );
 }

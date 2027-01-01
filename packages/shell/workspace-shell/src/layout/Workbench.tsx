@@ -32,7 +32,8 @@ export function Workbench({ panels, top, hidden, children }: Props): ReactElemen
 }
 /** What a floating right tray covers of the drawing. Whatever lies there keeps left of it. */
 function useFloatingWidth(): number {
-  const { focused, layout, narrow, widest } = usePanelController();
+  const { focused, guest, layout, narrow, widest } = usePanelController();
   const { mode, width } = layout.right;
-  return mode === 'float' && !narrow && !focused ? Math.min(width, widest) + 12 : 0;
+  if (mode !== 'float' || narrow || (focused && !guest)) return 0;
+  return Math.min(width, widest) + 12;
 }
