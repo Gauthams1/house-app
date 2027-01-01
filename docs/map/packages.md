@@ -45,7 +45,8 @@ feature packages must not mutate state directly — only via commands defined he
 ## editor-react (`packages/state/editor-react`)
 
 State ↔ React binding. app-session, store, commands, levels, selection,
-preferences, hand/ (the piece being placed), commands/gestures (the one list of keys and gestures). Gotcha: prefer selectors for visible elements; don't subscribe
+preferences, hand/ (the piece being placed), commands/gestures (the one list of keys and gestures),
+commands/text-steps (is Undo for the text with the cursor or for the project). Gotcha: prefer selectors for visible elements; don't subscribe
 top-of-tree in hot components.
 
 ## scene (`packages/runtime/scene`)

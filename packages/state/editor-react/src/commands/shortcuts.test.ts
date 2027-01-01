@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { defaultPreferences } from '@house/editor-state';
 import { gestureGroups } from './gestures';
-import { isFreeKey, shortcutOf, undoPlace } from './shortcuts';
+import { isFreeKey, shortcutOf } from './shortcuts';
 const none = { metaKey: false, ctrlKey: false, shiftKey: false };
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -38,17 +38,6 @@ it('leaves keys to fields, to what lies on top and to whoever took them first', 
   expect(isFreeKey(event({ defaultPrevented: true }))).toBe(false);
   // ⌥ with a letter writes a sign.
   expect(isFreeKey(event({ altKey: true }))).toBe(false);
-});
-it('takes back what someone types, and elsewhere the last step of the project', () => {
-  const place = (text: boolean, staged?: 'clean' | 'open'): Element =>
-    ({
-      matches: (s: string) => (s.includes('staged') ? staged === 'clean' : text),
-    }) as never;
-  expect(undoPlace(null)).toBe('project');
-  expect(undoPlace(place(false))).toBe('project');
-  expect(undoPlace(place(true))).toBe('text');
-  expect(undoPlace(place(true, 'open'))).toBe('text');
-  expect(undoPlace(place(true, 'clean'))).toBe('project');
 });
 it('lists the keys that were chosen in Settings', () => {
   const keys = {
