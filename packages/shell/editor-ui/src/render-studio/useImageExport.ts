@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { dismissNotice, notify } from '@house/editor-react';
+import { fileNameOf } from '@house/project-model';
 import { downloadFile } from '../projects/project-transfer';
 /** Saves the picture on screen as a PNG and says how it went. */
 export function useImageExport(capture: () => Promise<Blob>): {
@@ -8,7 +9,7 @@ export function useImageExport(capture: () => Promise<Blob>): {
 } {
   const [busy, setBusy] = useState(false);
   const save = async (title: string): Promise<void> => {
-    const name = imageName(title);
+    const name = fileNameOf(title, 'png');
     try {
       const saved = await downloadFile(name, await capture(), 'image/png');
       if (saved) notify(`${saved} exported.`);
@@ -26,8 +27,4 @@ export function useImageExport(capture: () => Promise<Blob>): {
       void save(title);
     },
   };
-}
-/** A file name that every system takes. */
-export function imageName(title: string): string {
-  return `${title.replace(/[/\\:*?"<>|]/g, ' ').trim()}.png`;
 }

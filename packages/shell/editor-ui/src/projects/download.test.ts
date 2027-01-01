@@ -25,7 +25,7 @@ afterEach((): void => {
 });
 it('waits until the file is on the disk and gives the name it got there', async (): Promise<void> => {
   const said = vi.fn();
-  const saved = downloadFile('house-project.svg', '<svg/>', 'image/svg+xml').then(said);
+  const saved = downloadFile('Villa.svg', '<svg/>', 'image/svg+xml').then(said);
   end('completed', 'blob:another');
   await Promise.resolve();
   expect(said).not.toHaveBeenCalled();
@@ -35,16 +35,16 @@ it('waits until the file is on the disk and gives the name it got there', async 
   expect(listeners).toEqual([]);
 });
 it('gives no name when someone chose no place for the file', async (): Promise<void> => {
-  const saved = downloadFile('house-project.svg', '<svg/>', 'image/svg+xml');
+  const saved = downloadFile('Villa.svg', '<svg/>', 'image/svg+xml');
   end('cancelled');
   expect(await saved).toBe('');
 });
 it('fails when the file did not reach the disk', async (): Promise<void> => {
-  const saved = downloadFile('house-project.svg', '<svg/>', 'image/svg+xml');
+  const saved = downloadFile('Villa.svg', '<svg/>', 'image/svg+xml');
   end('interrupted');
   await expect(saved).rejects.toThrow();
 });
 it('counts as saved in a browser, which shows its downloads itself', async (): Promise<void> => {
   vi.stubGlobal('window', {});
-  expect(await downloadFile('house.csv', 'a', 'text/csv')).toBe('house.csv');
+  expect(await downloadFile('Villa.csv', 'a', 'text/csv')).toBe('Villa.csv');
 });

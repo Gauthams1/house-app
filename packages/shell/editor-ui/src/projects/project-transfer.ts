@@ -1,4 +1,4 @@
-import { encodeHouseFile } from '@house/project-model';
+import { encodeHouseFile, fileNameOf } from '@house/project-model';
 import { appSession, changeAppSession, subscribeAppSession } from '@house/editor-react';
 import { preserveUnreadableRecovery } from './unreadable-recovery';
 import { activeLevelChanged, parseProject, projectFileOpened } from '@house/editor-state';
@@ -107,8 +107,8 @@ function savedName(url: string, offered: string): Promise<string> {
 
 export async function downloadHouseProject(file: ProjectFile): Promise<string> {
   const bytes = await encodeHouseFile(JSON.stringify(file));
-  const name = file.name.replace(/[^a-zA-Z0-9 _-]/g, '_');
-  return downloadFile(`${name}.house`, bytes, 'application/octet-stream');
+  const name = fileNameOf(file.name, 'house');
+  return downloadFile(name, bytes, 'application/octet-stream');
 }
 let stopTracking: (() => void) | undefined;
 interface ViewTracker {
