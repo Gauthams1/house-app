@@ -11,9 +11,10 @@ import {
   saveBoundProject,
 } from './file-service';
 const dialogs = vi.hoisted(() => ({ save: vi.fn(), open: vi.fn() }));
+const windows = vi.hoisted((): object[] => [{ title: 'Home' }]);
 vi.mock('electron', () => ({
   dialog: { showSaveDialog: dialogs.save, showOpenDialog: dialogs.open },
-  BrowserWindow: { getFocusedWindow: (): null => null },
+  BrowserWindow: { getAllWindows: (): object[] => windows },
 }));
 const first = JSON.stringify({ version: 1, name: 'House', elements: [] });
 const second = JSON.stringify({ version: 1, name: 'Revised house', elements: [] });
@@ -173,4 +174,26 @@ it('still knows its file after a copy was saved over it', async () => {
   await saveBoundProject({ projectId: 'p1', text: second, mode: 'export' });
   await saveBoundProject({ projectId: 'p1', text: first, mode: 'autosave' });
   expect(await readProjectFile(path)).toBe(first);
+});
+it('goes on writing files while a panel waits for a person', async () => {
+  const path = join(directory, 'House.house');
+  dialogs.save.mockResolvedValueOnce({ canceled: false, filePath: path });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'saveAs' });
+  const nobody = new Promise(() => undefined);
+  dialogs.save.mockReturnValue(nobody);
+  dialogs.open.mockReturnValue(nobody);
+  void saveBoundProject({ projectId: 'p1', text: first, mode: 'export' });
+  void chooseProjectFile();
+  await saveBoundProject({ projectId: 'p1', text: second, mode: 'autosave' });
+  expect(JSON.parse(await readProjectFile(path))).toEqual(JSON.parse(second));
+});
+it('hangs its panels on the window, where they say what they are for', async () => {
+  dialogs.save.mockResolvedValue({ canceled: true });
+  dialogs.open.mockResolvedValue({ canceled: true, filePaths: [] });
+  await saveBoundProject({ projectId: 'p1', text: first, mode: 'export' });
+  await chooseProjectFile();
+  const copy = { message: 'Save a copy of the project', defaultPath: 'House.house' };
+  expect(dialogs.save).toHaveBeenCalledWith(windows[0], expect.objectContaining(copy));
+  const open = { message: 'Open Home project' };
+  expect(dialogs.open).toHaveBeenCalledWith(windows[0], expect.objectContaining(open));
 });
