@@ -190,9 +190,10 @@ it('goes on writing files while a panel waits for a person', async () => {
 it('hangs its panels on the window, where they say what they are for', async () => {
   dialogs.save.mockResolvedValue({ canceled: true });
   dialogs.open.mockResolvedValue({ canceled: true, filePaths: [] });
-  await saveBoundProject({ projectId: 'p1', text: first, mode: 'export' });
+  const named = first.replace('House', 'Hús 1/2');
+  await saveBoundProject({ projectId: 'p1', text: named, mode: 'export' });
   await chooseProjectFile();
-  const copy = { message: 'Save a copy of the project', defaultPath: 'House.house' };
+  const copy = { message: 'Save a copy of the project', defaultPath: 'Hús 1 2.house' };
   expect(dialogs.save).toHaveBeenCalledWith(windows[0], expect.objectContaining(copy));
   const open = { message: 'Open Home project' };
   expect(dialogs.open).toHaveBeenCalledWith(windows[0], expect.objectContaining(open));

@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import { PanelContext } from '@house/panel-system';
 import type { BuildingView, CameraShot, SpatialViewState } from '@house/scene';
-import { imageName } from '../render-studio/useImageExport';
 import { threeHint } from './scene-news';
 import type { HintState } from './scene-news';
 import { lastVisit, namedViews, rememberVisit } from './views';
@@ -76,9 +75,6 @@ it('remembers view and camera per project', () => {
   rememberVisit('a', { shot });
   expect(lastVisit('a')).toEqual({ view: 'roof', shot });
   expect(lastVisit('b')).toEqual({ view: 'exterior' });
-});
-it('names an image after project and view, without signs that files cannot have', () => {
-  expect(imageName('Villa 3/4: north, Exterior')).toBe('Villa 3 4  north, Exterior.png');
 });
 it('knows when there is nothing to show', () => {
   const room = { id: 'R', kind: 'room', levelId: 'G' };

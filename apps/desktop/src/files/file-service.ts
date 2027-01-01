@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { CHANGED_OUTSIDE } from '@house/desktop-bridge';
 import type { ProjectFileChoice, ProjectFileInfo } from '@house/desktop-bridge';
-import { parseProject } from '@house/project-model';
+import { fileNameOf, parseProject } from '@house/project-model';
 import { readProjectFile, saveProjectFile } from '../project-storage';
 import { boundFile, boundProject, rememberFile } from './file-bindings';
 import { fileInfo, houseFilePath, projectIdSchema } from './file-info';
@@ -139,13 +139,12 @@ async function chooseSavePath(request: SaveRequest): Promise<string | null> {
   if (!window) return null;
   const title =
     request.mode === 'export' ? 'Save a copy of the project' : 'Save Home project as';
-  const name = parseProject(request.text).name.replace(/[^a-zA-Z0-9 _-]/g, '_');
   const result = await dialog.showSaveDialog(window, {
     ...{ title, message: title },
     filters: [{ name: 'Home project', extensions: ['house'] }],
     defaultPath:
       boundFile(request.projectId)?.path.replace(/\.(json|house)$/i, '.house') ??
-      `${name}.house`,
+      fileNameOf(parseProject(request.text).name, 'house'),
     properties: ['createDirectory', 'showOverwriteConfirmation'],
   });
   return result.canceled || !result.filePath ? null : houseFilePath(result.filePath);

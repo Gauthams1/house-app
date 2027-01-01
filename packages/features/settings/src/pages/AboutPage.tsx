@@ -47,7 +47,7 @@ function Diagnostics(): ReactElement {
           platform: window.houseDesktop?.platform ?? 'browser',
         };
         const text = JSON.stringify(facts, null, 2);
-        download('house-diagnostics.json', text, 'application/json').then(
+        download('home-diagnostics.json', text, 'application/json').then(
           (name) => {
             if (name) notice.say('Diagnostics exported');
           },

@@ -50,3 +50,12 @@ function isNewer(value: unknown): boolean {
   const { version } = (value ?? {}) as { version?: unknown };
   return typeof version === 'number' && version > 1;
 }
+/** A name for a file of a project that every system takes. */
+export function fileNameOf(title: string, extension: string): string {
+  const name = title
+    .replace(/[\p{Cc}\p{Bidi_Control}/\\:*?"<>|]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/ ,/g, ',')
+    .replace(/^[ .]+|[ .]+$/g, '');
+  return `${name || 'Project'}.${extension}`;
+}
