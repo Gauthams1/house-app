@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { defaultPreferences } from '@house/editor-state';
 import { gestureGroups } from './gestures';
-import { isFreeKey, shortcutOf } from './shortcuts';
+import { isFreeKey, shortcutOf, undoPlace } from './shortcuts';
 const none = { metaKey: false, ctrlKey: false, shiftKey: false };
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -39,6 +39,17 @@ it('leaves keys to fields, to what lies on top and to whoever took them first', 
   // ⌥ with a letter writes a sign.
   expect(isFreeKey(event({ altKey: true }))).toBe(false);
 });
+it('takes back what someone types, and elsewhere the last step of the project', () => {
+  const place = (text: boolean, staged?: 'clean' | 'open'): Element =>
+    ({
+      matches: (s: string) => (s.includes('staged') ? staged === 'clean' : text),
+    }) as never;
+  expect(undoPlace(null)).toBe('project');
+  expect(undoPlace(place(false))).toBe('project');
+  expect(undoPlace(place(true))).toBe('text');
+  expect(undoPlace(place(true, 'open'))).toBe('text');
+  expect(undoPlace(place(true, 'clean'))).toBe('project');
+});
 it('lists the keys that were chosen in Settings', () => {
   const keys = {
     ...defaultPreferences,
@@ -49,4 +60,14 @@ it('lists the keys that were chosen in Settings', () => {
   const all = new Map(gestureGroups(keys).flatMap((group) => group.gestures));
   const named = ['Undo', 'Redo', 'Show or hide library'];
   expect(named.map((what) => all.get(what))).toEqual(['⌘U', '⌘R', '⌘A']);
+});
+it('lists the keys of the menu only where there is one', () => {
+  const keys = (): string[] =>
+    gestureGroups(defaultPreferences)
+      .flatMap((group) => group.gestures)
+      .map(([, how]) => how);
+  expect(keys()).toContain('⌘O');
+  expect(keys()).not.toContain('⌘N');
+  vi.stubGlobal('houseDesktop', {});
+  expect(keys()).toEqual(expect.arrayContaining(['⌘N', '⌘O', '⌘,']));
 });

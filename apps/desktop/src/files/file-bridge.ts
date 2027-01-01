@@ -1,15 +1,12 @@
 import { ipcRenderer } from 'electron';
-import { parseProjectFileChoice, parseProjectFileInfo } from '@house/desktop-bridge';
+import {
+  menuChoices,
+  parseProjectFileChoice,
+  parseProjectFileInfo,
+} from '@house/desktop-bridge';
 import type { MenuAction, ProjectFileBridge } from '@house/desktop-bridge';
-const actions = new Set<unknown>([
-  ...['open', 'import', 'save', 'saveAs', 'export', 'undo', 'redo', 'close'],
-]);
+const actions = new Set<unknown>([...menuChoices, 'close']);
 export const projectFiles: ProjectFileBridge = Object.freeze<ProjectFileBridge>({
-  hasPending: async () => {
-    const result: unknown = await ipcRenderer.invoke('house:file-pending');
-    if (typeof result !== 'boolean') throw new Error('Invalid pending file response');
-    return result;
-  },
   cancelPending: async () => {
     await ipcRenderer.invoke('house:file-clear-pending');
   },
@@ -21,6 +18,9 @@ export const projectFiles: ProjectFileBridge = Object.freeze<ProjectFileBridge>(
     return (): void => {
       ipcRenderer.removeListener('house:file-action', listener);
     };
+  },
+  offerInMenu: async (choices) => {
+    await ipcRenderer.invoke('house:menu-offer', choices);
   },
   answerClosing: async (answer) => {
     await ipcRenderer.invoke('house:window-closing', answer);

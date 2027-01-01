@@ -24,14 +24,24 @@ export interface ProjectFileAge {
   keptAt: number;
 }
 export type ProjectFileAction = 'open' | 'import' | 'save' | 'saveAs' | 'export';
-/** What the menu of the desktop app asks the page for. Close comes from every way to quit. */
-export type MenuAction = ProjectFileAction | 'undo' | 'redo' | 'close';
+/** What someone can choose in the menu of the desktop app, for the page to do. */
+export const menuChoices = [
+  ...(['new', 'open', 'import', 'settings', 'save', 'saveAs', 'export'] as const),
+  ...(['undo', 'redo'] as const),
+] as const;
+export type MenuChoice = (typeof menuChoices)[number];
+/** What the page is asked for. Close comes from every way to quit. */
+export type MenuAction = MenuChoice | 'close';
 /** Nothing is lost when the window closes, a person is being asked, or the person said no. */
 export type ClosingAnswer = 'close' | 'ask' | 'stay';
 export interface ProjectFileBridge {
-  hasPending?: () => Promise<boolean>;
   cancelPending?: () => Promise<void>;
   onAction?: (callback: (action: MenuAction) => void) => () => void;
+  /**
+   * What the page can do now. The menu shows everything else grey. What waits for the page
+   * comes as an action after that: a choice made without a window, a file from the Finder.
+   */
+  offerInMenu?: (choices: readonly MenuChoice[]) => Promise<void>;
   /** The window waits for this after the action `close`. */
   answerClosing?: (answer: ClosingAnswer) => Promise<void>;
   choose: () => Promise<ProjectFileChoice | null>;

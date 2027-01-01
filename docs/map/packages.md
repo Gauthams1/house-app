@@ -104,14 +104,15 @@ previews (`useDrawnSheet()`, needs a Suspense) the sheet; home/ owns the
 Projects page and its dialogs; bar/ the app bar, whose slot a page fills with `<BarSlot>` (DesignBar: project menu,
 views, history); find/ search over floors and library; floors/ the stacked floors; messages/ notices on the drawing;
 workspace/composition/ keys, Escape order, what each tab holds; three/ the 3D view, render-studio/ its panel and export.
-Native file coordination stays in files/. Public capability packages
+Native file coordination stays in files/; menu-offer there tells the menu what it can ask for now. Public capability packages
 stay independent; BIM mutations use commands and no renderer filesystem APIs.
 
 ## desktop-bridge + apps/desktop (`packages/foundation/desktop-bridge`, `apps/desktop/src`)
 
 Bridge exposes IPC client, permissions and docs to the renderer. Electron main
 owns IPC channels, MCP servers and policy (mcp-*, connection-, document-command-),
-project storage/dialogs, environment/model assets wiring, update service. app-menu and
-window-theme follow the state that the page sends; window-closing asks the page before every quit.
+project storage/dialogs, environment/model assets wiring, update service. app-menu offers exactly what the
+page says it can do now; window-theme follows the page; window-place keeps where the window was left;
+window-closing asks the page before every quit.
 Gotcha: renderer must not import Node/Electron/filesystem; scope native asset
 access to validated catalog identifiers; validate IPC/MCP/storage boundaries.

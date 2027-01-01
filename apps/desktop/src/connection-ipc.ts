@@ -1,6 +1,6 @@
 import { installProjectFileIpc } from './files/file-ipc';
 import { syncApplication, acknowledgeApplication } from './application-channel';
-import { updateMenu } from './app-menu';
+import { offerInMenu } from './app-menu';
 import { answerClosing, knowOpenProject } from './window-closing';
 import { followTheme } from './window-theme';
 import { setCommandGrant } from './document-command-channel';
@@ -65,6 +65,7 @@ export function installConnectionIpc(): void {
 function installBuildingIpc(): void {
   register('house:app-ack', acknowledgeApplication);
   register('house:window-closing', answerClosing);
+  register('house:menu-offer', offerInMenu);
   register('house:command-grant', setCommandGrant);
   installApplicationIpc();
   register('house:mcp-policy', getMcpPolicy);
@@ -112,7 +113,6 @@ function installApplicationIpc(): void {
       event.sender.send('house:app-command', text);
     });
     followTheme(state.theme);
-    updateMenu(state);
     knowOpenProject(state);
   });
 }

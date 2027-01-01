@@ -53,7 +53,7 @@ export function StagedField(props: Props): ReactElement {
             value={staged.text}
             readOnly={readOnly}
             maxLength={maxLength}
-            data-open={staged.open || undefined}
+            data-staged={staged.open ? 'open' : 'clean'}
             {...(staged.problem
               ? { 'aria-invalid': true, 'aria-describedby': errorId }
               : {})}

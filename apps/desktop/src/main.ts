@@ -1,4 +1,4 @@
-import { installMenu, updateMenu } from './app-menu';
+import { forgetPage, installMenu } from './app-menu';
 import { installFileOpenEvents } from './files/file-open-events';
 import { configureAppProfile } from './app-profile';
 import { initializeProjectFiles } from './files/file-bindings';
@@ -43,9 +43,8 @@ function createWindow(): void {
   window.webContents.on('did-start-loading', (): void => {
     setCommandAccess(false);
   });
-  window.on('closed', (): void => {
-    updateMenu();
-  });
+  window.webContents.on('did-navigate', forgetPage);
+  window.on('closed', forgetPage);
   guardClosing(window);
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event): void => {

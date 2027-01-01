@@ -1,39 +1,86 @@
 import { app, BrowserWindow, Menu } from 'electron';
 import type { MenuItemConstructorOptions } from 'electron';
-import type { MenuAction } from '@house/desktop-bridge';
-import type { AppSnapshot } from '@house/project-model';
-import { askForFile } from './files/pending-files';
+import { z } from 'zod';
+import { menuChoices } from '@house/desktop-bridge';
+import type { MenuChoice } from '@house/desktop-bridge';
+import { hasOpenedFile } from './files/pending-files';
 type Item = MenuItemConstructorOptions;
 const line: Item = { type: 'separator' };
-function send(action: MenuAction): void {
+const offerSchema = z.array(z.enum(menuChoices)).max(menuChoices.length);
+/** What the page can do now. Undefined while there is no page that could be asked. */
+let offered: readonly MenuChoice[] | undefined;
+/** Chosen before there was a page. */
+let waiting: MenuChoice | undefined;
+function send(choice: MenuChoice): void {
+  BrowserWindow.getAllWindows()[0]?.webContents.send('house:file-action', choice);
+}
+/** On the Mac, Home stays open without a window. The next one does what was chosen. */
+function choose(choice: MenuChoice): void {
   const [window] = BrowserWindow.getAllWindows();
   if (window?.isMinimized()) window.restore();
-  window?.webContents.send('house:file-action', action);
+  if (offered) send(choice);
+  else waiting = choice;
+  if (!window) app.emit('activate');
 }
-/** On the Mac, Home stays open without a window. A file can still be opened then. */
-function openFile(): void {
-  if (BrowserWindow.getAllWindows().length > 0) {
-    send('open');
-    return;
+/** A file from the Finder opens as soon as the page can open one. */
+export function openWaitingFile(): void {
+  if (offered?.includes('open') && hasOpenedFile()) send('open');
+}
+/** The page says what it can do now. Everything else is grey. */
+export function offerInMenu(value: unknown): void {
+  offered = offerSchema.parse(value);
+  enable(offered);
+  const chosen = waiting;
+  waiting = undefined;
+  if (chosen && offered.includes(chosen)) send(chosen);
+  else openWaitingFile();
+}
+/** Without a page, the menu offers what a new window can begin with. */
+export function forgetPage(): void {
+  offered = undefined;
+  enable(['new', 'open', 'settings']);
+}
+function enable(choices: readonly MenuChoice[]): void {
+  const menu = Menu.getApplicationMenu();
+  for (const id of menuChoices) {
+    const item = menu?.getMenuItemById(id);
+    if (item) item.enabled = choices.includes(id);
   }
-  askForFile();
-  app.emit('activate');
 }
-function item(id: MenuAction, label: string, accelerator?: string): Item {
+function item(id: MenuChoice, label: string, accelerator?: string): Item {
   return {
     id,
     label,
     ...(accelerator ? { accelerator } : {}),
     click: (): void => {
-      if (id === 'open') openFile();
-      else send(id);
+      choose(id);
     },
+  };
+}
+/** The menu of every Mac app, which Electron makes without Settings. */
+function homeMenu(): Item {
+  return {
+    role: 'appMenu',
+    submenu: [
+      { role: 'about' },
+      line,
+      item('settings', 'Settings…', 'CmdOrCtrl+,'),
+      line,
+      { role: 'services' },
+      line,
+      { role: 'hide' },
+      { role: 'hideOthers' },
+      { role: 'unhide' },
+      line,
+      { role: 'quit' },
+    ],
   };
 }
 function fileMenu(): Item {
   return {
     label: 'File',
     submenu: [
+      item('new', 'New project…', 'CmdOrCtrl+N'),
       item('open', 'Open project…', 'CmdOrCtrl+O'),
       item('save', 'Save', 'CmdOrCtrl+S'),
       item('saveAs', 'Save as…', 'CmdOrCtrl+Shift+S'),
@@ -60,6 +107,7 @@ function editMenu(): Item {
     ],
   };
 }
+const windowMenu: Item = { role: 'windowMenu' };
 /** ⌘R can be the key for Redo, and a reload throws away what someone is typing. */
 function viewMenu(): Item {
   const developer: Item[] = [
@@ -80,32 +128,7 @@ function viewMenu(): Item {
   };
 }
 export function installMenu(): void {
-  const parts = [
-    { role: 'appMenu' as const },
-    fileMenu(),
-    editMenu(),
-    viewMenu(),
-    { role: 'windowMenu' as const },
-  ];
+  const parts = [homeMenu(), fileMenu(), editMenu(), viewMenu(), windowMenu];
   Menu.setApplicationMenu(Menu.buildFromTemplate(parts));
-  updateMenu();
-}
-/** Greys out what can't work: without a window, without a project, or in view only. */
-export function updateMenu(
-  state?: Pick<AppSnapshot, 'activeProjectId' | 'readOnly'>,
-): void {
-  const project = Boolean(state?.activeProjectId);
-  const page = state !== undefined;
-  enable({
-    save: project && !state?.readOnly,
-    ...{ saveAs: project, export: project },
-    ...{ import: page, undo: page, redo: page },
-  });
-}
-function enable(items: Partial<Record<MenuAction, boolean>>): void {
-  const menu = Menu.getApplicationMenu();
-  for (const [id, enabled] of Object.entries(items)) {
-    const found = menu?.getMenuItemById(id);
-    if (found) found.enabled = enabled;
-  }
+  forgetPage();
 }

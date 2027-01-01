@@ -2,7 +2,7 @@ export * from './commands/useBuildingCommand';
 export { gestureGroups } from './commands/gestures';
 export type { GestureGroup, ShortcutKeys } from './commands/gestures';
 export { useDocumentShortcuts } from './commands/useDocumentShortcuts';
-export { isFreeKey, shortcutOf } from './commands/shortcuts';
+export { isFreeKey, shortcutOf, undoPlace } from './commands/shortcuts';
 export { useShortcuts } from './commands/useShortcuts';
 export type { Shortcuts } from './commands/useShortcuts';
 export { floorBeside, sortedFloors } from './levels/floors';

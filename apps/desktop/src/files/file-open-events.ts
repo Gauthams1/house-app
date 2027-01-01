@@ -1,5 +1,6 @@
 import { isAbsolute, extname } from 'node:path';
 import { app, BrowserWindow } from 'electron';
+import { openWaitingFile } from '../app-menu';
 import { queueOpenedFile } from './pending-files';
 export function installFileOpenEvents(): void {
   for (const path of process.argv.slice(1)) {
@@ -14,6 +15,6 @@ export function installFileOpenEvents(): void {
     if (!window) return;
     window.show();
     window.focus();
-    window.webContents.send('house:file-action', 'open');
+    openWaitingFile();
   });
 }
