@@ -4,14 +4,14 @@
 
 Tried on macOS 27.3 (Apple silicon) with Electron 44.7.0 and the production build: first
 unpackaged, then in a packaged Home.app with the page in `app.asar`, signed ad hoc and
-with an app ID of its own for the test. Every start used a temporary profile. The nine
+with an app ID of its own for the test. Every start used a temporary profile. The
 acceptance scenarios can be repeated (../acceptance/NATIVE.md). The other trials were
 scripts outside the repository: they clicked, chose menu items and pressed keys in the
 running app, and read the files on the disk afterwards.
 
 | Area              | What was tried, and the result                                                                                                                                                                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Acceptance        | All nine scenarios, 92 checks, unpackaged and packaged; since 31 December 94, unpackaged                                                                                                                                                                |
+| Acceptance        | Nine scenarios, 92 checks, unpackaged and packaged; since 1 January 2027 eleven, 112 checks, unpackaged                                                                                                                                                 |
 | Window            | The title names the project in Design. Title bar, frame and page have one theme from the first picture. A double click makes the window large and small again. Nothing is cut at 800 × 600, 1024 × 700 and 1440 × 900                                   |
 | Menu              | Every item on Projects, Design and Settings. Save is grey in view only, all three ways to save without a project. A key chosen in Settings wins over the menu                                                                                           |
 | Files             | Save, autosave to the same file, Save as, a copy, open, import, a file given at the start or while Home runs. A file that was changed elsewhere, is read only, gone, damaged or in a locked folder: nothing is lost or replaced, and the reason is said |
@@ -22,17 +22,26 @@ running app, and read the files on the disk afterwards.
 | Exports           | Drawing (20 m are 200 mm at 1:100), schedule, project file, wall quantities, drawing standards, diagnostics and the 3D image are on the disk before Home says so. Nothing is said after Cancel; a locked folder is said                                 |
 | Settings          | Connections: start, port in use, test (49 tools), refusal without the token, stop. Files & recovery, About. Light and dark                                                                                                                              |
 
-Not tried: full screen; moving the window by hand; the open and save panels of macOS
-(stand-ins answered for them); a double click on a file in the Finder; a real log out or
-restart (only `terminate:`, which macOS calls then); Developer ID signing, notarization
-and Gatekeeper on a downloaded copy; the DMG and the ZIP; VoiceOver; a second Mac; the
-check for updates.
+Not tried: full screen; moving the window by hand; typing a name or choosing a folder in the
+open and save panels of macOS (stand-ins answered for them; in January the real panels were
+ended with what Home suggests); a double click on a file in the Finder; a real log out or
+restart (only `terminate:`, which macOS calls then); Developer ID signing, notarization and
+Gatekeeper on a downloaded copy; the DMG and the ZIP; VoiceOver; a second Mac; the check for
+updates.
 
-Known, and not changed yet: the menu has no New project and no Settings…, and its Undo and
-Redo are never grey; File items do nothing while a dialog of the page is open; the window
-always opens at 1280 × 850, not where it was left; an export is called `house-project` or
-`house-wall-quantities`, not after its project; ⌘Q with a save panel of macOS open takes
-about 6 s; at a width of 1280 Render settings covers much of the house.
+### What was missing, and is there since 1 January 2027
+
+Each was seen in the running app before and after the change.
+
+| Area                          | Before                                                                                           | Now                                                                                                                                                                                                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Menu                          | No New project and no Settings…; Undo and Redo never grey; File items did nothing under a dialog | Both are there (⌘N and ⌘,), also without a window. What the page can't do at that moment is grey: tried on every page, in fields, in Find, under dialogs and panels, for a reviewer. In a text, Undo takes back what was typed there, never a text somewhere else |
+| A file from the Finder        | Lost while a dialog was up; the next Open project… opened it without asking                      | Waits behind the dialog and opens when that is gone                                                                                                                                                                                                               |
+| Window                        | Always 1280 × 850 in the middle of the screen                                                    | Opens where it was left, large if it was large, on the second screen too. A screen that is gone and a damaged record do no harm                                                                                                                                   |
+| Names of exports              | `house-project`, `house-wall-quantities`                                                         | After the project and what is inside: `Villa, Ground floor.svg`, `Villa, element schedule.csv`, `Villa, Exterior.png`. Every name read from the panels of macOS, six files written through them                                                                   |
+| ⌘Q with a panel of macOS open | 3.2 s; 6.1 s after a last change, which did not reach the file                                   | 0.4 to 0.6 s, and the change is in the file                                                                                                                                                                                                                       |
+| Render settings               | Over the drawing: 48, 41 and 33 % of its width at 1180, 1280 and 1440                            | In the right tray beside it, from 800 to 1440 and in full canvas. Only a tray that someone lets float still lies over the picture                                                                                                                                 |
+| Escape                        | The first press only closed the tip of the button with the focus                                 | One press closes the panel or the dialog, tip or not                                                                                                                                                                                                              |
 
 ### How long 3D takes to open
 

@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import net from 'node:net';
@@ -58,10 +59,21 @@ export async function launchApp({ profile, port, files = [] } = {}) {
   ];
   const env = { ...process.env, HOUSE_ACCEPTANCE_PROFILE: dir };
   const args = [...flags, launcher, ...files];
-  const child = spawn(electronPath, args, { env, stdio: 'ignore' });
+  const stdio = ['ignore', 'ignore', 'ignore', 'ipc'];
+  const child = spawn(electronPath, args, { env, stdio });
   const client = await openClient(await waitForPage(debugPort, 30_000));
   await sleep(800);
   return { client, child, profile: dir, port: debugPort };
+}
+/** Asks the app itself for what its page can't see. The answers are in native-launch.mjs. */
+export async function ask({ child }, question, value) {
+  const heard = once(child, 'message');
+  child.send({ question, value });
+  const late = sleep(5_000).then(() => {
+    throw new Error(`Home did not answer: ${question}`);
+  });
+  const [{ answer }] = await Promise.race([heard, late]);
+  return answer;
 }
 /** Quits the app the way a user does. False when it did not end by itself. */
 export async function quitApp(app) {

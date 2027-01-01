@@ -123,7 +123,7 @@ function fieldScript(panel, label, body) {
   return `(() => {
     const l = [...document.querySelectorAll(${json(`${panel} label`)})]
       .find((x) => x.textContent.trim().startsWith(${json(label)}));
-    const input = l.querySelector('input');
+    const input = l.querySelector('input') ?? l.control;
     ${body}
   })()`;
 }
