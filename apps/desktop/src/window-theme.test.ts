@@ -1,7 +1,7 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { followTheme, initializeWindowTheme, windowColour } from './window-theme';
 const mocks = vi.hoisted(() => ({
   theme: {
@@ -15,7 +15,15 @@ vi.mock('electron', () => ({
   nativeTheme: mocks.theme,
   BrowserWindow: { getAllWindows: (): object[] => mocks.windows },
 }));
-const newFile = (): string => join(mkdtempSync(join(tmpdir(), 'theme-')), 'theme.json');
+const roots: string[] = [];
+const newFile = (): string => {
+  const root = mkdtempSync(join(tmpdir(), 'theme-'));
+  roots.push(root);
+  return join(root, 'theme.json');
+};
+afterEach(() => {
+  for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
+});
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.theme.themeSource = 'system';
