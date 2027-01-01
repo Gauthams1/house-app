@@ -1,6 +1,7 @@
 import { insertText, META, press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
 import {
+  SAMPLE,
   focusedLabel,
   goTo,
   hasProject,
@@ -8,12 +9,12 @@ import {
   showView,
   viewState,
 } from '../ui.mjs';
-const trigger = 'button[aria-label="Project actions for test mcp"]';
+const trigger = `button[aria-label="Project actions for ${SAMPLE}"]`;
 const dialog = '[role=alertdialog],[role=dialog]';
 const exists = (client, selector) =>
   client.evaluate(`document.querySelector(${JSON.stringify(selector)}) !== null`);
 async function menuOpensWithKeyboard({ client, rec }) {
-  await openProject(client, 'test mcp');
+  await openProject(client, SAMPLE);
   await goTo(client, 'Projects');
   await client.evaluate(`document.querySelector(${JSON.stringify(trigger)}).focus()`);
   await press(client, 'Enter');
@@ -35,12 +36,12 @@ async function escapeReturnsFocus({ client, rec }) {
   rec.check(
     'focus returns to the actions button',
     await focusedLabel(client),
-    'Project actions for test mcp',
+    `Project actions for ${SAMPLE}`,
   );
-  rec.check('the project was not deleted', await hasProject(client, 'test mcp'), true);
+  rec.check('the project was not deleted', await hasProject(client, SAMPLE), true);
 }
 async function floorShortcutsChangeFloor({ client, rec }) {
-  await openProject(client, 'test mcp');
+  await openProject(client, SAMPLE);
   await showView(client, 'Plan');
   await press(client, ']', META);
   rec.check('Command+] goes up one floor', (await viewState(client)).floor, 'Floor 1');

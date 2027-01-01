@@ -31,7 +31,7 @@ function importHouse(store: EditorStore, name: string): string {
 const floor = (store: EditorStore): string => store.getState().workspace.activeLevel;
 function twoProjects(): { store: EditorStore; a: string; b: string } {
   const store = createRendererStore();
-  const a = importHouse(store, 'test mcp');
+  const a = importHouse(store, '4-floor house with garage');
   store.dispatch(activeLevelChanged('L1'));
   changeAppSession({ view: '3d' });
   const b = importHouse(store, 'Two floor starter');
@@ -117,7 +117,7 @@ it('ignores corrupt or unknown memory and writes nothing until the view changes'
 });
 it('does not write view memory while local storage is disabled', (): void => {
   const store = createRendererStore();
-  importHouse(store, 'test mcp');
+  importHouse(store, '4-floor house with garage');
   store.dispatch(
     preferencesChanged({ ...store.getState().preferences, localRecovery: false }),
   );

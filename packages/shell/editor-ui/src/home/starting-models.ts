@@ -25,7 +25,7 @@ const models: Omit<StartingModel, 'file'>[] = [
   },
   { kind: 'blank', name: 'Blank house', text: 'An empty ground floor.' },
   {
-    kind: 'test mcp',
+    kind: '4-floor house with garage',
     name: '4-floor house with garage',
     text: 'The garage is in the basement.',
   },

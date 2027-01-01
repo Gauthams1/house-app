@@ -3,7 +3,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { META, drag } from '../input.mjs';
-import { clickSelector, openProject, point, showView, waitForText } from '../ui.mjs';
+import {
+  SAMPLE,
+  clickSelector,
+  openProject,
+  point,
+  showView,
+  waitForText,
+} from '../ui.mjs';
 const car = '.plan-surface g.plan-element[data-id="F1"]';
 const projectText = `(() => {
   const library = JSON.parse(localStorage.getItem('house-project-library-v2'));
@@ -18,7 +25,7 @@ export function carInFile({ file }) {
 /** Opens the example house from a file of its own, on the plan. */
 export async function openFromFile(context) {
   const { memo } = context;
-  await openProject(context.client, 'test mcp');
+  await openProject(context.client, SAMPLE);
   memo.file = join(mkdtempSync(join(tmpdir(), 'house-file-')), 'Example.house');
   writeFileSync(memo.file, await context.client.evaluate(projectText));
   await context.restart([memo.file]);

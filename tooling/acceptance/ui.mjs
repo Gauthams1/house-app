@@ -1,4 +1,6 @@
 import { click, insertText, press, sleep } from './input.mjs';
+/** The house with four floors that stands in every new library. */
+export const SAMPLE = '4-floor house with garage';
 const json = JSON.stringify;
 const CENTER = `{ x: r.left + r.width / 2, y: r.top + r.height / 2, left: r.left, top: r.top, width: r.width, height: r.height }`;
 /** Screen centre of the first element matching a selector, scrolled into view. */

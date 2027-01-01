@@ -2,6 +2,7 @@ import { META, drag, press, sleep } from '../input.mjs';
 import { canvasBox, settledColor } from '../scene.mjs';
 import { scenario } from '../scenario.mjs';
 import {
+  SAMPLE,
   activeProject,
   clickText,
   clickUndo,
@@ -22,7 +23,7 @@ async function fitAndSettle(client) {
   await settledColor(client, await canvasBox(client), GROUND);
 }
 async function switchTo3D({ client, rec, memo }) {
-  await openProject(client, 'test mcp');
+  await openProject(client, SAMPLE);
   await showView(client, '3D');
   await fitAndSettle(client);
   await sleep(1000);

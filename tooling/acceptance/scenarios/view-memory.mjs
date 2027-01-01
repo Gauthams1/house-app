@@ -1,10 +1,10 @@
 import { META, press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
-import { goTo, openProject, showView, undoSnapshots, viewState } from '../ui.mjs';
+import { SAMPLE, goTo, openProject, showView, undoSnapshots, viewState } from '../ui.mjs';
 const floorOne = { floor: 'Floor 1', threeD: true };
 const groundPlan = { floor: 'Ground floor', threeD: false };
 async function setFloorAndView({ client, rec }) {
-  await openProject(client, 'test mcp');
+  await openProject(client, SAMPLE);
   await showView(client, 'Plan');
   await press(client, ']', META);
   await showView(client, '3D');
@@ -28,7 +28,7 @@ async function otherProjectDoesNotLeak({ client, rec }) {
     await viewState(client),
     groundPlan,
   );
-  await openProject(client, 'test mcp');
+  await openProject(client, SAMPLE);
   rec.check(
     'returning restores the remembered floor and view',
     await viewState(client),

@@ -1,6 +1,7 @@
 import { META, drag, press } from '../input.mjs';
 import { changedIds, scenario } from '../scenario.mjs';
 import {
+  SAMPLE,
   activeProject,
   clickSelector,
   countOf,
@@ -16,7 +17,7 @@ const car = '.plan-surface g.plan-element[data-id="F1"]';
 const room = '.plan-surface g.plan-element[data-id="R5"]';
 const carried = 'Release to set it down. Escape puts it back.';
 async function openInPlan({ client, rec, memo }) {
-  await openProject(client, 'test mcp');
+  await openProject(client, SAMPLE);
   await showView(client, 'Plan');
   rec.check('opens on the ground floor in the plan', await viewState(client), {
     floor: 'Ground floor',

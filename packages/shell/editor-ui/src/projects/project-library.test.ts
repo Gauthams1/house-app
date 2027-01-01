@@ -12,7 +12,7 @@ import { activeProjectId, libraryProjects } from './project-library';
 import { LibraryError, shownText } from './project-library-storage';
 import { libraryKey, parseLibrary } from './project-library-storage';
 import { MemoryStorage } from './storage-fixture';
-import { exampleProjects } from './example-projects';
+import { exampleProjects, formerName, requestedHouse } from './example-projects';
 import { checkpoints } from './recovery-storage';
 import { unreadableData, unreadableRecovery } from './unreadable-recovery';
 beforeEach((): void => {
@@ -59,8 +59,18 @@ it('migrates the old sample library into the ordinary project list and preserves
   localStorage.setItem('house-project-library-v1', legacy);
   createRendererStore();
   expect(libraryProjects()).toHaveLength(5);
-  expect(libraryProjects().some((p): boolean => p.file.name === 'test mcp')).toBe(true);
+  expect(
+    libraryProjects().filter((p) => p.file.name === requestedHouse?.name),
+  ).toHaveLength(1);
   expect(localStorage.getItem('house-project-library-v1')).toBe(legacy);
+});
+it('does not add its sample to an old list that has it under the former name', (): void => {
+  const legacy = JSON.stringify([{ ...requestedHouse, name: formerName }]);
+  localStorage.setItem('house-project-library-v1', legacy);
+  createRendererStore();
+  const names = libraryProjects().map((p) => p.file.name);
+  expect(names).toContain(formerName);
+  expect(names).not.toContain(requestedHouse?.name);
 });
 it('keeps recovery history scoped to the current project', (): void => {
   const store = createRendererStore();

@@ -11,10 +11,12 @@ Updated 14 November 2026 (see "Since 15 October"). OpenDesign handoff run:
   access, one pending delivery and one history entry for atomic batches.
 - Proposals validate before mutation, expire after ten minutes and use in-memory
   idempotency records. They do not survive an app restart.
-- The ordinary Projects library includes `test mcp`. New project offers a
-  two-floor starter, basement connections and a glass pavilion as starting models. `test mcp` models a 25-cent plot, 10-cent footprint,
-  basement plus three floors, three cars, stairs between levels, a basement ramp,
-  and a glazed top floor. Geometry is schematic, not code or engineering approval.
+- The ordinary Projects library includes `4-floor house with garage`, called `test mcp`
+  until 2027; its file is still `test-mcp.house.json`. New project offers a two-floor
+  starter, basement connections and a glass pavilion as starting models. The sample models
+  a 25-cent plot, 10-cent footprint, basement plus three floors, three cars, stairs between
+  levels, a basement ramp, and a glazed top floor. Geometry is schematic, not code or
+  engineering approval.
 - Regression coverage for floor-level door destinations, glass and car rendering.
 
 ## Since 15 October (AI surface uplift, evidence in `ai-*.md` here)

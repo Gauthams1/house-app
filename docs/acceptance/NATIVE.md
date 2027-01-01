@@ -26,7 +26,7 @@ skips the build step when the output is already fresh.
 
 ## Scenarios (94 checks)
 
-| Scenario         | Asserts on the saved four-level house (`test mcp`)                                                                                                                                                               |
+| Scenario         | Asserts on the sample `4-floor house with garage`                                                                                                                                                                |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `plan-gestures`  | Plain drag leaves the model alone; ⌘-drag shows the live figures and commits one undo entry; Undo restores exactly; Escape cancels; a room carries its hosted doorways                                           |
 | `gestures-3d`    | Orbit does not edit; ⌘-drag of Car 1 shows the readout, commits one entry, Undo restores; Escape cancels                                                                                                         |
@@ -96,6 +96,6 @@ regression test.
 - The 3D scenario finds Car 1 by colour on the canvas (a blue body, located before any selection)
   and relies on "Fit view" being deterministic; a change to the fixture, lighting or palette needs
   the locator updated.
-- Fixture-specific: scenarios use the repository's `test mcp` example and the default new-project
-  starter, so they assert on known element IDs and values.
+- Fixture-specific: scenarios use the sample `4-floor house with garage` and the default
+  new-project starter, so they assert on known element IDs and values.
 - Visual quality (contrast, layout) is not asserted; review screenshots separately.

@@ -5,4 +5,6 @@ import glass from '@house/project-model/examples/glass-pavilion.house.json?raw';
 import { parseProject } from '@house/project-model';
 export const exampleProjects = [test, starter, basements, glass].map(parseProject);
 /** Stands beside the first house in every new library. */
-export const requestedHouse = exampleProjects.find((p) => p.name === 'test mcp');
+export const [requestedHouse] = exampleProjects;
+/** What that house was called until 2027. Libraries from before still have it so. */
+export const formerName = 'test mcp';

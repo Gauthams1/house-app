@@ -2,12 +2,14 @@ import { unitFactor } from '@house/editor-react';
 import { createEditorStore } from '@house/editor-state';
 import { projectFileSchema } from '@house/project-model';
 import type { Preferences, ProjectFile } from '@house/project-model';
-import { requestedHouse } from '../projects/example-projects';
+import { formerName, requestedHouse } from '../projects/example-projects';
 import { currentProject } from '../projects/project-transfer';
 type Units = Preferences['units'];
-const samples = [currentProject(createEditorStore()), requestedHouse].map((file) =>
-  JSON.stringify(projectFileSchema.optional().parse(file)),
-);
+const samples = [
+  currentProject(createEditorStore()),
+  requestedHouse,
+  requestedHouse && { ...requestedHouse, name: formerName },
+].map((file) => JSON.stringify(projectFileSchema.optional().parse(file)));
 /** Came with Home, and nobody has changed anything in it yet. */
 export const isSample = (file: ProjectFile): boolean =>
   samples.includes(JSON.stringify(file));

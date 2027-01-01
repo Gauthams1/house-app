@@ -1,6 +1,7 @@
 import { insertText, press } from '../input.mjs';
 import { scenario } from '../scenario.mjs';
 import {
+  SAMPLE,
   activeProject,
   clickText,
   fieldState,
@@ -26,7 +27,7 @@ async function refuse(context, panel, [label, text, message, value]) {
   });
 }
 async function openHouse({ client, rec, memo }) {
-  await openProject(client, 'test mcp');
+  await openProject(client, SAMPLE);
   await showView(client, 'Plan');
   memo.start = await activeProject(client);
   rec.check('starts with no undo entries', await undoSnapshots(client), 0);

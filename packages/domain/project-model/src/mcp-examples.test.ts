@@ -6,7 +6,7 @@ import { hasOutsideRoute } from './access-graph';
 const fixture = new URL('./examples/test-mcp.house.json', import.meta.url);
 it('preserves exact cent areas and explicit basement/three-floor ownership', (): void => {
   const file = parseProject(readFileSync(fixture, 'utf8'));
-  expect(file.name).toBe('test mcp');
+  expect(file.name).toBe('4-floor house with garage');
   expect(file.building?.plot.width).toBe(31);
   expect((file.building?.plot.depth ?? 0) * 31).toBeCloseTo(1011.7141056, 8);
   expect((file.building?.footprint.depth ?? 0) * 20).toBeCloseTo(404.68564224, 8);

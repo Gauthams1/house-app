@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest';
 import { createEditorStore, defaultPreferences } from '@house/editor-state';
 import { emptyPlotSize } from '@house/plan-view';
 import type { ProjectFile } from '@house/project-model';
-import { exampleProjects } from '../projects/example-projects';
+import { exampleProjects, formerName } from '../projects/example-projects';
 import { readLibrary } from '../projects/project-library-storage';
 import { currentProject } from '../projects/project-transfer';
 import { longestName, startingProject } from '../projects/starting-project';
@@ -57,6 +57,14 @@ it('calls the houses of a new library samples until something in them changes', 
     expect(isSample({ ...file, elements: file.elements.slice(1) })).toBe(false);
   }
   expect(isSample(made('reference-villa'))).toBe(false);
+});
+it('knows its sample in a library from before the house was renamed', (): void => {
+  const house = exampleProjects[0];
+  if (!house) throw new Error('No sample');
+  expect(house.name).toBe('4-floor house with garage');
+  expect(isSample(house)).toBe(true);
+  expect(isSample({ ...house, name: formerName })).toBe(true);
+  expect(isSample({ ...house, name: 'My house' })).toBe(false);
 });
 it('lets only a short name lie in the corner of the plot', (): void => {
   const villa = made('reference-villa');

@@ -1,6 +1,6 @@
 import { projectFileSchema } from '@house/project-model';
 import type { ProjectFile } from '@house/project-model';
-import { requestedHouse } from './example-projects';
+import { formerName, requestedHouse } from './example-projects';
 export interface SavedProject {
   id: string;
   updatedAt: number;
@@ -73,7 +73,9 @@ export function readLibrary(current: ProjectFile): ProjectLibrary {
   return { version: 2, activeId: active.id, projects };
 }
 function includeRequestedHouse(projects: SavedProject[]): void {
-  if (requestedHouse && !projects.some((p) => p.file.name === requestedHouse?.name))
+  if (!requestedHouse) return;
+  const names = [requestedHouse.name, formerName];
+  if (!projects.some((p) => names.includes(p.file.name)))
     projects.push(savedProject(requestedHouse));
 }
 export function writeLibrary(library: ProjectLibrary): void {
