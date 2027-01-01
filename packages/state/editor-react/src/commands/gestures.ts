@@ -70,6 +70,14 @@ const trays: GestureGroup = {
   ],
 };
 const command = (key: string): string => `⌘${key.toUpperCase()}`;
+/** Keys of the menu that a browser keeps for itself. */
+const inMenu = (): GestureGroup['gestures'] =>
+  'houseDesktop' in globalThis
+    ? [
+        ['New project', '⌘N'],
+        ['Settings', '⌘,'],
+      ]
+    : [];
 /**
  * Everything the workspace answers to, in the order of the sheet behind the ? button.
  * This is the one list: whoever adds or takes away a gesture or a key changes it here.
@@ -98,6 +106,7 @@ export function gestureGroups(keys: ShortcutKeys): GestureGroup[] {
       ['Save', '⌘S'],
       ['Save as', '⇧⌘S'],
       ['Open project', '⌘O'],
+      ...inMenu(),
       ['Show this list', '?'],
     ],
   };

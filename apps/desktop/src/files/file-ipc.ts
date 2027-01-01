@@ -1,4 +1,4 @@
-import { hasOpenedFile, clearOpenedFiles } from './pending-files';
+import { clearOpenedFiles } from './pending-files';
 import {
   bindProjectFile,
   chooseProjectFile,
@@ -9,7 +9,6 @@ import {
 export function installProjectFileIpc(
   register: (channel: string, handler: (value: unknown) => unknown) => void,
 ): void {
-  register('house:file-pending', hasOpenedFile);
   register('house:file-clear-pending', clearOpenedFiles);
   register('house:file-choose', chooseProjectFile);
   register('house:file-bind', bindProjectFile);
