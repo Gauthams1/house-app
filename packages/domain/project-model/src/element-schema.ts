@@ -1,3 +1,4 @@
+import { currentAssetId } from '@house/asset-catalog';
 import { wallBindingsSchema } from './topology/schema';
 import { z } from 'zod';
 import { attachmentSchema } from './relationships/schema';
@@ -54,7 +55,12 @@ export const elementSchema = z
     depth: z.number().positive().max(200).describe('Size along local y, metres.'),
     rotation: z.number().describe('Degrees clockwise in plan.'),
     material: z.string().min(1).max(80).describe('Catalog material id.'),
-    assetId: z.string().max(80).optional().describe('Catalog asset id.'),
+    assetId: z
+      .string()
+      .max(80)
+      .overwrite(currentAssetId)
+      .optional()
+      .describe('Catalog asset id.'),
     height: z.number().positive().max(10).optional().describe('Height, metres.'),
     roomId: z.string().min(1).max(80).optional().describe('Containing room id.'),
     opening: openingSchema.optional().describe('Door/window placement on a room wall.'),

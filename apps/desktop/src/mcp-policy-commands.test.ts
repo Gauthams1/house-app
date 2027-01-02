@@ -96,7 +96,7 @@ function room(): ModelElement {
 }
 
 it.each([
-  ['assets', { type: 'asset', assetId: 'VEH-CAR', levelId: 'G' }],
+  ['assets', { type: 'asset', assetId: 'CAR-glc', levelId: 'G' }],
   ['building', { type: 'room', levelId: 'G' }],
   ['levels', { type: 'circulation', kind: 'stair', from: 'G', to: 'L1' }],
 ] as const)(

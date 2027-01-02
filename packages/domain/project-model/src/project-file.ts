@@ -2,6 +2,7 @@ import { validTopology } from './topology/validation';
 import { buildingSchema } from './building/building-schema';
 import { validBuilding } from './building/building-validation';
 import { elementSchema } from './element-schema';
+import { withRealCarSize } from './car-size';
 import { validRelations } from './spatial-validation';
 export { elementSchema } from './element-schema';
 import { validAttachments } from './relationships/evaluate';
@@ -10,7 +11,10 @@ export const projectFileSchema = z
   .object({
     version: z.literal(1),
     name: z.string().trim().min(1).max(80),
-    elements: z.array(elementSchema).max(10000),
+    elements: z
+      .array(elementSchema)
+      .max(10000)
+      .overwrite((all) => all.map(withRealCarSize)),
     building: buildingSchema.optional(),
   })
   .strict()

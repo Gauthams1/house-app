@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { useStore } from 'react-redux';
 import type { RootState } from '@house/editor-state';
 import { Button, ConfirmationDialog } from '@house/ui';
-import { licenceCounts, TRADEMARKS } from '@house/asset-library';
+import { licenceCounts, licenceCredits, TRADEMARKS } from '@house/asset-library';
 import { Preference } from '../fields/Preference';
 import { Page } from '../layout/Page';
 import { Code, Facts, Plate, PlateSection, Result } from '../layout/Result';
@@ -87,9 +87,12 @@ function AboutHome(): ReactElement {
           <Facts
             facts={licenceCounts.map(([licence, items]) => [
               licence,
-              `${String(items)} items`,
+              `${String(items)} ${items === 1 ? 'item' : 'items'}`,
             ])}
           />
+          {licenceCredits.map((credit) => (
+            <Hint key={credit}>{credit}</Hint>
+          ))}
           <Hint>{TRADEMARKS}</Hint>
         </PlateSection>
       </Plate>

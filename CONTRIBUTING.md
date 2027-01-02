@@ -112,13 +112,18 @@ OpenDesign workspace, so we may ask to design it there before code is written.
 
 Models, textures and materials are bundled for offline use, so each one needs clear provenance.
 
-- Only add assets that are **CC0** (for example Poly Haven or ambientCG) or **original work you can license under
-  MIT**. If you want to add anything else, ask in an issue first.
+- Only add assets that are **CC0** (for example Poly Haven or ambientCG), **CC BY 4.0**, or **original work you can
+  license under MIT**. If you want to add anything else, ask in an issue first. Licenses that forbid commercial use
+  (NC) or changes (ND), or that bind what is made from them (SA), do not fit.
+- For **CC BY** assets, fill in `credit` in the catalog record (the title, the maker, the license and what you
+  changed), and name the maker with links in the README. Home shows `credit` in Settings, About.
+- Check where a downloaded model comes from. A license label does not help if the uploader took the model from a game
+  or a shop.
 - Every catalog record needs accurate `source` and `license` fields. See the existing records in
   `packages/foundation/asset-catalog/src/`.
 - Add the file's sha256 to `asset-files.csv`. `asset-files.test.ts` verifies the bundled files against it.
 - Keep models small and optimised. Keep original downloads **outside** the repository.
-- Do not add real brand logos, or models copied from commercial or unlicensed sources.
+- Do not add real brand logos: remove badges and lettering from vehicles and appliances. Do not add models copied from commercial or unlicensed sources.
 
 ## Conduct and security
 

@@ -79,7 +79,7 @@ it('draws a category at one scale, and nothing too small to see', () => {
 
 it('opens on furniture, each with its own drawing and size', () => {
   const html = render();
-  expect(html).toContain('21 of 132 items');
+  expect(html).toContain('21 of 128 items');
   expect(html.match(/item-symbol/g)).toHaveLength(21);
   expect(html).toContain('3.12 × 1.76');
   expect(html).toContain('Choose an item to place it on the drawing.');
@@ -96,7 +96,7 @@ it('shows the item in hand wherever it was picked up, with a way to put it back'
   const { width, depth } = item('VEG-001').asset;
   pickUp({ tool: 'asset', item: 'VEG-001', width, depth });
   const html = render();
-  expect(html).toContain('17 of 132 items');
+  expect(html).toContain('17 of 128 items');
   expect(html).toContain('aria-label="Chosen item"');
   expect(html).toContain('aria-label="Cancel"');
   expect(html.match(/aria-selected="true"/g)).toHaveLength(1);

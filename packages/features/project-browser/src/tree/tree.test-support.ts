@@ -70,6 +70,6 @@ export const house: Element[] = [
   part('A1', 'roof'),
   part('A2', 'column'),
   part('A3', 'planting'),
-  element('V1', 'furniture', { name: 'Car', x: 20, assetId: 'VEH-001' }),
+  element('V1', 'furniture', { name: 'Car', x: 20, assetId: 'CAR-glc' }),
   element('B1', 'furniture', { name: 'Bench', x: 30 }),
 ];

@@ -192,9 +192,8 @@ Good places to start:
 
 Home's source code is released under the [MIT license](LICENSE).
 
-- **Bundled assets** keep their own licenses, recorded per asset in the catalog under
-  `packages/foundation/asset-catalog/src/`. They are mostly CC0 (Poly Haven, ambientCG) or original geometry made for
-  this project.
+- **Bundled assets** keep their own licenses, recorded in `packages/foundation/asset-catalog/src/`: mostly CC0 (Poly Haven, ambientCG)
+  or original geometry. Three cars are changed Sketchfab models: [Camry](https://sketchfab.com/3d-models/toyota-camry-v80-98c70e5aa53446728fea4d8f448bbf33) by sultan, [Honda ZR-V](https://sketchfab.com/3d-models/2023-honda-zr-v-33eb3630e2ef4693b908322683784734) by tonielpro520 and [Land Cruiser](https://sketchfab.com/3d-models/toyota-landcruiser-v8-2022-1cf2904171374f63ab977e93b56506d3) by JeanWallace10, all [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **The Home name and logo** are reserved. See [`build/ICON-LICENSE.md`](build/ICON-LICENSE.md).
 - **Icons** are drawn for this project. An older, unused set keeps its licenses (`packages/foundation/ui-icons`).
 - **Fonts** (Archivo and National Park) are under the SIL Open Font License 1.1.

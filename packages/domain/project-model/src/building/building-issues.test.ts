@@ -32,7 +32,7 @@ it('reports the fixture cars that overhang the plot as errors and vehicles in th
   );
   expect(car?.severity).toBe('error');
   expect(car?.message).toContain('Car 1 extends outside the plot');
-  expect(car?.message).toContain('y -0.40–4.40 m');
+  expect(car?.message).toContain('y -0.28–4.28 m');
 });
 it('reports the basement ramp that sits outside the footprint as an advisory', (): void => {
   const file = fixture();

@@ -16,7 +16,6 @@ export const modelHeights: Record<string, number> = {
   'LAND-ROCK-001': 0.65,
   'LAND-ROCK-002': 0.3,
   'LAND-ROCK-003': 1.43,
-  'CAR-gls': 1.84,
   'BIKE-int650': 1.16,
   'VEG-001': 0.43,
   'VEG-002': 1.34,
@@ -49,8 +48,6 @@ export const modelHeights: Record<string, number> = {
   'SITE-002': 0.76,
   'SITE-003': 0.82,
   'SITE-004': 1,
-  'VEH-001': 1.79,
-  'VEH-002': 1.45,
   'DEC-001': 2.48,
   'DEC-002': 0.41,
   'DEC-003': 0.79,
@@ -72,9 +69,9 @@ export const modelHeights: Record<string, number> = {
   'SITE-004-3': 0.03,
   'DEC-002-1': 0.41,
   'FUR-001-ALT': 1.12,
-  'CAR-glc': 1.79,
-  'CAR-es350': 1.45,
-  'CAR-camry-2026': 1.45,
+  'CAR-glc': 1.62,
+  'CAR-es350': 1.945,
+  'CAR-camry-2026': 1.445,
 };
 const widths = new Map(assetCatalog.map((a) => [a.id, a.width]));
 /** Height of a model that was scaled to this width, as the 3D view loads it. */

@@ -53,7 +53,7 @@ async function furnish(agent: Agent): Promise<string[]> {
 async function park(agent: Agent, garage: string): Promise<void> {
   for (const x of [8, 12, 16]) {
     const car = await agent.write('house_place_asset', {
-      assetId: 'VEH-CAR',
+      assetId: 'CAR-glc',
       levelId: 'B1',
       roomId: garage,
     });

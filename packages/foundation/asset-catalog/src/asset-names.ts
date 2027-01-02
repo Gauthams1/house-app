@@ -23,7 +23,6 @@ const chosen: Record<string, string> = {
   'Interior dining set · dining chair 02': 'Dining chair',
   'Bar stools · bar chair round 01': 'Round bar chair',
   'Existing CC0 sofa · alternative': 'Alternative sofa',
-  'Schematic passenger car': 'Passenger car',
   'Sunset/twilight HDRI': 'Twilight sky',
   'Alternative sunset HDRI': 'Sunset sky',
   'Sink + faucet': 'Sink and tap',

@@ -31,7 +31,10 @@ it('contains three cars and glass on every top-floor room exterior', (): void =>
   );
   expect(rooms).toHaveLength(4);
   expect(rooms.every((e): boolean => e.finishes?.exterior === 'glass')).toBe(true);
-  expect(file.elements.filter((e): boolean => e.assetId === 'VEH-CAR')).toHaveLength(3);
+  const cars = file.elements.filter(
+    (e): boolean => e.assetId?.startsWith('CAR-') ?? false,
+  );
+  expect(new Set(cars.map((e) => e.assetId)).size).toBe(3);
 });
 it.each(['two-floor-starter', 'basement-connections', 'glass-pavilion'])(
   'validates the additional %s example',

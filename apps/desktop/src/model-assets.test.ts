@@ -43,7 +43,7 @@ it('loads the validated custom car filename and still rejects path-shaped identi
   });
   await modelData('CAR-glc');
   expect(mocks.open).toHaveBeenCalledWith(
-    expect.stringContaining('/CAR-glc/glc-custom.glb'),
+    expect.stringContaining('/CAR-glc/honda-zr-v-2023.glb'),
     'r',
   );
   await expect(modelData('CAR-glc/../../secret')).rejects.toThrow();

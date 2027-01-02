@@ -3,7 +3,8 @@ import { assetCatalog } from './asset-catalog';
 import { isPlaceable } from './asset-types';
 
 it.each([
-  'CAR-gls',
+  'CAR-glc',
+  'CAR-es350',
   'CAR-camry-2026',
   'BIKE-int650',
   'FUR-001',

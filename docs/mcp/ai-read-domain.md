@@ -136,7 +136,7 @@ overflow is now larger than before. Consequences, all tested on the fixture:
 | house move to y 2 (cars to y -5.4)      | rejected                                |
 | batch whose 2nd command leaves the plot | rejected, input file unchanged          |
 | copy level G (copies repeat geometry)   | accepted (`level-copy` is exempt)       |
-| place VEH-CAR on a 4 x 4 m plot         | rejected                                |
+| place CAR-glc on a 4 x 4 m plot         | rejected                                |
 
 Rejected through a real store (`buildingCommandIssued`): `commandError` carries the
 message, document, revision and history are unchanged (past stays empty); an accepted

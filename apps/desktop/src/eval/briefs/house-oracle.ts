@@ -100,7 +100,7 @@ async function placementChecks(world: World): Promise<Check[]> {
   });
   const project = await world.read<ProjectFile>('house_get_project');
   const outside = [...placementOverflows(project)].filter(([, metres]) => metres > 0);
-  const parked = cars.items.filter((c) => c.assetId === 'VEH-CAR').length;
+  const parked = cars.items.filter((c) => c.assetId?.startsWith('CAR-')).length;
   return [
     check(
       'three cars park in the basement and a ramp links it to the ground floor',

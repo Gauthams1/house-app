@@ -1,6 +1,5 @@
 import { builtinFurniture } from './builtin-furniture';
 import { architectureMesh } from './architecture-mesh';
-import { carMesh } from './car-mesh';
 import { proxyOnly } from '../proxy-kind';
 import { windowMesh } from './window-mesh';
 import { doorMesh } from './door-mesh';
@@ -12,7 +11,6 @@ type MeshBuilder = (element: Element) => Group;
 function assetOverride(fallback: MeshBuilder): MeshBuilder {
   return (element): Group => {
     if (element.assetId?.startsWith('BUILTIN-')) return builtinFurniture(element);
-    if (element.assetId === 'VEH-CAR') return carMesh(element);
     return fallback(element);
   };
 }

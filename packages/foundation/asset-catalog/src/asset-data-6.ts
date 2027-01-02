@@ -78,32 +78,4 @@ export const entries: AssetRecord[] = [
     width: 1.272,
     depth: 1.83,
   },
-  {
-    id: 'VEH-001',
-    name: 'Generic luxury SUV',
-    category: 'Vehicles',
-    kind: 'model',
-    status: 'custom-approximation',
-    source: 'Original project-authored display mesh',
-    license:
-      'Project-authored; no third-party vehicle mesh incorporated; brand marks remain their owners\u2019 trademarks',
-    texture: '',
-    model: './library/CAR-glc/glc-custom.glb',
-    width: 2.075,
-    depth: 4.7170000000000005,
-  },
-  {
-    id: 'VEH-002',
-    name: 'Generic premium sedan',
-    category: 'Vehicles',
-    kind: 'model',
-    status: 'custom-approximation',
-    source: 'Original project-authored display mesh',
-    license:
-      'Project-authored; no third-party vehicle mesh incorporated; brand marks remain their owners\u2019 trademarks',
-    texture: '',
-    model: './library/CAR-es350/es350-custom.glb',
-    width: 2.08,
-    depth: 4.975,
-  },
 ];

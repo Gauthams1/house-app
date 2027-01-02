@@ -40,6 +40,8 @@ it('names types and licences in words', () => {
   expect(typeName(front, size)).toBe('Door 0.9 × 2.1');
   expect(typeName({ ...shelf, assetId: 'FUR-001-ALT' }, size)).toBe('Alternative sofa');
   expect(licenceOf({ ...shelf, assetId: 'FUR-001-ALT' })).toBe('CC0 1.0');
+  expect(licenceOf({ ...shelf, assetId: 'CAR-camry-2026' })).toBe('CC BY 4.0');
+  expect(licenceOf({ ...shelf, assetId: 'CAR-es350' })).toBe('CC BY 4.0');
   expect(licenceOf(shelf)).toBeUndefined();
 });
 

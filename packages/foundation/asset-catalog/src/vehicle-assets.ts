@@ -1,32 +1,6 @@
 import type { AssetRecord } from './asset-types';
 export const vehicleAssets: AssetRecord[] = [
   {
-    id: 'VEH-CAR',
-    name: 'Schematic passenger car',
-    category: 'Vehicles',
-    kind: 'vehicle',
-    status: 'procedural',
-    source: 'House procedural model',
-    license: 'Project-owned schematic geometry',
-    texture: '',
-    model: '',
-    width: 2,
-    depth: 4.8,
-  },
-  {
-    id: 'CAR-gls',
-    name: 'Mercedes-Benz GLS SUV · custom approximation',
-    category: 'Vehicles',
-    kind: 'model',
-    status: 'ready',
-    source: 'House original geometry',
-    license: 'Project owned',
-    texture: '',
-    model: './library/CAR-gls/model.glb',
-    width: 2.03,
-    depth: 5.21,
-  },
-  {
     id: 'BIKE-int650',
     name: 'Royal Enfield Interceptor 650 · custom approximation',
     category: 'Vehicles',

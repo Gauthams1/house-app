@@ -33,9 +33,8 @@ export interface ItemFilter {
 const HOME = 'Made by Home';
 /** The one sky that comes with Home. The catalogue names another that does not. */
 const SKY = 'ENV-001';
-/** Vehicles are Home's own drawings of real models. */
-export const TRADEMARKS =
-  "No third-party vehicle model is included. Brand marks remain their owners' trademarks.";
+/** Vehicles look like real models, whoever made them. */
+export const TRADEMARKS = "Brand marks remain their owners' trademarks.";
 const hasFile = ({ id, texture, model }: AssetRecord): boolean =>
   [texture, model].some(Boolean) || id === SKY;
 export const libraryItems: LibraryItem[] = assetCatalog.map((asset) => ({
@@ -44,12 +43,16 @@ export const libraryItems: LibraryItem[] = assetCatalog.map((asset) => ({
   category: assetCategoryName(asset.category),
   source: sourceName(asset),
   licence: licenceName(asset.license),
-  licenceNote: asset.license.includes('trademarks') ? TRADEMARKS : undefined,
+  licenceNote: noteOf(asset),
   file: hasFile(asset),
   offline: hasFile(asset) || isPlaceable(asset),
   placeable: isPlaceable(asset),
   asset,
 }));
+/** The people whose licence asks to be named. */
+export const licenceCredits: string[] = assetCatalog.flatMap(
+  ({ credit }) => credit ?? [],
+);
 /** Drawn from its footprint or shown by its texture. Everything else has no look yet. */
 export function hasPicture({ placeable, asset }: LibraryItem): boolean {
   return placeable || Boolean(asset.texture);
@@ -78,9 +81,15 @@ function sourceName({ source }: AssetRecord): string {
 }
 /** Home needs no licence for what it draws itself. */
 function licenceName(license: string): string {
-  return /^(project[- ](owned|authored)|N\/A)/i.test(license)
+  const [name = license] = license.split(';');
+  return /^(project[- ](owned|authored)|N\/A)/i.test(name)
     ? HOME
-    : license.replace('CC0-', 'CC0 ');
+    : name.replace('CC0-', 'CC0 ').replace('CC-BY-', 'CC BY ');
+}
+/** The credit a licence asks for, then whose the brand marks are. */
+function noteOf({ credit, license }: AssetRecord): string | undefined {
+  const marks = license.includes('trademarks') ? TRADEMARKS : undefined;
+  return [credit, marks].filter(Boolean).join(' ') || undefined;
 }
 function countBy(names: string[]): [string, number][] {
   const counts = new Map<string, number>();

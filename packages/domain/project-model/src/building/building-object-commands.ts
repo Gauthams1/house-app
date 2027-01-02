@@ -7,7 +7,7 @@ import { newBuildingRoom } from './building-room';
 import { deletedElements } from '../spatial-edits';
 import { newDoor } from '../door-placement';
 import { nextElementId } from './building-initialize';
-import { assetCatalog, isPlaceable } from '@house/asset-catalog';
+import { currentAssetId, assetCatalog, isPlaceable } from '@house/asset-catalog';
 export function placeDoor(file: ProjectFile, { roomId: id }: { roomId: string }): void {
   const room = file.elements.find((e): boolean => e.id === id && e.kind === 'room');
   if (!room) throw new Error('Select an existing room.');
@@ -19,7 +19,9 @@ export function placeAsset(
   file: ProjectFile,
   command: { assetId: string; levelId: string; roomId?: string | undefined },
 ): void {
-  const asset = assetCatalog.find((a): boolean => a.id === command.assetId);
+  const asset = assetCatalog.find(
+    (a): boolean => a.id === currentAssetId(command.assetId),
+  );
   const host = file.elements.find((e): boolean => e.id === command.roomId);
   const f = file.building?.footprint;
   if (!asset || !isPlaceable(asset) || !f)

@@ -14,7 +14,7 @@ const m = (n: number): string => n.toFixed(2).replace(/^-0\.00$/, '0.00');
 const span = (b: Box): string =>
   `x ${m(b.x)}–${m(b.right)} m, y ${m(b.y)}–${m(b.bottom)} m`;
 const isVehicle = (e: ModelElement): boolean =>
-  assetCatalog.find((a): boolean => a.id === e.assetId)?.kind === 'vehicle';
+  assetCatalog.find((a): boolean => a.id === e.assetId)?.category === 'Vehicles';
 const isVegetation = (e: ModelElement): boolean =>
   assetCatalog.find((a): boolean => a.id === e.assetId)?.category === 'Vegetation';
 function inside(inner: Box, outer: Box): boolean {

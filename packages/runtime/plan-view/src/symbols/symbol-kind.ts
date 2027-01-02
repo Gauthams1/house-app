@@ -31,7 +31,7 @@ const rules: [RegExp, DrawSymbol][] = [
   [/light|sconce|\blamp\b/i, fixtures.light],
   [/solar/i, outdoor.solarPanel],
   [/interceptor|motorcycle|\bbike\b/i, outdoor.motorcycle],
-  [/\bcar\b|\bsuv\b|sedan|lexus|toyota|mercedes/i, outdoor.car],
+  [/\bcar\b|\bsuv\b|sedan|honda|lexus|toyota|mercedes/i, outdoor.car],
   [/coconut|\bpalms?\b/i, outdoor.palm],
   [/\btree\b|palo ?verde/i, outdoor.tree],
   [/saguaro|barrel/i, outdoor.cactus],

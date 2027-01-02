@@ -4,7 +4,7 @@ import { PointLight } from 'three';
 import type { Group } from 'three';
 import { applyModelFiltering } from './surfaces/surface-appearance';
 import { loadModel } from './load-model';
-import { assetFurniture, proxyOnly } from './proxy-kind';
+import { proxyOnly } from './proxy-kind';
 import { disposeObject } from './dispose';
 import { tagGroup } from './meshes/mesh-tools';
 import { refreshBuildingView } from './building-view';
@@ -92,5 +92,5 @@ function fixtureModel(e: Element): boolean {
   return e.kind === 'component' && (e.assetId === 'LGT-005' || e.assetId === 'SITE-001');
 }
 function furnitureModel(e: Element): boolean {
-  return assetFurniture(e) && !e.assetId?.startsWith('BUILTIN-') && !proxyOnly(e);
+  return e.kind === 'furniture' && !e.assetId?.startsWith('BUILTIN-') && !proxyOnly(e);
 }

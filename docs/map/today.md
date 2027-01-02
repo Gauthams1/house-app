@@ -11,6 +11,7 @@
 - Scene meshes own built-ins, opening profiles, wall alignment, skirting, palms and car geometry.
 - Decoded templates retain geometry until eviction and final release. Imported maps follow scene filtering limits.
 - Evidence and limitations in [asset review](../asset-review.md). Preserve the 491 source hashes.
+- 2 January 2027: the catalog has three cars, by the user's choice: Honda ZR-V, Toyota Land Cruiser and Camry, all CC BY 4.0 from Sketchfab and credited in About and the README. `retired-assets.ts` maps older car ids to them. Badges were cut out. Sizes are the real ones, also in older projects (`car-size.ts`). CONTRIBUTING now also allows CC BY 4.0 with credit, and still no brand logos.
 
 ## 2026-10-25 — B13 monorepo enforcement (completed)
 

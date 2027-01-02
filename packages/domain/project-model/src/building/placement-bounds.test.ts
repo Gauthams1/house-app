@@ -35,11 +35,11 @@ const rejection = (file: ProjectFile, command: BuildingCommand): string => {
   }
   return '';
 };
-it('loads the legacy fixture although its cars overhang the plot by 0.4 m', (): void => {
+it('loads the legacy fixture although its cars overhang the plot', (): void => {
   const file = load();
   const car = objectBox(element(file, 'F1'));
-  expect(car.y).toBeCloseTo(-0.4, 6);
-  expect(placementOverflows(file).get('F1')).toBeCloseTo(0.4, 6);
+  expect(car.y).toBeCloseTo(-0.284, 6);
+  expect(placementOverflows(file).get('F1')).toBeCloseTo(0.284, 6);
   expect(placementOverflows(file).get('V4')).toBe(0);
 });
 it('rejects moving a car outside the plot and names element, bounds and plot size', (): void => {
@@ -49,8 +49,8 @@ it('rejects moving a car outside the plot and names element, bounds and plot siz
     element: { ...element(file, 'F2'), x: 45, y: 10 },
   });
   expect(message).toContain('Car 2 (F2) would extend outside the plot');
-  expect(message).toContain('x 44.00–46.00 m');
-  expect(message).toContain('y 7.60–12.40 m');
+  expect(message).toContain('x 43.90–46.10 m');
+  expect(message).toContain('y 7.51–12.49 m');
   expect(message).toContain('31.00 × 32.64 m');
 });
 it('rejects a stair or ramp moved outside the plot', (): void => {
@@ -103,15 +103,15 @@ it('rejects placing an asset whose footprint cannot fit on a tiny plot', (): voi
     ],
   };
   const file: ProjectFile = { version: 1, name: 'Tiny', elements: [], building };
-  const message = rejection(file, { type: 'asset', assetId: 'VEH-CAR', levelId: 'G' });
-  expect(message).toContain('Schematic passenger car');
+  const message = rejection(file, { type: 'asset', assetId: 'CAR-glc', levelId: 'G' });
+  expect(message).toContain('Honda ZR-V 2023');
   expect(message).toContain('4.00 × 4.00 m');
 });
 it('accepts an in-plot asset and lets a level copy repeat existing geometry', (): void => {
   const file = load();
   const placed = applyBuildingCommand(file, {
     type: 'asset',
-    assetId: 'VEH-CAR',
+    assetId: 'CAR-glc',
     levelId: 'G',
   });
   expect(placed.elements).toHaveLength(file.elements.length + 1);
